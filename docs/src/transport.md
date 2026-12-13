@@ -19,12 +19,12 @@ using AstroQuery
 request = AstroQuery.Request("GET", "https://example.org/tap/capabilities")
 
 # Once, with the network.
-with_config(transport = AstroQuery.RecordTransport("fixtures")) do
+withconfig(transport = AstroQuery.RecordTransport("fixtures")) do
     AstroQuery.perform(request)
 end
 
 # In the tests.
-with_config(transport = AstroQuery.ReplayTransport("fixtures")) do
+withconfig(transport = AstroQuery.ReplayTransport("fixtures")) do
     AstroQuery.perform(request)
 end
 ```

@@ -1,24 +1,24 @@
 # Making a request: redirects, cookies, User-Agent, logging and errors.
 
-const MAX_REDIRECTS = 20
+const MAXREDIRECTS = 20
 
 # The headers that describe a body, which go when the body goes.
-const BODY_HEADERS = ("content-encoding", "content-language", "content-length",
+const BODYHEADERS = ("content-encoding", "content-language", "content-length",
     "content-location", "content-type")
-const USER_AGENT = "AstroQuery.jl/$(pkgversion(@__MODULE__))"
+const USERAGENT = "AstroQuery.jl/$(pkgversion(@__MODULE__))"
 
-port_number(url::URI) =
+portnumber(url::URI) =
     !isempty(url.port) ? parse(Int, url.port) : lowercase(url.scheme) == "https" ? 443 : 80
 
 # Credentials may follow a redirect from `a` to `b`: the same server, or its HTTPS form.
-function same_origin(a::URI, b::URI)
+function sameorigin(a::URI, b::URI)
     lowercase(a.host) == lowercase(b.host) || return false
     from, to = lowercase(a.scheme), lowercase(b.scheme)
-    from == to && return port_number(a) == port_number(b)
-    return from == "http" && to == "https" && port_number(a) == 80 && port_number(b) == 443
+    from == to && return portnumber(a) == portnumber(b)
+    return from == "http" && to == "https" && portnumber(a) == 80 && portnumber(b) == 443
 end
 
-refuse(request, why) = throw(RemoteServiceError(redact_url(request), 0, why))
+refuse(request, why) = throw(RemoteServiceError(redacturl(request), 0, why))
 
 """
 The request to make after `response` to `request`, or `nothing` if `response` is not a
@@ -32,35 +32,36 @@ function redirected(request::Request, response::Response)
     location = header(response.headers, "location")
     isempty(location) && return nothing
     url = try
-        parse_url(string(URIs.resolvereference(request.url, URI(replace(location, ' ' => "%20")))))
+        parseurl(string(URIs.resolvereference(request.url, URI(replace(location, ' ' => "%20")))))
     catch err
         err isa InterruptException && rethrow()
-        refuse(request, "redirect to an unusable URL: $(redact_url(location, request.secret))")
+        refuse(request, "redirect to an unusable URL: $(redacturl(location, request.secret))")
     end
     lowercase(request.url.scheme) == "https" && lowercase(url.scheme) == "http" &&
-        refuse(request, "redirect from HTTPS to HTTP refused: $(redact_url(string(url), request.secret))")
+        refuse(request, "redirect from HTTPS to HTTP refused: $(redacturl(string(url), request.secret))")
 
     method, headers = request.method, copy(request.headers)
-    body, hidden, fields = request.body, request.redacted_body, request.secret_fields
+    body, hidden, fields = request.body, request.redactedbody, request.secretfields
     status = response.status
     if (status == 303 && !(method in ("GET", "HEAD"))) || (status in (301, 302) && method == "POST")
         method, body, hidden, fields = "GET", nothing, nothing, String[]
-        filter!(h -> !(lowercase(first(h)) in BODY_HEADERS), headers)
+        filter!(h -> !(lowercase(first(h)) in BODYHEADERS), headers)
     end
-    if !same_origin(request.url, url)
-        filter!(h -> !issecret_header(first(h), request.secret), headers)
+    if !sameorigin(request.url, url)
+        filter!(h -> !secretheader(first(h), request.secret), headers)
         body == hidden || refuse(request,
             "redirect to another server refused, as the request body holds credentials")
     end
-    return Request(method, url, headers, body, hidden, request.timeout, request.secret, fields)
+    return Request(method, url, headers, body, hidden, request.timeout, request.secret, fields,
+                   request.cache)
 end
 
 # Cookies are kept only while the redirects of one request are followed.
 const Jar = Dict{Tuple{String,Int},Vector{Pair{String,String}}}
 
-origin(url::URI) = (lowercase(url.host), port_number(url))
+origin(url::URI) = (lowercase(url.host), portnumber(url))
 
-function keep_cookies!(jar::Jar, response::Response)
+function keepcookies!(jar::Jar, response::Response)
     for (name, value) in response.headers
         lowercase(name) == "set-cookie" || continue
         pair = split(first(split(value, ';')), '='; limit = 2)
@@ -75,7 +76,7 @@ end
 "`request` as it is sent: with a User-Agent and the cookies for its server."
 function outgoing(request::Request, jar::Jar)
     headers = copy(request.headers)
-    isempty(header(headers, "user-agent")) && push!(headers, "User-Agent" => USER_AGENT)
+    isempty(header(headers, "user-agent")) && push!(headers, "User-Agent" => USERAGENT)
     cookies = get(jar, origin(request.url), nothing)
     if cookies !== nothing
         given = header(headers, "cookie")
@@ -83,8 +84,7 @@ function outgoing(request::Request, jar::Jar)
         kept = join(("$k=$v" for (k, v) in cookies), "; ")
         push!(headers, "Cookie" => isempty(given) ? kept : "$given; $kept")
     end
-    return Request(request.method, request.url, headers, request.body, request.redacted_body,
-                   request.timeout, request.secret, request.secret_fields)
+    return withheaders(request, headers)
 end
 
 "The start of what a service said, for an error message."
@@ -97,7 +97,31 @@ function excerpt(response::Response, request::Request)
 end
 
 """
-    perform(request; transport, check = true) -> Response
+Exchange `request` and follow its redirects. `exchange(request)` makes one exchange and
+returns the response and the error that cut it short, if one did. Returns the last request
+as sent, its response and that error.
+"""
+function follow(exchange, request::Request)
+    jar = Jar()
+    for _ in 0:MAXREDIRECTS
+        sent = outgoing(request, jar)
+        @debug "AstroQuery request" method = sent.method url = redacturl(sent) headers =
+            redactheaders(sent.headers, sent.secret) bytes = sent.body === nothing ? 0 : length(sent.body)
+        start = time()
+        response, failure = exchange(sent)
+        response === nothing && return sent, response, failure
+        @debug "AstroQuery response" status = response.status bytes = length(response.body) seconds =
+            round(time() - start; digits = 3)
+        keepcookies!(jar, response)
+        following = failure === nothing ? redirected(request, response) : nothing
+        following === nothing && return sent, response, failure
+        request = following
+    end
+    refuse(request, "more than $MAXREDIRECTS redirects")
+end
+
+"""
+    perform(request; transport, check = true, cacheif) -> Response
 
 Make `request` and follow its redirects.
 
@@ -105,29 +129,28 @@ Make `request` and follow its redirects.
   refused.
 - An error status, 400 or more, throws [`RemoteServiceError`](@ref). With `check = false`
   the response is returned, e.g., to read the message in its body.
-- `transport` is the configured one by default, see [`with_config`](@ref).
+- `transport` is the configured one by default, see [`withconfig`](@ref).
+- A request made with `cache` is answered from the cache while its entry is fresh. A
+  response is kept if its status says success, it is not a VOTable that reports an error
+  and `cacheif(response)` is true.
 
 Set the environment variable `JULIA_DEBUG=AstroQuery` to log each exchange. Credentials are
 hidden and bodies are not logged.
 """
-function perform(request::Request; transport::AbstractTransport = current_transport(), check = true)
-    jar = Jar()
-    for _ in 0:MAX_REDIRECTS
-        sent = outgoing(request, jar)
-        @debug "AstroQuery request" method = sent.method url = redact_url(sent) headers =
-            redact_headers(sent.headers, sent.secret) bytes = sent.body === nothing ? 0 : length(sent.body)
-        start = time()
-        response = send(transport, sent)
-        @debug "AstroQuery response" status = response.status bytes = length(response.body) seconds =
-            round(time() - start; digits = 3)
-        keep_cookies!(jar, response)
-        following = redirected(request, response)
-        if following === nothing
-            check && response.status >= 400 &&
-                throw(RemoteServiceError(redact_url(sent), response.status, excerpt(response, sent)))
-            return response
+function perform(request::Request; transport::AbstractTransport = currenttransport(), check = true,
+                 cacheif = response -> true)
+    entry = cacheentry(request, transport)
+    if entry !== nothing
+        cached = readcache(entry)
+        if cached !== nothing
+            @debug "AstroQuery cache hit" url = redacturl(request)
+            return cached
         end
-        request = following
     end
-    refuse(request, "more than $MAX_REDIRECTS redirects")
+    sent, response, _ = follow(sent -> (send(transport, sent), nothing), request)
+    check && response.status >= 400 &&
+        throw(RemoteServiceError(redacturl(sent), response.status, excerpt(response, sent)))
+    entry !== nothing && 200 <= response.status < 300 && !haserror(response) &&
+        cacheif(response) && writecache(entry, response)
+    return response
 end

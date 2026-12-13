@@ -12,4 +12,16 @@ using Test
         include("transport/perform.jl")
         include("transport/replay.jl")
     end
+
+    @testset "cache" begin
+        include("cache.jl")
+    end
+
+    @testset "files" begin
+        include("files.jl")
+    end
+
+    @testset "mirrors" begin
+        include("mirrors.jl")
+    end
 end

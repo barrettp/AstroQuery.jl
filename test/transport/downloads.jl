@@ -6,14 +6,14 @@ using Downloads: Downloads, Curl
 using .Loopback: Seen, header, has
 
 "A `Downloader` with libcurl's defaults as Downloads sets them, whatever hooks exist."
-function plain_downloader()
+function plaindownloader()
     d = Downloads.Downloader()
     d.easy_hook = nothing
     return d
 end
 
 "Make one request. Returns the response (or error) and what the server saw."
-function request(server, path; body = nothing, downloader = plain_downloader(), kw...)
+function request(server, path; body = nothing, downloader = plaindownloader(), kw...)
     empty!(server.log)
     input = body isa AbstractVector{UInt8} ? IOBuffer(body) : body
     r = Downloads.request(Loopback.url(server, path); input, output = IOBuffer(),
@@ -21,7 +21,7 @@ function request(server, path; body = nothing, downloader = plain_downloader(), 
     return (; r, seen = copy(server.log))
 end
 
-response_header(r, name) = join((v for (k, v) in r.headers if lowercase(k) == name), ", ")
+responseheader(r, name) = join((v for (k, v) in r.headers if lowercase(k) == name), ", ")
 
 # A stream whose size Downloads cannot find out, as a streaming multipart encoder would be.
 struct UnsizedStream <: IO
@@ -58,7 +58,7 @@ isolated() do home
         end
 
         @testset "default: cookies" begin
-            d = plain_downloader()
+            d = plaindownloader()
             request(server, "/setcookie"; downloader = d)
             @test !has(request(server, "/echo"; downloader = d).seen[end], "cookie")
             x = request(server, "/cookieredirect")
@@ -111,14 +111,14 @@ isolated() do home
                             downloader = AstroQuery.downloader())
                 @test x.r.status == code
                 @test length(x.seen) == 1
-                @test endswith(response_header(x.r, "location"), "/echo")
+                @test endswith(responseheader(x.r, "location"), "/echo")
             end
 
             x = request(server, "/relative/303"; downloader = AstroQuery.downloader())
-            @test response_header(x.r, "location") == "/echo"
+            @test responseheader(x.r, "location") == "/echo"
 
             x = request(server, "/cookieredirect"; downloader = AstroQuery.downloader())
-            @test response_header(x.r, "set-cookie") == "session=abc; Path=/"
+            @test responseheader(x.r, "set-cookie") == "session=abc; Path=/"
         end
 
         @testset "AstroQuery.downloader: the user's hook is applied" begin
@@ -142,7 +142,7 @@ isolated() do home
             stop = Base.Event()
             @async (sleep(1); notify(stop))
 
-            default = slow("/stallheaders/25"; downloader = plain_downloader())
+            default = slow("/stallheaders/25"; downloader = plaindownloader())
             headers = slow("/stallheaders/25"; downloader = AstroQuery.downloader())
             body = slow("/stallbody/30"; downloader = AstroQuery.downloader())
             limited = slow("/stallheaders/25"; downloader = AstroQuery.downloader(), timeout = 2)

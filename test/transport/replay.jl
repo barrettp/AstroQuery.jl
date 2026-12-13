@@ -43,15 +43,15 @@ files(directory) = join((read(joinpath(directory, f), String) for f in readdir(d
             other = Request("POST", "http://example.org/run"; form = ["password" => "different", "n" => 1])
             @test AstroQuery.perform(other; transport = replay).body == binary
 
-            missing_ = Request("POST", "http://example.org/run"; form = ["password" => "hunter22", "n" => 2])
-            err = thrown(() -> AstroQuery.perform(missing_; transport = replay))
+            absent = Request("POST", "http://example.org/run"; form = ["password" => "hunter22", "n" => 2])
+            err = thrown(() -> AstroQuery.perform(absent; transport = replay))
             @test err isa ReplayError && err.method == "POST"
             @test occursin("no recorded response", sprint(showerror, err))
         end
     end
 
     @testset "addresses" begin
-        scrub = AstroQuery.scrub_addresses
+        scrub = AstroQuery.scrubaddresses
         @test scrub("from 192.168.10.4.") == "from 0.0.0.0."
         @test scrub("from 2001:db8:85a3:8d3:1319:8a2e:370:7348!") == "from ::!"
         @test scrub("from 2001:db8::8a2e:370:7334") == "from ::"

@@ -19,9 +19,9 @@
         data = UInt8[0x00, 0xff, 0x0d, 0x0a]
         parts = ["LANG" => "ADQL", "t1" => AstroQuery.FilePart("a\"b.vot", data)]
         r = Request("POST", "http://example.org/s"; multipart = parts)
-        content_type = AstroQuery.header(r.headers, "content-type")
-        boundary = last(split(content_type, "boundary="))
-        @test startswith(content_type, "multipart/form-data; boundary=astroquery-")
+        contenttype = AstroQuery.header(r.headers, "content-type")
+        boundary = last(split(contenttype, "boundary="))
+        @test startswith(contenttype, "multipart/form-data; boundary=astroquery-")
         @test r.body == vcat(
             Vector{UInt8}("--$boundary\r\nContent-Disposition: form-data; name=\"LANG\"\r\n\r\nADQL\r\n" *
                           "--$boundary\r\nContent-Disposition: form-data; name=\"t1\"; filename=\"a%22b.vot\"\r\n" *

@@ -22,7 +22,7 @@ ReplayError
 ## Settings
 
 ```@docs
-with_config
+withconfig
 ```
 
 ## Logging
