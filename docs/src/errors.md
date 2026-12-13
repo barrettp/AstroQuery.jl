@@ -1,6 +1,6 @@
 # Errors and settings
 
-No service can be queried yet. This is how the ones to come will report problems and be
+No service can be queried yet. This is how problems are reported and the package is
 configured.
 
 ## Errors

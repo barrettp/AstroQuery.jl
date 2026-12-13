@@ -1,0 +1,75 @@
+# The verbs that the service clients share.
+
+"""
+    AstroQuery.AbstractService
+
+The supertype of service clients. A client adds methods to
+[`AstroQuery.queryobject`](@ref) and [`AstroQuery.queryregion`](@ref), and
+[`query`](@ref) then works for it.
+"""
+abstract type AbstractService end
+
+"""
+    query(service, name; kw...)
+    query(service, target; radius, kw...)
+    query(service, target; width, height, kw...)
+
+Ask a service about an object, or about a part of the sky.
+
+The `target` is an object name or coordinates; a string is always a name, see
+[`parsecoords`](@ref). A `radius`, or a `width` and a `height`, needs a unit of angle, as in
+`radius = 5u"arcminute"`. Other keywords are those of the service.
+"""
+function query(service::AbstractService, target; radius = nothing, width = nothing,
+               height = nothing, kw...)
+    if radius === nothing && width === nothing && height === nothing
+        target isa AbstractString ||
+            throw(InvalidQuery("coordinates need a radius, or a width and a height"))
+        return queryobject(service, String(target); kw...)
+    end
+    return queryregion(service, region(target; radius, width, height); kw...)
+end
+
+"""
+    AstroQuery.queryobject(service, name::String; kw...)
+
+What [`query`](@ref) calls for an object. A service client defines it.
+"""
+function queryobject end
+
+"""
+    AstroQuery.queryregion(service, region; kw...)
+
+What [`query`](@ref) calls for a part of the sky, where `region` is an
+[`AstroQuery.Cone`](@ref) or an [`AstroQuery.Box`](@ref). A service client defines it.
+"""
+function queryregion end
+
+"""
+    images(service, target; kw...)
+
+The images of `target` that a service has. A service client defines it.
+"""
+function images end
+
+"""
+    imagelist(service, target; kw...)
+
+The addresses of the images of `target`, without downloading them. A service client
+defines it.
+"""
+function imagelist end
+
+"""
+    listcatalogs(service; kw...)
+
+The catalogues of a service. A service client defines it.
+"""
+function listcatalogs end
+
+"""
+    listcolumns(service, catalog; kw...)
+
+The columns of a catalogue. A service client defines it.
+"""
+function listcolumns end

@@ -42,19 +42,19 @@ mirrorfailed(err) = err isa QueryTimeout ||
     (err isa RemoteServiceError && (err.status == 0 || err.status >= 500))
 
 """
-    trymirrors(f, mirrors)
+    trymirrors(f, mirrors; failed)
 
 Return `f(mirror)` for the first mirror, in the given order, that does not fail. The next
-one is tried after a timeout, a failed connection or a server error (status 500 or more).
-Any other error is thrown at once.
+one is tried after an error for which `failed(err)` is true: by default a timeout, a failed
+connection or a server error (status 500 or more). Any other error is thrown at once.
 """
-function trymirrors(f, mirrors)
+function trymirrors(f, mirrors; failed = mirrorfailed)
     isempty(mirrors) && throw(ArgumentError("no mirrors"))
     for (i, mirror) in enumerate(mirrors)
         try
             return f(mirror)
         catch err
-            i < length(mirrors) && mirrorfailed(err) || rethrow()
+            i < length(mirrors) && failed(err) || rethrow()
             @warn "A mirror failed; trying the next one" mirror = redacturl(string(mirror)) error =
                 sprint(showerror, err)
         end

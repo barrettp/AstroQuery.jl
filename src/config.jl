@@ -45,6 +45,9 @@ The lasting defaults are the preferences `timeout` (60 s), `cache` (`true`),
 using AstroQuery, Preferences
 set_preferences!(AstroQuery, "timeout" => 300)
 ```
+
+On Julia 1.10, do not call `Logging.with_logger` inside the block, as the settings are lost
+there. Use `ScopedValues.with_logger` instead. Setting the logger outside is fine.
 """
 function withconfig(f; timeout = nothing, transport = nothing, cache = nothing,
                      expiry = nothing, cachedir = nothing)

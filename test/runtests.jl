@@ -24,4 +24,20 @@ using Test
     @testset "mirrors" begin
         include("mirrors.jl")
     end
+
+    @testset "coords" begin
+        include("coords.jl")
+    end
+
+    @testset "resolver" begin
+        include("resolver.jl")
+    end
+
+    @testset "api" begin
+        include("api.jl")
+    end
+
+    @testset "results" begin
+        include("results.jl")
+    end
 end
