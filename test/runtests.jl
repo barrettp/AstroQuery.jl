@@ -40,4 +40,24 @@ using Test
     @testset "results" begin
         include("results.jl")
     end
+
+    @testset "votable" begin
+        include("votable.jl")
+    end
+
+    @testset "status" begin
+        include("status.jl")
+    end
+
+    @testset "adql" begin
+        include("adql.jl")
+    end
+
+    @testset "vosi" begin
+        include("vosi.jl")
+    end
+
+    @testset "tap" begin
+        include("tap.jl")
+    end
 end

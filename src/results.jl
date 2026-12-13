@@ -51,3 +51,71 @@ function Base.show(io::IO, ::MIME"text/plain", list::TableList)
         print(io, "\n ", i, ": ", name)
     end
 end
+
+"""
+    AstroQuery.Result
+
+The table that a query returns. It implements Tables.jl, a column is `result.ra` or
+`result[:ra]`, and the unit, UCD and description of a column are its column metadata, as
+DataAPI.jl reads it. A cell without a value is `missing`. The columns are those of an
+[`AstroQuery.VOTable.Table`](@ref).
+
+[`istruncated`](@ref) says whether the service cut the table short, and
+[`AstroQuery.messages`](@ref) what else it said.
+"""
+struct Result
+    table::VOTable.Table
+    truncated::Bool
+    messages::Vector{VOTable.Info}
+end
+
+resulttable(result::Result) = getfield(result, :table)
+
+"""
+    istruncated(result)
+
+Whether the service returned only a part of the answer, as it had more rows than it gives at
+once or than `maxrec` allowed.
+"""
+istruncated(result::Result) = getfield(result, :truncated)
+
+"""
+    AstroQuery.messages(result) -> Vector of AstroQuery.VOTable.Info
+
+What the service said of the query, as it sent it.
+"""
+messages(result::Result) = getfield(result, :messages)
+
+VOTable.fields(result::Result) = VOTable.fields(resulttable(result))
+VOTable.params(result::Result) = VOTable.params(resulttable(result))
+
+Base.getproperty(result::Result, name::Symbol) = resulttable(result)[name]
+Base.getindex(result::Result, column::Union{Symbol,Integer,AbstractString}) =
+    resulttable(result)[column]
+Base.propertynames(result::Result, private::Bool = false) = propertynames(resulttable(result))
+
+Tables.istable(::Type{Result}) = true
+Tables.columnaccess(::Type{Result}) = true
+Tables.columns(result::Result) = resulttable(result)
+
+DataAPI.nrow(result::Result) = DataAPI.nrow(resulttable(result))
+DataAPI.ncol(result::Result) = DataAPI.ncol(resulttable(result))
+DataAPI.metadatasupport(::Type{Result}) = (read = true, write = false)
+DataAPI.colmetadatasupport(::Type{Result}) = (read = true, write = false)
+DataAPI.metadatakeys(result::Result) = DataAPI.metadatakeys(resulttable(result))
+DataAPI.metadata(result::Result, key::AbstractString, default...; style::Bool = false) =
+    DataAPI.metadata(resulttable(result), key, default...; style)
+DataAPI.colmetadatakeys(result::Result, column...) =
+    DataAPI.colmetadatakeys(resulttable(result), column...)
+DataAPI.colmetadata(result::Result, column, key::AbstractString, default...; style::Bool = false) =
+    DataAPI.colmetadata(resulttable(result), column, key, default...; style)
+
+function Base.show(io::IO, result::Result)
+    print(io, "Result with ", VOTable.shape(resulttable(result)))
+    istruncated(result) && print(io, ", cut short")
+end
+
+function Base.show(io::IO, ::MIME"text/plain", result::Result)
+    show(io, result)
+    VOTable.showcolumns(io, resulttable(result))
+end

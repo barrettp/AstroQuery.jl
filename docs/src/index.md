@@ -5,8 +5,9 @@ written in Julia, along the lines of Python's
 [astroquery](https://astroquery.readthedocs.io).
 
 !!! warning "Early development"
-    No service can be queried yet, though object names can be resolved. These pages say
-    what is planned and record how the package is being built.
+    TAP services can be queried and object names resolved, but there is no client for a
+    particular service yet. These pages say what is planned and record how the package is
+    being built.
 
 ## Installation
 
@@ -23,6 +24,7 @@ Pkg.add(url = "https://github.com/barrettp/AstroQuery.jl")
 - [Services](services.md): which web services are planned, and in what order.
 - [Design](design.md): how the package is meant to behave.
 - [Names, coordinates and queries](queries.md): what you can call.
+- [Virtual Observatory](vo.md): TAP queries, service metadata, ADQL and VOTable.
 - [Errors and settings](errors.md): what you can catch and configure.
 - [Cache](cache.md): which responses are kept, and for how long.
 - [Service clients](clients.md), [Making requests](requests.md),
