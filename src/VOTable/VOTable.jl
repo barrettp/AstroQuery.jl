@@ -17,4 +17,7 @@ include("read.jl")
 include("binary.jl")
 include("write.jl")
 
+VERSION >= v"1.11.0-DEV.469" && eval(Expr(:public, :read, :write, :resources, :fields, :params,
+    :Table, :Field, :Param, :Info, :Resource, :Group, :FormatError))
+
 end

@@ -1,0 +1,26 @@
+# Give a new client its own name and its own UUID, from `using UUIDs; uuid4()`.
+name = "AstroQueryExample"
+uuid = "448f513a-5b0d-49b1-a834-80d2d8da9f43"
+authors = ["Your name"]
+version = "0.1.0"
+
+[deps]
+AstroQuery = "666ad8c4-5890-43ef-b987-ee31d105ce70"
+
+[sources]
+AstroQuery = {path = "../.."}
+
+[compat]
+AstroQuery = "0.1"
+SkyCoords = "1.7"
+Test = "1"
+Unitful = "1.15"
+julia = "1.10.10"
+
+[extras]
+SkyCoords = "fc659fc5-75a3-5475-a2ea-3da92c065361"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+Unitful = "1986cc42-f94f-5a68-af5c-568840ba703d"
+
+[targets]
+test = ["SkyCoords", "Test", "Unitful"]

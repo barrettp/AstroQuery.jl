@@ -59,3 +59,27 @@ jobs:
         run: julia --project=docs -e 'using Pkg; Pkg.instantiate()'
       - name: Build the documentation
         run: julia --project=docs docs/make.jl
+  subpackages:
+    name: ${{ matrix.package }} - Julia ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: write
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - lib/AstroQuerySimbad
+          - template/AstroQueryExample
+        version:
+          - 'min'
+          - '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: ${{ matrix.version }}
+      - uses: julia-actions/cache@v3
+      - name: Test against the core of this checkout   # Julia 1.10 has no [sources]
+        run: julia --project=${{ matrix.package }} -e 'using Pkg; VERSION < v"1.11" && Pkg.develop(path="."); Pkg.test()'

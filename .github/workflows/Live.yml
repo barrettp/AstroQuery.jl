@@ -1,0 +1,39 @@
+name: Live services
+# Asks the real services, on a schedule. It is not run for pull requests, so that a service
+# that is down does not hold up a change.
+on:
+  schedule:
+    - cron: '17 6 * * 1'   # Mondays
+  workflow_dispatch:
+jobs:
+  live:
+    name: Ask the services
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: write
+      contents: read
+      issues: write   # to report a failure
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1'
+      - uses: julia-actions/cache@v3
+      - name: Instantiate the environment of the live tests
+        run: julia --project=live -e 'using Pkg; Pkg.instantiate()'
+      - name: Ask the services
+        run: julia --project=live live/runtests.jl
+      - name: Report a failure
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Live service tests failed"
+          body="A scheduled run failed: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi

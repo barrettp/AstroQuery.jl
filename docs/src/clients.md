@@ -1,5 +1,8 @@
 # Service clients
 
+This is how a client of a service is written, and what it promises. Start from the template
+in `template/AstroQueryExample`. [AstroQuerySimbad](simbad.md) is a full one.
+
 A client is a subtype of [`AstroQuery.AbstractService`](@ref) with methods for what
 [`query`](@ref) calls. The core reads the target and the sizes, so a client does not.
 
@@ -20,6 +23,45 @@ end
 
 A client that does not do rectangles defines no method for [`AstroQuery.Box`](@ref). The
 other verbs, such as [`images`](@ref), are defined by adding methods to them.
+
+## What a client promises
+
+**Its place.** It is a package of its own, `lib/AstroQueryName`, so that a service that
+breaks does not break the others. It has one type for the service, a subtype of
+`AbstractService`, which is what it exports, and a named maintainer.
+
+**The public names only.** It uses what AstroQuery exports or declares public, which is what
+these pages document. A test can check this, as that of AstroQuerySimbad does. Something
+that is missing is added to the core first.
+
+**The verbs.** It adds methods to the verbs of AstroQuery and makes up no new names for what
+they already say. A string as a target is always an object name. A size has a unit of angle,
+which the core checks.
+
+**Results.** A query returns a table that implements Tables.jl, usually an
+[`AstroQuery.Result`](@ref). No rows is a normal result. A result that the service cut short
+is returned, with [`istruncated`](@ref AstroQuery.istruncated) `true` and a warning.
+
+**Errors.** It throws subtypes of [`AstroQuery.AstroQueryError`](@ref): `InvalidQuery` for a
+query that is wrong, with the message of the service, and `RemoteServiceError` or
+`QueryTimeout` for a service that failed. It moves on to a mirror only for a failure that a
+mirror can mend.
+
+**Requests.** It sends them with [`AstroQuery.perform`](@ref), or through `VO`, so that
+timeouts, redirects, the cache, redaction and offline tests work. It builds its request
+apart from reading the response. Values go into ADQL with `VO.literal` and names with
+`VO.identifier`.
+
+**Settings.** The addresses can be changed, by a keyword and by a preference.
+
+**Tests.** They need no network: record the answers of the service with a
+[`AstroQuery.RecordTransport`](@ref), read the files before committing them, and replay
+them. One cheap query goes into `live/runtests.jl`, which is run on a schedule.
+
+**Documentation.** A page in `docs/src` with examples, and the acknowledgement that the
+service asks for.
+
+## The names
 
 ```@docs
 AstroQuery.AbstractService

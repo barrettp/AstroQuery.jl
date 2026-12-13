@@ -1,13 +1,13 @@
 # Services
 
-None of these can be queried yet. The order may change.
+SIMBAD can be queried. The others are planned, and their order may change.
 
 ## First release
 
 The first release holds the core of the package and one client to show that the core is
 enough to write one:
 
-- [SIMBAD](https://simbad.cds.unistra.fr/simbad/), at CDS: queries by object and by region.
+- [SIMBAD](simbad.md), at CDS: queries by object and by region.
 
 The core includes the Virtual Observatory protocols that many archives share (TAP, UWS,
 VOSI and DataLink), and name resolution.

@@ -1,5 +1,6 @@
 using AstroQuery
 using Test
+using Aqua
 
 @testset "AstroQuery.jl" begin
     include("transport/loopback.jl")
@@ -67,5 +68,9 @@ using Test
 
     @testset "datalink" begin
         include("datalink.jl")
+    end
+
+    @testset "quality" begin
+        Aqua.test_all(AstroQuery)
     end
 end
