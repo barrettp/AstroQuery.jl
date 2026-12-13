@@ -14,6 +14,8 @@ function recordingname(request::Request)
         write(io, part, 0x00)
     end
     request.redactedbody === nothing || write(io, request.redactedbody)
+    range = header(request.headers, "range")
+    isempty(range) || write(io, 0x00, range)
     return bytes2hex(sha256(take!(io)))[1:32]
 end
 

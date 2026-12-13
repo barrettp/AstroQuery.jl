@@ -28,7 +28,7 @@ to(status, location) = (status, ["location" => location])
 function AstroQuery.send(t::Scripted, request::Request)
     push!(t.sent, request)
     status, headers, body = t.responses[min(length(t.sent), end)]
-    return Response(request.url, status, headers, body)
+    return Response(request.url, status, headers, copy(body))
 end
 
 "The error that `f` throws."

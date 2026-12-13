@@ -1,7 +1,9 @@
 # Design
 
-This page describes what is intended, and it may change. So far the requests, errors and
-settings are written; see [Making requests](requests.md) and [Errors and settings](errors.md).
+This page describes what is intended, and it may change. So far the requests, errors,
+settings, cache, downloads and mirror selection are written; see
+[Making requests](requests.md), [Errors and settings](errors.md), [Cache](cache.md) and
+[Downloads and mirrors](files.md).
 
 ## Packages
 

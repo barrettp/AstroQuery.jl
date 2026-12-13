@@ -1,21 +1,22 @@
 """
-    downloader() -> Downloads.Downloader
+    downloader(; stall = 0) -> Downloads.Downloader
 
 Return the `Downloader` that AstroQuery makes its requests with. Unlike the default one, it
 
 - returns a redirect instead of following it,
-- waits for a silent server, so every request needs a `timeout`,
+- waits for a silent server, so every request needs a `timeout`, or, with `stall`, gives
+  up after that many seconds without data,
 - does not send the credentials in `~/.netrc`.
 
 A hook in `Downloads.EASY_HOOK`, e.g., for a proxy or a certificate, is applied first.
 """
-function downloader()
+function downloader(; stall = 0)
     d = Downloads.Downloader()
     userhook = d.easy_hook   # taken from Downloads.EASY_HOOK
     d.easy_hook = function (easy, info)
         userhook === nothing || userhook(easy, info)
         Curl.setopt(easy, Curl.CURLOPT_FOLLOWLOCATION, false)
-        Curl.setopt(easy, Curl.CURLOPT_LOW_SPEED_TIME, 0)
+        Curl.setopt(easy, Curl.CURLOPT_LOW_SPEED_TIME, stall)   # 0 for never
         Curl.setopt(easy, Curl.CURLOPT_NETRC, Curl.CURL_NETRC_IGNORED)
     end
     return d
@@ -28,11 +29,15 @@ The transport that uses the network, through the `Downloads` standard library.
 """
 struct DownloadsTransport <: AbstractTransport
     downloader::Downloads.Downloader
+    # For downloads to files, by the seconds allowed without data.
+    patient::Dict{Int,Downloads.Downloader}
+    lock::ReentrantLock
 end
 
-DownloadsTransport() = DownloadsTransport(downloader())
+DownloadsTransport() = DownloadsTransport(downloader(), Dict{Int,Downloads.Downloader}(), ReentrantLock())
 
-function send(transport::DownloadsTransport, request::Request)
+# One exchange with `Downloads`, writing the body to `output`.
+function exchange(downloader, request::Request, output::IO; timeout, progress = nothing)
     headers = Pair{String,Union{String,Nothing}}[h for h in request.headers]
     input = nothing
     if request.body !== nothing || request.method in ("POST", "PUT", "PATCH")
@@ -40,14 +45,34 @@ function send(transport::DownloadsTransport, request::Request)
         # Without this, libcurl waits a second for a server that ignores "Expect".
         push!(headers, "Expect" => nothing)
     end
+    return Downloads.request(string(request.url); method = request.method, headers, input,
+        output, timeout, progress, throw = false, downloader)
+end
+
+function failureof(error::Downloads.RequestError, request::Request)
+    url = redacturl(request)
+    error.code == Int(Curl.CURLE_OPERATION_TIMEDOUT) && return QueryTimeout(url, request.timeout)
+    message = replace(error.message, string(request.url) => url)
+    return RemoteServiceError(url, 0, scrub(message, request))
+end
+
+function send(transport::DownloadsTransport, request::Request)
     output = IOBuffer()
-    result = Downloads.request(string(request.url); method = request.method, headers, input,
-        output, timeout = request.timeout, throw = false, downloader = transport.downloader)
-    if result isa Downloads.RequestError
-        url = redacturl(request)
-        result.code == Int(Curl.CURLE_OPERATION_TIMEDOUT) && throw(QueryTimeout(url, request.timeout))
-        message = replace(result.message, string(request.url) => url)
-        throw(RemoteServiceError(url, 0, scrub(message, request)))
-    end
+    result = exchange(transport.downloader, request, output; timeout = request.timeout)
+    result isa Downloads.RequestError && throw(failureof(result, request))
     return Response(request.url, result.status, result.headers, take!(output))
+end
+
+function receive(transport::DownloadsTransport, request::Request, io::IO; progress = nothing)
+    # A large file takes longer than any one timeout, so only silence ends the request.
+    stall = max(1, ceil(Int, request.timeout))
+    patient = lock(transport.lock) do
+        get!(() -> downloader(; stall), transport.patient, stall)
+    end
+    report = progress === nothing ? nothing : (total, now, _, _) -> progress(now)
+    result = exchange(patient, request, io; timeout = Inf, progress = report)
+    failure = result isa Downloads.RequestError ? failureof(result, request) : nothing
+    response = result isa Downloads.RequestError ? result.response : result
+    response.status == 0 && return nothing, failure
+    return Response(request.url, response.status, response.headers, UInt8[]), failure
 end

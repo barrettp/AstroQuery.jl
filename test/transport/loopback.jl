@@ -17,17 +17,29 @@ end
 header(s::Seen, name) = join((v for (k, v) in s.headers if k == name), ", ")
 has(s::Seen, name) = any(kv -> first(kv) == name, s.headers)
 
+"The file at `/file`, and how the server behaves over it."
+mutable struct Served
+    data::Vector{UInt8}
+    etag::String               # "" for none
+    ranges::Bool               # answers a Range with a part
+    cut::Union{Nothing,Int}    # bytes of the next body sent before the connection is closed
+    cutafter::Int             # responses to send whole before that
+    changing::Bool             # a new ETag each time, and If-Range is not heeded
+end
+Served() = Served(UInt8[], "\"v1\"", true, nothing, 0, false)
+
 struct Server
     port::Int
     tcp::Sockets.TCPServer
     log::Vector{Seen}
+    file::Served
 end
 
 url(s::Server, path; host = "127.0.0.1") = "http://$host:$(s.port)$path"
 
 function start()
     port, tcp = listenany(ip"127.0.0.1", 8700)
-    server = Server(port, tcp, Seen[])
+    server = Server(port, tcp, Seen[], Served())
     @async while isopen(tcp)
         sock = try
             accept(tcp)
@@ -66,6 +78,33 @@ function respond(sock, status; headers = Pair{String,String}[], body = "ok")
     end
     print(io, "Content-Length: $(sizeof(body))\r\nConnection: close\r\n\r\n", body)
     write(sock, take!(io))
+    flush(sock)
+end
+
+function servefile(server::Server, seen::Seen, sock)
+    file = server.file
+    n = length(file.data)
+    etag = file.changing ? "\"v$(length(server.log))\"" : file.etag
+    range = match(r"^bytes=(\d+)-(\d+)$", header(seen, "range"))
+    current = file.changing || header(seen, "if-range") in ("", etag)
+    status, body, extra = 200, file.data, ""
+    if file.ranges && range !== nothing && current
+        from, to = parse.(Int, range.captures)
+        if from >= n
+            return respond(sock, 416; headers = ["Content-Range" => "bytes */$n"], body = "")
+        end
+        to = min(to, n - 1)
+        status, body, extra = 206, file.data[from+1:to+1], "Content-Range: bytes $from-$to/$n\r\n"
+    end
+    isempty(etag) || (extra *= "ETag: $etag\r\n")
+    write(sock, "HTTP/1.1 $status X\r\n$(extra)Content-Length: $(length(body))\r\nConnection: close\r\n\r\n")
+    if file.cut !== nothing && file.cutafter == 0
+        write(sock, body[1:min(file.cut, end)])
+        file.cut = nothing
+    else
+        file.cutafter = max(0, file.cutafter - 1)
+        write(sock, body)
+    end
     flush(sock)
 end
 
@@ -111,6 +150,17 @@ function handle(server::Server, sock)
     elseif route == "status"          # /status/<status>, naming the client as some services do
         respond(sock, arg; headers = ["Content-Type" => "text/plain", "X-Client" => "10.1.2.3"],
                 body = "you are 10.1.2.3 and sent $(header(seen, "authorization"))")
+    elseif route == "file"
+        servefile(server, seen, sock)
+    elseif route == "tofile"
+        respond(sock, 302; headers = ["Location" => "/file"])
+    elseif route == "drip"            # /drip/<seconds>, slowly but never silent
+        write(sock, "HTTP/1.1 200 X\r\nContent-Length: $(8arg)\r\nConnection: close\r\n\r\n")
+        for _ in 1:2arg
+            write(sock, "drip")
+            flush(sock)
+            sleep(0.5)
+        end
     elseif route == "setcookie"
         respond(sock, 200; headers = ["Set-Cookie" => "session=abc; Path=/"])
     elseif route == "cookieredirect"

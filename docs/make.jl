@@ -14,7 +14,9 @@ makedocs(;
         "Services" => "services.md",
         "Design" => "design.md",
         "Errors and settings" => "errors.md",
-        "Developer notes" => ["Making requests" => "requests.md", "Transport" => "transport.md",
+        "Cache" => "cache.md",
+        "Developer notes" => ["Making requests" => "requests.md",
+                              "Downloads and mirrors" => "files.md", "Transport" => "transport.md",
                               "Testing" => "testing.md"],
     ],
 )

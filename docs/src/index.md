@@ -23,5 +23,6 @@ Pkg.add(url = "https://github.com/barrettp/AstroQuery.jl")
 - [Services](services.md): which web services are planned, and in what order.
 - [Design](design.md): how the package is meant to behave.
 - [Errors and settings](errors.md): what you can catch and configure.
-- [Making requests](requests.md), [Transport](transport.md) and [Testing](testing.md): notes for
-  contributors.
+- [Cache](cache.md): which responses are kept, and for how long.
+- [Making requests](requests.md), [Downloads and mirrors](files.md), [Transport](transport.md)
+  and [Testing](testing.md): notes for contributors.

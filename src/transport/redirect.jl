@@ -52,7 +52,8 @@ function redirected(request::Request, response::Response)
         body == hidden || refuse(request,
             "redirect to another server refused, as the request body holds credentials")
     end
-    return Request(method, url, headers, body, hidden, request.timeout, request.secret, fields)
+    return Request(method, url, headers, body, hidden, request.timeout, request.secret, fields,
+                   request.cache)
 end
 
 # Cookies are kept only while the redirects of one request are followed.
@@ -83,8 +84,7 @@ function outgoing(request::Request, jar::Jar)
         kept = join(("$k=$v" for (k, v) in cookies), "; ")
         push!(headers, "Cookie" => isempty(given) ? kept : "$given; $kept")
     end
-    return Request(request.method, request.url, headers, request.body, request.redactedbody,
-                   request.timeout, request.secret, request.secretfields)
+    return withheaders(request, headers)
 end
 
 "The start of what a service said, for an error message."
@@ -97,7 +97,31 @@ function excerpt(response::Response, request::Request)
 end
 
 """
-    perform(request; transport, check = true) -> Response
+Exchange `request` and follow its redirects. `exchange(request)` makes one exchange and
+returns the response and the error that cut it short, if one did. Returns the last request
+as sent, its response and that error.
+"""
+function follow(exchange, request::Request)
+    jar = Jar()
+    for _ in 0:MAXREDIRECTS
+        sent = outgoing(request, jar)
+        @debug "AstroQuery request" method = sent.method url = redacturl(sent) headers =
+            redactheaders(sent.headers, sent.secret) bytes = sent.body === nothing ? 0 : length(sent.body)
+        start = time()
+        response, failure = exchange(sent)
+        response === nothing && return sent, response, failure
+        @debug "AstroQuery response" status = response.status bytes = length(response.body) seconds =
+            round(time() - start; digits = 3)
+        keepcookies!(jar, response)
+        following = failure === nothing ? redirected(request, response) : nothing
+        following === nothing && return sent, response, failure
+        request = following
+    end
+    refuse(request, "more than $MAXREDIRECTS redirects")
+end
+
+"""
+    perform(request; transport, check = true, cacheif) -> Response
 
 Make `request` and follow its redirects.
 
@@ -106,28 +130,27 @@ Make `request` and follow its redirects.
 - An error status, 400 or more, throws [`RemoteServiceError`](@ref). With `check = false`
   the response is returned, e.g., to read the message in its body.
 - `transport` is the configured one by default, see [`withconfig`](@ref).
+- A request made with `cache` is answered from the cache while its entry is fresh. A
+  response is kept if its status says success, it is not a VOTable that reports an error
+  and `cacheif(response)` is true.
 
 Set the environment variable `JULIA_DEBUG=AstroQuery` to log each exchange. Credentials are
 hidden and bodies are not logged.
 """
-function perform(request::Request; transport::AbstractTransport = currenttransport(), check = true)
-    jar = Jar()
-    for _ in 0:MAXREDIRECTS
-        sent = outgoing(request, jar)
-        @debug "AstroQuery request" method = sent.method url = redacturl(sent) headers =
-            redactheaders(sent.headers, sent.secret) bytes = sent.body === nothing ? 0 : length(sent.body)
-        start = time()
-        response = send(transport, sent)
-        @debug "AstroQuery response" status = response.status bytes = length(response.body) seconds =
-            round(time() - start; digits = 3)
-        keepcookies!(jar, response)
-        following = redirected(request, response)
-        if following === nothing
-            check && response.status >= 400 &&
-                throw(RemoteServiceError(redacturl(sent), response.status, excerpt(response, sent)))
-            return response
+function perform(request::Request; transport::AbstractTransport = currenttransport(), check = true,
+                 cacheif = response -> true)
+    entry = cacheentry(request, transport)
+    if entry !== nothing
+        cached = readcache(entry)
+        if cached !== nothing
+            @debug "AstroQuery cache hit" url = redacturl(request)
+            return cached
         end
-        request = following
     end
-    refuse(request, "more than $MAXREDIRECTS redirects")
+    sent, response, _ = follow(sent -> (send(transport, sent), nothing), request)
+    check && response.status >= 400 &&
+        throw(RemoteServiceError(redacturl(sent), response.status, excerpt(response, sent)))
+    entry !== nothing && 200 <= response.status < 300 && !haserror(response) &&
+        cacheif(response) && writecache(entry, response)
+    return response
 end
