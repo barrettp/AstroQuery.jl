@@ -14,6 +14,7 @@ makedocs(;
         "Services" => "services.md",
         "Design" => "design.md",
         "Names, coordinates and queries" => "queries.md",
+        "Virtual Observatory" => "vo.md",
         "Errors and settings" => "errors.md",
         "Cache" => "cache.md",
         "Developer notes" => ["Service clients" => "clients.md",

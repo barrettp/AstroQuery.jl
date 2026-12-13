@@ -1,9 +1,10 @@
 # Design
 
 This page describes what is intended, and it may change. So far the requests, errors,
-settings, cache, downloads, mirror selection, name resolution and query verbs are written;
-see [Names, coordinates and queries](queries.md), [Errors and settings](errors.md),
-[Cache](cache.md) and the developer notes.
+settings, cache, downloads, mirror selection, name resolution, query verbs and synchronous
+TAP queries are written; see [Names, coordinates and queries](queries.md),
+[Virtual Observatory](vo.md), [Errors and settings](errors.md), [Cache](cache.md) and the
+developer notes.
 
 ## Packages
 
@@ -11,7 +12,8 @@ see [Names, coordinates and queries](queries.md), [Errors and settings](errors.m
 that stops working does not break the others.
 
 The Virtual Observatory protocols are part of the core, as the `VO` submodule. VOTable
-files are read and written with [VOTables.jl](https://github.com/JuliaAPlavin/VOTables.jl).
+files are read and written by the core too, in the `VOTable` module, which depends on
+nothing else in it and could become a package of its own.
 
 ## Requests
 
