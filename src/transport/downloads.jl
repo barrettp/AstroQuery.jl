@@ -11,9 +11,9 @@ A hook in `Downloads.EASY_HOOK`, e.g., for a proxy or a certificate, is applied 
 """
 function downloader()
     d = Downloads.Downloader()
-    user_hook = d.easy_hook   # taken from Downloads.EASY_HOOK
+    userhook = d.easy_hook   # taken from Downloads.EASY_HOOK
     d.easy_hook = function (easy, info)
-        user_hook === nothing || user_hook(easy, info)
+        userhook === nothing || userhook(easy, info)
         Curl.setopt(easy, Curl.CURLOPT_FOLLOWLOCATION, false)
         Curl.setopt(easy, Curl.CURLOPT_LOW_SPEED_TIME, 0)
         Curl.setopt(easy, Curl.CURLOPT_NETRC, Curl.CURL_NETRC_IGNORED)
@@ -44,7 +44,7 @@ function send(transport::DownloadsTransport, request::Request)
     result = Downloads.request(string(request.url); method = request.method, headers, input,
         output, timeout = request.timeout, throw = false, downloader = transport.downloader)
     if result isa Downloads.RequestError
-        url = redact_url(request)
+        url = redacturl(request)
         result.code == Int(Curl.CURLE_OPERATION_TIMEDOUT) && throw(QueryTimeout(url, request.timeout))
         message = replace(result.message, string(request.url) => url)
         throw(RemoteServiceError(url, 0, scrub(message, request)))

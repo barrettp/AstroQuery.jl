@@ -48,7 +48,7 @@ end
 
 stop(server::Server) = close(server.tcp)
 
-function read_chunked(sock)
+function readchunked(sock)
     body = UInt8[]
     while true
         n = parse(Int, split(readline(sock), ';')[1]; base = 16)
@@ -84,7 +84,7 @@ function handle(server::Server, sock)
         flush(sock)
     end
     if lowercase(header(seen, "transfer-encoding")) == "chunked"
-        append!(seen.body, read_chunked(sock))
+        append!(seen.body, readchunked(sock))
     elseif has(seen, "content-length")
         append!(seen.body, read(sock, parse(Int, header(seen, "content-length"))))
     end

@@ -6,31 +6,31 @@ using Sockets: Sockets
 isolated() do home
     server = Loopback.start()
     url(path; kw...) = Loopback.url(server, path; kw...)
-    last_seen() = server.log[end]
+    lastseen() = server.log[end]
     try
         @testset "perform" begin
             r = AstroQuery.perform(Request("GET", url("/echo"); query = ["q" => "M 31"]))
             @test r.status == 200 && String(copy(r.body)) == "ok"
-            @test last_seen().target == "/echo?q=M%2031"
-            @test startswith(header(last_seen(), "user-agent"), "AstroQuery.jl/0.1")
+            @test lastseen().target == "/echo?q=M%2031"
+            @test startswith(header(lastseen(), "user-agent"), "AstroQuery.jl/0.1")
             AstroQuery.perform(Request("GET", url("/echo"); headers = ["User-Agent" => "mine"]))
-            @test header(last_seen(), "user-agent") == "mine"
+            @test header(lastseen(), "user-agent") == "mine"
 
             @testset "bodies" begin
                 AstroQuery.perform(Request("POST", url("/echo"); form = ["a" => "1 2"]))
-                @test String(copy(last_seen().body)) == "a=1%202"
-                @test header(last_seen(), "content-type") == "application/x-www-form-urlencoded"
-                @test !has(last_seen(), "expect")
+                @test String(copy(lastseen().body)) == "a=1%202"
+                @test header(lastseen(), "content-type") == "application/x-www-form-urlencoded"
+                @test !has(lastseen(), "expect")
 
                 request = Request("POST", url("/echo");
                                   multipart = ["t" => AstroQuery.FilePart("t.bin", rand(UInt8, 2_000_000))])
                 AstroQuery.perform(request)
-                @test last_seen().body == request.body
+                @test lastseen().body == request.body
 
                 AstroQuery.perform(Request("POST", url("/echo")))
-                @test header(last_seen(), "content-length") == "0"
+                @test header(lastseen(), "content-length") == "0"
                 AstroQuery.perform(Request("DELETE", url("/echo")))
-                @test last_seen().method == "DELETE"
+                @test lastseen().method == "DELETE"
                 @test isempty(AstroQuery.perform(Request("HEAD", url("/echo"))).body)
             end
 
@@ -42,10 +42,10 @@ isolated() do home
 
                 AstroQuery.perform(Request("GET", url("/cross/302");
                     headers = ["Authorization" => "Bearer t0ken", "X-Api-Key" => "k3y"]))
-                @test !has(last_seen(), "authorization") && !has(last_seen(), "x-api-key")
+                @test !has(lastseen(), "authorization") && !has(lastseen(), "x-api-key")
 
                 AstroQuery.perform(Request("GET", url("/cookieredirect")))
-                @test header(last_seen(), "cookie") == "session=abc"
+                @test header(lastseen(), "cookie") == "session=abc"
             end
 
             @testset "errors" begin
@@ -92,23 +92,23 @@ isolated() do home
         @testset "configuration" begin
             timeout() = Request("GET", "http://example.org").timeout
             @test timeout() == 60
-            with_config(timeout = 300) do
+            withconfig(timeout = 300) do
                 @test timeout() == 300
                 @test fetch(@async timeout()) == 300        # tasks started here too
-                with_config(() -> (@test timeout() == 5), timeout = 5)
+                withconfig(() -> (@test timeout() == 5), timeout = 5)
                 @test Request("GET", "http://example.org"; timeout = 2).timeout == 2
             end
             @test timeout() == 60
-            @test_throws ArgumentError with_config(() -> nothing; timeout = 0)
+            @test_throws ArgumentError withconfig(() -> nothing; timeout = 0)
 
             t = scripted((200,))
-            with_config(() -> AstroQuery.perform(Request("GET", "http://example.org")); transport = t)
+            withconfig(() -> AstroQuery.perform(Request("GET", "http://example.org")); transport = t)
             @test length(t.sent) == 1
 
             try
                 set_preferences!(AstroQuery, "timeout" => 12.5; force = true)
                 @test timeout() == 12.5
-                with_config(() -> (@test timeout() == 3), timeout = 3)
+                withconfig(() -> (@test timeout() == 3), timeout = 3)
             finally
                 delete_preferences!(AstroQuery, "timeout"; force = true)
             end

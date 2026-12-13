@@ -1,35 +1,35 @@
 """
-    FilePart(filename, data; content_type = "application/octet-stream")
+    FilePart(filename, data; contenttype = "application/octet-stream")
 
 A file in the `multipart` body of an [`AstroQuery.Request`](@ref).
 """
 struct FilePart
     filename::String
     data::Vector{UInt8}
-    content_type::String
+    contenttype::String
 end
 
-function FilePart(filename, data; content_type = "application/octet-stream")
-    has_line_break(content_type) && throw(ArgumentError("line break in a content type"))
-    return FilePart(String(filename), Vector{UInt8}(data), String(content_type))
+function FilePart(filename, data; contenttype = "application/octet-stream")
+    hasbreak(contenttype) && throw(ArgumentError("line break in a content type"))
+    return FilePart(String(filename), Vector{UInt8}(data), String(contenttype))
 end
 
-has_line_break(s) = occursin('\r', s) || occursin('\n', s)
+hasbreak(s) = occursin('\r', s) || occursin('\n', s)
 
 # As browsers write names and file names inside the quotes of a part header.
 quoted(s) = replace(String(s), '"' => "%22", '\r' => "%0D", '\n' => "%0A")
 
-function part_bytes(name, part::FilePart, secret)
+function partbytes(name, part::FilePart, secret)
     head = "Content-Disposition: form-data; name=\"$(quoted(name))\"; " *
-           "filename=\"$(quoted(part.filename))\"\r\nContent-Type: $(part.content_type)\r\n\r\n"
+           "filename=\"$(quoted(part.filename))\"\r\nContent-Type: $(part.contenttype)\r\n\r\n"
     bytes = vcat(Vector{UInt8}(head), part.data)
     return bytes, bytes, nothing
 end
 
-function part_bytes(name, value, secret)
+function partbytes(name, value, secret)
     head = "Content-Disposition: form-data; name=\"$(quoted(name))\"\r\n\r\n"
     bytes = Vector{UInt8}(head * string(value))
-    issecret_parameter(string(name), secret) || return bytes, bytes, nothing
+    secretparameter(string(name), secret) || return bytes, bytes, nothing
     return bytes, Vector{UInt8}(head * HIDDEN), string(value)
 end
 
@@ -37,8 +37,8 @@ end
 Return the content type, the body, the body with secret values hidden, and those values.
 The boundary comes from the content, so that the same parts give the same body.
 """
-function encode_multipart(parts, secret)
-    encoded = [part_bytes(name, value, secret) for (name, value) in parts]
+function encodemultipart(parts, secret)
+    encoded = [partbytes(name, value, secret) for (name, value) in parts]
     boundary = "astroquery-" * bytes2hex(sha256(reduce(vcat, map(e -> e[2], encoded); init = UInt8[])))[1:32]
     function assemble(index)
         io = IOBuffer()

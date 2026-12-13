@@ -8,7 +8,7 @@ using TOML: TOML
 using URIs: URIs, URI
 
 export AstroQueryError, QueryTimeout, RemoteServiceError, InvalidQuery, TableParseError,
-    ResolveError, EmptyResponse, LoginError, ReplayError, with_config
+    ResolveError, EmptyResponse, LoginError, ReplayError, withconfig
 
 include("errors.jl")
 include("transport/redact.jl")

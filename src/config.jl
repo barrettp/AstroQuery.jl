@@ -1,20 +1,20 @@
-const DEFAULT_TIMEOUT = 60.0
+const DEFAULTTIMEOUT = 60.0
 
 const TIMEOUT = ScopedValue{Union{Nothing,Float64}}(nothing)
 const TRANSPORT = ScopedValue{Union{Nothing,AbstractTransport}}(nothing)
 
 # Made at the first request, so that a Downloads.EASY_HOOK set before then applies.
-const SHARED_TRANSPORT = Ref{Union{Nothing,DownloadsTransport}}(nothing)
-const SHARED_TRANSPORT_LOCK = ReentrantLock()
+const SHAREDTRANSPORT = Ref{Union{Nothing,DownloadsTransport}}(nothing)
+const TRANSPORTLOCK = ReentrantLock()
 
-function check_timeout(timeout::Real)
+function checktimeout(timeout::Real)
     isfinite(timeout) && timeout > 0 ||
         throw(ArgumentError("a timeout is a positive number of seconds, not $timeout"))
     return Float64(timeout)
 end
 
 """
-    with_config(f; timeout, transport)
+    withconfig(f; timeout, transport)
 
 Call `f` with other settings, for it and for the tasks that it starts.
 
@@ -22,7 +22,7 @@ Call `f` with other settings, for it and for the tasks that it starts.
 - `transport`: how requests are sent, e.g., a [`AstroQuery.ReplayTransport`](@ref).
 
 ```julia
-with_config(timeout = 300) do
+withconfig(timeout = 300) do
     # queries made here may take 5 minutes
 end
 ```
@@ -34,25 +34,25 @@ using AstroQuery, Preferences
 set_preferences!(AstroQuery, "timeout" => 300)
 ```
 """
-function with_config(f; timeout = nothing, transport = nothing)
+function withconfig(f; timeout = nothing, transport = nothing)
     settings = Pair{<:ScopedValue}[]
-    timeout === nothing || push!(settings, TIMEOUT => check_timeout(timeout))
+    timeout === nothing || push!(settings, TIMEOUT => checktimeout(timeout))
     transport === nothing || push!(settings, TRANSPORT => transport)
     return isempty(settings) ? f() : with(f, settings...)
 end
 
-function current_timeout()
+function currenttimeout()
     timeout = TIMEOUT[]
     timeout === nothing || return timeout
-    return check_timeout(load_preference(@__MODULE__, "timeout", DEFAULT_TIMEOUT))
+    return checktimeout(load_preference(@__MODULE__, "timeout", DEFAULTTIMEOUT))
 end
 
-function current_transport()
+function currenttransport()
     transport = TRANSPORT[]
     transport === nothing || return transport
-    return lock(SHARED_TRANSPORT_LOCK) do
-        shared = SHARED_TRANSPORT[]
-        shared === nothing && (shared = SHARED_TRANSPORT[] = DownloadsTransport())
+    return lock(TRANSPORTLOCK) do
+        shared = SHAREDTRANSPORT[]
+        shared === nothing && (shared = SHAREDTRANSPORT[] = DownloadsTransport())
         shared
     end
 end

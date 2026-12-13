@@ -13,7 +13,7 @@ end
             (301, "POST", "GET"), (302, "POST", "GET"), (303, "POST", "GET"), (303, "PUT", "GET"),
             (303, "HEAD", "HEAD"), (301, "PUT", "PUT"), (307, "POST", "POST"), (308, "POST", "POST"),
             (302, "DELETE", "DELETE"))
-        first_, second = follow(Request(method, base; form = ["a" => 1]), to(status, "job/1"))
+        initial, second = follow(Request(method, base; form = ["a" => 1]), to(status, "job/1"))
         @test second.method == next
         @test string(second.url) == "https://a.example.org/tap/job/1"
         kept = next == method && method != "HEAD" || method == "HEAD"
@@ -22,9 +22,9 @@ end
     end
 
     @testset "headers of a dropped body" begin
-        about_body = ["Content-Type" => "text/plain", "Content-Language" => "en",
+        aboutbody = ["Content-Type" => "text/plain", "Content-Language" => "en",
                       "Content-Location" => "/x", "Content-Encoding" => "identity"]
-        request = Request("POST", base; body = "a", headers = [about_body; "Accept" => "text/xml"])
+        request = Request("POST", base; body = "a", headers = [aboutbody; "Accept" => "text/xml"])
         second = follow(request, to(302, "/y"))[2]
         @test [first(h) for h in second.headers if first(h) != "User-Agent"] == ["Accept"]
         @test length(follow(request, to(307, "/y"))[2].headers) == 6   # with the User-Agent
