@@ -5,6 +5,7 @@ DocMeta.setdocmeta!(AstroQuery, :DocTestSetup, :(using AstroQuery); recursive = 
 
 makedocs(;
     modules = [AstroQuery],
+    checkdocs = :exports,
     authors = "Paul Barrett and contributors",
     sitename = "AstroQuery.jl",
     format = Documenter.HTML(; edit_link = "main"),
@@ -12,6 +13,8 @@ makedocs(;
         "Home" => "index.md",
         "Services" => "services.md",
         "Design" => "design.md",
-        "Developer notes" => ["Transport" => "transport.md", "Testing" => "testing.md"],
+        "Errors and settings" => "errors.md",
+        "Developer notes" => ["Making requests" => "requests.md", "Transport" => "transport.md",
+                              "Testing" => "testing.md"],
     ],
 )

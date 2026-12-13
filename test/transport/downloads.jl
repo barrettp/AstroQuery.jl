@@ -35,16 +35,6 @@ Base.readavailable(s::UnsizedStream) = read(s.io, min(bytesavailable(s.io), 6553
 Base.bytesavailable(s::UnsizedStream) = bytesavailable(s.io)
 Base.close(s::UnsizedStream) = close(s.io)
 
-"Run `f` with no proxy and with an empty home folder, so that no real `.netrc` is read."
-function isolated(f)
-    proxies = ("http_proxy", "HTTP_PROXY", "https_proxy", "HTTPS_PROXY", "all_proxy", "ALL_PROXY")
-    mktempdir() do home
-        withenv("HOME" => home, (name => nothing for name in proxies)...) do
-            f(home)
-        end
-    end
-end
-
 const FORM = Vector{UInt8}("REQUEST=doQuery&PHASE=RUN")
 
 isolated() do home

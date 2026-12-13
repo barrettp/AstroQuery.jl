@@ -9,8 +9,8 @@ julia --project -e 'using Pkg; Pkg.test()'
 ```
 
 The tests send nothing to the internet. They talk to a small server on `127.0.0.1`
-(`test/transport/loopback.jl`). They take about half a minute, most of it waiting to see
-what happens when that server is slow.
+(`test/transport/loopback.jl`), or to a pretend transport. They take under a minute, most of
+it waiting to see what happens when that server is slow.
 
 `test/transport/downloads.jl` checks both what AstroQuery changes in `Downloads` and how
 `Downloads` behaves on its own. A failure of a test marked "default" means that
@@ -32,5 +32,6 @@ The pages are written to `docs/build/`.
 
 ## Continuous integration
 
-GitHub Actions runs the tests on Linux, macOS and Windows, on the oldest supported Julia,
-1.10, the current release and the next pre-release, and builds the documentation.
+GitHub Actions runs the tests on Linux with the oldest supported Julia, 1.10, the current
+release and the next pre-release, and on macOS and Windows with the current release. It
+also builds the documentation.
