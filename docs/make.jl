@@ -1,17 +1,18 @@
 using AstroQuery
+using AstroQuerySimbad
 using Documenter
 
 DocMeta.setdocmeta!(AstroQuery, :DocTestSetup, :(using AstroQuery); recursive = true)
 
 makedocs(;
-    modules = [AstroQuery],
+    modules = [AstroQuery, AstroQuerySimbad],
     checkdocs = :exports,
     authors = "Paul Barrett and contributors",
     sitename = "AstroQuery.jl",
     format = Documenter.HTML(; edit_link = "main"),
     pages = [
         "Home" => "index.md",
-        "Services" => "services.md",
+        "Services" => ["Overview" => "services.md", "SIMBAD" => "simbad.md"],
         "Design" => "design.md",
         "Names, coordinates and queries" => "queries.md",
         "Virtual Observatory" => "vo.md",

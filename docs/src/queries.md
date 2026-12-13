@@ -1,7 +1,7 @@
 # Names, coordinates and queries
 
-Object names can be resolved and coordinates read today. The query verbs are ready for the
-service clients, but there is no client yet.
+Object names can be resolved and coordinates read. The query verbs are what a service
+client is asked with; the first is [SIMBAD](simbad.md).
 
 ```julia
 using AstroQuery, SkyCoords, Unitful, UnitfulAngles
@@ -27,7 +27,7 @@ parsecoords
 
 ## Querying a service
 
-A service is asked with one verb, [`query`](@ref). With a client it would read:
+A service is asked with one verb, [`query`](@ref):
 
 ```julia
 query(service, "M 31")                          # an object, by name

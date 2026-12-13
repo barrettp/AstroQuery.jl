@@ -41,6 +41,13 @@ end
 mirrorfailed(err) = err isa QueryTimeout ||
     (err isa RemoteServiceError && (err.status == 0 || err.status >= 500))
 
+# The start of an error, as a warning need not hold the whole page that a server sent.
+function brief(err)
+    lines = Iterators.take(eachsplit(sprint(showerror, err), '\n'), 2)
+    text = join(lines, ": ")
+    return length(text) > 200 ? first(text, 200) * "…" : text
+end
+
 """
     trymirrors(f, mirrors; failed)
 
@@ -56,7 +63,7 @@ function trymirrors(f, mirrors; failed = mirrorfailed)
         catch err
             i < length(mirrors) && failed(err) || rethrow()
             @warn "A mirror failed; trying the next one" mirror = redacturl(string(mirror)) error =
-                sprint(showerror, err)
+                brief(err)
         end
     end
 end

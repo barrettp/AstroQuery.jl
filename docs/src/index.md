@@ -5,9 +5,8 @@ written in Julia, along the lines of Python's
 [astroquery](https://astroquery.readthedocs.io).
 
 !!! warning "Early development"
-    TAP services can be queried, also with jobs, and object names resolved, but there is no
-    client for a particular service yet. These pages say what is planned and record how the package is
-    being built.
+    TAP services can be queried, also with jobs, object names resolved and SIMBAD asked
+    about objects. No other service has a client of its own yet, and names may still change.
 
 ## Installation
 
@@ -22,6 +21,7 @@ Pkg.add(url = "https://github.com/barrettp/AstroQuery.jl")
 ## Where to look
 
 - [Services](services.md): which web services are planned, and in what order.
+- [SIMBAD](simbad.md): its client, in the package `AstroQuerySimbad`.
 - [Design](design.md): how the package is meant to behave.
 - [Names, coordinates and queries](queries.md): what you can call.
 - [Virtual Observatory](vo.md): TAP queries and jobs, DataLink, service metadata, ADQL and

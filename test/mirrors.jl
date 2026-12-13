@@ -42,3 +42,10 @@ isolated() do home
         Loopback.stop(server)
     end
 end
+
+@testset "what a warning says of a failed mirror" begin
+    page = "<!doctype html>\n<html lang=\"en\">\n<head>\n<title>Page unavailable</title>"
+    said = AstroQuery.brief(RemoteServiceError("https://a.example.org/sync", 404, page))
+    @test said == "RemoteServiceError: HTTP status 404 from https://a.example.org/sync: <!doctype html>"
+    @test length(AstroQuery.brief(ErrorException("x"^500))) == 201
+end

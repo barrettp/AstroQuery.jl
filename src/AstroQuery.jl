@@ -38,4 +38,11 @@ include("VOTable/VOTable.jl")
 include("results.jl")
 include("VO/VO.jl")
 
+# The names that code may use beside the exported ones, such as a service client. Julia
+# 1.10 has no `public`.
+VERSION >= v"1.11.0-DEV.469" && eval(Expr(:public, :AbstractService, :queryobject, :queryregion,
+    :region, :Cone, :Box, :Request, :Response, :FilePart, :perform, :header, :trymirrors,
+    :fastestmirror, :Result, :messages, :AbstractTransport, :send, :DownloadsTransport,
+    :RecordTransport, :ReplayTransport, :downloader))
+
 end
