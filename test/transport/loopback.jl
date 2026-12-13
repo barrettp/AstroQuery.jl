@@ -90,7 +90,8 @@ function handle(server::Server, sock)
     end
     push!(server.log, seen)
 
-    parts = split(target, '/'; keepempty = false)
+    path = first(split(target, '?'))
+    parts = split(path, '/'; keepempty = false)
     route = isempty(parts) ? "" : parts[1]
     arg = length(parts) > 1 ? parse(Int, parts[2]) : 0
     if route == "redirect"            # /redirect/<status>, same host
@@ -107,6 +108,9 @@ function handle(server::Server, sock)
         flush(sock)
         sleep(arg)
         write(sock, "world")
+    elseif route == "status"          # /status/<status>, naming the client as some services do
+        respond(sock, arg; headers = ["Content-Type" => "text/plain", "X-Client" => "10.1.2.3"],
+                body = "you are 10.1.2.3 and sent $(header(seen, "authorization"))")
     elseif route == "setcookie"
         respond(sock, 200; headers = ["Set-Cookie" => "session=abc; Path=/"])
     elseif route == "cookieredirect"

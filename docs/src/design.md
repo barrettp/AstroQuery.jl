@@ -1,6 +1,7 @@
 # Design
 
-This page describes what is intended. Little of it is written, and it may change.
+This page describes what is intended, and it may change. So far the requests, errors and
+settings are written; see [Making requests](requests.md) and [Errors and settings](errors.md).
 
 ## Packages
 
@@ -16,7 +17,7 @@ Every request goes through one transport interface. A test can then replace the 
 with recorded responses. Each service keeps building a request apart from reading the
 response.
 
-See [Transport](transport.md) for what the default transport has to do.
+See [Transport](transport.md).
 
 ## Results
 

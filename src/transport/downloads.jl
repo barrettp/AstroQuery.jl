@@ -1,5 +1,3 @@
-using Downloads: Downloads, Curl
-
 """
     downloader() -> Downloads.Downloader
 
@@ -21,4 +19,35 @@ function downloader()
         Curl.setopt(easy, Curl.CURLOPT_NETRC, Curl.CURL_NETRC_IGNORED)
     end
     return d
+end
+
+"""
+    DownloadsTransport()
+
+The transport that uses the network, through the `Downloads` standard library.
+"""
+struct DownloadsTransport <: AbstractTransport
+    downloader::Downloads.Downloader
+end
+
+DownloadsTransport() = DownloadsTransport(downloader())
+
+function send(transport::DownloadsTransport, request::Request)
+    headers = Pair{String,Union{String,Nothing}}[h for h in request.headers]
+    input = nothing
+    if request.body !== nothing || request.method in ("POST", "PUT", "PATCH")
+        input = IOBuffer(something(request.body, UInt8[]))
+        # Without this, libcurl waits a second for a server that ignores "Expect".
+        push!(headers, "Expect" => nothing)
+    end
+    output = IOBuffer()
+    result = Downloads.request(string(request.url); method = request.method, headers, input,
+        output, timeout = request.timeout, throw = false, downloader = transport.downloader)
+    if result isa Downloads.RequestError
+        url = redact_url(request)
+        result.code == Int(Curl.CURLE_OPERATION_TIMEDOUT) && throw(QueryTimeout(url, request.timeout))
+        message = replace(result.message, string(request.url) => url)
+        throw(RemoteServiceError(url, 0, scrub(message, request)))
+    end
+    return Response(request.url, result.status, result.headers, take!(output))
 end

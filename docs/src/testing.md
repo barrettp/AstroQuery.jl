@@ -9,8 +9,8 @@ julia --project -e 'using Pkg; Pkg.test()'
 ```
 
 The tests send nothing to the internet. They talk to a small server on `127.0.0.1`
-(`test/transport/loopback.jl`). They take about half a minute, most of it waiting to see
-what happens when that server is slow.
+(`test/transport/loopback.jl`), or to a pretend transport. They take under a minute, most of
+it waiting to see what happens when that server is slow.
 
 `test/transport/downloads.jl` checks both what AstroQuery changes in `Downloads` and how
 `Downloads` behaves on its own. A failure of a test marked "default" means that

@@ -1,26 +1,50 @@
 # Transport
 
-Requests are made with the `Downloads` standard library. Its behavior on the points below
-was measured with a local server on Julia 1.10, 1.12, 1.13 and 1.14 on macOS, and is
-checked by `test/transport/downloads.jl`.
+A transport exchanges one request for one response. [`AstroQuery.perform`](@ref) adds
+redirects, cookies and errors on top, so a transport can be replaced, e.g., in tests.
+
+```@docs
+AstroQuery.AbstractTransport
+AstroQuery.send
+AstroQuery.DownloadsTransport
+```
+
+## Testing without the network
+
+Record the responses of a service once, and answer from the files after that:
+
+```julia
+using AstroQuery
+
+request = AstroQuery.Request("GET", "https://example.org/tap/capabilities")
+
+# Once, with the network.
+with_config(transport = AstroQuery.RecordTransport("fixtures")) do
+    AstroQuery.perform(request)
+end
+
+# In the tests.
+with_config(transport = AstroQuery.ReplayTransport("fixtures")) do
+    AstroQuery.perform(request)
+end
+```
+
+```@docs
+AstroQuery.RecordTransport
+AstroQuery.ReplayTransport
+```
+
+Recorded text has anything that looks like an IP address replaced, which can also change
+data that looks like one. A request that gets different answers over time, such as the
+polling of an asynchronous job, cannot be replayed yet.
+
+## The `Downloads` standard library
+
+The behavior of `Downloads` on the points that matter here is checked by
+`test/transport/downloads.jl`.
 
 ```@docs
 AstroQuery.downloader
 ```
 
-## What the transport still has to do
-
-- Always pass a `timeout`. `Downloads` has none by default.
-- Follow redirects itself. After a 303 use GET; after 307 and 308 keep the method and the
-  body. Resolve a relative `Location`, drop every secret header when the host changes, and
-  refuse to go from `https` to `http`.
-- Keep the cookies a service needs. They are not kept between requests.
-- Keep a request body as bytes, so that it can be sent again, and pass `method` explicitly.
-- Set `Content-Length` for a streamed upload; without it the upload is chunked.
-- Send `"Expect" => nothing` with an upload, which otherwise waits one second for a server
-  that ignores it.
-- After a cancellation, check its own event: the error code is 0.
-
-## Not yet tested
-
-HTTPS, certificate checks, HTTP/2 and proxies.
+HTTPS, certificate checks, HTTP/2 and proxies are not tested.
