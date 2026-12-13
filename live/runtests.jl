@@ -15,28 +15,40 @@ const SESAME = ("https://cds.unistra.fr/cgi-bin/nph-sesame",
 const GAIA = "https://gea.esac.esa.int/tap-server/tap"
 const CADC = "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca"
 
+# A server may now and then leave a request unanswered, so a check that could not get an
+# answer is made once more before it counts as failed. A wrong answer is not asked again.
+function unanswered(_, err)
+    err isa Union{QueryTimeout,RemoteServiceError} || return false
+    @warn "No answer; asking once more" error = first(split(sprint(showerror, err), '\n'))
+    return true
+end
+
+twice(f) = retry(f; delays = [5.0], check = unanswered)()
+
 # The same query, waited for and as a job, gives the same table.
 function bothways(url, adql)
     tap = VO.TAPService(url)
-    now = query(tap, adql)
-    job = submit(tap, adql)
-    try
-        later = fetch(job; timeout = 300)
-        @test propertynames(now) == propertynames(later)
-        @test all(name -> isequal(now[name], later[name]), propertynames(now))
-    finally
-        delete!(job)
+    now, later = twice() do
+        answer = query(tap, adql)
+        job = submit(tap, adql)
+        try
+            (answer, fetch(job; timeout = 300))
+        finally
+            delete!(job)
+        end
     end
+    @test propertynames(now) == propertynames(later)
+    @test all(name -> isequal(now[name], later[name]), propertynames(now))
 end
 
 withconfig(cache = false, timeout = 60) do
     @testset "live services" verbose = true begin
         @testset "Sesame at $mirror" for mirror in SESAME
-            @test resolve("Vega"; mirrors = [mirror]) !== nothing
+            @test twice(() -> resolve("Vega"; mirrors = [mirror])) !== nothing
         end
 
         @testset "SIMBAD at $url" for url in SIMBADTAP
-            @test query(Simbad(mirrors = url), "M 31").main_id == ["M  31"]
+            @test twice(() -> query(Simbad(mirrors = url), "M 31")).main_id == ["M  31"]
         end
 
         @testset "jobs of SIMBAD" begin
@@ -48,17 +60,22 @@ withconfig(cache = false, timeout = 60) do
         end
 
         @testset "DataLink of CADC" begin
-            found = query(VO.TAPService("$CADC/argus"), "SELECT TOP 1 access_url FROM " *
-                "ivoa.ObsCore WHERE obs_collection = 'JWST' AND access_url IS NOT NULL")
-            links = VO.links("$CADC/caom2ops/datalink", only(found.access_url))
+            links = twice() do
+                found = query(VO.TAPService("$CADC/argus"), "SELECT TOP 1 access_url FROM " *
+                    "ivoa.ObsCore WHERE obs_collection = 'JWST' AND access_url IS NOT NULL")
+                VO.links("$CADC/caom2ops/datalink", only(found.access_url))
+            end
             @test "#this" in links.semantics
         end
 
         @testset "DataLink of Gaia" begin
-            found = query(VO.TAPService(GAIA), "SELECT TOP 1 source_id, designation FROM " *
-                "gaiadr3.gaia_source WHERE source_id BETWEEN 4111834567779557376 AND " *
-                "4111834567879557376")
-            @test !isempty(VO.links(found, 1).access_url)
+            links = twice() do
+                found = query(VO.TAPService(GAIA), "SELECT TOP 1 source_id, designation " *
+                    "FROM gaiadr3.gaia_source WHERE source_id BETWEEN 4111834567779557376 " *
+                    "AND 4111834567879557376")
+                VO.links(found, 1)
+            end
+            @test !isempty(links.access_url)
         end
     end
 end
