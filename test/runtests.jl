@@ -2,5 +2,9 @@ using AstroQuery
 using Test
 
 @testset "AstroQuery.jl" begin
-    # Write your tests here.
+    include("transport/loopback.jl")
+
+    @testset "transport" begin
+        include("transport/downloads.jl")
+    end
 end
