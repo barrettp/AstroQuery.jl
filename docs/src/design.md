@@ -1,0 +1,37 @@
+# Design
+
+This page describes what is intended. Little of it is written, and it may change.
+
+## Packages
+
+`AstroQuery` is the core. Each service is a subpackage under `lib/`, so that a service
+that stops working does not break the others.
+
+The Virtual Observatory protocols are part of the core, as the `VO` submodule. VOTable
+files are read and written with [VOTables.jl](https://github.com/JuliaAPlavin/VOTables.jl).
+
+## Requests
+
+Every request goes through one transport interface. A test can then replace the network
+with recorded responses. Each service keeps building a request apart from reading the
+response.
+
+See [Transport](transport.md) for what the default transport has to do.
+
+## Results
+
+A result is a table that works with [Tables.jl](https://github.com/JuliaData/Tables.jl).
+It keeps the unit, UCD and description of each column, whether the service truncated it,
+and the service's messages.
+
+## Errors
+
+- Errors are exceptions of a type of their own, which carry the server's message.
+- A truncated result is returned, marked as truncated and logged as a warning.
+- An empty table is a normal result.
+
+## Targets and units
+
+- A string given as a target is always an object name. Coordinates written as text are
+  parsed explicitly.
+- A radius without an angular unit is an error.

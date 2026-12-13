@@ -1,0 +1,9 @@
+[deps]
+AstroQuery = "666ad8c4-5890-43ef-b987-ee31d105ce70"
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+
+[sources]
+AstroQuery = {path = ".."}
+
+[compat]
+Documenter = "1"
