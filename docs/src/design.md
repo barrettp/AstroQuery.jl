@@ -1,8 +1,8 @@
 # Design
 
 This page describes what is intended, and it may change. So far the requests, errors,
-settings, cache, downloads, mirror selection, name resolution, query verbs and synchronous
-TAP queries are written; see [Names, coordinates and queries](queries.md),
+settings, cache, downloads, mirror selection, name resolution, query verbs, TAP queries,
+jobs and DataLink are written; see [Names, coordinates and queries](queries.md),
 [Virtual Observatory](vo.md), [Errors and settings](errors.md), [Cache](cache.md) and the
 developer notes.
 

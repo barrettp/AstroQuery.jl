@@ -62,7 +62,8 @@ function uploadparts(upload)
     return named, join(references, ";")
 end
 
-function syncrequest(service::TAPService, adql; maxrec, upload)
+# The request that asks for a query to be run, at `sync` or at `async`.
+function queryrequest(service::TAPService, endpoint, adql; maxrec, upload, cache = nothing)
     parameters = Pair{String,Any}["REQUEST" => "doQuery", "LANG" => "ADQL",
                                   "QUERY" => String(adql)]
     if maxrec !== nothing
@@ -70,11 +71,11 @@ function syncrequest(service::TAPService, adql; maxrec, upload)
             throw(InvalidQuery("maxrec is a number of rows, not $(repr(maxrec))"))
         push!(parameters, "MAXREC" => maxrec)
     end
-    url = "$(service.url)/sync"
+    url = "$(service.url)/$endpoint"
     parts, references = uploadparts(upload)
-    isempty(parts) && return Request("POST", url; form = parameters, cache = service.name)
+    isempty(parts) && return Request("POST", url; form = parameters, cache)
     push!(parameters, "UPLOAD" => references)
-    return Request("POST", url; multipart = vcat(parameters, parts), cache = service.name)
+    return Request("POST", url; multipart = vcat(parameters, parts), cache)
 end
 
 # Only a response that arrived to its end is worth keeping.
@@ -83,10 +84,10 @@ function iswhole(response::Response)
     return occursin("VOTABLE>", String(map(Char, tail)))
 end
 
-# The table that holds the result, among those of a response.
+# The table that holds the result among those of a response, and what is said beside it.
 function readresult(request::Request, response::Response)
-    tables = try
-        VOTable.read(response.body)
+    tables, resources = try
+        VOTable.readall(response.body)
     catch err
         err isa VOTable.FormatError || rethrow()
         throw(TableParseError("the answer of $(redacturl(request)) cannot be read: $(err.message)"))
@@ -94,7 +95,17 @@ function readresult(request::Request, response::Response)
     isempty(tables) &&
         throw(TableParseError("the answer of $(redacturl(request)) holds no table"))
     i = findfirst(t -> VOTable.resourcekind(t) == "results", tables)
-    return tables[something(i, 1)]
+    return tables[something(i, 1)], resources
+end
+
+# The result that a response holds, or the error that it reports.
+function resultof(request::Request, response::Response; maxrec = nothing)
+    status = checkresponse(request, response)
+    table, resources = readresult(request, response)
+    truncated = status.state === :overflow
+    asked = maxrec === nothing ? (;) : (; maxrec)   # a job's limit is not known here
+    truncated && @warn "the service cut the result short" rows = AstroQuery.DataAPI.nrow(table) asked...
+    return Result(table, truncated, status.infos, resources)
 end
 
 """
@@ -126,11 +137,7 @@ r = query(tap, "SELECT TOP 10 main_id, ra, dec FROM basic")
 """
 function AstroQuery.query(service::TAPService, adql::AbstractString; maxrec = nothing,
                           upload = nothing)
-    request = syncrequest(service, adql; maxrec, upload)
-    response = perform(request; check = false, cacheif = iswhole)
-    status = checkresponse(request, response)
-    table = readresult(request, response)
-    truncated = status.state === :overflow
-    truncated && @warn "the service cut the result short" rows = AstroQuery.DataAPI.nrow(table) maxrec
-    return Result(table, truncated, status.infos)
+    request = queryrequest(service, "sync", adql; maxrec, upload, cache = service.name)
+    response = perform(request; check = false, cacheif = iswhole, upgrade = true)
+    return resultof(request, response; maxrec)
 end

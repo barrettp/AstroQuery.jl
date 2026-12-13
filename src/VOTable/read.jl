@@ -186,13 +186,20 @@ attribute(node, name) = haskey(node, name) ? String(node[name]) : ""
 description(node) = String(strip(nodecontent(node)))
 
 function readfield(node)
-    text = ""
+    text = minimum = maximum = ""
     null = nothing
+    options = String[]
     for child in eachelement(node)
         if nodename(child) == "DESCRIPTION"
             text = description(child)
-        elseif nodename(child) == "VALUES" && haskey(child, "null")
-            null = String(child["null"])
+        elseif nodename(child) == "VALUES"
+            haskey(child, "null") && (null = String(child["null"]))
+            for value in eachelement(child)
+                element = nodename(value)
+                element == "MIN" && (minimum = attribute(value, "value"))
+                element == "MAX" && (maximum = attribute(value, "value"))
+                element == "OPTION" && push!(options, attribute(value, "value"))
+            end
         end
     end
     haskey(node, "datatype") ||
@@ -201,7 +208,7 @@ function readfield(node)
         datatype = attribute(node, "datatype"), arraysize = attribute(node, "arraysize"),
         unit = attribute(node, "unit"), ucd = attribute(node, "ucd"),
         utype = attribute(node, "utype"), xtype = attribute(node, "xtype"),
-        description = text, null)
+        description = text, null, ref = attribute(node, "ref"), minimum, maximum, options)
 end
 
 function readparam(node)
@@ -264,13 +271,29 @@ function readtable(node, kind, resourceparams, streams)
     return Table(fields, narrowed; name, description = text, kind, params)
 end
 
-function readresource!(tables, node, streams)
-    kind = attribute(node, "type")
-    isempty(kind) && (kind = "results")
-    params = Param[readparam(c) for c in eachelement(node) if nodename(c) == "PARAM"]
+readparams(node) = Param[readparam(c) for c in eachelement(node) if nodename(c) == "PARAM"]
+
+# A resource that describes rather than holds: its parameters and groups of them.
+function readdescribing(node, params)
+    text = ""
+    groups = Group[]
     for child in eachelement(node)
         element = nodename(child)
-        element == "RESOURCE" && readresource!(tables, child, streams)
+        element == "DESCRIPTION" && (text = description(child))
+        element == "GROUP" && push!(groups, Group(attribute(child, "name"), readparams(child)))
+    end
+    return Resource(attribute(node, "ID"), attribute(node, "name"), attribute(node, "type"),
+                    attribute(node, "utype"), text, params, groups)
+end
+
+function readresource!(tables, resources, node, streams)
+    kind = attribute(node, "type")
+    isempty(kind) && (kind = "results")
+    params = readparams(node)
+    (kind == "meta" || haskey(node, "utype")) && push!(resources, readdescribing(node, params))
+    for child in eachelement(node)
+        element = nodename(child)
+        element == "RESOURCE" && readresource!(tables, resources, child, streams)
         element == "TABLE" && push!(tables, readtable(child, kind, params, streams))
     end
 end
@@ -350,14 +373,24 @@ is `String`, and an array is an array. A column with a cell that has no value al
 two apart. In TABLEDATA and BINARY a number that is NaN has no value either; BINARY2, which
 marks the missing values, keeps it. Within an array, NaN stays.
 """
-function read(bytes::AbstractVector{UInt8})
+read(bytes::AbstractVector{UInt8}) = first(readall(bytes))
+
+"""
+    AstroQuery.VOTable.resources(bytes) -> Vector of Resource
+
+The resources of a VOTable that describe something, such as a service.
+"""
+resources(bytes::AbstractVector{UInt8}) = last(readall(bytes))
+
+# The tables of a document and its describing resources, from one parse.
+function readall(bytes::AbstractVector{UInt8})
     document, streams = parsedocument(bytes)
     top = root(document)
     nodename(top) == "VOTABLE" ||
         formaterror("not a VOTable: the document is a ", nodename(top))
-    tables = Table[]
+    tables, found = Table[], Resource[]
     for child in eachelement(top)
-        nodename(child) == "RESOURCE" && readresource!(tables, child, streams)
+        nodename(child) == "RESOURCE" && readresource!(tables, found, child, streams)
     end
-    return tables
+    return tables, found
 end

@@ -15,7 +15,8 @@ end
 
 function document(service::TAPService, endpoint, expected; cache = service.name)
     request = Request("GET", "$(service.url)/$endpoint"; cache)
-    response = perform(request; cacheif = r -> xmlroot(r, expected) !== nothing)
+    response = perform(request; cacheif = r -> xmlroot(r, expected) !== nothing,
+                       upgrade = true)
     element = xmlroot(response, expected)
     element === nothing && throw(RemoteServiceError(redacturl(request), response.status,
         "the answer is not the $expected document that was asked for"))

@@ -29,7 +29,9 @@ end
 
 The description of a column or of a parameter: `name`, `id`, `datatype`, `arraysize`,
 `unit`, `ucd`, `utype`, `xtype`, `description` and `null`, the value that stands for a
-missing one. Text that a VOTable does not give is `""`, and `null` is `nothing`.
+missing one. `ref` is the ID that it refers to, and `minimum`, `maximum` and `options` are
+the values that it allows. Text that a VOTable does not give is `""`, and `null` is
+`nothing`.
 """
 Base.@kwdef struct Field
     name::String
@@ -42,6 +44,10 @@ Base.@kwdef struct Field
     xtype::String = ""
     description::String = ""
     null::Union{Nothing,String} = nothing
+    ref::String = ""
+    minimum::String = ""
+    maximum::String = ""
+    options::Vector{String} = String[]
 end
 
 """
@@ -53,6 +59,32 @@ A value that holds for a whole table: its [`Field`](@ref AstroQuery.VOTable.Fiel
 struct Param
     field::Field
     value::Any
+end
+
+"""
+    AstroQuery.VOTable.Group
+
+Parameters that a VOTable groups under a `name`, as `params`.
+"""
+struct Group
+    name::String
+    params::Vector{Param}
+end
+
+"""
+    AstroQuery.VOTable.Resource
+
+A RESOURCE that describes something beside the tables, such as a service: its `id`, `name`,
+`kind`, which is its type, `utype`, `description`, and its `params` and `groups`.
+"""
+struct Resource
+    id::String
+    name::String
+    kind::String
+    utype::String
+    description::String
+    params::Vector{Param}
+    groups::Vector{Group}
 end
 
 """
