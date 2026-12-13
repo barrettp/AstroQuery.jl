@@ -1,9 +1,9 @@
 # Virtual Observatory
 
-The submodule `VO` holds the protocols that many archives share. So far it runs queries of
-services of the Table Access Protocol (TAP) and waits for their results, reads what a
-service says of itself, and builds the harder parts of a query. Jobs that run on after the
-request, and DataLink, are not written yet.
+The submodule `VO` holds the protocols that many archives share. It runs queries of
+services of the Table Access Protocol (TAP), while you wait or as jobs, follows DataLink
+from a row to what belongs to it, reads what a service says of itself, and builds the harder
+parts of a query.
 
 ```julia
 using AstroQuery, SkyCoords, Unitful
@@ -33,6 +33,80 @@ AstroQuery.query(::AstroQuery.VO.TAPService, ::AbstractString)
 AstroQuery.Result
 AstroQuery.istruncated
 AstroQuery.messages
+```
+
+## Jobs
+
+A query that is waited for is cut off by the service after a short time. A longer one is
+run as a job, which the service runs on its own:
+
+```julia
+job = submit(tap, "SELECT main_id, ra, dec FROM basic WHERE otype = 'QSO'")
+wait(job; timeout = 600)          # asks now and then until the job is over
+r = fetch(job)                    # an AstroQuery.Result
+delete!(job)
+```
+
+`fetch` waits by itself, so `wait` is only needed to wait without fetching. A job stays on
+the service until it is removed, or until the time of its destruction, and its address is
+all that is needed to come back to it, also in a later session:
+
+```julia
+job.url                           # keep this
+job = VO.Job(url)                 # and later
+VO.phase(job)                     # :queued, :executing, :completed, ...
+VO.status(job)                    # also its times, its query and why it failed
+```
+
+`abort(job)` stops a job, and `listjobs(tap)` returns the jobs that a service lets you see,
+which may be those of others too, or none. Jobs are not cached.
+
+```@docs
+AstroQuery.submit
+AstroQuery.VO.Job
+AstroQuery.VO.phase
+AstroQuery.VO.status
+AstroQuery.VO.JobStatus
+Base.wait(::AstroQuery.VO.Job)
+Base.fetch(::AstroQuery.VO.Job)
+AstroQuery.abort
+AstroQuery.listjobs
+```
+
+## DataLink
+
+[DataLink](https://www.ivoa.net/documents/DataLink/) says what belongs to a row of a
+table: its files, previews, and services that can cut out or convert them. `VO.links`
+returns those links as a result, and `VO.request` makes the request for one of them, which
+can be downloaded:
+
+```julia
+links = VO.links(url)             # e.g. an access_url of an ObsCore table
+links.semantics                   # "#this", "#preview", ...
+download(VO.request(links, findfirst(==("#this"), links.semantics)), "data.fits")
+```
+
+Some services, such as Gaia, say in their query results how to ask for links, and then a
+result and a row are enough:
+
+```julia
+r = query(tap, "SELECT TOP 1 source_id, designation FROM gaiadr3.gaia_source")
+links = VO.links(r, 1)
+```
+
+Such a description of a service is a *service descriptor*. Its inputs take their values from
+the row, and others can be given as keywords:
+
+```julia
+VO.descriptors(links)
+VO.request(links, 1; service = "cutout", CIRCLE = [10.68, 41.27, 0.01])
+```
+
+```@docs
+AstroQuery.VO.links
+AstroQuery.VO.request
+AstroQuery.VO.descriptors
+AstroQuery.VO.Descriptor
 ```
 
 ## Uploads
@@ -108,6 +182,9 @@ AstroQuery.VOTable.Table
 AstroQuery.VOTable.Field
 AstroQuery.VOTable.Param
 AstroQuery.VOTable.Info
+AstroQuery.VOTable.Resource
+AstroQuery.VOTable.Group
+AstroQuery.VOTable.resources
 AstroQuery.VOTable.fields
 AstroQuery.VOTable.params
 AstroQuery.VOTable.FormatError

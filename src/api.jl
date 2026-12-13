@@ -73,3 +73,25 @@ function listcatalogs end
 The columns of a catalogue. A service client defines it.
 """
 function listcolumns end
+
+"""
+    submit(service, query; kw...)
+
+Ask a service to run a query on its own, and return at once with a job for it, such as an
+[`AstroQuery.VO.Job`](@ref). Then `wait(job)`, `fetch(job)` and `delete!(job)`.
+"""
+function submit end
+
+"""
+    abort(job)
+
+Stop a job. A job that is already over is left as it is.
+"""
+function abort end
+
+"""
+    listjobs(service)
+
+The jobs of a service that it lets the user see.
+"""
+function listjobs end

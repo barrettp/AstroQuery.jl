@@ -20,14 +20,27 @@ end
 
 refuse(request, why) = throw(RemoteServiceError(redacturl(request), 0, why))
 
+# Some servers behind a proxy redirect to the HTTP form of their own HTTPS address. The
+# HTTPS form of that URL, or else `to` itself.
+function upgraded(from::URI, to::URI)
+    lowercase(from.scheme) == "https" && lowercase(to.scheme) == "http" &&
+        lowercase(from.host) == lowercase(to.host) || return to
+    standard = portnumber(to) == 80 && portnumber(from) == 443
+    standard || portnumber(to) == portnumber(from) || return to
+    text = string(to)
+    standard && (text = replace(text, r"^([^/]*//[^/?#]*?):80(?=[/?#]|$)" => s"\1"))
+    return URI(replace(text, r"^http:"i => "https:"))
+end
+
 """
 The request to make after `response` to `request`, or `nothing` if `response` is not a
 redirect.
 
 Methods are chosen as browsers choose them: a 303 is followed with GET, and so are a 301
-and a 302 to a POST. A 307 and a 308 keep the method and the body.
+and a 302 to a POST. A 307 and a 308 keep the method and the body. With `upgrade`, a
+redirect to HTTP on the same server is made over HTTPS.
 """
-function redirected(request::Request, response::Response)
+function redirected(request::Request, response::Response; upgrade = false)
     response.status in (301, 302, 303, 307, 308) || return nothing
     location = header(response.headers, "location")
     isempty(location) && return nothing
@@ -37,6 +50,7 @@ function redirected(request::Request, response::Response)
         err isa InterruptException && rethrow()
         refuse(request, "redirect to an unusable URL: $(redacturl(location, request.secret))")
     end
+    upgrade && (url = upgraded(request.url, url))
     lowercase(request.url.scheme) == "https" && lowercase(url.scheme) == "http" &&
         refuse(request, "redirect from HTTPS to HTTP refused: $(redacturl(string(url), request.secret))")
 
@@ -99,9 +113,9 @@ end
 """
 Exchange `request` and follow its redirects. `exchange(request)` makes one exchange and
 returns the response and the error that cut it short, if one did. Returns the last request
-as sent, its response and that error.
+as sent, its response and that error. With `redirect = false` one exchange is made.
 """
-function follow(exchange, request::Request)
+function follow(exchange, request::Request; redirect = true, upgrade = false)
     jar = Jar()
     for _ in 0:MAXREDIRECTS
         sent = outgoing(request, jar)
@@ -113,7 +127,8 @@ function follow(exchange, request::Request)
         @debug "AstroQuery response" status = response.status bytes = length(response.body) seconds =
             round(time() - start; digits = 3)
         keepcookies!(jar, response)
-        following = failure === nothing ? redirected(request, response) : nothing
+        following = redirect && failure === nothing ?
+            redirected(request, response; upgrade) : nothing
         following === nothing && return sent, response, failure
         request = following
     end
@@ -121,12 +136,13 @@ function follow(exchange, request::Request)
 end
 
 """
-    perform(request; transport, check = true, cacheif) -> Response
+    perform(request; transport, check = true, cacheif, redirect = true, upgrade = false)
 
 Make `request` and follow its redirects.
 
 - Credentials are not sent on to another server, and a redirect from HTTPS to HTTP is
-  refused.
+  refused. With `upgrade`, a redirect to HTTP on the same server is followed over HTTPS
+  instead. With `redirect = false`, a redirect is returned as it is.
 - An error status, 400 or more, throws [`RemoteServiceError`](@ref). With `check = false`
   the response is returned, e.g., to read the message in its body.
 - `transport` is the configured one by default, see [`withconfig`](@ref).
@@ -138,7 +154,7 @@ Set the environment variable `JULIA_DEBUG=AstroQuery` to log each exchange. Cred
 hidden and bodies are not logged.
 """
 function perform(request::Request; transport::AbstractTransport = currenttransport(), check = true,
-                 cacheif = response -> true)
+                 cacheif = response -> true, redirect = true, upgrade = false)
     entry = cacheentry(request, transport)
     if entry !== nothing
         cached = readcache(entry)
@@ -147,7 +163,8 @@ function perform(request::Request; transport::AbstractTransport = currenttranspo
             return cached
         end
     end
-    sent, response, _ = follow(sent -> (send(transport, sent), nothing), request)
+    sent, response, _ = follow(sent -> (send(transport, sent), nothing), request; redirect,
+                               upgrade)
     check && response.status >= 400 &&
         throw(RemoteServiceError(redacturl(sent), response.status, excerpt(response, sent)))
     entry !== nothing && 200 <= response.status < 300 && !haserror(response) &&

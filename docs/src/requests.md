@@ -33,6 +33,11 @@ dropped and are not restored later. HTTP to HTTPS on the default ports counts as
 server. A redirect is refused if it goes from HTTPS to HTTP, if it leaves HTTP, or if it
 would take a body with a secret form field to another server. At most 20 are followed.
 
+Some servers behind a proxy redirect to the HTTP form of their own HTTPS address. The
+clients of the Virtual Observatory ask `perform` to make such a redirect over HTTPS, with
+`upgrade = true`; nothing is sent over HTTP. With `redirect = false` a redirect is returned
+as it is, e.g., to learn the address of a new job.
+
 Cookies set on the way are sent back to the server that set them, and are forgotten when
 the request is done.
 

@@ -67,6 +67,7 @@ struct Result
     table::VOTable.Table
     truncated::Bool
     messages::Vector{VOTable.Info}
+    resources::Vector{VOTable.Resource}   # what the response says beside its tables
 end
 
 resulttable(result::Result) = getfield(result, :table)
@@ -88,6 +89,7 @@ messages(result::Result) = getfield(result, :messages)
 
 VOTable.fields(result::Result) = VOTable.fields(resulttable(result))
 VOTable.params(result::Result) = VOTable.params(resulttable(result))
+VOTable.resources(result::Result) = getfield(result, :resources)
 
 Base.getproperty(result::Result, name::Symbol) = resulttable(result)[name]
 Base.getindex(result::Result, column::Union{Symbol,Integer,AbstractString}) =

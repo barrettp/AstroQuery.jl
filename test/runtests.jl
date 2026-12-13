@@ -60,4 +60,12 @@ using Test
     @testset "tap" begin
         include("tap.jl")
     end
+
+    @testset "uws" begin
+        include("uws.jl")
+    end
+
+    @testset "datalink" begin
+        include("datalink.jl")
+    end
 end

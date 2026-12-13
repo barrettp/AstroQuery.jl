@@ -2,6 +2,7 @@ module AstroQuery
 
 using AstroAngles: parse_dms, parse_hms
 using DataAPI: DataAPI
+using Dates: DateTime, Millisecond
 using Downloads: Downloads, Curl
 using EzXML: parsexml, nodecontent
 using Preferences: load_preference
@@ -15,7 +16,7 @@ using Unitful: Quantity, unit, ustrip, @u_str
 using URIs: URIs, URI
 
 export VO, VOTable, query, resolve, parsecoords, images, imagelist, listcatalogs, listcolumns,
-    istruncated, TableList
+    submit, abort, listjobs, istruncated, TableList
 export AstroQueryError, QueryTimeout, RemoteServiceError, InvalidQuery, TableParseError,
     ResolveError, EmptyResponse, LoginError, ReplayError, withconfig, clearcache
 

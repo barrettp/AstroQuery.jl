@@ -88,3 +88,32 @@ end
         @test isempty(AstroQuery.header(follow(Request("GET", base))[1].headers, "cookie"))
     end
 end
+
+@testset "redirect to the HTTP form of an HTTPS address" begin
+    to_(from, location) = string(AstroQuery.upgraded(AstroQuery.URI(from), AstroQuery.URI(location)))
+    @test to_("https://a.org/x", "http://a.org/y?q=1") == "https://a.org/y?q=1"
+    @test to_("https://a.org/x", "http://A.org:80/y") == "https://A.org/y"
+    @test to_("https://a.org:8443/x", "http://a.org:8443/y") == "https://a.org:8443/y"
+    # Another server or port, and what is not from HTTPS to HTTP, are left as they are.
+    for (from, location) in (("https://a.org/x", "http://b.org/y"),
+            ("https://a.org/x", "http://a.org:8080/y"), ("https://a.org:8443/x", "http://a.org/y"),
+            ("http://a.org/x", "http://a.org/y"), ("https://a.org/x", "https://b.org/y"))
+        @test to_(from, location) == location
+    end
+
+    request = Request("POST", "https://a.org/x"; form = ["a" => 1],
+                      headers = ["Authorization" => "Bearer secret"])
+    t = scripted(to(303, "http://a.org/y"), (200, [], "done"))
+    response = withconfig(() -> AstroQuery.perform(request; upgrade = true), transport = t)
+    @test String(response.body) == "done" && string(t.sent[2].url) == "https://a.org/y"
+    @test AstroQuery.header(t.sent[2].headers, "authorization") == "Bearer secret"
+    # Without it the redirect is refused, and it is never made to another server over HTTP.
+    for (location, upgrade) in (("http://a.org/y", false), ("http://b.org/y", true))
+        t = scripted(to(303, location))
+        err = thrown(() -> withconfig(() -> AstroQuery.perform(request; upgrade), transport = t))
+        @test err isa RemoteServiceError && length(t.sent) == 1
+    end
+    t = scripted(to(303, "http://b.org/y"))
+    response = withconfig(() -> AstroQuery.perform(request; redirect = false), transport = t)
+    @test response.status == 303 && length(t.sent) == 1
+end
