@@ -1,9 +1,9 @@
 # Design
 
 This page describes what is intended, and it may change. So far the requests, errors,
-settings, cache, downloads and mirror selection are written; see
-[Making requests](requests.md), [Errors and settings](errors.md), [Cache](cache.md) and
-[Downloads and mirrors](files.md).
+settings, cache, downloads, mirror selection, name resolution and query verbs are written;
+see [Names, coordinates and queries](queries.md), [Errors and settings](errors.md),
+[Cache](cache.md) and the developer notes.
 
 ## Packages
 

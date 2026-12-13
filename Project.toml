@@ -4,27 +4,37 @@ authors = ["Paul Barrett <pebarrett@gmail.com> and contributors"]
 version = "0.1.0-DEV"
 
 [deps]
+AstroAngles = "5c4adb95-c1fc-4c53-b4ea-2a94080c53d2"
 Downloads = "f43a241f-c20a-4ad4-852c-f6b1247861c6"
+EzXML = "8f5d6c58-4d21-5cfd-889c-e3ad7ee6a615"
 Preferences = "21216c6a-2e73-6563-6e65-726566657250"
-SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
 ScopedValues = "7e506255-f358-4e82-b7e4-beb19740aa63"
 Scratch = "6c6a2e73-6563-6170-7368-637461726353"
+SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+SkyCoords = "fc659fc5-75a3-5475-a2ea-3da92c065361"
 TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
+Unitful = "1986cc42-f94f-5a68-af5c-568840ba703d"
 URIs = "5c2747f8-b7ea-4ff2-ba2e-563bfd36b1d4"
 
 [compat]
+AstroAngles = "0.3"
 Downloads = "1.6"
+EzXML = "1.2"
 Preferences = "1.4"
-SHA = "0.7, 1"
 ScopedValues = "1.2"
 Scratch = "1.2"
+SHA = "0.7, 1"
+SkyCoords = "1.7"
 TOML = "1"
+Unitful = "1.15"
+UnitfulAngles = "0.7"
 URIs = "1.5"
 julia = "1.10.10"
 
 [extras]
 Sockets = "6462fe0b-24de-5631-8697-dd941f90decc"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+UnitfulAngles = "6fb2a4bd-7999-5318-a3b2-8ad61056cd98"
 
 [targets]
-test = ["Sockets", "Test"]
+test = ["Sockets", "Test", "UnitfulAngles"]
