@@ -67,7 +67,7 @@ function redirected(request::Request, response::Response; upgrade = false)
             "redirect to another server refused, as the request body holds credentials")
     end
     return Request(method, url, headers, body, hidden, request.timeout, request.secret, fields,
-                   request.cache)
+                   request.cache, request.repeatable || method in REPEATABLE)
 end
 
 # Cookies are kept only while the redirects of one request are followed.
@@ -143,6 +143,11 @@ Make `request` and follow its redirects.
 - Credentials are not sent on to another server, and a redirect from HTTPS to HTTP is
   refused. With `upgrade`, a redirect to HTTP on the same server is followed over HTTPS
   instead. With `redirect = false`, a redirect is returned as it is.
+- A request that may be repeated, see [`AstroQuery.Request`](@ref), is made again after a
+  failed connection or a busy server (status 429, 502, 503 or 504), up to the configured
+  `retries`. The wait is what the server asks for in `Retry-After`, or else 1 s, then twice
+  as long each time. A server that asks for more than a minute is not waited for, and a
+  timeout is not tried again.
 - An error status, 400 or more, throws [`RemoteServiceError`](@ref). With `check = false`
   the response is returned, e.g., to read the message in its body.
 - `transport` is the configured one by default, see [`withconfig`](@ref).
@@ -163,7 +168,7 @@ function perform(request::Request; transport::AbstractTransport = currenttranspo
             return cached
         end
     end
-    sent, response, _ = follow(sent -> (send(transport, sent), nothing), request; redirect,
+    sent, response, _ = follow(sent -> (persist(transport, sent), nothing), request; redirect,
                                upgrade)
     check && response.status >= 400 &&
         throw(RemoteServiceError(redacturl(sent), response.status, excerpt(response, sent)))

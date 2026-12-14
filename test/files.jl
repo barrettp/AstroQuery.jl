@@ -16,6 +16,8 @@ isolated() do home
     end
     getfile(path; from = "/file", timeout = 30, kw...) =
         download(Request("GET", url(from); timeout), path; block = 30_000, kw...)
+    # One attempt, to see where a download stops.
+    getonce(path) = withconfig(() -> getfile(path); retries = 0)
     leftover(path) = filter(!=(basename(path)), readdir(dirname(path)))
 
     try
@@ -40,10 +42,19 @@ isolated() do home
             end
         end
 
+        @testset "an interrupted download goes on by itself" begin
+            fresh() do path
+                served.cut, served.cutafter = 5_000, 1   # in the second block
+                getfile(path)
+                @test ranges()[1:3] == ["bytes=0-29999", "bytes=30000-59999", "bytes=35000-64999"]
+                @test read(path) == data && isempty(leftover(path))
+            end
+        end
+
         @testset "an interrupted download resumes" begin
             fresh() do path
                 served.cut, served.cutafter = 5_000, 1   # in the second block
-                err = thrown(() -> getfile(path))
+                err = thrown(() -> getonce(path))
                 @test err isa RemoteServiceError
                 @test !isfile(path) && filesize(path * ".part") == 35_000
                 empty!(server.log)
@@ -57,7 +68,7 @@ isolated() do home
         @testset "the file changes in between" begin
             fresh() do path
                 served.cut = 5_000
-                @test thrown(() -> getfile(path)) isa RemoteServiceError
+                @test thrown(() -> getonce(path)) isa RemoteServiceError
                 served.data, served.etag = reverse(data), "\"v2\""
                 getfile(path)
                 @test read(path) == reverse(data)
@@ -85,7 +96,7 @@ isolated() do home
             # What had arrived of the file is kept, and the download goes on from there.
             fresh() do path
                 served.cut = 5_000
-                @test thrown(() -> getfile(path)) isa RemoteServiceError
+                @test thrown(() -> getonce(path)) isa RemoteServiceError
                 served.data, served.etag, served.ranges = page, "\"page\"", false
                 @test occursin("web page", thrown(() -> getfile(path)).message)
                 @test !isfile(path) && filesize(path * ".part") == 5_000
@@ -105,7 +116,7 @@ isolated() do home
         @testset "a server without ranges" begin
             fresh(ranges = false) do path
                 served.cut = 5_000
-                @test thrown(() -> getfile(path)) isa RemoteServiceError
+                @test thrown(() -> getonce(path)) isa RemoteServiceError
                 @test filesize(path * ".part") == 5_000
                 empty!(server.log)
                 getfile(path)
@@ -116,7 +127,7 @@ isolated() do home
         @testset "a server that does not name the version: $(repr(etag))" for etag in ("", "W/\"v1\"")
             fresh(; etag) do path
                 served.cut = 5_000
-                @test thrown(() -> getfile(path)) isa RemoteServiceError
+                @test thrown(() -> getonce(path)) isa RemoteServiceError
                 empty!(server.log)
                 getfile(path)
                 @test read(path) == data && isempty(leftover(path))

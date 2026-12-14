@@ -70,6 +70,14 @@ function appendfile(part, segment)
     end
 end
 
+# What to go by before asking again: what a busy server said in Retry-After, or "" for a
+# connection that failed, or `nothing` if asking again would not help.
+function again(response, failure)
+    response !== nothing && response.status in BUSY &&
+        return header(response.headers, "retry-after")
+    return unreachable(failure) ? "" : nothing
+end
+
 function errortext(path, request)
     bytes = open(io -> read(io, 2000), path)
     return excerpt(Response(request.url, 0, Pair{String,String}[], bytes), request)
@@ -85,6 +93,9 @@ Download the response to a GET `request` into the file `path`.
   it up where it was, provided that the server says which version of the file it has
   (`ETag` or `Last-Modified`) and can send a part of it.
 - `size`: the number of bytes that the file must have.
+- After a failed connection or a busy server the download goes on by itself, as
+  [`perform`](@ref AstroQuery.perform) repeats a request. The `retries` are counted anew
+  whenever more of the file has arrived.
 - A web page in place of the file, as some services send while they are down, throws a
   [`RemoteServiceError`](@ref AstroQuery.RemoteServiceError) and is not saved. Set
   `webpage = true` to download a web page on purpose.
@@ -104,8 +115,34 @@ function Base.download(request::Request, path::AbstractString; overwrite = false
     !overwrite && isfile(path) && (size === nothing || filesize(path) == size) && return path
 
     mkpath(dirname(abspath(path)))
-    part, segment = path * ".part", path * ".part.new"
-    note = part * ".toml"
+    part = path * ".part"
+    saved() = isfile(part) ? filesize(part) : 0
+    retries = request.repeatable ? currentretries() : 0
+    attempts, reached = 0, saved()
+    while true
+        hint = Ref{Union{Nothing,String}}(nothing)
+        try
+            takeup(request, part, hint; size, webpage, progress, block, transport)
+            break
+        catch err
+            err isa RemoteServiceError && hint[] !== nothing || rethrow()
+            saved() > reached && ((attempts, reached) = (0, saved()))
+            attempts += 1
+            seconds = attempts <= retries ? pause(hint[], attempts) : nothing
+            seconds === nothing && rethrow()
+            @debug "AstroQuery retry" url = redacturl(request) bytes = saved() seconds
+            sleep(seconds)
+        end
+    end
+    mv(part, path; force = true)
+    rm(part * ".toml"; force = true)
+    return path
+end
+
+# Take the download into `part` as far as it goes, from where it was left. `hint` is told
+# what `again` says of the last exchange.
+function takeup(request::Request, part, hint; size, webpage, progress, block, transport)
+    segment, note = part * ".new", part * ".toml"
     offset, validator = resumepoint(request, part, note)
     inblocks = true
     total = nothing
@@ -126,7 +163,15 @@ function Base.download(request::Request, path::AbstractString; overwrite = false
                     truncate(io, 0)   # drop the body of a redirect
                     seekstart(io)
                     report = progress === nothing ? nothing : n -> progress(offset + n, total)
-                    receive(transport, sent, io; progress = report)
+                    hint[] = nothing
+                    try
+                        received = receive(transport, sent, io; progress = report)
+                        hint[] = again(received...)
+                        received
+                    catch err
+                        unreachable(err) && (hint[] = "")
+                        rethrow()
+                    end
                 end
             end
             response === nothing && throw(failure)
@@ -198,10 +243,8 @@ function Base.download(request::Request, path::AbstractString; overwrite = false
             forget()
             fail(request, 0, "the file has $got bytes, and $size were expected")
         end
-        mv(part, path; force = true)
-        rm(note; force = true)
     finally
         rm(segment; force = true)
     end
-    return path
+    return nothing
 end

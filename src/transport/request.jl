@@ -7,7 +7,8 @@ A way to exchange a request for a response. A transport defines
 abstract type AbstractTransport end
 
 """
-    Request(method, url; headers, query, form, multipart, body, timeout, secret, cache)
+    Request(method, url; headers, query, form, multipart, body, timeout, secret, cache,
+            repeatable)
 
 An HTTP or HTTPS request. Making one sends nothing.
 
@@ -23,6 +24,9 @@ An HTTP or HTTPS request. Making one sends nothing.
   such as `Authorization` and `token`, need not be given.
 - `cache`: the folder to cache the response in, usually the name of the service. Without
   it, the response is not cached. A request that carries credentials is never cached.
+- `repeatable`: whether the request may be made again after a failure. By default it may be
+  if its method is `GET`, `HEAD`, `OPTIONS`, `PUT` or `DELETE`. Say so for a `POST` that
+  only asks something.
 
 At most one of `form`, `multipart` and `body` can be given.
 """
@@ -36,6 +40,7 @@ struct Request
     secret::Vector{String}                        # further secret names, in lower case
     secretfields::Vector{String}                 # secret values that the body holds
     cache::Union{Nothing,String}                  # the cache folder
+    repeatable::Bool
 end
 
 """
@@ -93,7 +98,7 @@ const FORMTYPE = "application/x-www-form-urlencoded"
 
 function Request(method::AbstractString, url::AbstractString; headers = Pair{String,String}[],
                  query = nothing, form = nothing, multipart = nothing, body = nothing,
-                 timeout = nothing, secret = String[], cache = nothing)
+                 timeout = nothing, secret = String[], cache = nothing, repeatable = nothing)
     count(!isnothing, (form, multipart, body)) <= 1 ||
         throw(ArgumentError("give only one of form, multipart and body"))
     secret = String[lowercase(s) for s in secret]
@@ -116,8 +121,10 @@ function Request(method::AbstractString, url::AbstractString; headers = Pair{Str
     end
     timeout = checktimeout(timeout === nothing ? currenttimeout() : timeout)
     cache = cache === nothing ? nothing : checkfolder(string(cache))
-    return Request(uppercase(method), parseurl(url), headers, bytes, hidden, timeout, secret,
-                   fields, cache)
+    method = uppercase(method)
+    repeatable = something(repeatable, method in REPEATABLE)
+    return Request(method, parseurl(url), headers, bytes, hidden, timeout, secret, fields,
+                   cache, repeatable)
 end
 
 redacturl(request::Request) = redacturl(string(request.url), request.secret)
@@ -129,7 +136,7 @@ scrub(text::AbstractString, request::Request) =
     foldl((t, v) -> replace(t, v => HIDDEN), secretvalues(request); init = String(text))
 
 withheaders(r::Request, headers) = Request(r.method, r.url, headers, r.body, r.redactedbody,
-    r.timeout, r.secret, r.secretfields, r.cache)
+    r.timeout, r.secret, r.secretfields, r.cache, r.repeatable)
 
 # Printing a request or a response must not show what is secret in it.
 Base.show(io::IO, r::Request) = print(io, "Request(", r.method, " ", redacturl(r), ", ",

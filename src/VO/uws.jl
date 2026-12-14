@@ -219,7 +219,7 @@ function Base.wait(job::Job; timeout = Inf, interval = 0.5, longest = 10)
     failures = idle = 0
     while true
         current = try
-            phase(job)
+            withconfig(() -> phase(job); retries = 0)   # failures are counted here
         catch err
             transient(err) && (failures += 1) <= RETRIES || rethrow()
             nothing

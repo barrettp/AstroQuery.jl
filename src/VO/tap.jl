@@ -72,10 +72,11 @@ function queryrequest(service::TAPService, endpoint, adql; maxrec, upload, cache
         push!(parameters, "MAXREC" => maxrec)
     end
     url = "$(service.url)/$endpoint"
+    repeatable = endpoint == "sync"   # at `async`, each request makes a job
     parts, references = uploadparts(upload)
-    isempty(parts) && return Request("POST", url; form = parameters, cache)
+    isempty(parts) && return Request("POST", url; form = parameters, cache, repeatable)
     push!(parameters, "UPLOAD" => references)
-    return Request("POST", url; multipart = vcat(parameters, parts), cache)
+    return Request("POST", url; multipart = vcat(parameters, parts), cache, repeatable)
 end
 
 # Only a response that arrived to its end is worth keeping.

@@ -53,7 +53,8 @@ mirror can mend.
 **Requests.** It sends them with [`AstroQuery.perform`](@ref), or through `VO`, so that
 timeouts, redirects, the cache, redaction and offline tests work. It builds its request
 apart from reading the response. Values go into ADQL with `VO.literal` and names with
-`VO.identifier`.
+`VO.identifier`. A `POST` that only asks something is made with `repeatable = true`, so that
+it can be made again after a failure.
 
 **Settings.** The addresses can be changed, by a keyword and by a preference.
 

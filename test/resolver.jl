@@ -97,10 +97,10 @@ end
     end
 
     @testset "all mirrors fail" begin
-        t = scripted((502,))
+        t = scripted((502, ["retry-after" => "0"]))
         err = @test_logs (:warn,) (:warn,) with_(() -> thrown(() -> resolve("M 31"; mirrors)), t)
         @test err isa RemoteServiceError && err.status == 502
-        @test length(t.sent) == 3
+        @test length(t.sent) == 5                  # only the last mirror is asked again
     end
 
     @testset "what is not sent" begin

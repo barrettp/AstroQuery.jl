@@ -45,7 +45,8 @@ end
 
 Make the request `probe(mirror)` to every mirror at once, and return the first mirror
 whose response succeeds and passes `check(response)`. A mirror that answers but does not
-serve the data is thereby rejected. Each probe has the timeout of its request. Throws
+serve the data is thereby rejected. Each probe is made once, with the timeout of its
+request. Throws
 [`RemoteServiceError`](@ref) if no mirror passes.
 
 ```julia
@@ -60,8 +61,8 @@ function fastestmirror(probe, mirrors; check = response -> true,
     results = Channel{Any}(length(mirrors))   # room for all, so that no probe waits
     for mirror in mirrors
         @async put!(results, try
-            check(perform(probe(mirror); transport)) ? (mirror, nothing) :
-                (mirror, "answered without the expected data")
+            response = withconfig(() -> perform(probe(mirror); transport); retries = 0)
+            check(response) ? (mirror, nothing) : (mirror, "answered without the expected data")
         catch err
             (mirror, sprint(showerror, err))
         end)
@@ -79,7 +80,8 @@ end
 # Another mirror may do better if this one cannot be reached or is failing, but not if it
 # says that the request is wrong.
 mirrorfailed(err) = err isa QueryTimeout ||
-    (err isa RemoteServiceError && (err.status == 0 || err.status >= 500))
+    (err isa RemoteServiceError &&
+     (err.status == 0 || err.status == 429 || err.status >= 500))
 
 # A service is sent queries that its client has made, and a client throws `InvalidQuery` for
 # one that the service rejects. Any other failure of a service may be that of the mirror.
@@ -97,7 +99,11 @@ end
 
 Return `f(mirror)` for the first mirror, in the given order, that does not fail. The next
 one is tried after an error for which `failed(err)` is true: by default a timeout, a failed
-connection or a server error (status 500 or more). Any other error is thrown at once.
+connection, a server that is too busy (status 429) or a server error (status 500 or more).
+Any other error is thrown at once.
+
+While there is another mirror to turn to, `f` is called without retries, see
+[`withconfig`](@ref AstroQuery.withconfig): only the last one is asked again.
 
 With [`Mirrors`](@ref AstroQuery.Mirrors), the one that answered is tried first the next
 time. These are the mirrors of a service, so by default the next one is also tried after any
@@ -108,7 +114,7 @@ function trymirrors(f, mirrors; failed = mirrorfailed)
     isempty(mirrors) && throw(ArgumentError("no mirrors"))
     for (i, mirror) in enumerate(mirrors)
         try
-            return f(mirror)
+            return i < length(mirrors) ? withconfig(() -> f(mirror); retries = 0) : f(mirror)
         catch err
             i < length(mirrors) && failed(err) || rethrow()
             @warn "A mirror failed; trying the next one" mirror = redacturl(string(mirror)) error =

@@ -78,7 +78,7 @@ end
 function ask(parse, vizier::Vizier, form)
     return trymirrors(vizier.mirrors) do mirror
         url = rstrip(mirror, '/') * "/votable"
-        request = Request("POST", url; form, cache = "vizier")
+        request = Request("POST", url; form, cache = "vizier", repeatable = true)
         response = perform(request; cacheif = iswhole)
         # The status is read first, and without parsing the whole, as VizieR may quote a
         # condition that it rejects in a way that is not XML.

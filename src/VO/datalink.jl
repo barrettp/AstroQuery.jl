@@ -169,7 +169,7 @@ links = VO.links(r, 1)
 function links(url::AbstractString, ids::AbstractString...)
     parameters = ["ID" => String(id) for id in ids]
     asked = length(parameters) <= 1 ? Request("GET", url; query = parameters) :
-            Request("POST", url; form = parameters)
+            Request("POST", url; form = parameters, repeatable = true)
     return fetchlinks(asked)
 end
 

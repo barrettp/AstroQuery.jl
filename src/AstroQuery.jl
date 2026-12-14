@@ -2,7 +2,7 @@ module AstroQuery
 
 using AstroAngles: parse_dms, parse_hms
 using DataAPI: DataAPI
-using Dates: DateTime, Millisecond
+using Dates: DateTime, Millisecond, UTC, now, @dateformat_str
 using Downloads: Downloads, Curl
 using EzXML: parsexml, nodecontent
 using Preferences: load_preference
@@ -24,6 +24,7 @@ include("errors.jl")
 include("transport/redact.jl")
 include("transport/multipart.jl")
 include("transport/request.jl")
+include("transport/retry.jl")
 include("transport/downloads.jl")
 include("transport/replay.jl")
 include("config.jl")
