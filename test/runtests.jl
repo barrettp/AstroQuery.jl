@@ -26,6 +26,10 @@ using Aqua
         include("mirrors.jl")
     end
 
+    @testset "servers" begin
+        include("servers.jl")
+    end
+
     @testset "coords" begin
         include("coords.jl")
     end

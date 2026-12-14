@@ -16,7 +16,7 @@ using Unitful: Quantity, unit, ustrip, @u_str
 using URIs: URIs, URI
 
 export VO, VOTable, query, resolve, parsecoords, images, imagelist, listcatalogs, listcolumns,
-    submit, abort, listjobs, istruncated, TableList
+    submit, abort, listjobs, istruncated, TableList, servers
 export AstroQueryError, QueryTimeout, RemoteServiceError, InvalidQuery, TableParseError,
     ResolveError, EmptyResponse, LoginError, ReplayError, withconfig, clearcache
 
@@ -30,6 +30,7 @@ include("config.jl")
 include("transport/redirect.jl")
 include("cache.jl")
 include("files.jl")
+include("servers.jl")
 include("mirrors.jl")
 include("coords.jl")
 include("resolver.jl")

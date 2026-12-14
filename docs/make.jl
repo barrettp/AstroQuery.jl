@@ -12,7 +12,8 @@ makedocs(;
     format = Documenter.HTML(; edit_link = "main"),
     pages = [
         "Home" => "index.md",
-        "Services" => ["Overview" => "services.md", "SIMBAD" => "simbad.md"],
+        "Services" => ["Overview" => "services.md", "Server addresses" => "servers.md",
+                       "SIMBAD" => "simbad.md"],
         "Design" => "design.md",
         "Names, coordinates and queries" => "queries.md",
         "Virtual Observatory" => "vo.md",

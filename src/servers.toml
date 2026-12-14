@@ -1,0 +1,299 @@
+# The data servers, by service and then by kind of interface. Where there are several
+# addresses, they are mirrors of one another, and the first is preferred.
+#
+# Kinds: tap, sia, ssa, conesearch, datalink, registry and sesame are protocols; api is
+# a service's own interface for programs; web is a form or CGI program made for people; data
+# is where files or tables are fetched.
+#
+# Most addresses are those that astroquery uses (astropy/astroquery, commit 6d9da23081).
+# Login servers are not listed, nor two hosts whose names no longer resolve.
+
+[ads]
+api = ["https://api.adsabs.harvard.edu"]
+
+[alfalfa]
+data = ["http://egg.astro.cornell.edu/alfalfa/data/a40files/a40.datafile1.csv"]
+
+[alma]
+datalink = [
+    "https://almascience.org/datalink/sync",
+    "https://almascience.eso.org/datalink/sync",
+    "https://almascience.nrao.edu/datalink/sync",
+    "https://almascience.nao.ac.jp/datalink/sync",
+]
+sia = [
+    "https://almascience.org/sia2",
+    "https://almascience.eso.org/sia2",
+    "https://almascience.nrao.edu/sia2",
+    "https://almascience.nao.ac.jp/sia2",
+]
+tap = [
+    "https://almascience.org/tap",
+    "https://almascience.eso.org/tap",
+    "https://almascience.nrao.edu/tap",
+    "https://almascience.nao.ac.jp/tap",
+]
+web = [
+    "https://almascience.org",
+    "https://almascience.eso.org",
+    "https://almascience.nrao.edu",
+    "https://almascience.nao.ac.jp",
+]
+
+[astrometry]
+api = ["https://nova.astrometry.net"]
+
+[atomic]
+web = ["https://linelist.pa.uky.edu/atomic/"]
+
+[besancon]
+data = ["ftp://sasftp.obs-besancon.fr/modele/modele2003/", "ftp://sasftp.obs-besancon.fr/modele/"]
+web = ["https://model.obs-besancon.fr/modele_form.php"]
+
+[cadc]
+datalink = ["https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/datalink"]
+registry = ["http://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/reg/resource-caps"]
+tap = ["https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus"]
+
+[casda]
+data = ["https://casda.csiro.au/casda_data_access/"]
+sia = ["https://casda.csiro.au/casda_vo_tools/sia2/query"]
+tap = ["https://casda.csiro.au/casda_vo_tools/tap"]
+
+[cdms]
+data = ["https://cdms.astro.uni-koeln.de/classic"]
+web = ["https://cdms.astro.uni-koeln.de/cgi-bin/cdmssearch"]
+
+[conesearch]
+data = ["https://ssb.stsci.edu//vo_databases/"]
+
+[cosmosim]
+web = ["https://www.cosmosim.org/query/"]
+
+[dust]
+api = ["https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust"]
+
+[emds]
+data = ["https://emds.esac.esa.int/service/data"]
+tap = ["https://emds.esac.esa.int/service/tap"]
+
+[esasky]
+data = ["https://sky.esa.int/esasky-tap/data"]
+tap = ["https://sky.esa.int/esasky-tap/tap"]
+
+[eso]
+data = ["https://dataportal.eso.org/dataPortal/file/"]
+tap = ["https://archive.eso.org/tap_obs"]
+
+[esocatalogs]
+tap = ["https://archive.eso.org/tap_cat"]
+
+[euclid]
+data = ["https://eas.esac.esa.int/tap-server/data"]
+tap = ["https://eas.esac.esa.int/tap-server/tap"]
+
+[exoplanetorbits]
+data = ["http://exoplanets.org/csv-files/exoplanets.csv"]
+
+[exoplanets]
+api = ["https://exoplanetarchive.ipac.caltech.edu/cgi-bin/nstedAPI/nph-nstedAPI"]
+tap = ["https://exoplanetarchive.ipac.caltech.edu/TAP"]
+
+[fermi]
+web = ["https://fermi.gsfc.nasa.gov/cgi-bin/ssc/LAT/LATDataQuery.cgi"]
+
+[first]
+web = ["https://sundog.stsci.edu/cgi-bin/firstcutout"]
+
+[gaia]
+data = ["https://gea.esac.esa.int/data-server/data"]
+datalink = ["https://gea.esac.esa.int/data-server/datalink/links"]
+tap = ["https://gea.esac.esa.int/tap-server/tap"]
+
+[gama]
+web = ["https://www.gama-survey.org/dr3/query/"]
+
+[gemini]
+api = ["https://archive.gemini.edu"]
+
+[gsc]
+conesearch = ["http://gsss.stsci.edu/webservices/vo/ConeSearch.aspx?CAT=GSC23&"]
+
+[heasarc]
+data = ["https://heasarc.gsfc.nasa.gov/xamin/TarServlet"]
+tap = ["https://heasarc.gsfc.nasa.gov/xamin/vo/tap"]
+web = [
+    "https://heasarc.gsfc.nasa.gov/db-perl/W3Browse/w3query.pl",
+    "https://www.isdc.unige.ch/browse/w3query.pl",
+]
+
+[herschel]
+data = ["http://archives.esac.esa.int/hsa/whsa-tap-server/data"]
+tap = ["http://archives.esac.esa.int/hsa/whsa-tap-server/tap"]
+
+[hips2fits]
+api = [
+    "https://alasky.cds.unistra.fr/hips-image-services/hips2fits",
+    "https://alaskybis.cds.unistra.fr/hips-image-services/hips2fits",
+]
+
+[hitran]
+api = ["https://hitran.org/lbl/api"]
+
+[hla]
+data = ["https://hla.stsci.edu/cgi-bin/getdata.cgi"]
+
+[horizons]
+api = ["https://ssd.jpl.nasa.gov/api/horizons.api"]
+
+[hubble]
+data = ["https://hst.esac.esa.int/tap-server/data"]
+tap = ["https://hst.esac.esa.int/tap-server/tap"]
+
+[ibe]
+api = ["https://irsa.ipac.caltech.edu/ibe/"]
+
+[integral]
+data = ["https://isla.esac.esa.int/tap/data"]
+tap = ["https://isla.esac.esa.int/tap/tap"]
+
+[irsa]
+sia = ["https://irsa.ipac.caltech.edu/SIA"]
+ssa = ["https://irsa.ipac.caltech.edu/SSA"]
+tap = ["https://irsa.ipac.caltech.edu/TAP"]
+
+[iso]
+data = ["https://nida.esac.esa.int/nida-sl-tap/data"]
+tap = ["https://nida.esac.esa.int/nida-sl-tap/tap"]
+
+[jplspec]
+data = [
+    "https://spec.jpl.nasa.gov/ftp/pub/catalog/",
+    "https://web.archive.org/web/20250630185813/https://spec.jpl.nasa.gov/ftp/pub/catalog/",
+]
+web = ["https://spec.jpl.nasa.gov/cgi-bin/catform"]
+
+[jwst]
+data = ["https://jwst.esac.esa.int/server/data"]
+tap = ["https://jwst.esac.esa.int/server/tap"]
+
+[lamda]
+data = ["http://home.strw.leidenuniv.nl/~moldata/"]
+
+[magpis]
+web = ["https://third.ucllnl.org/cgi-bin/gpscutout"]
+
+[mast]
+api = ["https://mast.stsci.edu"]
+registry = ["https://mast.stsci.edu/vo-tap/api/v0.1/registry"]
+tap = ["https://mast.stsci.edu/vo-tap/api/v0.1/caom"]
+
+[mastcatalogs]
+api = ["https://catalogs.mast.stsci.edu"]
+
+[miriade]
+api = ["https://ssp.imcce.fr/webservices/miriade/api/ephemcc.php"]
+
+[mocserver]
+api = ["https://alasky.unistra.fr/MocServer/query", "https://alaskybis.unistra.fr/MocServer/query"]
+
+[most]
+web = ["https://irsa.ipac.caltech.edu/cgi-bin/MOST/nph-most"]
+
+[mpc]
+api = ["https://minorplanetcenter.net/web_service"]
+web = ["https://minorplanetcenter.net/search_db"]
+
+[mpes]
+web = ["https://cgi.minorplanetcenter.net/cgi-bin/mpeph2.cgi"]
+
+[ned]
+api = ["https://ned.ipac.caltech.edu/NED::API/"]
+tap = ["https://ned.ipac.caltech.edu/tap"]
+web = ["https://ned.ipac.caltech.edu/cgi-bin/"]
+
+[neodys]
+web = ["https://newton.spacedys.com/~neodys2/epoch/"]
+
+[nist]
+web = ["http://physics.nist.gov/cgi-bin/ASD/lines1.pl"]
+
+[noirlab]
+api = ["https://astroarchive.noirlab.edu"]
+
+[nrao]
+tap = ["https://data-query.nrao.edu/tap"]
+web = ["https://data.nrao.edu"]
+
+[nvas]
+web = ["https://www.vla.nrao.edu/cgi-bin/nvas-pos.pl"]
+
+[ogle]
+web = ["https://ogle.astrouw.edu.pl/cgi-ogle/getext.py"]
+
+[openexoplanets]
+data = ["https://github.com/OpenExoplanetCatalogue/oec_gzip/raw/master/systems.xml.gz"]
+
+[pds]
+web = ["https://pds-rings.seti.org/cgi-bin/tools/viewer3_xxx.pl"]
+
+[plato]
+data = ["https://pax.esac.esa.int/tap/data"]
+tap = ["https://pax.esac.esa.int/tap/tap"]
+
+[sbdb]
+api = ["https://ssd-api.jpl.nasa.gov/sbdb.api"]
+
+[sdss]
+api = ["https://skyserver.sdss.org"]
+data = ["https://data.sdss.org/sas"]
+
+[sesame]
+sesame = [
+    "https://cds.unistra.fr/cgi-bin/nph-sesame",
+    "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame",
+    "https://vizier.idia.ac.za/viz-bin/nph-sesame",
+]
+
+[simbad]
+tap = [
+    "https://simbad.cds.unistra.fr/simbad/sim-tap",
+    "https://simbad.cfa.harvard.edu/simbad/sim-tap",
+    "https://simbad.idia.ac.za/simbad/sim-tap",
+]
+
+[skybot]
+api = ["https://ssp.imcce.fr/webservices/skybot/api/conesearch.php"]
+
+[skyview]
+web = ["https://skyview.gsfc.nasa.gov/current/cgi/basicform.pl"]
+
+[splatalogue]
+web = ["https://splatalogue.online"]
+
+[svo]
+api = ["https://svo2.cab.inta-csic.es/theory/fps/fps.php"]
+
+[ukidss]
+web = ["http://surveys.roe.ac.uk:8080/wsa/"]
+
+[vizier]
+tap = ["https://tapvizier.cds.unistra.fr/TAPVizieR/tap"]
+web = [
+    "https://vizier.cds.unistra.fr/viz-bin",
+    "https://vizier.idia.ac.za/viz-bin",
+    "https://vizier.cfa.harvard.edu/viz-bin",
+    "https://vizier.nao.ac.jp/viz-bin",
+    "https://vizier.china-vo.org/viz-bin",
+]
+
+[vsa]
+web = ["http://vsa.roe.ac.uk:8080/vdfs/"]
+
+[xmatch]
+api = ["https://cdsxmatch.cds.unistra.fr/xmatch/api/v1/sync"]
+
+[xmm]
+api = ["https://nxsa.esac.esa.int/nxsa-sl/servlet/metadata-action"]
+data = ["https://nxsa.esac.esa.int/nxsa-sl/servlet/data-action-aio"]
+tap = ["https://nxsa.esac.esa.int/tap-server/tap"]
