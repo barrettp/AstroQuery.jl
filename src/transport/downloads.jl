@@ -57,6 +57,7 @@ function failureof(error::Downloads.RequestError, request::Request)
 end
 
 function send(transport::DownloadsTransport, request::Request)
+    space(request.url.host)
     output = IOBuffer()
     result = exchange(transport.downloader, request, output; timeout = request.timeout)
     result isa Downloads.RequestError && throw(failureof(result, request))
@@ -70,6 +71,7 @@ function receive(transport::DownloadsTransport, request::Request, io::IO; progre
         get!(() -> downloader(; stall), transport.patient, stall)
     end
     report = progress === nothing ? nothing : (total, now, _, _) -> progress(now)
+    continues(request) || space(request.url.host)
     result = exchange(patient, request, io; timeout = Inf, progress = report)
     failure = result isa Downloads.RequestError ? failureof(result, request) : nothing
     response = result isa Downloads.RequestError ? result.response : result

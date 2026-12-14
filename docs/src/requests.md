@@ -18,6 +18,24 @@ AstroQuery.Response
 AstroQuery.header
 ```
 
+## Retries and spacing
+
+A request is made again after a failed connection or a busy server, twice by default, if it
+may be repeated: a `GET` may, and a `POST` only if the request says `repeatable = true`,
+as do those of the TAP queries that are waited for and of VizieR. Starting a job is not
+repeated. While a service has another mirror to turn to, that is tried instead.
+
+Requests to one server start at least 0.2 s apart, also those of tasks that run at once,
+except for the blocks that continue a download. Change both with
+[`withconfig`](@ref AstroQuery.withconfig), or for good with the preferences `retries` and
+`spacing`:
+
+```julia
+withconfig(retries = 0, spacing = 1) do
+    # ask once, and no more than once a second
+end
+```
+
 ## Redirects
 
 The method and the body are chosen as browsers choose them:
