@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-votable+xml"], ["content-disposition", "attachment; filename=vizier_votable.vot"]]
+method = "POST"
+status = 200
+url = "https://vizier.cfa.harvard.edu/viz-bin/votable"

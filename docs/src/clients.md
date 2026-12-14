@@ -1,7 +1,8 @@
 # Service clients
 
 This is how a client of a service is written, and what it promises. Start from the template
-in `template/AstroQueryExample`. [AstroQuerySimbad](simbad.md) is a full one.
+in `template/AstroQueryExample`. [AstroQuerySimbad](simbad.md) and
+[AstroQueryVizier](vizier.md) are full ones.
 
 A client is a subtype of [`AstroQuery.AbstractService`](@ref) with methods for what
 [`query`](@ref) calls. The core reads the target and the sizes, so a client does not.
@@ -39,7 +40,8 @@ they already say. A string as a target is always an object name. A size has a un
 which the core checks.
 
 **Results.** A query returns a table that implements Tables.jl, usually an
-[`AstroQuery.Result`](@ref). No rows is a normal result. A result that the service cut short
+[`AstroQuery.Result`](@ref), or a [`TableList`](@ref) of them where a service answers with
+several. No rows is a normal result. A result that the service cut short
 is returned, with [`istruncated`](@ref AstroQuery.istruncated) `true` and a warning.
 
 **Errors.** It throws subtypes of [`AstroQuery.AstroQueryError`](@ref): `InvalidQuery` for a

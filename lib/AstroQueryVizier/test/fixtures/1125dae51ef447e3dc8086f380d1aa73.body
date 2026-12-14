@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns="http://www.ivoa.net/xml/VOTable/v1.3"
+  xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+ <DESCRIPTION>
+   VizieR Astronomical Server vizier.cfa.harvard.edu
+    Date: 2026-12-14T11:17:48 [V7.6.1]
+   Explanations and Statistics of UCDs:			See LINK below
+   In case of problem, please report to:	cds-question@unistra.fr
+ </DESCRIPTION>
+<!-- VOTable description at http://www.ivoa.net/Documents/latest/VOT.html -->
+<INFO name="service_protocol" value="ASU">  IVOID of the protocol through which the data was retrieved</INFO>
+<INFO name="request_date" value="2026-12-14T11:17:48">  Query execution date</INFO>
+<INFO name="request" value="https://vizier.cfa.harvard.edu/viz-bin/votable?-oc.form=d&amp;-source=I/239/hip_main&amp;-out.max=50000&amp;Vmag=&amp;lt;1&amp;">  Full request URL (POST)</INFO>
+<INFO name="contact" value="cds-question@unistra.fr">  Email or URL to contact publisher</INFO>
+<INFO name="server_software" value="VizieR/7.6.1">  Software version</INFO>
+<INFO name="publisher" value="CDS">  Data centre that produced the VOTable</INFO>
+
+<!--
+Execution Reports
+ -->
+
+<RESOURCE ID="yCat_1239" name="I/239" type="results">
+  <DESCRIPTION>The Hipparcos and Tycho Catalogues (ESA 1997)</DESCRIPTION>  <INFO name="ivoid" value="ivo://cds.vizier/i/239">    IVOID of underlying data collection  </INFO>
+  <INFO name="data_ivoid" value="ivo://cds.vizier/i/239">    IVOID of underlying data collection  </INFO>
+  <INFO name="creator" value="ESA 1997">    First author or institution  </INFO>
+  <INFO name="cites" value="1997HIP...C......0E">    Article or Data origin sources  </INFO>
+  <INFO name="reference_url" value="https://cdsarc.cds.unistra.fr/viz-bin/cat/I/239">    Dataset landing page  </INFO>
+  <INFO name="publication_date" value="2021-11-18">    Date of first publication in the data centre  </INFO>
+  <INFO name="rights_uri" value="https://cds.unistra.fr/vizier-org/licences_vizier.html">    Licence URI  </INFO>
+
+  <COOSYS ID="H_1991.250" system="ICRS" epoch="1991.250"/>
+  <TABLE ID="I_239_hip_main" name="I/239/hip_main">
+    <DESCRIPTION>The Hipparcos Main Catalogue</DESCRIPTION>
+<!-- The Hipparcos Main Catalogue\vizContent{timeSerie} -->
+
+    <!-- RowName: ${HIP} -->
+    <!-- Definitions of GROUPs and FIELDs -->
+    <FIELD name="recno" ucd="meta.record" datatype="int" width="8" type="hidden"><!-- ucd="RECORD" -->
+      <DESCRIPTION>Record number assigned by the VizieR team. Should Not be used for identification.</DESCRIPTION>
+      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-5?-info=XML&amp;-out.add=.&amp;-source=I/239/hip_main&amp;recno=${recno}"/>
+    </FIELD>
+    <FIELD name="HIP" ucd="meta.id;meta.main" datatype="int" width="6"><!-- ucd="ID_MAIN" -->
+      <DESCRIPTION>Identifier (HIP number) (H1)</DESCRIPTION>
+      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-5?-info=XML&amp;-out.add=.&amp;-source=I/239/hip_main&amp;recno=${recno}"/>
+    </FIELD>
+    <FIELD name="RAhms" ucd="pos.eq.ra" datatype="char" arraysize="11"><!-- ucd="POS_EQ_RA_OTHER" -->
+      <DESCRIPTION>Right ascension in h m s, ICRS (J1991.25) (H3)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="DEdms" ucd="pos.eq.dec" datatype="char" arraysize="11"><!-- ucd="POS_EQ_DEC_OTHER" -->
+      <DESCRIPTION>Declination in deg ' ", ICRS (J1991.25) (H4)</DESCRIPTION>
+    </FIELD>
+    <FIELD name="Vmag" ucd="phot.mag;em.opt.V" datatype="float" width="5" precision="2" unit="mag"><!-- ucd="PHOT_JHN_V" -->
+      <DESCRIPTION>? Magnitude in Johnson V (H5)</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="RAICRS" ucd="pos.eq.ra;meta.main" ref="H_1991.250" datatype="double" width="12" precision="8" unit="deg"><!-- ucd="POS_EQ_RA_MAIN" -->
+      <DESCRIPTION>? alpha, degrees (ICRS, Epoch=J1991.25) (H8)</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="DEICRS" ucd="pos.eq.dec;meta.main" ref="H_1991.250" datatype="double" width="12" precision="8" unit="deg"><!-- ucd="POS_EQ_DEC_MAIN" -->
+      <DESCRIPTION>? delta, degrees (ICRS, Epoch=J1991.25) (H9)</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="Plx" ucd="pos.parallax.trig" datatype="float" width="7" precision="2" unit="mas"><!-- ucd="POS_PARLX_TRIG" -->
+      <DESCRIPTION>? Trigonometric parallax (H11)</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="pmRA" ucd="pos.pm;pos.eq.ra" ref="H_1991.250" datatype="double" width="8" precision="2" unit="mas/yr"><!-- ucd="POS_EQ_PMRA" -->
+      <DESCRIPTION>*? Proper motion mu_alpha.cos(delta), ICRS(H12)</DESCRIPTION>
+<!-- ? Proper motion mu_alpha.cos(delta), ICRS(H12) {\em(for J1991.25 epoch)} -->
+
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="pmDE" ucd="pos.pm;pos.eq.dec" ref="H_1991.250" datatype="double" width="8" precision="2" unit="mas/yr"><!-- ucd="POS_EQ_PMDEC" -->
+      <DESCRIPTION>*? Proper motion mu_delta, ICRS (H13)</DESCRIPTION>
+<!-- ? Proper motion mu_delta, ICRS (H13) {\em(for J1991.25 epoch)} -->
+
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="e_Plx" ucd="stat.error;pos.parallax" datatype="float" width="6" precision="2" unit="mas"><!-- ucd="ERROR" -->
+      <DESCRIPTION>? Standard error in Plx (H16)</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="B-V" ucd="phot.color;em.opt.B;em.opt.V" datatype="float" width="6" precision="3" unit="mag"><!-- ucd="PHOT_JHN_B-V" -->
+      <DESCRIPTION>? Johnson B-V colour (H37)</DESCRIPTION>
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="Notes" ucd="meta.note" datatype="char" arraysize="1"><!-- ucd="NOTE" -->
+      <DESCRIPTION>[DGPWXYZ] Existence of notes (H70)</DESCRIPTION>
+      <LINK href="http://vizier.cfa.harvard.edu/viz-bin/VizieR-4?-info=XML&amp;-out.add=.&amp;-source=I/239/hd_notes,I/239/hg_notes,I/239/hp_notes&amp;HIP=${HIP}" value="${Notes}"/>
+    </FIELD>
+    <FIELD name="_RA.icrs" ucd="pos.eq.ra" datatype="double" width="12" precision="8" unit="deg"><!-- ucd="POS_EQ_RA_OTHER" -->
+      <DESCRIPTION>Right ascension (ICRS) at Epoch=J2000, proper motions taken into account</DESCRIPTION>
+<!-- Right Ascension (ICRS, epoch 2000) computed by CDS -->
+
+      <VALUES null="NaN" />
+    </FIELD>
+    <FIELD name="_DE.icrs" ucd="pos.eq.dec" datatype="double" width="12" precision="8" unit="deg"><!-- ucd="POS_EQ_DEC_OTHER" -->
+      <DESCRIPTION>Declination (ICRS) at Epoch=J2000, proper motions taken into account</DESCRIPTION>
+<!-- Declination (ICRS, epoch 2000) computed by CDS -->
+
+      <VALUES null="NaN" />
+    </FIELD>
+<DATA><TABLEDATA>
+<TR><TD>7583</TD><TD>7588</TD><TD>01 37 42.75</TD><TD>-57 14 12.0</TD><TD>0.45</TD><TD>024.42813204</TD><TD>-57.23666007</TD><TD>22.68</TD><TD>88.02</TD><TD>-40.08</TD><TD>0.57</TD><TD>-0.158</TD><TD>P</TD><TD>024.42852736</TD><TD>-57.23675749</TD></TR>
+<TR><TD>21403</TD><TD>21421</TD><TD>04 35 55.20</TD><TD>+16 30 35.1</TD><TD>0.87</TD><TD>068.98000195</TD><TD>+16.50976164</TD><TD>50.09</TD><TD>62.78</TD><TD>-189.36</TD><TD>0.95</TD><TD>1.538</TD><TD></TD><TD>068.98016110</TD><TD>+16.50930139</TD></TR>
+<TR><TD>24419</TD><TD>24436</TD><TD>05 14 32.27</TD><TD>-08 12 05.9</TD><TD>0.18</TD><TD>078.63446353</TD><TD>-08.20163919</TD><TD>4.22</TD><TD>1.87</TD><TD>-0.56</TD><TD>0.81</TD><TD>-0.030</TD><TD></TD><TD>078.63446812</TD><TD>-08.20164055</TD></TR>
+<TR><TD>24591</TD><TD>24608</TD><TD>05 16 41.30</TD><TD>+45 59 56.5</TD><TD>0.08</TD><TD>079.17206517</TD><TD>+45.99902927</TD><TD>77.29</TD><TD>75.52</TD><TD>-427.13</TD><TD>0.89</TD><TD>0.795</TD><TD>P</TD><TD>079.17232940</TD><TD>+45.99799111</TD></TR>
+<TR><TD>27969</TD><TD>27989</TD><TD>05 55 10.29</TD><TD>+07 24 25.3</TD><TD>0.45</TD><TD>088.79287161</TD><TD>+07.40703634</TD><TD>7.63</TD><TD>27.33</TD><TD>10.86</TD><TD>1.64</TD><TD>1.500</TD><TD>P</TD><TD>088.79293860</TD><TD>+07.40706274</TD></TR>
+<TR><TD>30417</TD><TD>30438</TD><TD>06 23 57.09</TD><TD>-52 41 44.6</TD><TD>-0.62</TD><TD>095.98787763</TD><TD>-52.69571799</TD><TD>10.43</TD><TD>19.99</TD><TD>23.67</TD><TD>0.53</TD><TD>0.164</TD><TD></TD><TD>095.98795780</TD><TD>-52.69566046</TD></TR>
+<TR><TD>32325</TD><TD>32349</TD><TD>06 45 09.25</TD><TD>-16 42 47.3</TD><TD>-1.44</TD><TD>101.28854105</TD><TD>-16.71314306</TD><TD>379.21</TD><TD>-546.01</TD><TD>-1223.08</TD><TD>1.58</TD><TD>0.009</TD><TD>X</TD><TD>101.28715539</TD><TD>-16.71611582</TD></TR>
+<TR><TD>37249</TD><TD>37279</TD><TD>07 39 18.54</TD><TD>+05 13 39.0</TD><TD>0.40</TD><TD>114.82724194</TD><TD>+05.22750767</TD><TD>285.93</TD><TD>-716.57</TD><TD>-1034.58</TD><TD>0.88</TD><TD>0.432</TD><TD>D</TD><TD>114.82549301</TD><TD>+05.22499306</TD></TR>
+<TR><TD>60666</TD><TD>60718</TD><TD>12 26 35.94</TD><TD>-63 05 56.6</TD><TD>0.77</TD><TD>186.64975585</TD><TD>-63.09905586</TD><TD>10.17</TD><TD>-35.37</TD><TD>-14.73</TD><TD>0.67</TD><TD>-0.243</TD><TD>P</TD><TD>186.64956584</TD><TD>-63.09909166</TD></TR>
+<TR><TD>65418</TD><TD>65474</TD><TD>13 25 11.60</TD><TD>-11 09 40.5</TD><TD>0.98</TD><TD>201.29835230</TD><TD>-11.16124491</TD><TD>12.44</TD><TD>-42.50</TD><TD>-31.73</TD><TD>0.86</TD><TD>-0.235</TD><TD>P</TD><TD>201.29824701</TD><TD>-11.16132203</TD></TR>
+<TR><TD>68640</TD><TD>68702</TD><TD>14 03 49.44</TD><TD>-60 22 22.7</TD><TD>0.61</TD><TD>210.95601898</TD><TD>-60.37297840</TD><TD>6.21</TD><TD>-33.96</TD><TD>-25.06</TD><TD>0.56</TD><TD>-0.231</TD><TD></TD><TD>210.95585201</TD><TD>-60.37303931</TD></TR>
+<TR><TD>69610</TD><TD>69673</TD><TD>14 15 40.35</TD><TD>+19 11 14.2</TD><TD>-0.05</TD><TD>213.91811403</TD><TD>+19.18726997</TD><TD>88.85</TD><TD>-1093.45</TD><TD>-1999.40</TD><TD>0.74</TD><TD>1.239</TD><TD></TD><TD>213.91530010</TD><TD>+19.18241030</TD></TR>
+<TR><TD>71619</TD><TD>71683</TD><TD>14 39 40.90</TD><TD>-60 50 06.5</TD><TD>-0.01</TD><TD>219.92041034</TD><TD>-60.83514707</TD><TD>742.12</TD><TD>-3678.19</TD><TD>481.84</TD><TD>1.40</TD><TD>0.710</TD><TD>D</TD><TD>219.90206584</TD><TD>-60.83397468</TD></TR>
+<TR><TD>91180</TD><TD>91262</TD><TD>18 36 56.19</TD><TD>+38 46 58.8</TD><TD>0.03</TD><TD>279.23410832</TD><TD>+38.78299311</TD><TD>128.93</TD><TD>201.02</TD><TD>287.46</TD><TD>0.55</TD><TD>-0.001</TD><TD></TD><TD>279.23473511</TD><TD>+38.78369180</TD></TR>
+<TR><TD>97560</TD><TD>97649</TD><TD>19 50 46.68</TD><TD>+08 52 02.6</TD><TD>0.76</TD><TD>297.69450860</TD><TD>+08.86738491</TD><TD>194.44</TD><TD>536.82</TD><TD>385.54</TD><TD>0.94</TD><TD>0.221</TD><TD>P</TD><TD>297.69582916</TD><TD>+08.86832198</TD></TR>
+</TABLEDATA></DATA>
+</TABLE>
+<INFO name="matches" value="15">matching records</INFO>
+</RESOURCE>
+</VOTABLE>
