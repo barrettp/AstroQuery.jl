@@ -10,8 +10,8 @@ module VO
 
 using ..AstroQuery: AstroQuery, AbstractService, Box, Cone, FilePart, InvalidQuery,
     QueryTimeout, RemoteServiceError, Request, Response, Result, TableParseError, abort,
-    checkfolder, excerpt, header, istext, listjobs, parseurl, perform, query, redacturl,
-    scrub, submit, upgraded
+    checkfolder, excerpt, header, istext, iswebpage, listjobs, pagemessage, parseurl, perform,
+    query, redacturl, scrub, submit, unescapexml, upgraded, utf8
 using ..AstroQuery.VOTable: VOTable, Info
 using Dates: DateTime, Millisecond
 using EzXML: eachelement, parsexml, root, nodename, nodecontent
