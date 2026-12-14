@@ -1,7 +1,7 @@
 # The queries of the tests, shared with `record.jl`, which records the answers of VizieR to
 # them.
 
-using AstroQuery, AstroQueryVizier, SkyCoords, Unitful
+using AstroQuery, SkyCoords, Unitful
 
 const CFA = "https://vizier.cfa.harvard.edu/viz-bin"
 

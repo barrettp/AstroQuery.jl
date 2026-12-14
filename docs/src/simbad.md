@@ -1,20 +1,12 @@
 # SIMBAD
 
 [SIMBAD](https://simbad.cds.unistra.fr/simbad/) is the database of astronomical objects of
-CDS. Its client is the package `AstroQuerySimbad`, which is kept with AstroQuery and is not
-yet registered:
-
-```julia
-using Pkg
-repository = "https://github.com/barrettp/AstroQuery.jl"
-Pkg.add([PackageSpec(url = repository),
-         PackageSpec(url = repository, subdir = "lib/AstroQuerySimbad")])
-```
+CDS. Its client, [`Simbad`](@ref AstroQuery.Simbad), is part of AstroQuery.
 
 ## Objects
 
 ```julia
-using AstroQuery, AstroQuerySimbad
+using AstroQuery
 
 simbad = Simbad()
 r = query(simbad, "M 31")
@@ -53,11 +45,11 @@ else, with [ADQL and the TAP service](vo.md).
 
 SIMBAD is asked at CDS, then at its mirrors at the CfA and IDIA if that fails. The one that answered is asked
 first from then on. Choose others with `Simbad(mirrors = ...)`, or for good with the
-preference `mirrors`:
+preference `simbad`:
 
 ```julia
-using Preferences, AstroQuerySimbad
-set_preferences!(AstroQuerySimbad, "mirrors" => "https://simbad.cfa.harvard.edu/simbad/sim-tap")
+using AstroQuery, Preferences
+set_preferences!(AstroQuery, "simbad" => "https://simbad.cfa.harvard.edu/simbad/sim-tap")
 ```
 
 ## Acknowledgement
@@ -68,8 +60,7 @@ database, operated at CDS, Strasbourg, France."
 ## Reference
 
 ```@docs
-AstroQuerySimbad.AstroQuerySimbad
-AstroQuerySimbad.Simbad
-AstroQuery.queryobject(::AstroQuerySimbad.Simbad, ::String)
-AstroQuery.queryregion(::AstroQuerySimbad.Simbad, ::Union{AstroQuery.Cone,AstroQuery.Box})
+AstroQuery.Simbad
+AstroQuery.queryobject(::AstroQuery.Simbad, ::String)
+AstroQuery.queryregion(::AstroQuery.Simbad, ::Union{AstroQuery.Cone,AstroQuery.Box})
 ```

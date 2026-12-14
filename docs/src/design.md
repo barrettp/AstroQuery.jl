@@ -2,14 +2,15 @@
 
 This page describes what is intended, and it may change. So far the requests, errors,
 settings, cache, downloads, mirror selection, name resolution, query verbs, TAP queries,
-jobs, DataLink and the SIMBAD client are written; see [Names, coordinates and queries](queries.md),
+jobs, DataLink and the SIMBAD and VizieR clients are written; see [Names, coordinates and queries](queries.md),
 [Virtual Observatory](vo.md), [Errors and settings](errors.md), [Cache](cache.md) and the
 developer notes.
 
 ## Packages
 
-`AstroQuery` is the core. Each service is a subpackage under `lib/`, so that a service
-that stops working does not break the others.
+`AstroQuery` holds the core and the service clients, each client in a module of its own
+under `src/clients`. A client that needs heavy dependencies, or has its own maintainer, can
+be a package of its own, see [Service clients](clients.md).
 
 The Virtual Observatory protocols are part of the core, as the `VO` submodule. VOTable
 files are read and written by the core too, in the `VOTable` module, which depends on

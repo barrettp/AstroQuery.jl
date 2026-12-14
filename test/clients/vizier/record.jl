@@ -1,9 +1,9 @@
 # Record the answers that the tests replay. Run it, with the network, after a change to a
 # query:
 #
-#     julia --project=ENV lib/AstroQueryVizier/test/record.jl
+#     julia --project=ENV test/clients/vizier/record.jl
 #
-# where ENV is an environment that holds this AstroQueryVizier and AstroQuery, SkyCoords and
+# where ENV is an environment that holds this AstroQuery, SkyCoords and
 # Unitful. Read the files before committing them.
 
 include("calls.jl")

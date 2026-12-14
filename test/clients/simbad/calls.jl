@@ -1,7 +1,7 @@
 # The queries of the tests, shared with `record.jl`, which records the answers of SIMBAD to
 # them.
 
-using AstroQuery, AstroQuerySimbad, SkyCoords, Unitful
+using AstroQuery, SkyCoords, Unitful
 
 const CFA = "https://simbad.cfa.harvard.edu/simbad/sim-tap"
 

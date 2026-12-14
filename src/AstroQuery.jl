@@ -16,7 +16,7 @@ using Unitful: Quantity, unit, ustrip, @u_str
 using URIs: URIs, URI
 
 export VO, VOTable, query, resolve, parsecoords, images, imagelist, listcatalogs, listcolumns,
-    submit, abort, listjobs, istruncated, TableList, servers
+    submit, abort, listjobs, istruncated, TableList, servers, Simbad, Vizier
 export AstroQueryError, QueryTimeout, RemoteServiceError, InvalidQuery, TableParseError,
     ResolveError, EmptyResponse, LoginError, ReplayError, withconfig, clearcache
 
@@ -38,6 +38,12 @@ include("api.jl")
 include("VOTable/VOTable.jl")
 include("results.jl")
 include("VO/VO.jl")
+
+# The service clients, each in a module of its own.
+include("clients/simbad.jl")
+include("clients/vizier.jl")
+using .SimbadClient: Simbad
+using .VizierClient: Vizier
 
 # The names that code may use beside the exported ones, such as a service client. Julia
 # 1.10 has no `public`.

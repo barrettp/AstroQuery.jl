@@ -4,7 +4,7 @@
 #
 #     julia --project=live live/runtests.jl
 
-using AstroQuery, AstroQuerySimbad, AstroQueryVizier, Test
+using AstroQuery, Test
 using AstroQuery: VO
 
 const SIMBADTAP = [row.url for row in servers("simbad"; kind = "tap")]
