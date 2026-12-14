@@ -1,13 +1,15 @@
 # Services
 
-SIMBAD can be queried. The others are planned, and their order may change.
+SIMBAD and VizieR have clients. The others are planned, and their order may change.
 
 ## First release
 
-The first release holds the core of the package and one client to show that the core is
-enough to write one:
+The first release holds the core of the package and clients to show that the core is enough
+to write them:
 
 - [SIMBAD](simbad.md), at CDS: queries by object and by region.
+- [VizieR](vizier.md), at CDS: the tables of a catalogue, by object, by region or whole, and
+  the search for catalogues.
 
 The package also lists the [addresses of the data servers](servers.md) of many services,
 including those that have no client yet.
@@ -19,7 +21,7 @@ VOSI and DataLink), and name resolution.
 
 | Order | Services |
 |:--|:--|
-| Catalogues | VizieR and X-Match (CDS), Gaia, NED, IRSA, NASA Exoplanet Archive, JPL Horizons and SBDB, SVO filters |
+| Catalogues | X-Match (CDS), Gaia, NED, IRSA, NASA Exoplanet Archive, JPL Horizons and SBDB, SVO filters |
 | Archives | [MAST](https://archive.stsci.edu), [HEASARC](https://heasarc.gsfc.nasa.gov), ESO, ALMA, SDSS, ESA missions, SkyView, ADS |
 | On request | Line lists and smaller services |
 

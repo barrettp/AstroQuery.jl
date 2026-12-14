@@ -37,7 +37,7 @@ query(service, c; width = 1u"°", height = 2u"°") # a rectangle around coordina
 
 A size is a [Unitful.jl](https://github.com/PainterQubits/Unitful.jl) quantity with a unit
 of angle. `u"°"` and `u"rad"` come with Unitful; `u"arcminute"` and `u"arcsecond"` need
-UnitfulAngles.jl. A plain number is an error.
+UnitfulAngles.jl, or UnitfulAstro.jl, which has them from it. A plain number is an error.
 
 ```@docs
 query

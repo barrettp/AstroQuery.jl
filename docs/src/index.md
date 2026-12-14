@@ -22,6 +22,7 @@ Pkg.add(url = "https://github.com/barrettp/AstroQuery.jl")
 
 - [Services](services.md): which web services are planned, and in what order.
 - [SIMBAD](simbad.md): its client, in the package `AstroQuerySimbad`.
+- [VizieR](vizier.md): its client, in the package `AstroQueryVizier`.
 - [Design](design.md): how the package is meant to behave.
 - [Names, coordinates and queries](queries.md): what you can call.
 - [Virtual Observatory](vo.md): TAP queries and jobs, DataLink, service metadata, ADQL and

@@ -4,11 +4,12 @@
 #
 #     julia --project=live live/runtests.jl
 
-using AstroQuery, AstroQuerySimbad, Test
+using AstroQuery, AstroQuerySimbad, AstroQueryVizier, Test
 using AstroQuery: VO
 
 const SIMBADTAP = [row.url for row in servers("simbad"; kind = "tap")]
 const SESAME = [row.url for row in servers("sesame")]
+const VIZIER = first([row.url for row in servers("vizier"; kind = "web")], 3)
 const GAIA = only(servers("gaia"; kind = "tap")).url
 const CADC = "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca"
 
@@ -46,6 +47,11 @@ withconfig(cache = false, timeout = 60) do
 
         @testset "SIMBAD at $url" for url in SIMBADTAP
             @test twice(() -> query(Simbad(mirrors = url), "M 31")).main_id == ["M  31"]
+        end
+
+        @testset "VizieR at $url" for url in VIZIER
+            found = twice(() -> query(Vizier(mirrors = url), "Vega"; catalog = "I/239/hip_main"))
+            @test found["I/239/hip_main"].HIP == [91262]
         end
 
         @testset "jobs of SIMBAD" begin

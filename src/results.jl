@@ -70,6 +70,15 @@ struct Result
     resources::Vector{VOTable.Resource}   # what the response says beside its tables
 end
 
+"""
+    AstroQuery.Result(table; truncated = false, messages, resources) -> AstroQuery.Result
+
+The result of a query that answered with `table`, an
+[`AstroQuery.VOTable.Table`](@ref). A service client makes one from what it has read.
+"""
+Result(table::VOTable.Table; truncated::Bool = false, messages = VOTable.Info[],
+       resources = VOTable.Resource[]) = Result(table, truncated, messages, resources)
+
 resulttable(result::Result) = getfield(result, :table)
 
 """
