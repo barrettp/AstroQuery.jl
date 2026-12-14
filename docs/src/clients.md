@@ -57,6 +57,25 @@ apart from reading the response. Values go into ADQL with `VO.literal` and names
 
 **Settings.** The addresses can be changed, by a keyword and by a preference.
 
+**Mirrors.** Where a service has several addresses, the client holds them in an
+[`AstroQuery.Mirrors`](@ref) and sends each query with
+[`AstroQuery.trymirrors`](@ref), which remembers the mirror that answered:
+
+```julia
+struct MyService <: AstroQuery.AbstractService
+    mirrors::AstroQuery.Mirrors
+end
+
+MyService(; mirrors = AstroQuery.preferred("myservice", ADDRESSES)) =
+    MyService(AstroQuery.Mirrors(mirrors))
+
+function AstroQuery.queryobject(service::MyService, name::String)
+    return AstroQuery.trymirrors(service.mirrors) do url
+        # ... send the request to `url` and read the response
+    end
+end
+```
+
 **Tests.** They need no network: record the answers of the service with a
 [`AstroQuery.RecordTransport`](@ref), read the files before committing them, and replay
 them. One cheap query goes into `live/runtests.jl`, which is run on a schedule.
