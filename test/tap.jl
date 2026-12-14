@@ -58,11 +58,29 @@ end
         err = thrown(() -> query(tap, "SELECT 1"))
         @test err isa RemoteServiceError && err.status == 503
     end
-    for body in ("<html>maintenance</html>", votable(""), "not XML at all",
-                 answerxml("twelve"))
+    for body in (votable(""), "not XML at all", answerxml("twelve"), "<htmlx/>",
+                 votable("<!-- <html> -->"))
         serving((200, [], body)) do
             err = thrown(() -> query(tap, "SELECT 1"))
             @test err isa TableParseError && occursin("example.org/sim-tap/sync", err.message)
+        end
+    end
+
+    # A web page in place of a table, as sent by a service that is down, is its failure.
+    title = "Archive — Temporarily unavailable"
+    for (page, said) in (
+            "<!doctype html>\n<html lang=\"en\"><head><title>$title</title></head></html>" => title,
+            "\ufeff  <!-- proxy -->\n<HTML><TITLE>\n Down &amp;\n\e out </TITLE></HTML>" => "Down & out",
+            "<?xml version=\"1.0\"?>\n<!DOCTYPE html>\n<html><body/></html>" => "",
+            "<html>maintenance</html>" => "",
+            "<html/>" => "",
+            UInt8[codeunits("<html><title>Arr"); 0xea; codeunits("t</title></html>")] => "Arrêt")
+        serving((200, [], page)) do
+            err = thrown(() -> query(tap, "SELECT 1"))
+            @test err isa RemoteServiceError && err.status == 200
+            @test occursin("example.org/sim-tap/sync", err.url)
+            expected = "the service sent a web page, not a table"
+            @test err.message == (isempty(said) ? expected : "$expected: $said")
         end
     end
 

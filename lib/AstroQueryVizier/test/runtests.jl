@@ -137,7 +137,10 @@ end
         stopped = Says(votable("<INFO name=\"Error\" value=\"(pipe) Request has been interrupted\"/>"))
         @test_throws RemoteServiceError replaying(() -> CALLS.bright(vizier); transport = stopped)
         @test_throws TableParseError replaying(() -> CALLS.bright(vizier);
-                                               transport = Says("<html>Sorry</html>"))
+                                               transport = Says("Sorry"))
+        page = Says("<html><title>Down for maintenance</title></html>")
+        err = thrown(() -> replaying(() -> CALLS.bright(vizier); transport = page))
+        @test err isa RemoteServiceError && endswith(err.message, "Down for maintenance")
     end
 
     @testset "mirrors" begin

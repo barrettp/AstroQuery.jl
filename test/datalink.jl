@@ -109,7 +109,7 @@ end
         @test err isa InvalidQuery && err.message == "NotFoundFault: ivo://a?c"
     end
     for (response, kind) in (((200, [], BADQUERY), InvalidQuery), ((404, [], "no"), RemoteServiceError),
-                             ((200, [], "<html/>"), TableParseError))
+                             ((200, [], "<html/>"), RemoteServiceError))
         serving(response) do
             @test thrown(() -> VO.links("https://example.org/links", "x")) isa kind
         end
