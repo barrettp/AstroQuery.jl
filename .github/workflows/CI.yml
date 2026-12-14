@@ -45,7 +45,8 @@ jobs:
     timeout-minutes: 30
     permissions:
       actions: write
-      contents: read
+      contents: write   # to push the built pages to gh-pages
+      statuses: write   # to link the pages from the commit
     steps:
       - uses: actions/checkout@v7
       - uses: julia-actions/setup-julia@v3
@@ -54,8 +55,11 @@ jobs:
       - uses: julia-actions/cache@v3
       - name: Instantiate the documentation environment   # [sources] points it at this checkout
         run: julia --project=docs -e 'using Pkg; Pkg.instantiate()'
-      - name: Build the documentation
+      - name: Build and publish the documentation
         run: julia --project=docs docs/make.jl
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DOCUMENTER_KEY: ${{ secrets.DOCUMENTER_KEY }}
   subpackages:
     name: ${{ matrix.package }} - Julia ${{ matrix.version }}
     runs-on: ubuntu-latest

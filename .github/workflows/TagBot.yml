@@ -8,6 +8,10 @@ jobs:
   TagBot:
     if: github.event_name == 'workflow_dispatch' || github.actor == 'JuliaTagBot'
     runs-on: ubuntu-latest
+    permissions:   # the default token of the repository can only read
+      contents: write   # to make the tag and the release
+      issues: read
+      pull-requests: read
     steps:
       - uses: JuliaRegistries/TagBot@v1
         with:

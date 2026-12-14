@@ -8,7 +8,8 @@ makedocs(;
     checkdocs = :exports,
     authors = "Paul Barrett and contributors",
     sitename = "AstroQuery.jl",
-    format = Documenter.HTML(; edit_link = "main"),
+    format = Documenter.HTML(; edit_link = "main",
+                             canonical = "https://barrettp.github.io/AstroQuery.jl"),
     pages = [
         "Home" => "index.md",
         "Services" => ["Overview" => "services.md", "Server addresses" => "servers.md",
@@ -24,3 +25,7 @@ makedocs(;
                               "Testing" => "testing.md"],
     ],
 )
+
+# Publishes to the gh-pages branch, from a push to main or a release tag. It does nothing
+# for a pull request or a local build.
+deploydocs(; repo = "github.com/barrettp/AstroQuery.jl", devbranch = "main")
