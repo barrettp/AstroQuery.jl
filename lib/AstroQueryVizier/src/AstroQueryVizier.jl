@@ -96,7 +96,8 @@ function ask(parse, vizier::Vizier, form)
     mirrors = circshift(vizier.mirrors, 1 - vizier.answered[])
     return trymirrors(mirrors; failed) do mirror
         url = rstrip(mirror, '/') * "/votable"
-        response = perform(Request("POST", url; form, cache = "vizier"); cacheif = iswhole)
+        request = Request("POST", url; form, cache = "vizier")
+        response = perform(request; cacheif = iswhole)
         # The status is read first, and without parsing the whole, as VizieR may quote a
         # condition that it rejects in a way that is not XML.
         infos = VO.querystatus(response.body).infos
@@ -105,7 +106,7 @@ function ask(parse, vizier::Vizier, form)
             parse(response.body)
         catch err
             err isa VOTable.FormatError || rethrow()
-            throw(TableParseError("the answer of $url cannot be read: $(err.message)"))
+            throw(VO.readfailure(request, response, "cannot be read: $(err.message)"))
         end
         vizier.answered[] = findfirst(==(mirror), vizier.mirrors)
         (answer, infos, overflow)

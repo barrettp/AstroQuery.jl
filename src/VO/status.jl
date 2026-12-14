@@ -65,6 +65,25 @@ function querystatus(body::AbstractVector{UInt8})
     return QueryStatus(:none, "", found)
 end
 
+# Some services send a web page, with a status of success, while they are down.
+const WEBPAGE = r"\A(?:\s|\ufeff|<\?xml.*?\?>|<!--.*?-->)*<(?:!doctype\s+html|html)(?![\w:-])"is
+const PAGETITLE = r"<title\b[^>]*>(.*?)</title>"is
+
+# The error for a response that cannot be read as a table. A web page in place of one is a
+# failure of the service, and its title often says why.
+function readfailure(request::Request, response::Response, why)
+    url = redacturl(request)
+    text = utf8(response.body)
+    occursin(WEBPAGE, text) || return TableParseError("the answer of $url $why")
+    found = match(PAGETITLE, text)
+    title = found === nothing ? "" :
+            strip(replace(unescapexml(found[1]), r"[\s\p{Cc}]+" => " "))
+    title = scrub(title, request)
+    message = "the service sent a web page, not a table"
+    isempty(title) || (message *= ": " * first(title, 200))
+    return RemoteServiceError(url, response.status, message)
+end
+
 # Raise what a response reports as wrong, and otherwise return its status. A request that
 # the service turns down is a bad query; other failures are the service's.
 function checkresponse(request::Request, response::Response)

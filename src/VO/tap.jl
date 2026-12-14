@@ -90,10 +90,9 @@ function readresult(request::Request, response::Response)
         VOTable.readall(response.body)
     catch err
         err isa VOTable.FormatError || rethrow()
-        throw(TableParseError("the answer of $(redacturl(request)) cannot be read: $(err.message)"))
+        throw(readfailure(request, response, "cannot be read: $(err.message)"))
     end
-    isempty(tables) &&
-        throw(TableParseError("the answer of $(redacturl(request)) holds no table"))
+    isempty(tables) && throw(readfailure(request, response, "holds no table"))
     i = findfirst(t -> VOTable.resourcekind(t) == "results", tables)
     return tables[something(i, 1)], resources
 end
