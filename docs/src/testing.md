@@ -33,5 +33,6 @@ The pages are written to `docs/build/`.
 ## Continuous integration
 
 GitHub Actions runs the tests on Linux with the oldest supported Julia, 1.10, the current
-release and the next pre-release, and on macOS and Windows with the current release. It
-also builds the documentation.
+release and the next pre-release, and on Windows with the current release. It also builds
+the documentation. macOS is not tested there for now, because its runners are often not
+available, so run the tests on a Mac after a change that could depend on the platform.
