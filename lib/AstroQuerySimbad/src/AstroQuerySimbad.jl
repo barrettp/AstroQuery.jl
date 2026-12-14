@@ -5,13 +5,12 @@ objects of CDS. It is written with the public names of AstroQuery only.
 module AstroQuerySimbad
 
 using AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, QueryTimeout,
-    RemoteServiceError, TableParseError, VO, query, trymirrors
+    RemoteServiceError, TableParseError, VO, query, servers, trymirrors
 using Preferences: load_preference
 
 export Simbad
 
-const MIRRORS = ("https://simbad.cds.unistra.fr/simbad/sim-tap",
-                 "https://simbad.cfa.harvard.edu/simbad/sim-tap")
+const MIRRORS = Tuple(row.url for row in servers("simbad"; kind = "tap"))
 
 # The columns that every answer has, those of astroquery.
 const COLUMNS = ("main_id", "ra", "dec", "coo_err_maj", "coo_err_min", "coo_err_angle",
@@ -35,8 +34,8 @@ query(simbad, "M 31")                       # one object
 query(simbad, "M 31"; radius = 0.1u"°")     # those around it
 ```
 
-The `mirrors` are the addresses of the TAP service of SIMBAD, at CDS and at the CfA by
-default. Set the preference `mirrors` of AstroQuerySimbad to use others. If one fails, the
+The `mirrors` are the addresses of the TAP service of SIMBAD, by default those that
+`servers("simbad")` lists: at CDS, at the CfA and at IDIA. Set the preference `mirrors` of AstroQuerySimbad to use others. If one fails, the
 next is asked, and the one that answered is asked first from then on.
 """
 struct Simbad <: AbstractService

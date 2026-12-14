@@ -69,7 +69,8 @@ replaying(f; transport = REPLAY) = withconfig(f; transport, cache = false)
         for status in (404, 503)
             down = Down(String[], status)
             both = Simbad()
-            @test both.mirrors == ["https://simbad.cds.unistra.fr/simbad/sim-tap", CFA]
+            @test both.mirrors == ["https://simbad.cds.unistra.fr/simbad/sim-tap", CFA,
+                                   "https://simbad.idia.ac.za/simbad/sim-tap"]
             @test_logs (:warn, r"mirror failed") match_mode = :any replaying(transport = down) do
                 CALLS.name(both)
                 CALLS.apostrophe(both)

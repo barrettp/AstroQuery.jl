@@ -7,12 +7,9 @@
 using AstroQuery, AstroQuerySimbad, Test
 using AstroQuery: VO
 
-const SIMBADTAP = ("https://simbad.cds.unistra.fr/simbad/sim-tap",
-                   "https://simbad.cfa.harvard.edu/simbad/sim-tap")
-const SESAME = ("https://cds.unistra.fr/cgi-bin/nph-sesame",
-                "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame",
-                "https://vizier.idia.ac.za/viz-bin/nph-sesame")
-const GAIA = "https://gea.esac.esa.int/tap-server/tap"
+const SIMBADTAP = [row.url for row in servers("simbad"; kind = "tap")]
+const SESAME = [row.url for row in servers("sesame")]
+const GAIA = only(servers("gaia"; kind = "tap")).url
 const CADC = "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca"
 
 # A server may now and then leave a request unanswered, so a check that could not get an

@@ -1,8 +1,6 @@
 # Object names to coordinates, with the Sesame service of CDS and its mirrors.
 
-const SESAME = ("https://cds.unistra.fr/cgi-bin/nph-sesame",
-    "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame",
-    "https://vizier.idia.ac.za/viz-bin/nph-sesame")
+const SESAME = Tuple(row.url for row in servers("sesame"))
 
 # A mirror that hangs must not hold up the others for long.
 const SESAMETIMEOUT = 15.0

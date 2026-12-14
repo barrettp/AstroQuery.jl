@@ -51,7 +51,7 @@ else, with [ADQL and the TAP service](vo.md).
 
 ## Mirrors
 
-SIMBAD is asked at CDS, and at the CfA mirror if that fails. The one that answered is asked
+SIMBAD is asked at CDS, then at its mirrors at the CfA and IDIA if that fails. The one that answered is asked
 first from then on. Choose others with `Simbad(mirrors = ...)`, or for good with the
 preference `mirrors`:
 

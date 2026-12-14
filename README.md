@@ -22,6 +22,9 @@ tap = VO.TAPService("https://gea.esac.esa.int/tap-server/tap")    # any TAP serv
 query(tap, "SELECT TOP 10 source_id, ra, dec FROM gaiadr3.gaia_source")
 ```
 
+`servers()` lists the addresses of the data servers of many services, and `servers(kind = "tap")`
+those of the TAP services.
+
 Results implement [Tables.jl](https://github.com/JuliaData/Tables.jl). Each service client
 is a package of its own under [`lib/`](lib); to write one, start from
 [the template](template/AstroQueryExample).
