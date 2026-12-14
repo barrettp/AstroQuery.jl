@@ -1,12 +1,10 @@
 using AstroQuery
-using AstroQuerySimbad
-using AstroQueryVizier
 using Documenter
 
 DocMeta.setdocmeta!(AstroQuery, :DocTestSetup, :(using AstroQuery); recursive = true)
 
 makedocs(;
-    modules = [AstroQuery, AstroQuerySimbad, AstroQueryVizier],
+    modules = [AstroQuery],
     checkdocs = :exports,
     authors = "Paul Barrett and contributors",
     sitename = "AstroQuery.jl",

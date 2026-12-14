@@ -1,10 +1,8 @@
-"""
-Queries of [SIMBAD](https://simbad.cds.unistra.fr/simbad/), the database of astronomical
-objects of CDS. It is written with the public names of AstroQuery only.
-"""
-module AstroQuerySimbad
+# Queries of SIMBAD, the database of astronomical objects of CDS. The client is written with
+# the public names of AstroQuery only, so that it could be a package of its own.
+module SimbadClient
 
-using AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, QueryTimeout,
+using ..AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, QueryTimeout,
     RemoteServiceError, TableParseError, VO, query, servers, trymirrors
 using Preferences: load_preference
 
@@ -17,7 +15,7 @@ const COLUMNS = ("main_id", "ra", "dec", "coo_err_maj", "coo_err_min", "coo_err_
                  "coo_wavelength", "coo_bibcode")
 
 function defaultmirrors()
-    mirrors = load_preference(@__MODULE__, "mirrors", MIRRORS)
+    mirrors = load_preference(AstroQuery, "simbad", MIRRORS)
     return mirrors isa AbstractString ? [String(mirrors)] : String[m for m in mirrors]
 end
 
@@ -27,7 +25,7 @@ end
 The SIMBAD database, to be asked about objects with `query`:
 
 ```julia
-using AstroQuery, AstroQuerySimbad, Unitful
+using AstroQuery, Unitful
 
 simbad = Simbad()
 query(simbad, "M 31")                       # one object
@@ -35,8 +33,9 @@ query(simbad, "M 31"; radius = 0.1u"°")     # those around it
 ```
 
 The `mirrors` are the addresses of the TAP service of SIMBAD, by default those that
-`servers("simbad")` lists: at CDS, at the CfA and at IDIA. Set the preference `mirrors` of AstroQuerySimbad to use others. If one fails, the
-next is asked, and the one that answered is asked first from then on.
+`servers("simbad")` lists: at CDS, at the CfA and at IDIA. Set the preference `simbad` of
+AstroQuery to use others. If one fails, the next is asked, and the one that answered is
+asked first from then on.
 """
 struct Simbad <: AbstractService
     mirrors::Vector{String}

@@ -1,11 +1,7 @@
 # The environment of the live tests, which ask the real services.
 [deps]
 AstroQuery = "666ad8c4-5890-43ef-b987-ee31d105ce70"
-AstroQuerySimbad = "7f740a24-5e7a-4a57-8d23-546ae0abc8c4"
-AstroQueryVizier = "2100b608-0410-4846-a7a8-f6c7c5b1a8e8"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [sources]
 AstroQuery = {path = ".."}
-AstroQuerySimbad = {path = "../lib/AstroQuerySimbad"}
-AstroQueryVizier = {path = "../lib/AstroQueryVizier"}

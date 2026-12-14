@@ -1,15 +1,7 @@
 # VizieR
 
 [VizieR](https://vizier.cds.unistra.fr/) is the collection of astronomical catalogues of
-CDS. Its client is the package `AstroQueryVizier`, which is kept with AstroQuery and is not
-yet registered:
-
-```julia
-using Pkg
-repository = "https://github.com/barrettp/AstroQuery.jl"
-Pkg.add([PackageSpec(url = repository),
-         PackageSpec(url = repository, subdir = "lib/AstroQueryVizier")])
-```
+CDS. Its client, [`Vizier`](@ref AstroQuery.Vizier), is part of AstroQuery.
 
 ## Objects and regions
 
@@ -17,7 +9,7 @@ A query names a catalogue, such as `"II/246"`, or one of its tables, such as
 `"I/239/hip_main"`:
 
 ```julia
-using AstroQuery, AstroQueryVizier, Unitful, UnitfulAngles   # or UnitfulAstro
+using AstroQuery, Unitful, UnitfulAngles   # or UnitfulAstro
 
 vizier = Vizier()
 query(vizier, "Vega"; catalog = "I/239/hip_main")            # within 2 arcminutes
@@ -77,11 +69,11 @@ listcolumns(vizier, "II/246")                       # the columns, with their un
 
 VizieR is asked at CDS, then at its mirrors if that fails. The one that answered is asked
 first from then on. Choose others with `Vizier(mirrors = ...)`, or for good with the
-preference `mirrors`:
+preference `vizier`:
 
 ```julia
-using Preferences, AstroQueryVizier
-set_preferences!(AstroQueryVizier, "mirrors" => "https://vizier.cfa.harvard.edu/viz-bin")
+using AstroQuery, Preferences
+set_preferences!(AstroQuery, "vizier" => "https://vizier.cfa.harvard.edu/viz-bin")
 ```
 
 ## Acknowledgement
@@ -93,11 +85,10 @@ Ochsenbein et al. 2000, A&AS 143, 23. Cite also the catalogues that you use.
 ## Reference
 
 ```@docs
-AstroQueryVizier.AstroQueryVizier
-AstroQueryVizier.Vizier
-AstroQuery.queryobject(::AstroQueryVizier.Vizier, ::String)
-AstroQuery.queryregion(::AstroQueryVizier.Vizier, ::Union{AstroQuery.Cone,AstroQuery.Box})
-AstroQuery.query(::AstroQueryVizier.Vizier)
-AstroQuery.listcatalogs(::AstroQueryVizier.Vizier)
-AstroQuery.listcolumns(::AstroQueryVizier.Vizier, ::Union{AbstractString,Symbol})
+AstroQuery.Vizier
+AstroQuery.queryobject(::AstroQuery.Vizier, ::String)
+AstroQuery.queryregion(::AstroQuery.Vizier, ::Union{AstroQuery.Cone,AstroQuery.Box})
+AstroQuery.query(::AstroQuery.Vizier)
+AstroQuery.listcatalogs(::AstroQuery.Vizier)
+AstroQuery.listcolumns(::AstroQuery.Vizier, ::Union{AbstractString,Symbol})
 ```

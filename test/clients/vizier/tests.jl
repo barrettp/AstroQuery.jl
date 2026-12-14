@@ -1,6 +1,7 @@
 # Tests of the VizieR client, which replay recorded answers and so need no network.
 
-using Test, Aqua, Tables
+module VizierTests
+using Test, Tables
 include("calls.jl")
 
 const REPLAY = AstroQuery.ReplayTransport(joinpath(@__DIR__, "fixtures"))
@@ -41,7 +42,7 @@ function thrown(call)
     return nothing
 end
 
-@testset "AstroQueryVizier" begin
+@testset "VizieR" begin
     vizier = Vizier(mirrors = CFA)
 
     @testset "objects" begin
@@ -186,33 +187,6 @@ end
             @test_throws ReplayError query(vizier; catalog = "no/such/recording")
         end
     end
+end
 
-    # The client uses no name of AstroQuery that AstroQuery does not offer.
-    if isdefined(Base, :ispublic)
-        @testset "public names" begin
-            source = read(joinpath(@__DIR__, "..", "src", "AstroQueryVizier.jl"), String)
-            used = Tuple{Module,Symbol}[]
-            modules = Dict(:AstroQuery => AstroQuery, :VO => AstroQuery.VO,
-                           :VOTable => AstroQuery.VOTable)
-            function visit(e::Expr)
-                if e.head === :. && length(e.args) == 2 && haskey(modules, e.args[1]) &&
-                        e.args[2] isa QuoteNode
-                    push!(used, (modules[e.args[1]], e.args[2].value))
-                elseif e.head === :using && e.args[1] isa Expr && e.args[1].head === :(:)
-                    from, names... = e.args[1].args
-                    from.args == [:AstroQuery] &&
-                        append!(used, [(AstroQuery, only(n.args)) for n in names])
-                end
-                foreach(visit, e.args)
-            end
-            visit(_) = nothing
-            visit(Meta.parseall(source))
-            @test length(used) > 15
-            @test [name for (m, name) in used if !Base.ispublic(m, name)] == []
-        end
-    end
-
-    @testset "quality" begin
-        Aqua.test_all(AstroQueryVizier)
-    end
 end

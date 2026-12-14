@@ -70,8 +70,6 @@ jobs:
       fail-fast: false
       matrix:
         package:
-          - lib/AstroQuerySimbad
-          - lib/AstroQueryVizier
           - template/AstroQueryExample
         version:
           - 'min'

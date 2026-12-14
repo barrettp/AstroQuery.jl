@@ -6,14 +6,11 @@ A package for accessing astronomical web services, such as CDS, HEASARC, and MAS
 
 ```julia
 using Pkg
-repository = "https://github.com/barrettp/AstroQuery.jl"   # not yet registered
-Pkg.add([PackageSpec(url = repository),
-         PackageSpec(url = repository, subdir = "lib/AstroQuerySimbad"),
-         PackageSpec(url = repository, subdir = "lib/AstroQueryVizier")])
+Pkg.add(url = "https://github.com/barrettp/AstroQuery.jl")   # not yet registered
 ```
 
 ```julia
-using AstroQuery, AstroQuerySimbad, AstroQueryVizier, Unitful
+using AstroQuery, Unitful
 
 simbad = Simbad()
 query(simbad, "M 31")                       # an object, by name
@@ -29,6 +26,7 @@ query(tap, "SELECT TOP 10 source_id, ra, dec FROM gaiadr3.gaia_source")
 `servers()` lists the addresses of the data servers of many services, and `servers(kind = "tap")`
 those of the TAP services.
 
-Results implement [Tables.jl](https://github.com/JuliaData/Tables.jl). Each service client
-is a package of its own under [`lib/`](lib); to write one, start from
+Results implement [Tables.jl](https://github.com/JuliaData/Tables.jl). The service clients
+are in [`src/clients`](src/clients). A client with heavy dependencies or its own maintainer
+can be a package of its own; to write one, start from
 [the template](template/AstroQueryExample).

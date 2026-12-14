@@ -1,6 +1,7 @@
 # Tests of the SIMBAD client, which replay recorded answers and so need no network.
 
-using Test, Aqua
+module SimbadTests
+using Test
 include("calls.jl")
 
 const REPLAY = AstroQuery.ReplayTransport(joinpath(@__DIR__, "fixtures"))
@@ -22,7 +23,7 @@ end
 # On Julia 1.10 the settings are lost under `@test_logs`, so it goes around this.
 replaying(f; transport = REPLAY) = withconfig(f; transport, cache = false)
 
-@testset "AstroQuerySimbad" begin
+@testset "SIMBAD" begin
     simbad = Simbad(mirrors = CFA)
 
     @testset "objects" begin
@@ -97,32 +98,6 @@ replaying(f; transport = REPLAY) = withconfig(f; transport, cache = false)
             @test_throws ReplayError query(simbad, "an object that was not recorded")
         end
     end
+end
 
-    # The client uses no name of AstroQuery that AstroQuery does not offer.
-    if isdefined(Base, :ispublic)
-        @testset "public names" begin
-            source = read(joinpath(@__DIR__, "..", "src", "AstroQuerySimbad.jl"), String)
-            used = Tuple{Module,Symbol}[]
-            modules = Dict(:AstroQuery => AstroQuery, :VO => AstroQuery.VO)
-            function visit(e::Expr)
-                if e.head === :. && length(e.args) == 2 && haskey(modules, e.args[1]) &&
-                        e.args[2] isa QuoteNode
-                    push!(used, (modules[e.args[1]], e.args[2].value))
-                elseif e.head === :using && e.args[1] isa Expr && e.args[1].head === :(:)
-                    from, names... = e.args[1].args
-                    from.args == [:AstroQuery] &&
-                        append!(used, [(AstroQuery, only(n.args)) for n in names])
-                end
-                foreach(visit, e.args)
-            end
-            visit(_) = nothing
-            visit(Meta.parseall(source))
-            @test length(used) > 10
-            @test [name for (m, name) in used if !Base.ispublic(m, name)] == []
-        end
-    end
-
-    @testset "quality" begin
-        Aqua.test_all(AstroQuerySimbad)
-    end
 end

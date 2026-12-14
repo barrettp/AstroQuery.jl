@@ -74,6 +74,12 @@ using Aqua
         include("datalink.jl")
     end
 
+    @testset "clients" begin
+        include("clients/simbad/tests.jl")
+        include("clients/vizier/tests.jl")
+        include("clients/names.jl")
+    end
+
     @testset "quality" begin
         Aqua.test_all(AstroQuery)
     end

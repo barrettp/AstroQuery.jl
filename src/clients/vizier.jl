@@ -1,10 +1,8 @@
-"""
-Queries of [VizieR](https://vizier.cds.unistra.fr/), the collection of astronomical
-catalogues of CDS. It is written with the public names of AstroQuery only.
-"""
-module AstroQueryVizier
+# Queries of VizieR, the collection of astronomical catalogues of CDS. The client is written
+# with the public names of AstroQuery only, so that it could be a package of its own.
+module VizierClient
 
-using AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, QueryTimeout,
+using ..AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, QueryTimeout,
     RemoteServiceError, Request, Result, TableList, TableParseError, VO, VOTable,
     listcatalogs, listcolumns, perform, query, region, servers, trymirrors
 using DataAPI: DataAPI
@@ -23,7 +21,7 @@ const ROWLIMIT = 50_000
 const RADIUS = 2arcminute
 
 function defaultmirrors()
-    mirrors = load_preference(@__MODULE__, "mirrors", MIRRORS)
+    mirrors = load_preference(AstroQuery, "vizier", MIRRORS)
     return mirrors isa AbstractString ? [String(mirrors)] : String[m for m in mirrors]
 end
 
@@ -35,7 +33,7 @@ of its tables, such as `"I/239/hip_main"`, and answers with a [`TableList`](@ref
 tables that hold a row:
 
 ```julia
-using AstroQuery, AstroQueryVizier, Unitful, UnitfulAngles
+using AstroQuery, Unitful, UnitfulAngles
 
 vizier = Vizier()
 query(vizier, "Vega"; catalog = "I/239/hip_main")               # at an object
@@ -43,7 +41,7 @@ query(vizier, "M 31"; radius = 1u"arcminute", catalog = "II/246")
 ```
 
 The `mirrors` are the addresses of VizieR, by default those that
-`servers("vizier"; kind = "web")` lists. Set the preference `mirrors` of AstroQueryVizier to
+`servers("vizier"; kind = "web")` lists. Set the preference `vizier` of AstroQuery to
 use others. If one fails, the next is asked, and the one that answered is asked first from
 then on.
 """
