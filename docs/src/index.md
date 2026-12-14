@@ -10,13 +10,51 @@ written in Julia, along the lines of Python's
 
 ## Installation
 
-AstroQuery needs Julia 1.10.10 or later. It is not yet registered, so add it from its
-repository:
+AstroQuery needs Julia 1.10.10 or later. Once the first release is in the General registry,
+add it with
+
+```julia
+using Pkg
+Pkg.add("AstroQuery")
+```
+
+Until then, add it from its repository:
 
 ```julia
 using Pkg
 Pkg.add(url = "https://github.com/barrettp/AstroQuery.jl")
 ```
+
+## First queries
+
+The examples also use Unitful, for the units of angle: `Pkg.add("Unitful")`.
+
+Ask SIMBAD about an object, or about the objects around it:
+
+```julia
+using AstroQuery, Unitful
+
+simbad = Simbad()
+query(simbad, "M 31")                       # an object, by name
+query(simbad, "M 1"; radius = 0.05u"°")     # the objects around it
+```
+
+Ask for the rows of a VizieR catalogue around an object:
+
+```julia
+query(Vizier(), "M 31"; radius = 0.02u"°", catalog = "II/246")
+```
+
+Ask any TAP service, here that of Gaia, with a query in ADQL:
+
+```julia
+tap = VO.TAPService("https://gea.esac.esa.int/tap-server/tap")
+result = query(tap, "SELECT TOP 10 source_id, ra, dec FROM gaiadr3.gaia_source")
+```
+
+A result is a table that works with [Tables.jl](https://github.com/JuliaData/Tables.jl), so
+that it can be given to anything that reads a table, such as a `DataFrame`. `servers()`
+lists the addresses of the data servers of many services.
 
 ## Where to look
 

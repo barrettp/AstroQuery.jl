@@ -11,5 +11,6 @@ Copy this folder to `lib/AstroQueryName`, where `Name` is that of your service, 
    [the SIMBAD tests](../../test/clients/simbad/record.jl) do.
 4. Add the package to the jobs in `.github/workflows/CI.yml`, a query to `live/runtests.jl`
    and a page to `docs/src`.
+5. Name the maintainer in the table of [the documentation](../../docs/src/clients.md).
 
 The rules that a client follows are in [the documentation](../../docs/src/clients.md).

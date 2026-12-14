@@ -30,7 +30,8 @@ other verbs, such as [`images`](@ref), are defined by adding methods to them.
 exports its type. A client that needs heavy dependencies, has its own maintainer or is still
 changing can be a package of its own instead: start from the template in
 `template/AstroQueryExample`. It can move into AstroQuery later. Either way it has one type
-for the service, a subtype of `AbstractService`, and a named maintainer.
+for the service, a subtype of `AbstractService`, and a named maintainer, listed
+[below](#Maintainers).
 
 **The public names only.** It uses what AstroQuery exports or declares public, which is what
 these pages document, so that it can be a package or a part of AstroQuery. A test checks
@@ -83,6 +84,16 @@ them. One cheap query goes into `live/runtests.jl`, which is run on a schedule.
 
 **Documentation.** A page in `docs/src` with examples, and the acknowledgement that the
 service asks for.
+
+## Maintainers
+
+A maintainer answers the issues about a client and keeps it working when its service
+changes.
+
+| Client | Service | Maintainer |
+|:--|:--|:--|
+| [`Simbad`](simbad.md) | SIMBAD | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
+| [`Vizier`](vizier.md) | VizieR | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 
 ## The names
 

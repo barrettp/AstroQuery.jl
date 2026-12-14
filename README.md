@@ -1,12 +1,15 @@
 # AstroQuery
 
+[![Documentation](https://img.shields.io/badge/docs-dev-blue.svg)](https://barrettp.github.io/AstroQuery.jl/dev/)
 [![Build Status](https://github.com/barrettp/AstroQuery.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/barrettp/AstroQuery.jl/actions/workflows/CI.yml?query=branch%3Amain)
 
-A package for accessing astronomical web services, such as CDS, HEASARC, and MAST.
+A package for accessing astronomical web services, such as CDS, HEASARC, and MAST. Start
+with [the documentation](https://barrettp.github.io/AstroQuery.jl/dev/).
 
 ```julia
 using Pkg
-Pkg.add(url = "https://github.com/barrettp/AstroQuery.jl")   # not yet registered
+Pkg.add(url = "https://github.com/barrettp/AstroQuery.jl")   # until a release is registered
+# Pkg.add("AstroQuery")                                      # after that
 ```
 
 ```julia
