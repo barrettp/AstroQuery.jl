@@ -2,9 +2,8 @@
 # the public names of AstroQuery only, so that it could be a package of its own.
 module SimbadClient
 
-using ..AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, QueryTimeout,
-    RemoteServiceError, TableParseError, VO, query, servers, trymirrors
-using Preferences: load_preference
+using ..AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, Mirrors, VO,
+    preferred, query, servers, trymirrors
 
 export Simbad
 
@@ -13,11 +12,6 @@ const MIRRORS = Tuple(row.url for row in servers("simbad"; kind = "tap"))
 # The columns that every answer has, those of astroquery.
 const COLUMNS = ("main_id", "ra", "dec", "coo_err_maj", "coo_err_min", "coo_err_angle",
                  "coo_wavelength", "coo_bibcode")
-
-function defaultmirrors()
-    mirrors = load_preference(AstroQuery, "simbad", MIRRORS)
-    return mirrors isa AbstractString ? [String(mirrors)] : String[m for m in mirrors]
-end
 
 """
     Simbad(; mirrors)
@@ -38,29 +32,17 @@ AstroQuery to use others. If one fails, the next is asked, and the one that answ
 asked first from then on.
 """
 struct Simbad <: AbstractService
-    mirrors::Vector{String}
-    answered::Base.RefValue{Int}
+    mirrors::Mirrors
 end
 
-function Simbad(; mirrors = defaultmirrors())
-    list = mirrors isa AbstractString ? [String(mirrors)] : String[m for m in mirrors]
-    isempty(list) && throw(ArgumentError("SIMBAD needs a mirror"))
-    return Simbad(list, Ref(1))
-end
+Simbad(; mirrors = preferred("simbad", MIRRORS)) = Simbad(Mirrors(mirrors))
 
-Base.show(io::IO, simbad::Simbad) =
-    print(io, "Simbad(", repr(simbad.mirrors[simbad.answered[]]), ")")
-
-# A query that SIMBAD rejects is wrong at every mirror; anything else may not be.
-failed(err) = err isa Union{QueryTimeout,RemoteServiceError,TableParseError}
+Base.show(io::IO, simbad::Simbad) = print(io, "Simbad(", repr(first(simbad.mirrors)), ")")
 
 # Run a query at the first mirror that answers.
 function ask(simbad::Simbad, adql; maxrec)
-    mirrors = circshift(simbad.mirrors, 1 - simbad.answered[])
-    return trymirrors(mirrors; failed) do mirror
-        result = query(VO.TAPService(mirror; name = "simbad"), adql; maxrec)
-        simbad.answered[] = findfirst(==(mirror), simbad.mirrors)
-        result
+    return trymirrors(simbad.mirrors) do mirror
+        query(VO.TAPService(mirror; name = "simbad"), adql; maxrec)
     end
 end
 

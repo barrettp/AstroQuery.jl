@@ -5,10 +5,7 @@ const SESAME = Tuple(row.url for row in servers("sesame"))
 # A mirror that hangs must not hold up the others for long.
 const SESAMETIMEOUT = 15.0
 
-function sesamemirrors()
-    mirrors = load_preference(@__MODULE__, "sesame", SESAME)
-    return mirrors isa AbstractString ? [String(mirrors)] : String[m for m in mirrors]
-end
+sesamemirrors() = preferred("sesame", SESAME)
 
 # What a response says: the position, `nothing` if no object of that name is known, or
 # `missing` if it is not an answer from Sesame, e.g., the page of a server that is down.

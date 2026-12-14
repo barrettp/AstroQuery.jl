@@ -43,6 +43,55 @@ isolated() do home
     end
 end
 
+@testset "the mirrors of a service" begin
+    a, b, c = "https://a.example.org", "https://b.example.org", "https://c.example.org"
+    failure(status) = RemoteServiceError(a, status, "no")
+
+    mirrors = AstroQuery.Mirrors((a, b, c))
+    @test mirrors == [a, b, c] && first(mirrors) == a
+    @test AstroQuery.Mirrors(a) == [a]
+    @test_throws ArgumentError AstroQuery.Mirrors(String[])
+    @test_throws BoundsError mirrors[4]
+
+    # Ask the mirrors, of which those in `down` fail with `err`, and say which were asked.
+    function visit(mirrors, down; err = failure(503))
+        asked = String[]
+        answer = AstroQuery.trymirrors(mirrors) do url
+            push!(asked, url)
+            url in down ? throw(err) : url
+        end
+        return answer, asked
+    end
+
+    # The one that answered is asked first from then on, then those that follow it.
+    @test (@test_logs (:warn,) visit(mirrors, [a])) == (b, [a, b])
+    @test mirrors == [b, c, a]
+    @test visit(mirrors, [a]) == (b, [b])
+    @test (@test_logs (:warn,) visit(mirrors, [b])) == (c, [b, c])
+    @test mirrors == [c, a, b]
+
+    # Any failure of a service may be that of the mirror, but not a query that it rejects.
+    for err in (failure(404), failure(200), QueryTimeout(a, 1.0), TableParseError("no table"))
+        @test (@test_logs (:warn,) visit(AstroQuery.Mirrors([a, b]), [a]; err))[1] == b
+    end
+    for err in (InvalidQuery("no such column"), ErrorException("a bug"))
+        asked = String[]
+        @test_throws typeof(err) AstroQuery.trymirrors(AstroQuery.Mirrors([a, b])) do url
+            push!(asked, url)
+            throw(err)
+        end
+        @test asked == [a]
+    end
+
+    # When all fail, the order stays as it was.
+    @test_logs (:warn,) (:warn,) @test_throws RemoteServiceError visit(mirrors, [a, b, c])
+    @test mirrors == [c, a, b]
+
+    # The addresses of a preference that is not set.
+    @test AstroQuery.preferred("nosuchservice", (a, b)) == [a, b]
+    @test AstroQuery.preferred("nosuchservice", a) == [a]
+end
+
 @testset "what a warning says of a failed mirror" begin
     page = "<!doctype html>\n<html lang=\"en\">\n<head>\n<title>Page unavailable</title>"
     said = AstroQuery.brief(RemoteServiceError("https://a.example.org/sync", 404, page))

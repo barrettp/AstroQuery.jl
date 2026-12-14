@@ -50,7 +50,7 @@ using .VizierClient: Vizier
 # 1.10 has no `public`.
 VERSION >= v"1.11.0-DEV.469" && eval(Expr(:public, :AbstractService, :queryobject, :queryregion,
     :region, :Cone, :Box, :Request, :Response, :FilePart, :perform, :header, :trymirrors,
-    :fastestmirror, :Result, :messages, :AbstractTransport, :send, :DownloadsTransport,
-    :RecordTransport, :ReplayTransport, :downloader))
+    :fastestmirror, :Mirrors, :preferred, :Result, :messages, :AbstractTransport, :send,
+    :DownloadsTransport, :RecordTransport, :ReplayTransport, :downloader))
 
 end

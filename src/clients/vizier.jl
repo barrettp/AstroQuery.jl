@@ -2,11 +2,10 @@
 # with the public names of AstroQuery only, so that it could be a package of its own.
 module VizierClient
 
-using ..AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, QueryTimeout,
-    RemoteServiceError, Request, Result, TableList, TableParseError, VO, VOTable,
-    listcatalogs, listcolumns, perform, query, region, servers, trymirrors
+using ..AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, Mirrors,
+    RemoteServiceError, Request, Result, TableList, VO, VOTable, listcatalogs, listcolumns,
+    perform, preferred, query, region, servers, trymirrors
 using DataAPI: DataAPI
-using Preferences: load_preference
 using Printf: @sprintf
 using UnitfulAngles: arcminute
 
@@ -19,11 +18,6 @@ const ROWLIMIT = 50_000
 
 # How far around an object VizieR looks, as it does itself for a name.
 const RADIUS = 2arcminute
-
-function defaultmirrors()
-    mirrors = load_preference(AstroQuery, "vizier", MIRRORS)
-    return mirrors isa AbstractString ? [String(mirrors)] : String[m for m in mirrors]
-end
 
 """
     Vizier(; mirrors)
@@ -46,23 +40,14 @@ use others. If one fails, the next is asked, and the one that answered is asked 
 then on.
 """
 struct Vizier <: AbstractService
-    mirrors::Vector{String}
-    answered::Base.RefValue{Int}
+    mirrors::Mirrors
 end
 
-function Vizier(; mirrors = defaultmirrors())
-    list = mirrors isa AbstractString ? [String(mirrors)] : String[m for m in mirrors]
-    isempty(list) && throw(ArgumentError("VizieR needs a mirror"))
-    return Vizier(list, Ref(1))
-end
+Vizier(; mirrors = preferred("vizier", MIRRORS)) = Vizier(Mirrors(mirrors))
 
-Base.show(io::IO, vizier::Vizier) =
-    print(io, "Vizier(", repr(vizier.mirrors[vizier.answered[]]), ")")
+Base.show(io::IO, vizier::Vizier) = print(io, "Vizier(", repr(first(vizier.mirrors)), ")")
 
 # Sending a request
-
-# A query that VizieR rejects is wrong at every mirror; anything else may not be.
-failed(err) = err isa Union{QueryTimeout,RemoteServiceError,TableParseError}
 
 # Only a response that arrived to its end is worth keeping.
 function iswhole(response)
@@ -91,8 +76,7 @@ end
 
 # Send a form to the first mirror that answers, and read its answer with `parse`.
 function ask(parse, vizier::Vizier, form)
-    mirrors = circshift(vizier.mirrors, 1 - vizier.answered[])
-    return trymirrors(mirrors; failed) do mirror
+    return trymirrors(vizier.mirrors) do mirror
         url = rstrip(mirror, '/') * "/votable"
         request = Request("POST", url; form, cache = "vizier")
         response = perform(request; cacheif = iswhole)
@@ -106,7 +90,6 @@ function ask(parse, vizier::Vizier, form)
             err isa VOTable.FormatError || rethrow()
             throw(VO.readfailure(request, response, "cannot be read: $(err.message)"))
         end
-        vizier.answered[] = findfirst(==(mirror), vizier.mirrors)
         (answer, infos, overflow)
     end
 end
