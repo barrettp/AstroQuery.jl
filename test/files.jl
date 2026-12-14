@@ -69,6 +69,39 @@ isolated() do home
             end
         end
 
+        @testset "a web page in place of a file" begin
+            page = Vector{UInt8}("<!DOCTYPE html>\n<html><head>" *
+                                 "<title>Archive &amp; maintenance</title></head></html>")
+            for takesranges in (true, false)
+                fresh(content = page, ranges = takesranges) do path
+                    err = thrown(() -> getfile(path))
+                    @test err isa RemoteServiceError && err.status == (takesranges ? 206 : 200)
+                    @test err.message ==
+                          "the service sent a web page, not a file: Archive & maintenance"
+                    @test isempty(readdir(dirname(path)))   # nothing is kept
+                    @test read(getfile(path; webpage = true)) == page
+                end
+            end
+            # What had arrived of the file is kept, and the download goes on from there.
+            fresh() do path
+                served.cut = 5_000
+                @test thrown(() -> getfile(path)) isa RemoteServiceError
+                served.data, served.etag, served.ranges = page, "\"page\"", false
+                @test occursin("web page", thrown(() -> getfile(path)).message)
+                @test !isfile(path) && filesize(path * ".part") == 5_000
+                served.data, served.etag, served.ranges = data, "\"v1\"", true
+                empty!(server.log)
+                getfile(path)
+                @test ranges()[1] == "bytes=5000-34999"
+                @test read(path) == data && isempty(leftover(path))
+            end
+            # XML, such as a VOTable, is a file like any other.
+            table = Vector{UInt8}("<?xml version=\"1.0\"?>\n<VOTABLE></VOTABLE>")
+            fresh(content = table) do path
+                @test read(getfile(path)) == table
+            end
+        end
+
         @testset "a server without ranges" begin
             fresh(ranges = false) do path
                 served.cut = 5_000

@@ -2,6 +2,9 @@
 
 const BLOCK = 16 * 1024^2
 
+# How much of a file is read to tell whether it is a web page.
+const PAGEHEAD = 64 * 1024
+
 """
     receive(transport, request, io; progress) -> (response, failure)
 
@@ -73,7 +76,7 @@ function errortext(path, request)
 end
 
 """
-    download(request, path; overwrite, size, progress, block, transport) -> path
+    download(request, path; overwrite, size, webpage, progress, block, transport) -> path
 
 Download the response to a GET `request` into the file `path`.
 
@@ -82,6 +85,9 @@ Download the response to a GET `request` into the file `path`.
   it up where it was, provided that the server says which version of the file it has
   (`ETag` or `Last-Modified`) and can send a part of it.
 - `size`: the number of bytes that the file must have.
+- A web page in place of the file, as some services send while they are down, throws a
+  [`RemoteServiceError`](@ref AstroQuery.RemoteServiceError) and is not saved. Set
+  `webpage = true` to download a web page on purpose.
 - `progress(bytes, total)` is called as the download goes on; `total` is `nothing` until it
   is known.
 - `block`: the number of bytes asked for at a time, 16 MiB by default.
@@ -90,7 +96,8 @@ Download the response to a GET `request` into the file `path`.
 - Do not download to the same `path` from two tasks at once.
 """
 function Base.download(request::Request, path::AbstractString; overwrite = false, size = nothing,
-                       progress = nothing, block = BLOCK, transport::AbstractTransport = currenttransport())
+                       webpage = false, progress = nothing, block = BLOCK,
+                       transport::AbstractTransport = currenttransport())
     request.method == "GET" || throw(ArgumentError("only a GET can be downloaded to a file"))
     block > 0 || throw(ArgumentError("block must be positive"))
     path = String(path)
@@ -104,6 +111,12 @@ function Base.download(request::Request, path::AbstractString; overwrite = false
     total = nothing
     fail(sent, status, why) = throw(RemoteServiceError(redacturl(sent), status, why))
     forget() = (rm(part; force = true); rm(note; force = true); offset = 0; validator = nothing)
+    # To be asked of the start of a file, before it joins what has been saved.
+    function refusepage(sent, status)
+        webpage && return
+        text = utf8(open(io -> read(io, PAGEHEAD), segment))
+        iswebpage(text) && fail(sent, status, pagemessage(text, sent, "a file"))
+    end
 
     try
         while true
@@ -142,7 +155,7 @@ function Base.download(request::Request, path::AbstractString; overwrite = false
                     continue
                 end
                 total = sizethere
-                offset == 0 && rm(part; force = true)
+                offset == 0 && (refusepage(sent, status); rm(part; force = true))
                 appendfile(part, segment)
                 validator = something(validator, Some(version))
                 savepoint(request, note, validator)
@@ -156,6 +169,7 @@ function Base.download(request::Request, path::AbstractString; overwrite = false
                 # The whole file: the server takes no ranges, or the file has changed.
                 lengththere = header(response.headers, "content-length")
                 total = tryparse(Int, lengththere)
+                refusepage(sent, status)
                 mv(segment, part; force = true)
                 validator = version
                 validator === nothing ? rm(note; force = true) : savepoint(request, note, validator)

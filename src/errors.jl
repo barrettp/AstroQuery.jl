@@ -19,8 +19,8 @@ end
     RemoteServiceError(url, status, message)
 
 A service could not be reached, answered with an error, or sent a web page in place of a
-table, as some do while they are down. `status` is the HTTP status, or 0 if there was no
-response. `message` is what the service or libcurl said.
+table or a file, as some do while they are down. `status` is the HTTP status, or 0 if there
+was no response. `message` is what the service or libcurl said.
 """
 struct RemoteServiceError <: AstroQueryError
     url::String
