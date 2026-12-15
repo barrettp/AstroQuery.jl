@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-votable+xml;charset=UTF-8"]]
+method = "GET"
+status = 200
+url = "https://ned.ipac.caltech.edu:443/tap/async/1797322846599/results/result"

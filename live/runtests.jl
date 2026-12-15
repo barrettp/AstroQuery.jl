@@ -78,6 +78,12 @@ withconfig(cache = false, timeout = 60) do
             @test found.designation == ["Gaia DR4 66714384142368256"]
         end
 
+        @testset "NED" begin
+            ned = Ned()
+            found = twice(() -> query(ned, "M 31"; columns = ["prefname", "prefphytype"]))
+            @test found.prefname == ["Messier 031"] && found.prefphytype == ["G"]
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end
