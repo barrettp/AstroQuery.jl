@@ -31,7 +31,7 @@ end
     end
 
     @testset "a busy server" begin
-        for status in (429, 502, 503, 504)
+        for status in (408, 429, 502, 503, 504)
             t = scripted((status, now_), (200,))
             @test ask(t).status == 200 && length(t.sent) == 2
         end

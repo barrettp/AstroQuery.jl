@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT DISTANCE(POINT(&#039;ICRS&#039;, right_ascension, declination), POINT(&#039;ICRS&#039;, 267.9, 67.2)) AS dist, object_id FROM q1.mer_catalogue WHERE 1 = CONTAINS(POINT(&#039;ICRS&#039;, right_ascension, declination), POLYGON(&#039;ICRS&#039;, 267.9257947022637, 67.18999792502689, 267.87420529773624, 67.18999792502689, 267.87418386905404, 67.20999792299837, 267.9258161309459, 67.20999792299837)) ORDER BY dist"><![CDATA[SELECT DISTANCE(POINT('ICRS', right_ascension, declination), POINT('ICRS', 267.9, 67.2)) AS dist, object_id FROM q1.mer_catalogue WHERE 1 = CONTAINS(POINT('ICRS', right_ascension, declination), POLYGON('ICRS', 267.9257947022637, 67.18999792502689, 267.87420529773624, 67.18999792502689, 267.87418386905404, 67.20999792299837, 267.9258161309459, 67.20999792299837)) ORDER BY dist]]></INFO>
+<INFO name="JOBID" value="1e55f3e2-f8ca-11f1-9f68-e8ebd3edb7d7-TPDR"><![CDATA[1e55f3e2-f8ca-11f1-9f68-e8ebd3edb7d7-TPDR]]></INFO>
+
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD datatype="long" name="object_id" unit="NA">
+<DESCRIPTION>Euclid unique source identifier</DESCRIPTION>
+</FIELD>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AD8wrUJupE2xJS22pR+j04wAP0voEliz9jslLaeWYSP/xAA/TlDjpQvqliUtrSJp
+3q79
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>

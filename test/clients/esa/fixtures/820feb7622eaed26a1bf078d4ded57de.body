@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Sesame xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:noNamespaceSchemaLocation="https://vizier.cds.unistra.fr/xml/sesame_4x.xsd">
+<Target option="SNV">
+  <name>M 51</name>
+  <!-- Q2125470 #1 -->
+  <Resolver name="Sca=Simbad (CfA, via client/server)"><!--delay: 1ms [1] -->
+    <INFO>from cache</INFO>
+    <oid>587337</oid>
+    <otype>Sy2</otype>
+    <jpos>13:29:52.69 +47:11:42.9</jpos>
+    <jradeg>202.469575</jradeg>
+    <jdedeg>47.19525833</jdedeg>
+    <refPos>2006AJ....131.1163S</refPos>
+    <Vel><v>523.00</v><e>2.00</e><q>C</q><r>2022ApJS..261....6K</r></Vel>
+    <MType>SA</MType>
+    <oname>M  51</oname>
+    <nrefs>4619</nrefs>
+  </Resolver>
+</Target>
+</Sesame>
+<!--- ====Done (2026-Dec-15,20:58:21z)==== -->

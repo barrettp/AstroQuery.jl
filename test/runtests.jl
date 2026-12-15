@@ -91,6 +91,7 @@ withconfig(spacing = 0) do
             include("clients/eso/tests.jl")
             include("clients/sdss/tests.jl")
             include("clients/exoplanets/tests.jl")
+            include("clients/esa/tests.jl")
             include("clients/names.jl")
         end
 

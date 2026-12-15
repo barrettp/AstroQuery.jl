@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT column_name, ucd FROM TAP_SCHEMA.columns WHERE LOWER(table_name) = &#039;hsc.hubble_sc&#039; AND (ucd = &#039;pos.eq.ra;meta.main&#039; OR ucd = &#039;pos.eq.dec;meta.main&#039;)"><![CDATA[SELECT column_name, ucd FROM TAP_SCHEMA.columns WHERE LOWER(table_name) = 'hsc.hubble_sc' AND (ucd = 'pos.eq.ra;meta.main' OR ucd = 'pos.eq.dec;meta.main')]]></INFO>
+<INFO name="JOBID" value="f9215184-f8c9-11f1-8f6d-1866daf3f908-O"><![CDATA[f9215184-f8c9-11f1-8f6d-1866daf3f908-O]]></INFO>
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="column_name"/>
+<FIELD arraysize="*" datatype="char" name="ucd"/>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AAAAAAltYXRjaF9kZWMAAAAUcG9zLmVxLmRlYzttZXRhLm1haW4AAAAACG1hdGNo
+X3JhAAAAE3Bvcy5lcS5yYTttZXRhLm1haW4=
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

@@ -1,6 +1,6 @@
 # Services
 
-SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS and the NASA Exoplanet Archive have clients. The others are planned, and their order may change.
+SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, the NASA Exoplanet Archive and the archives of Hubble and Euclid have clients. The others are planned, and their order may change.
 
 ## First release
 
@@ -21,6 +21,7 @@ to write them:
 - [ESO](eso.md): its reduced and raw data, by the footprint, its catalogues, and the files of its datasets.
 - [SDSS](sdss.md): its photometric objects and spectra by position, any table of its database, and the files of spectra.
 - [NASA Exoplanet Archive](exoplanets.md): the confirmed planets and their stars, by name or by position, and its other tables.
+- [ESA](esa.md): the observations and catalogues of the archives of Hubble and Euclid, by place, and the files of the observations.
 
 The package also lists the [addresses of the data servers](servers.md) of many services,
 including those that have no client yet.
@@ -34,7 +35,7 @@ VOSI and DataLink), and name resolution.
 |:--|:--|
 | Next, in this order | NASA ADS (it needs a token) |
 | Catalogues | X-Match (CDS), JPL Horizons and SBDB, SVO filters |
-| Archives | MAST's catalogues, mission searches and cutouts, ESA missions, SkyView |
+| Archives | MAST's catalogues, mission searches and cutouts, the other ESA missions, SkyView |
 | On request | Line lists and smaller services |
 
 Where a Julia package already covers a service, as for Horizons, SBDB and the SVO filters,

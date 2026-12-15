@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT DISTANCE(POINT(&#039;ICRS&#039;, s_ra, s_dec), POINT(&#039;ICRS&#039;, 267.9, 67.2)) AS dist, file_name, filter, calib_level FROM ivoa.ObsCore WHERE 1 = INTERSECTS(CIRCLE(&#039;ICRS&#039;, 267.9, 67.2, 0.05), s_region) AND dataproduct_type = &#039;image&#039; ORDER BY dist"><![CDATA[SELECT DISTANCE(POINT('ICRS', s_ra, s_dec), POINT('ICRS', 267.9, 67.2)) AS dist, file_name, filter, calib_level FROM ivoa.ObsCore WHERE 1 = INTERSECTS(CIRCLE('ICRS', 267.9, 67.2, 0.05), s_region) AND dataproduct_type = 'image' ORDER BY dist]]></INFO>
+<INFO name="JOBID" value="1d8b9efe-f8ca-11f1-9f68-e8ebd3edb7d7-TPDR"><![CDATA[1d8b9efe-f8ca-11f1-9f68-e8ebd3edb7d7-TPDR]]></INFO>
+
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD arraysize="*" datatype="char" name="file_name"/>
+<FIELD arraysize="*" datatype="char" name="filter"/>
+<FIELD datatype="int" name="calib_level" ucd="meta.code;obs.calib" utype="obscore:ObsDataset.calibLevel">
+<DESCRIPTION>Calibration level of the observation: in {0, 1, 2, 3, 4}</DESCRIPTION>
+</FIELD>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AD+ZpfNmblm5AAAAQEVVQ19WSVNfU1dMLVNUSy0wMDAtMDAwMDAwLTAwMDAwMDBf
+XzIwMjUwNjE1VDE2NDMwNy4yODUxNjlaLmZpdHMAAAADVklTAAAAAgA/np1LfS0t
+EgAAAEFFVUNfVklTX1NXTC1ERVQtMDAyNjg2LTAxLTItMDAwMDAwMF9fMjAyNDEw
+MTdUMDQyNDI4Ljc3MDc1OVouZml0cwAAAANWSVMAAAACAD+enUt9LS0SAAAAOUVV
+Q19OSVJfVy1DQUwtSU1BR0VfSC0yNjg2LTFfMjAyNTA2MTZUMDgzMzI1LjY3MDc4
+MVouZml0cwAAAAVOSVJfSAAAAAIAP56dS30tLRIAAAA5RVVDX05JUl9XLUNBTC1J
+TUFHRV9ZLTI2ODYtMV8yMDI1MDYxNlQwNDI0MDYuNDIzMTgyWi5maXRzAAAABU5J
+Ul9ZAAAAAgA/np1LfS0tEgAAAEFFVUNfVklTX1NXTC1ERVQtMDAyNjg2LTAxLTEt
+MDAwMDAwMF9fMjAyNTA2MTVUMTY0ODIzLjgwNDM2MFouZml0cwAAAANWSVMAAAAC
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>

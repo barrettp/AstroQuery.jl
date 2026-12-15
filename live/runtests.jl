@@ -158,6 +158,20 @@ withconfig(cache = false, timeout = 60) do
             @test "pl_rade" in found.column
         end
 
+        @testset "ESA" begin
+            hubble = Esa("hubble")
+            found = twice(() -> columns(hubble))
+            @test "s_region" in found.column && "access_url" in found.column
+            found = twice(() -> query(hubble, "M 51"; columns = ["obs_id", "target_name"], maxrec = 5))
+            @test length(found.obs_id) == 5 && all(<(10 / 3600), found.dist)
+            euclid = Esa("euclid")
+            found = twice(() -> catalogs(euclid; words = "photo z"))
+            @test "q1.phz_photo_z" in found.catalog
+            found = twice(() -> query(euclid; catalog = "q1.mer_catalogue", columns = "object_id",
+                                      maxrec = 3))
+            @test length(found.object_id) == 3
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end

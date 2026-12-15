@@ -36,6 +36,9 @@ query(Gaia(), "M 67"; radius = 0.05u"°", columns = ["ra", "dec", "parallax"])
 # An object of NED, under the name that NED prefers
 query(Ned(), "NGC 1068")
 
+# The observations of the Hubble Space Telescope at an object
+query(Esa("hubble"), "M 51"; columns = ["obs_id", "instrument_name"], maxrec = 10)
+
 # The planets of a star in the NASA Exoplanet Archive
 query(Exoplanets(), "TRAPPIST-1"; columns = ["pl_name", "pl_rade", "pl_eqt"])
 

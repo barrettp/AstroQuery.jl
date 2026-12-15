@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT DISTANCE(POINT(&#039;ICRS&#039;, s_ra, s_dec), POINT(&#039;ICRS&#039;, 83.63308, 22.01447)) AS dist, * FROM ivoa.ObsCore WHERE 1 = INTERSECTS(CIRCLE(&#039;ICRS&#039;, 83.63308, 22.01447, 0.01), s_region) ORDER BY dist"><![CDATA[SELECT DISTANCE(POINT('ICRS', s_ra, s_dec), POINT('ICRS', 83.63308, 22.01447)) AS dist, * FROM ivoa.ObsCore WHERE 1 = INTERSECTS(CIRCLE('ICRS', 83.63308, 22.01447, 0.01), s_region) ORDER BY dist]]></INFO>
+<INFO name="JOBID" value="e5ecefc1-f8c9-11f1-8f6d-1866daf3f908-O"><![CDATA[e5ecefc1-f8c9-11f1-8f6d-1866daf3f908-O]]></INFO>
+
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD datatype="long" name="access_estsize" ucd="phys.size;meta.file" unit="kbyte" utype="obscore:Access.size">
+<DESCRIPTION>Estimated size of dataset in kilo bytes</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="access_format" ucd="meta.code.mime" utype="obscore:Access.format">
+<DESCRIPTION>File content format</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="access_url" ucd="meta.ref.url" utype="obscore:Access.reference" xtype="adql:clob">
+<DESCRIPTION>URL used to access (download) dataset</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="calib_level" ucd="meta.code;obs.calib" utype="obscore:ObsDataset.calibLevel">
+<DESCRIPTION>Calibration level {0, 1, 2, 3, 4}</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="core_id"/>
+<FIELD arraysize="64" datatype="char" name="dataproduct_type" ucd="meta.code.class" utype="obscore:ObsDataset.dataProductType">
+<DESCRIPTION>Data product type</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="datarelease"/>
+<FIELD datatype="double" name="em_max" ucd="em.wl;stat.max" unit="m" utype="obscore:Char.SpectralAxis.Coverage.Bounds.Limits.HiLimit">
+<DESCRIPTION>Stop in spectral coordinates</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="em_min" ucd="em.wl;stat.min" unit="m" utype="obscore:Char.SpectralAxis.Coverage.Bounds.Limits.LoLimit">
+<DESCRIPTION>Start in spectral coordinates</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="em_res_power" ucd="spect.resolution" utype="obscore:Char.SpectralAxis.Resolution.ResolPower.refVal">
+<DESCRIPTION>Spectral resolving power</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="em_ucd" ucd="meta.ucd" utype="obscore:Char.SpectralAxis.ucd">
+<DESCRIPTION>Nature of the spectral axis</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="em_xel" ucd="meta.number" utype="obscore:Char.SpectralAxis.numBins">
+<DESCRIPTION>Number of elements along the spectral axis</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="64" datatype="char" name="facility_name" ucd="meta.id;instr.tel" utype="obscore:Provenance.ObsConfig.facility.name">
+<DESCRIPTION>Name of the facility used for this observation</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="64" datatype="char" name="instrument_name" ucd="meta.id;instr" utype="obscore:Provenance.ObsConfig.instrument.name">
+<DESCRIPTION>Name of the instrument used for this observation</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="lastmodified"/>
+<FIELD arraysize="*" datatype="char" name="metarelease"/>
+<FIELD arraysize="64" datatype="char" name="obs_collection" ucd="meta.id" utype="obscore:DataID.Collection">
+<DESCRIPTION>Name of the data collection</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="256" datatype="char" name="obs_id" ucd="meta.id" utype="obscore:DataID.observationID">
+<DESCRIPTION>Observation ID</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="512" datatype="char" name="obs_publisher_did" ucd="meta.ref.ivoid" utype="obscore:Curation.publisherDID">
+<DESCRIPTION>Dataset identifier given by the publisher</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="obs_release_date" ucd="time.release" utype="obscore:Curation.releaseDate" xtype="timestamp">
+<DESCRIPTION>Observation release date (ISO 8601)</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="o_ucd" ucd="meta.ucd" utype="obscore:Char.ObservableAxis.ucd">
+<DESCRIPTION>unitless String UCD of observable</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="planeid"/>
+<FIELD arraysize="34" datatype="char" name="pol_states" ucd="meta.code;phys.polarization" utype="obscore:Char.PolarizationAxis.stateList">
+<DESCRIPTION>List of polarization states or NULL if not applicable</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="pol_xel" ucd="meta.number" utype="obscore:Char.PolarizationAxis.numBins">
+<DESCRIPTION>Number of polarization samples</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="position_bounds_area"/>
+<FIELD arraysize="2" datatype="double" name="position_bounds_center" xtype="point"/>
+<FIELD datatype="double" name="s_dec" ucd="pos.eq.dec" unit="deg" utype="obscore:Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C2">
+<DESCRIPTION>Central declination, ICRS</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="s_fov" ucd="phys.angSize;instr.fov" unit="deg" utype="obscore:Char.SpatialAxis.Coverage.Bounds.Extent.diameter">
+<DESCRIPTION>Diameter (bounds) of the covered region</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="s_ra" ucd="pos.eq.ra" unit="deg" utype="obscore:Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C1">
+<DESCRIPTION>Central right ascension, ICRS</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="s_region" ucd="pos.outline;obs.field" utype="obscore:Char.SpatialAxis.Coverage.Support.Area" xtype="adql:region">
+<DESCRIPTION>Sky region covered by the data product(expressed in ICRS frame)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="s_resolution" ucd="pos.angResolution" unit="arcsec" utype="obscore:Char.SpatialAxis.Resolution.Refval.value">
+<DESCRIPTION>Spatial resolution of data as FWHM</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="s_xel1" ucd="meta.number" utype="obscore:Char.SpatialAxis.numBins1">
+<DESCRIPTION>Number of elements along the first spatial axis</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="s_xel2" ucd="meta.number" utype="obscore:Char.SpatialAxis.numBins2">
+<DESCRIPTION>Number of elements along the second spatial axis</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="64" datatype="char" name="target_name" ucd="meta.id;src" utype="obscore:Target.Name">
+<DESCRIPTION>Astronomical object observed, if any</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="t_exptime" ucd="time.duration;obs.exposure" unit="s" utype="obscore:Char.TimeAxis.Coverage.Support.Extent">
+<DESCRIPTION>Total exposure time</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="t_max" ucd="time.end;obs.exposure" unit="d" utype="obscore:Char.TimeAxis.Coverage.Bounds.Limits.StopTime">
+<DESCRIPTION>Stop time in MJD</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="t_min" ucd="time.start;obs.exposure" unit="d" utype="obscore:Char.TimeAxis.Coverage.Bounds.Limits.StartTime">
+<DESCRIPTION>Start time in MJD</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="t_resolution" ucd="time.resolution" unit="s" utype="obscore:Char.TimeAxis.Resolution.Refval.value">
+<DESCRIPTION>Temporal resolution FWHM</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="t_xel" ucd="meta.number" utype="obscore:Char.TimeAxis.numBins">
+<DESCRIPTION>Number of elements along the time axis</DESCRIPTION>
+</FIELD>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+QDgBgcM+7ukPOfzQ7QAAAAAAAAAAAAAAEWFwcGxpY2F0aW9uL3gtdGFyAAAAgmh0
+dHBzOi8vaHN0LmVzYWMuZXNhLmludC90YXAtc2VydmVyL2RhdGE/UkVUUklFVkFM
+X1RZUEU9T0JTRVJWQVRJT04mT0JTRVJWQVRJT05JRD12MHVpMDEwMnQmQ0FMSUJS
+QVRJT05MRVZFTD1SQVcmVEFQQ0xJRU5UPU9ic0NvcmUAAAABAAAAJGMxOWEzODk1
+LTQwZWMtNDg5OC05MDhjLTVhMjQxYTg5NzRjNnRpbWVzZXJpZXMAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAV
+MTk5My0wMS0yMFQxMzo1NjozNy4wPpQh9fQNg3Y+gspdBep6s3/4AAAAAAAAAAAA
+AAAAAAAAAAAASFNUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEhTUC9VTksvVVYyAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXMjAy
+MS0xMS0wMlQxOTo0ODoxMy40NDkAAAAVMTk5Mi0wMS0yMVQwNzoxMTo1MC4wSFNU
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAHYwdWkwMTAydAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABpdm86Ly9lc2FjLmVzYS5pbnQv
+SFNUP3YwdWkwMTAydC92MHVpMDEwMnQtUkFXX1NUQU5EQVJEAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAABUxOTkzLTAxLTIwVDEzOjU2OjM3LjAAAAAKcGhvdC5j
+b3VudAAAACRjMTlhMzg5NS00MGVjLTQ4OTgtOTA4Yy01YTI0MWE4OTc0YzYAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA++TcfTUhQakBU
+6IRrHrHzQDYDtUNDS69ANgO1Q0NLrz92qiClZwJDQFTohGsesfIAAAHeUG9seWdv
+biA4My42MzIyMDUyNDcxNjg4NyAyMi4wMTcyMTU2MzE2MzUwOTMgODMuNjMwOTM2
+Njg5NjU5MTggMjIuMDE2NTI0OTg2MjQwMTYgODMuNjMwMTU5NjU3NzQxNjQgMjIu
+MDE1MzY2OTA5NDM0MTUgODMuNjMwMDUyMTUyMDAzMTIgMjIuMDE0MDA2NzEwMjM4
+NyA4My42MzA2Mzg3ODI2NzQ5MiAyMi4wMTI3NTU5OTUxMjgwOSA4My42MzE3ODUx
+NDczMDg1IDIyLjAxMTkwMTI4MTY3OTEgODMuNjMzMjI4NjMxNDkzNDUgMjIuMDEx
+NjM4MzY2MTg5MjAzIDgzLjYzNDYzODU2NzI3MzI5IDIyLjAxMjAyNzQ3NjIzMjkz
+IDgzLjYzNTY5MTk3MDYxNDA4IDIyLjAxMjk3OTQ3NjAwOTY5IDgzLjYzNjE0NzUx
+OTk3MTc3IDIyLjAxNDI3NjI4MjI5MDE1NSA4My42MzU5MDA4Mzk3NDUzOSAyMi4w
+MTU2MjA4MTczNjA2ODggODMuNjM1MDA4NDI0MTk0NDggMjIuMDE2NzA1MDYxNjQ3
+NTE0IDgzLjYzMzY3NDcxMDE1MTM3IDIyLjAxNzI4MDYxOTY5OTYzM3/4AAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAFBTUjA1MzErMjEAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAgsAAAAAAAEDnwEmYvqlF
+QOfASV7QRu1/+AAAAAAAAAAAAAAAAAAA
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>

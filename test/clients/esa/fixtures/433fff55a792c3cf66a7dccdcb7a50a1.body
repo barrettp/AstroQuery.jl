@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT table_name AS &quot;catalog&quot;, schema_name AS &quot;schema&quot;, description AS &quot;title&quot; FROM TAP_SCHEMA.tables WHERE schema_name NOT IN (&#039;tap_schema&#039;, &#039;tap_config&#039;, &#039;public&#039;) AND (LOWER(table_name) LIKE &#039;%photo%&#039; OR LOWER(description) LIKE &#039;%photo%&#039;) AND (LOWER(table_name) LIKE &#039;%z%&#039; OR LOWER(description) LIKE &#039;%z%&#039;) ORDER BY schema_name, table_name"><![CDATA[SELECT table_name AS "catalog", schema_name AS "schema", description AS "title" FROM TAP_SCHEMA.tables WHERE schema_name NOT IN ('tap_schema', 'tap_config', 'public') AND (LOWER(table_name) LIKE '%photo%' OR LOWER(description) LIKE '%photo%') AND (LOWER(table_name) LIKE '%z%' OR LOWER(description) LIKE '%z%') ORDER BY schema_name, table_name]]></INFO>
+<INFO name="JOBID" value="235a7007-f8ca-11f1-9f68-e8ebd3edb7d7-TPDR"><![CDATA[235a7007-f8ca-11f1-9f68-e8ebd3edb7d7-TPDR]]></INFO>
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="catalog"/>
+<FIELD arraysize="*" datatype="char" name="schema"/>
+<FIELD arraysize="*" datatype="char" name="title"/>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AAAAABlkcjEucGh6X3Bob3RvX3pfZGVlcF9tb2RlAAAAA2RyMQAAAKA8YSBocmVm
+PSJodHRwczovL2V1Y2xpZC5lc2FjLmVzYS5pbnQvZHIvZHIxL2RwZGQvcGh6ZHBk
+L2RwY2FyZHMvcGh6X3BoenBmb3V0cHV0Y2F0YWxvZy5odG1sI3Bob3RvLXotY2F0
+YWxvZyIgdGFyZ2V0PSJfYmxhbmsiPkNsaWNrIGhlcmUgZm9yIG1vcmUgaW5mb3Jt
+YXRpb248L2E+AAAAABtkcjEucGh6X3Bob3RvX3pfZGVlcF9zdXJ2ZXkAAAADZHIx
+AAAAoDxhIGhyZWY9Imh0dHBzOi8vZXVjbGlkLmVzYWMuZXNhLmludC9kci9kcjEv
+ZHBkZC9waHpkcGQvZHBjYXJkcy9waHpfcGh6cGZvdXRwdXRjYXRhbG9nLmh0bWwj
+cGhvdG8tei1jYXRhbG9nIiB0YXJnZXQ9Il9ibGFuayI+Q2xpY2sgaGVyZSBmb3Ig
+bW9yZSBpbmZvcm1hdGlvbjwvYT4AAAAAG2RyMS5waHpfcGhvdG9fel9kZWVwX3Zp
+c2l0cwAAAANkcjEAAACgPGEgaHJlZj0iaHR0cHM6Ly9ldWNsaWQuZXNhYy5lc2Eu
+aW50L2RyL2RyMS9kcGRkL3BoemRwZC9kcGNhcmRzL3Boel9waHpwZm91dHB1dGNh
+dGFsb2cuaHRtbCNwaG90by16LWNhdGFsb2ciIHRhcmdldD0iX2JsYW5rIj5DbGlj
+ayBoZXJlIGZvciBtb3JlIGluZm9ybWF0aW9uPC9hPgAAAAAUZHIxLnBoel9waG90
+b196X3dpZGUAAAADZHIxAAAAoDxhIGhyZWY9Imh0dHBzOi8vZXVjbGlkLmVzYWMu
+ZXNhLmludC9kci9kcjEvZHBkZC9waHpkcGQvZHBjYXJkcy9waHpfcGh6cGZvdXRw
+dXRjYXRhbG9nLmh0bWwjcGhvdG8tei1jYXRhbG9nIiB0YXJnZXQ9Il9ibGFuayI+
+Q2xpY2sgaGVyZSBmb3IgbW9yZSBpbmZvcm1hdGlvbjwvYT4AAAAADnExLnBoel9w
+aG90b196AAAAAnExAAAAuDxhIGhyZWY9Imh0dHBzOi8vZXVjbGlkLmVzYWMuZXNh
+LmludC9kci9xMS9kcGRkL3BoemRwZC9kcGNhcmRzL3Boel9waHpwZm91dHB1dGNh
+dGFsb2cuaHRtbCNkZXRhaWxlZC1kZXNjcmlwdGlvbi1vZi10aGUtZGF0YS1wcm9k
+dWN0IiB0YXJnZXQ9Il9ibGFuayI+Q2xpY2sgaGVyZSBmb3IgbW9yZSBpbmZvcm1h
+dGlvbjwvYT4=
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

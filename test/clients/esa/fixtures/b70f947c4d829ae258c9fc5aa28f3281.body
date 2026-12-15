@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT column_name AS &quot;column&quot;, unit AS &quot;unit&quot;, ucd AS &quot;ucd&quot;, datatype AS &quot;datatype&quot;, description AS &quot;description&quot; FROM TAP_SCHEMA.columns WHERE LOWER(table_name) = &#039;ehst.nosuch&#039; ORDER BY column_index"><![CDATA[SELECT column_name AS "column", unit AS "unit", ucd AS "ucd", datatype AS "datatype", description AS "description" FROM TAP_SCHEMA.columns WHERE LOWER(table_name) = 'ehst.nosuch' ORDER BY column_index]]></INFO>
+<INFO name="JOBID" value="1cb8305e-f8ca-11f1-8f6d-1866daf3f908-O"><![CDATA[1cb8305e-f8ca-11f1-8f6d-1866daf3f908-O]]></INFO>
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="column"/>
+<FIELD arraysize="*" datatype="char" name="unit"/>
+<FIELD arraysize="*" datatype="char" name="ucd"/>
+<FIELD arraysize="*" datatype="char" name="datatype"/>
+<FIELD arraysize="*" datatype="char" name="description"/>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

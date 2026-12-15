@@ -1,0 +1,4 @@
+headers = [["content-type", "application/xml"]]
+method = "POST"
+status = 400
+url = "https://hst.esac.esa.int/tap-server/tap/sync"

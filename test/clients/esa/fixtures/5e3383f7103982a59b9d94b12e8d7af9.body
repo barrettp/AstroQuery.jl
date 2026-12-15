@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT table_name AS &quot;catalog&quot;, schema_name AS &quot;schema&quot;, description AS &quot;title&quot; FROM TAP_SCHEMA.tables WHERE schema_name NOT IN (&#039;tap_schema&#039;, &#039;tap_config&#039;, &#039;public&#039;) AND schema_name = &#039;hsc&#039; ORDER BY schema_name, table_name"><![CDATA[SELECT table_name AS "catalog", schema_name AS "schema", description AS "title" FROM TAP_SCHEMA.tables WHERE schema_name NOT IN ('tap_schema', 'tap_config', 'public') AND schema_name = 'hsc' ORDER BY schema_name, table_name]]></INFO>
+<INFO name="JOBID" value="1be63a59-f8ca-11f1-8f6d-1866daf3f908-O"><![CDATA[1be63a59-f8ca-11f1-8f6d-1866daf3f908-O]]></INFO>
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="catalog"/>
+<FIELD arraysize="*" datatype="char" name="schema"/>
+<FIELD arraysize="*" datatype="char" name="title"/>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AAAAAA1oc2MuaHViYmxlX3NjAAAAA2hzYwAAABxIdWJibGUgU291cmNlIENhdGFs
+b2d1ZSB2My4xAAAAABRoc2MuaHViYmxlX3NjX3JhX2RlYwAAAANoc2MAAAAxUmEg
+YW5kIERlYyBmb3IgSHViYmxlIENhdGFsb2d1ZSBvZiBWYXJpYWJsZXMgdjEuMA==
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>
