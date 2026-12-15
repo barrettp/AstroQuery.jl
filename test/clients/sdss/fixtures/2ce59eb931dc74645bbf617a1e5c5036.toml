@@ -1,0 +1,4 @@
+headers = [["content-type", "text/plain"]]
+method = "GET"
+status = 200
+url = "https://skyserver.sdss.org/dr19/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT%20TOP%203%20objID%2C%20ra%2C%20dec%20FROM%20PhotoObj%20WHERE%20r%20%3C%2014%20AND%20type%20%3D%203&format=csv"

@@ -36,6 +36,9 @@ query(Gaia(), "M 67"; radius = 0.05u"°", columns = ["ra", "dec", "parallax"])
 # An object of NED, under the name that NED prefers
 query(Ned(), "NGC 1068")
 
+# The photometric objects of SDSS at an object, nearest first
+query(Sdss(), "Mrk 421"; columns = ["objid", "type", "r"])
+
 # The observations of NRAO of an object, and of CASDA, ALMA and ESO that cover it
 query(Nrao(), "Crab"; columns = ["obs_id", "facility_name"], maxrec = 10)
 query(Casda(), "NGC 1313"; columns = ["obs_id", "obs_collection"], maxrec = 10)

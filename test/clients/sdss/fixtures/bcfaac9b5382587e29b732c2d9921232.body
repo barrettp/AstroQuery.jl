@@ -1,0 +1,197 @@
+#Table1
+column,unit,ucd,description
+ancillary_target1,,,BOSS ancillary science target selection information at plate design
+ancillary_target2,,,BOSS ancillary target selection information at plate design
+anyAndMask,,,"For each bit, records whether any pixel in the spectrum has that bit set in its ANDMASK"
+anyOrMask,,,"For each bit, records whether any pixel in the spectrum has that bit set in its ORMASK"
+bestObjID,,ID_MAIN,Object ID of photoObj match (position-based)
+blueFiber,,,"Set to 1 if this hole was designated a "blue fiber", 0 if designated a "red fiber" (high redshift LRGs are preferentially in "red fibers")"
+boss_target1,,,BOSS target selection information at plate
+bossPrimary,,,"Best version of spectrum at this location, among BOSS plates"
+bossSpecObjID,,,Index of BOSS observation in spAll flat file
+chi68p,,,68-th percentile value of abs(chi) of the best-fit synthetic spectrum to the actual spectrum (around 1.0 for a good fit)
+chunk,,,Chunk name
+class,,,"Spectroscopic class (GALAXY, QSO, or STAR)"
+class_noqso,,,Classification in "z_noqso" redshift
+class_person,,,"Person-assigned classification, if this object has been inspected"
+comments_person,,,Comments from person for inspected objects
+cx,,POS_EQ_CART_X,x of Normal unit vector in J2000
+cy,,POS_EQ_CART_Y,y of Normal unit vector in J2000
+cz,,POS_EQ_CART_Z,z of Normal unit vector in J2000
+dec,deg,,"Declination of fiber, J2000"
+deredSN2,,,Dereddened signal-to-noise-squared measure for plate (only set for BOSS spectrograph)
+designID,,,Design ID number
+DOF,,,Degrees of freedom in best fit
+eboss_target_id,,,"EBOSS unique target identifier for every spectroscopic target,"
+eboss_target0,,,"EBOSS target selection information, for SEQUELS plates"
+eboss_target1,,,"EBOSS target selection information, for eBOSS plates"
+eboss_target2,,,"EBOSS target selection information, for TDSS, SPIDERS, ELG, etc. plates"
+elodieBV,mag,,(B-V) color
+elodieDOF,,,Degrees of freedom for fit
+elodieFeH,,,Metallicity ([Fe/H])
+elodieFileName,,,File name for best-fit Elodie star
+elodieLogG,,,log10(gravity)
+elodieObject,,,Star name (mostly Henry Draper names)
+elodieRChi2,,,Reduced chi^2
+elodieSpType,,,Spectral type
+elodieTEff,Kelvin,,Effective temperature
+elodieZ,,,Redshift
+elodieZErr,,,Redshift error (negative for invalid fit)
+elodieZModelErr,,,Standard deviation in redshift among the 12 best-fit stars
+fiberID,,,Fiber ID
+firstRelease,,,Name of first release this object was associated with
+fluxObjID,,ID_MAIN,Object ID of photoObj match (flux-based)
+fracNSigHi_1,,,Fraction of pixels high by more than 1 sigma relative to best-fit
+fracNSigHi_10,,,Fraction of pixels high by more than 10 sigma relative to best-fit
+fracNSigHi_2,,,Fraction of pixels high by more than 2 sigma relative to best-fit
+fracNSigHi_3,,,Fraction of pixels high by more than 3 sigma relative to best-fit
+fracNSigHi_4,,,Fraction of pixels high by more than 4 sigma relative to best-fit
+fracNSigHi_5,,,Fraction of pixels high by more than 5 sigma relative to best-fit
+fracNSigHi_6,,,Fraction of pixels high by more than 6 sigma relative to best-fit
+fracNSigHi_7,,,Fraction of pixels high by more than 7 sigma relative to best-fit
+fracNSigHi_8,,,Fraction of pixels high by more than 8 sigma relative to best-fit
+fracNSigHi_9,,,Fraction of pixels high by more than 9 sigma relative to best-fit
+fracNSigLo_1,,,Fraction of pixels low by more than 1 sigma relative to best-fit
+fracNSigLo_10,,,Fraction of pixels low by more than 10 sigma relative to best-fit
+fracNSigLo_2,,,Fraction of pixels low by more than 2 sigma relative to best-fit
+fracNSigLo_3,,,Fraction of pixels low by more than 3 sigma relative to best-fit
+fracNSigLo_4,,,Fraction of pixels low by more than 4 sigma relative to best-fit
+fracNSigLo_5,,,Fraction of pixels low by more than 5 sigma relative to best-fit
+fracNSigLo_6,,,Fraction of pixels low by more than 6 sigma relative to best-fit
+fracNSigLo_7,,,Fraction of pixels low by more than 7 sigma relative to best-fit
+fracNSigLo_8,,,Fraction of pixels low by more than 8 sigma relative to best-fit
+fracNSigLo_9,,,Fraction of pixels low by more than 9 sigma relative to best-fit
+fracNSigma_1,,,Fraction of pixels deviant by more than 1 sigma relative to best-fit
+fracNSigma_10,,,Fraction of pixels deviant by more than 10 sigma relative to best-fit
+fracNSigma_2,,,Fraction of pixels deviant by more than 2 sigma relative to best-fit
+fracNSigma_3,,,Fraction of pixels deviant by more than 3 sigma relative to best-fit
+fracNSigma_4,,,Fraction of pixels deviant by more than 4 sigma relative to best-fit
+fracNSigma_5,,,Fraction of pixels deviant by more than 5 sigma relative to best-fit
+fracNSigma_6,,,Fraction of pixels deviant by more than 6 sigma relative to best-fit
+fracNSigma_7,,,Fraction of pixels deviant by more than 7 sigma relative to best-fit
+fracNSigma_8,,,Fraction of pixels deviant by more than 8 sigma relative to best-fit
+fracNSigma_9,,,Fraction of pixels deviant by more than 9 sigma relative to best-fit
+htmID,,CODE_HTM,20 deep Hierarchical Triangular Mesh ID
+img,,IMAGE?,Spectrum Image
+instrument,,,Instrument used (SDSS or BOSS spectrograph)
+lambdaEff,Angstroms,,Effective wavelength that hole was drilled for (accounting for atmopheric refraction)
+legacy_target1,,,"for Legacy program, target selection information at plate design"
+legacy_target2,,,"for Legacy program target selection information at plate design, secondary/qa/calibration"
+legacyPrimary,,,"Best version of spectrum at this location, among Legacy plates"
+loadVersion,,ID_TRACER,Load Version
+mjd,days,,MJD of observation
+nPoly,,,Number of polynomial terms used in the fit
+plate,,,Plate number
+plateID,,,Database ID of Plate
+platerun,,,Plate drill run name
+plateSN2,,,Overall signal-to-noise-squared measure for plate (only set for SDSS spectrograph)
+primTarget,,,"target selection information at plate design, primary science selection (for backwards compatibility)"
+programname,,,Program name
+ra,deg,,"Right ascension of fiber, J2000"
+rChi2,,,Reduced chi-squared of best fit
+rChi2Diff,,,Difference in reduced chi-squared between best and second best fit
+rChi2Diff_noqso,,,"Reduced chi-squared difference from next best redshift, for "z_noqso" redshift"
+run1d,,,1D Reduction version of spectrum
+run2d,,,2D Reduction version of spectrum
+sciencePrimary,,,Best version of spectrum at this location (defines default view SpecObj)
+sdssPrimary,,,Best version of spectrum at this location among SDSS plates (defines default view SpecObj)
+secTarget,,,"target selection information at plate design, secondary/qa/calib selection  (for backwards compatibility)"
+segue1_target1,,,"SEGUE-1 target selection information at plate design, primary science selection"
+segue1_target2,,,"SEGUE-1 target selection information at plate design, secondary/qa/calib selection"
+segue1Primary,,,"Best version of spectrum at this location, among SEGUE-1 plates"
+segue2_target1,,,"SEGUE-2 target selection information at plate design, primary science selection"
+segue2_target2,,,"SEGUE-2 target selection information at plate design, secondary/qa/calib selection"
+segue2Primary,,,"Best version of spectrum at this location, among SEGUE-1 plates"
+seguePrimary,,,"Best version of spectrum at this location, among SEGUE plates"
+sn1_g,,,(S/N)^2 at g=20.20 for spectrograph #1
+sn1_i,,,(S/N)^2 at i=19.90 for spectrograph #1
+sn1_r,,,(S/N)^2 at r=20.25 for spectrograph #1
+sn2_g,,,(S/N)^2 at g=20.20 for spectrograph #2
+sn2_i,,,(S/N)^2 at i=19.90 for spectrograph #2
+sn2_r,,,(S/N)^2 at r=20.25 for spectrograph #2
+snMedian,,,Median signal-to-noise over all good pixels
+snMedian_g,,,Median signal-to-noise over all good pixels in g-band
+snMedian_i,,,Median signal-to-noise over all good pixels in i-band
+snMedian_r,,,Median signal-to-noise over all good pixels in r-band
+snMedian_u,,,Median signal-to-noise over all good pixels in u-band
+snMedian_z,,,Median signal-to-noise over all good pixels in z-band
+snTurnoff,,,Signal to noise measure for MS turnoff stars on plate (-9999 if not appropriate)
+sourceType,,,"For Legacy, SEGUE-2 and BOSS science targets, type of object targeted as (target bits contain full information and are recommended)"
+special_target1,,,for Special program target selection information at plate design
+special_target2,,,"for Special program target selection information at plate design, secondary/qa/calibration"
+specObjID,,ID_CATALOG,"Unique database ID based on PLATE, MJD, FIBERID, RUN2D"
+spectroFlux_g,nanomaggies,,Spectrum projected onto g filter
+spectroFlux_i,nanomaggies,,Spectrum projected onto i filter
+spectroFlux_r,nanomaggies,,Spectrum projected onto r filter
+spectroFlux_u,nanomaggies,,Spectrum projected onto u filter
+spectroFlux_z,nanomaggies,,Spectrum projected onto z filter
+spectroFluxIvar_g,1/nanomaggies^2,,Inverse variance of spectrum projected onto g filter
+spectroFluxIvar_i,1/nanomaggies^2,,Inverse variance of spectrum projected onto i filter
+spectroFluxIvar_r,1/nanomaggies^2,,Inverse variance of spectrum projected onto r filter
+spectroFluxIvar_u,1/nanomaggies^2,,Inverse variance of spectrum projected onto u filter
+spectroFluxIvar_z,1/nanomaggies^2,,Inverse variance of spectrum projected onto z filter
+spectrographID,,,"which spectrograph (1,2)"
+spectroSkyFlux_g,nanomaggies,,Sky spectrum projected onto g filter
+spectroSkyFlux_i,nanomaggies,,Sky spectrum projected onto i filter
+spectroSkyFlux_r,nanomaggies,,Sky spectrum projected onto r filter
+spectroSkyFlux_u,nanomaggies,,Sky spectrum projected onto u filter
+spectroSkyFlux_z,nanomaggies,,Sky spectrum projected onto z filter
+spectroSynFlux_g,nanomaggies,,Best-fit template spectrum projected onto g filter
+spectroSynFlux_i,nanomaggies,,Best-fit template spectrum projected onto i filter
+spectroSynFlux_r,nanomaggies,,Best-fit template spectrum projected onto r filter
+spectroSynFlux_u,nanomaggies,,Best-fit template spectrum projected onto u filter
+spectroSynFlux_z,nanomaggies,,Best-fit template spectrum projected onto z filter
+spectroSynFluxIvar_g,1/nanomaggies^2,,Inverse variance of best-fit template spectrum projected onto g filter
+spectroSynFluxIvar_i,1/nanomaggies^2,,Inverse variance of best-fit template spectrum projected onto i filter
+spectroSynFluxIvar_r,1/nanomaggies^2,,Inverse variance of best-fit template spectrum projected onto r filter
+spectroSynFluxIvar_u,1/nanomaggies^2,,Inverse variance of best-fit template spectrum projected onto u filter
+spectroSynFluxIvar_z,1/nanomaggies^2,,Inverse variance of best-fit template spectrum projected onto z filter
+subClass,,,Spectroscopic subclass
+subClass_noqso,,,Sub-classification in "z_noqso" redshift
+survey,,,Survey name
+targetObjID,,ID_CATALOG,Object ID of original target
+targetType,,,"Nature of target: SCIENCE, STANDARD, or SKY"
+tColumn_0,,,Which column of the template file corresponds to template #0
+tColumn_1,,,Which column of the template file corresponds to template #1
+tColumn_2,,,Which column of the template file corresponds to template #2
+tColumn_3,,,Which column of the template file corresponds to template #3
+tColumn_4,,,Which column of the template file corresponds to template #4
+tColumn_5,,,Which column of the template file corresponds to template #5
+tColumn_6,,,Which column of the template file corresponds to template #6
+tColumn_7,,,Which column of the template file corresponds to template #7
+tColumn_8,,,Which column of the template file corresponds to template #8
+tColumn_9,,,Which column of the template file corresponds to template #9
+tFile,,,File name of best fit template source
+theta_0,,,Coefficient for template #0 of fit
+theta_1,,,Coefficient for template #1 of fit
+theta_2,,,Coefficient for template #2 of fit
+theta_3,,,Coefficient for template #3 of fit
+theta_4,,,Coefficient for template #4 of fit
+theta_5,,,Coefficient for template #5 of fit
+theta_6,,,Coefficient for template #6 of fit
+theta_7,,,Coefficient for template #7 of fit
+theta_8,,,Coefficient for template #8 of fit
+theta_9,,,Coefficient for template #9 of fit
+thing_id,,,Unique identifier from global resolve
+thing_id_targeting,,,thing_id value from the version of resolve from which the targeting was created
+tile,,,Tile number
+velDisp,km/s,,Velocity dispersion
+velDispChi2,,,Chi-squared associated with velocity dispersion fit
+velDispDOF,,,Number of degrees of freedom in velocity dispersion fit
+velDispErr,km/s,,Error in velocity dispersion
+velDispNPix,,,Number of pixels overlapping best template in velocity dispersion fit
+velDispZ,,,Redshift associated with best fit velocity dispersion
+velDispZErr,,,Error in redshift associated with best fit velocity dispersion
+waveMax,Angstroms,,Maximum observed (vacuum) wavelength
+waveMin,Angstroms,,Minimum observed (vacuum) wavelength
+wCoverage,,,"Coverage in wavelength, in units of log10 wavelength"
+xFocal,mm,,X focal plane position (+RA direction)
+yFocal,mm,,Y focal plane position (+Dec direction)
+z,,,Final Redshift
+z_noqso,,,Best redshift when excluding QSO fit (right redshift to use for galaxy targets)
+z_person,,,"Person-assigned redshift, if this object has been inspected"
+zErr,,,Redshift error
+zErr_noqso,,,Error in "z_noqso" redshift
+zOffset,microns,,"Washer thickness used (for backstopping BOSS quasar targets, so they are closer to 4000 Angstrom focal plan)"
+zWarning,,,Bitmask of warning values; 0 means all is well
+zWarning_noqso,,,Warnings in "z_noqso" redshift

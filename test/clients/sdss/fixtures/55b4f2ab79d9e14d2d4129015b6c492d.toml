@@ -1,0 +1,4 @@
+headers = [["location", "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oxp/SNV?Mrk%20421"], ["content-type", "text/html; charset=iso-8859-1"]]
+method = "GET"
+status = 302
+url = "https://cds.unistra.fr/cgi-bin/nph-sesame/-oxp/SNV?Mrk%20421"
