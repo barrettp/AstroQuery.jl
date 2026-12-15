@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT DISTINCT DISTANCE(POINT(&apos;ICRS&apos;, s_ra, s_dec), POINT(&apos;ICRS&apos;, 83.6324, 22.0174)) AS dist, obs_id, target_name FROM ivoa.ObsCore WHERE 1 = INTERSECTS(CIRCLE(&apos;ICRS&apos;, 83.6324, 22.0174, 0.002777777777777778), s_region) ORDER BY dist"/>
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD arraysize="*" datatype="char" name="obs_id" ucd="meta.id" utype="obscore:DataID.observationID">
+<DESCRIPTION>In case multiple data sets are available for an observation, e.g. with different calibration levels, the obs_id value will be the same for each data set the observation comprises. The obs_id should remain identical through time for future reference.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="target_name" ucd="meta.id;src" utype="obscore:Target.name">
+<DESCRIPTION>The target name as assigned by the Principal Investigator; ref. Ref. OBJECT keyword in ESO SDP standard. For spectroscopic public surveys, the value shall be set to the survey source identifier, which shall be unique within the survey</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>0.0017179374149792527</TD><TD>128084</TD><TD>PSR-B0531+21</TD></TR>
+<TR><TD>0.00234753634377936</TD><TD>128072</TD><TD>PSR-B0531+21</TD></TR>
+<TR><TD>0.00234753634377936</TD><TD>128083</TD><TD>PSR-B0531+21</TD></TR>
+<TR><TD>0.002470909297762857</TD><TD>128086</TD><TD>PSR-B0531+21</TD></TR>
+<TR><TD>0.0025246554204425295</TD><TD>128085</TD><TD>PSR-B0531+21</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/></RESOURCE>
+</VOTABLE>

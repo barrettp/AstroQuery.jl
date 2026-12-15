@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+    <TABLE>
+      <INFO name="QUERY_STATUS" value="OK" />
+      <FIELD name="ID" datatype="char" ucd="meta.id;meta.main" arraysize="*" />
+      <FIELD name="access_url" datatype="char" ucd="meta.ref.url" arraysize="*" />
+      <FIELD name="service_def" datatype="char" ucd="meta.ref" arraysize="*" />
+      <FIELD name="error_message" datatype="char" ucd="meta.code.error" arraysize="*" />
+      <FIELD name="semantics" datatype="char" ucd="meta.code" arraysize="*" />
+      <FIELD name="description" datatype="char" ucd="meta.note" arraysize="*" />
+      <FIELD name="content_type" datatype="char" ucd="meta.code.mime" arraysize="*" />
+      <FIELD name="content_length" datatype="long" ucd="phys.size;meta.file" unit="byte" />
+      <FIELD name="eso_origfile" datatype="char" ucd="meta.id;meta.file" arraysize="*" />
+      <FIELD name="eso_category" datatype="char" ucd="meta.code.class;meta.dataset" arraysize="*" />
+      <FIELD name="eso_datalink" datatype="char" ucd="meta.ref.url" arraysize="*" />
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>ivo://eso.org/ID?ADP.2017-05-12T10:03:31.057</TD>
+            <TD><![CDATA[https://dataportal.eso.org/dataPortal/file/ADP.2017-05-12T10:03:31.057]]></TD>
+            <TD />
+            <TD />
+            <TD>#this</TD>
+            <TD>Requested file</TD>
+            <TD>application/x-fits-bintable</TD>
+            <TD>1359360</TD>
+            <TD>XS_SFLX_1252174_2015-12-13T03:12:38.867_S0.9x11_NIR_NOD.fits</TD>
+            <TD>SCIENCE.SPECTRUM</TD>
+            <TD>https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2017-05-12T10:03:31.057</TD>
+          </TR>
+          <TR>
+            <TD>ivo://eso.org/ID?ADP.2017-05-12T10:03:31.057</TD>
+            <TD />
+            <TD>ADP.2017-05-12T10:03:31.057_soda</TD>
+            <TD />
+            <TD>#cutout</TD>
+            <TD>Cutout of #this (SODA-sync)</TD>
+            <TD>application/x-fits-bintable</TD>
+            <TD />
+            <TD />
+            <TD />
+            <TD />
+          </TR>
+          <TR>
+            <TD>ivo://eso.org/ID?ADP.2017-05-12T10:03:31.057</TD>
+            <TD><![CDATA[https://dataportal.eso.org/dataPortal/file/ADP.2017-05-12T10:03:31.058]]></TD>
+            <TD />
+            <TD />
+            <TD>#auxiliary</TD>
+            <TD>Ancillary file associated to the requested file</TD>
+            <TD>application/fits</TD>
+            <TD>24125760</TD>
+            <TD>XS_SRE2_1252174_2015-12-13T03:12:38.867_S0.9x11_NIR_NOD.fits</TD>
+            <TD>ANCILLARY.2DSPECTRUM</TD>
+            <TD>https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2017-05-12T10:03:31.058</TD>
+          </TR>
+          <TR>
+            <TD>ivo://eso.org/ID?ADP.2017-05-12T10:03:31.057</TD>
+            <TD><![CDATA[https://dataportal.eso.org/dataPortal/file/ADP.2017-05-12T10:03:31.059]]></TD>
+            <TD />
+            <TD />
+            <TD>#auxiliary</TD>
+            <TD>Ancillary file associated to the requested file</TD>
+            <TD>text/plain</TD>
+            <TD>351</TD>
+            <TD>XS_SFLX_1252174_2015-12-13T03:12:38.867_S0.9x11_NIR_NOD.txt</TD>
+            <TD>ANCILLARY.README</TD>
+            <TD>https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2017-05-12T10:03:31.059</TD>
+          </TR>
+          <TR>
+            <TD>ivo://eso.org/ID?ADP.2017-05-12T10:03:31.057</TD>
+            <TD><![CDATA[https://dataportal.eso.org/dataPortal/file/ADP.2017-05-12T10:03:31.060]]></TD>
+            <TD />
+            <TD />
+            <TD>#auxiliary</TD>
+            <TD>Ancillary file associated to the requested file</TD>
+            <TD>application/fits</TD>
+            <TD>157356</TD>
+            <TD>r.XSHOO.2015-12-13T03:12:38.867_tpl_0000.fits_1.png</TD>
+            <TD>ANCILLARY.PREVIEW</TD>
+            <TD>https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2017-05-12T10:03:31.060</TD>
+          </TR>
+          <TR>
+            <TD>ivo://eso.org/ID?ADP.2017-05-12T10:03:31.057</TD>
+            <TD><![CDATA[https://dataportal.eso.org/dataPortal/file/XSHOO.2015-12-13T03:12:38.867]]></TD>
+            <TD />
+            <TD />
+            <TD>#progenitor</TD>
+            <TD>File used to generate the requested file (processing provenance)</TD>
+            <TD>application/fits</TD>
+            <TD>10590734</TD>
+            <TD />
+            <TD />
+            <TD>https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?XSHOO.2015-12-13T03:12:38.867</TD>
+          </TR>
+          <TR>
+            <TD>ivo://eso.org/ID?ADP.2017-05-12T10:03:31.057</TD>
+            <TD><![CDATA[https://dataportal.eso.org/dataPortal/file/XSHOO.2015-12-13T03:22:31.531]]></TD>
+            <TD />
+            <TD />
+            <TD>#progenitor</TD>
+            <TD>File used to generate the requested file (processing provenance)</TD>
+            <TD>application/fits</TD>
+            <TD>10588713</TD>
+            <TD />
+            <TD />
+            <TD>https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?XSHOO.2015-12-13T03:22:31.531</TD>
+          </TR>
+          <TR>
+            <TD>ivo://eso.org/ID?ADP.2017-05-12T10:03:31.057</TD>
+            <TD><![CDATA[https://dataportal.eso.org/dataPortal/file/XSHOO.2015-12-13T03:32:16.871]]></TD>
+            <TD />
+            <TD />
+            <TD>#progenitor</TD>
+            <TD>File used to generate the requested file (processing provenance)</TD>
+            <TD>application/fits</TD>
+            <TD>10545169</TD>
+            <TD />
+            <TD />
+            <TD>https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?XSHOO.2015-12-13T03:32:16.871</TD>
+          </TR>
+          <TR>
+            <TD>ivo://eso.org/ID?ADP.2017-05-12T10:03:31.057</TD>
+            <TD><![CDATA[https://dataportal.eso.org/dataPortal/file/XSHOO.2015-12-13T03:42:08.204]]></TD>
+            <TD />
+            <TD />
+            <TD>#progenitor</TD>
+            <TD>File used to generate the requested file (processing provenance)</TD>
+            <TD>application/fits</TD>
+            <TD>10545535</TD>
+            <TD />
+            <TD />
+            <TD>https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?XSHOO.2015-12-13T03:42:08.204</TD>
+          </TR>
+          <TR>
+            <TD>ivo://eso.org/ID?ADP.2017-05-12T10:03:31.057</TD>
+            <TD><![CDATA[https://archive.eso.org/datalink/links?ID=ivo://eso.org/ID?ADP.2017-05-12T10:03:31.057&eso_download=data_documentation]]></TD>
+            <TD />
+            <TD />
+            <TD>http://archive.eso.org/rdf/datalink/eso#data_documentation</TD>
+            <TD>Release description of the collection the requested file belongs to</TD>
+            <TD>application/pdf</TD>
+            <TD>1000000</TD>
+            <TD />
+            <TD />
+            <TD />
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+  </RESOURCE>
+  <RESOURCE ID="ADP.2017-05-12T10:03:31.057_soda" type="meta" utype="adhoc:service">
+    <PARAM arraysize="*" datatype="char" name="accessURL" ucd="meta.ref.url" value="https://dataportal.eso.org/dataPortal/soda/sync" />
+    <PARAM arraysize="*" datatype="char" name="standardID" value="ivo://ivoa.net/std/SODA#sync-1.0" />
+    <GROUP name="inputParams">
+      <PARAM arraysize="*" datatype="char" name="ID" ucd="meta.id;meta.dataset" value="ivo://eso.org/ID?ADP.2017-05-12T10:03:31.057">
+        <DESCRIPTION>The publisher DID of the dataset of interest</DESCRIPTION>
+      </PARAM>
+      <PARAM arraysize="2" datatype="double" name="BAND" ucd="em.wl;stat.interval" unit="m" value="" xtype="interval">
+        <DESCRIPTION>The wavelength intervals to be extracted</DESCRIPTION>
+        <VALUES>
+          <MAX value="9.9402E-7 2.47896E-6" />
+        </VALUES>
+      </PARAM>
+    </GROUP>
+  </RESOURCE>
+</VOTABLE>

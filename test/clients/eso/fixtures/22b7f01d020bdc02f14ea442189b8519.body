@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?><VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT column_name AS &quot;column&quot;, unit AS &quot;unit&quot;, ucd AS &quot;ucd&quot;, datatype AS &quot;datatype&quot;, description AS &quot;description&quot; FROM TAP_SCHEMA.columns WHERE table_name = &apos;safcat.UltraVISTA_V3&apos; ORDER BY column_index"/>
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="column"/>
+<FIELD arraysize="*" datatype="char" name="unit">
+<DESCRIPTION>lists the unit used for column values in the tableset</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="ucd">
+<DESCRIPTION>lists the UCDs of columns in the tableset</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="datatype">
+<DESCRIPTION>lists the ADQL datatype of columns in the tableset</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="description">
+<DESCRIPTION>describes the columns in the tableset</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+  <TR>
+    <TD>SOURCE_ID</TD>
+    <TD></TD>
+    <TD>meta.id;meta.main</TD>
+    <TD>char</TD>
+    <TD>UltraVISTA source designation (DR3)</TD>
+  </TR>
+  <TR>
+    <TD>NUMBER</TD>
+    <TD></TD>
+    <TD>meta.id</TD>
+    <TD>int</TD>
+    <TD>Running object number</TD>
+  </TR>
+  <TR>
+    <TD>ALPHA_J2000</TD>
+    <TD>deg</TD>
+    <TD>pos.eq.ra;meta.main</TD>
+    <TD>double</TD>
+    <TD>Right ascension of barycenter in decimal degrees (J2000)</TD>
+  </TR>
+  <TR>
+    <TD>DELTA_J2000</TD>
+    <TD>deg</TD>
+    <TD>pos.eq.dec;meta.main</TD>
+    <TD>double</TD>
+    <TD>Declination of barycenter in decimal degrees (J2000)</TD>
+  </TR>
+  <TR>
+    <TD>X_IMAGE</TD>
+    <TD>pixel</TD>
+    <TD>pos.cartesian.x</TD>
+    <TD>float</TD>
+    <TD>Object position along x</TD>
+  </TR>
+  <TR>
+    <TD>Y_IMAGE</TD>
+    <TD>pixel</TD>
+    <TD>pos.cartesian.y</TD>
+    <TD>float</TD>
+    <TD>Object position along y</TD>
+  </TR>
+  <TR>
+    <TD>FLAG_HJMCC</TD>
+    <TD></TD>
+    <TD>meta.code</TD>
+    <TD>int</TD>
+    <TD>Bad region flag: != 0 for bad region (field boundaries: 1)</TD>
+  </TR>
+  <TR>
+    <TD>EBV</TD>
+    <TD>mag</TD>
+    <TD>phys.absorption.gal</TD>
+    <TD>double</TD>
+    <TD>Galactic reddening E(B-V) based on Schlegel et al (1998) dust maps</TD>
+  </TR>
+  <TR>
+    <TD>Y_APER2</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.IR</TD>
+    <TD>float</TD>
+    <TD>Y fixed aperture magnitude (2",AB)</TD>
+  </TR>
+  <TR>
+    <TD>Y_APER2_ERR</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.IR</TD>
+    <TD>float</TD>
+    <TD>Y fixed aperture mag error (2",AB)</TD>
+  </TR>
+  <TR>
+    <TD>Y_APER7</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.IR</TD>
+    <TD>float</TD>
+    <TD>Y fixed aperture magnitude (7.1",AB)</TD>
+  </TR>
+  <TR>
+    <TD>Y_APER7_ERR</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.IR</TD>
+    <TD>float</TD>
+    <TD>Y fixed aperture mag error (7.1",AB)</TD>
+  </TR>
+  <TR>
+    <TD>Y_AUTO</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.IR</TD>
+    <TD>float</TD>
+    <TD>Y auto magnitude (AB)</TD>
+  </TR>
+  <TR>
+    <TD>Y_AUTO_ERR</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.IR</TD>
+    <TD>float</TD>
+    <TD>Y auto mag error (AB)</TD>
+  </TR>
+  <TR>
+    <TD>Y_FLUX_RADIUS</TD>
+    <TD>pixel</TD>
+    <TD>instr.obsty.seeing;em.IR</TD>
+    <TD>float</TD>
+    <TD>Radius of aperture containing half the flux of Y_MAG_AUTO</TD>
+  </TR>
+  <TR>
+    <TD>Y_FLAG</TD>
+    <TD></TD>
+    <TD>meta.code;phot.mag;em.IR</TD>
+    <TD>short</TD>
+    <TD>Y Flag (sextractor)</TD>
+  </TR>
+  <TR>
+    <TD>J_APER2</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.IR.J</TD>
+    <TD>float</TD>
+    <TD>J fixed aperture magnitude (2",AB)</TD>
+  </TR>
+  <TR>
+    <TD>J_APER2_ERR</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.IR.J</TD>
+    <TD>float</TD>
+    <TD>J fixed aperture mag error (2",AB)</TD>
+  </TR>
+  <TR>
+    <TD>J_APER7</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.IR.J</TD>
+    <TD>float</TD>
+    <TD>J fixed aperture magnitude (7.1",AB)</TD>
+  </TR>
+  <TR>
+    <TD>J_APER7_ERR</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.IR.J</TD>
+    <TD>float</TD>
+    <TD>J fixed aperture mag error (7.1",AB)</TD>
+  </TR>
+  <TR>
+    <TD>J_AUTO</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.IR.J</TD>
+    <TD>float</TD>
+    <TD>J auto magnitude (AB)</TD>
+  </TR>
+  <TR>
+    <TD>J_AUTO_ERR</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.IR.J</TD>
+    <TD>float</TD>
+    <TD>J auto mag error (AB)</TD>
+  </TR>
+  <TR>
+    <TD>J_FLUX_RADIUS</TD>
+    <TD>pixel</TD>
+    <TD>instr.obsty.seeing;em.IR.J</TD>
+    <TD>float</TD>
+    <TD>Radius of aperture containing half the flux of J_MAG_AUTO</TD>
+  </TR>
+  <TR>
+    <TD>J_FLAG</TD>
+    <TD></TD>
+    <TD>meta.code;phot.mag;em.IR.J</TD>
+    <TD>short</TD>
+    <TD>J Flag (sextractor)</TD>
+  </TR>
+  <TR>
+    <TD>H_APER2</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.IR.H</TD>
+    <TD>float</TD>
+    <TD>H fixed aperture magnitude (2",AB)</TD>
+  </TR>
+  <TR>
+    <TD>H_APER2_ERR</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.IR.H</TD>
+    <TD>float</TD>
+    <TD>H fixed aperture mag error (2",AB)</TD>
+  </TR>
+  <TR>
+    <TD>H_APER7</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.IR.H</TD>
+    <TD>float</TD>
+    <TD>H fixed aperture magnitude (7.1",AB)</TD>
+  </TR>
+  <TR>
+    <TD>H_APER7_ERR</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.IR.H</TD>
+    <TD>float</TD>
+    <TD>H fixed aperture mag error (7.1",AB)</TD>
+  </TR>
+  <TR>
+    <TD>H_AUTO</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.IR.H</TD>
+    <TD>float</TD>
+    <TD>H auto magnitude (AB)</TD>
+  </TR>
+  <TR>
+    <TD>H_AUTO_ERR</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.IR.H</TD>
+    <TD>float</TD>
+    <TD>H auto mag error (AB)</TD>
+  </TR>
+  <TR>
+    <TD>H_FLUX_RADIUS</TD>
+    <TD>pixel</TD>
+    <TD>instr.obsty.seeing;em.IR.H</TD>
+    <TD>float</TD>
+    <TD>Radius of aperture containing half the flux of H_MAG_AUTO</TD>
+  </TR>
+  <TR>
+    <TD>H_FLAG</TD>
+    <TD></TD>
+    <TD>meta.code;phot.mag;em.IR.H</TD>
+    <TD>short</TD>
+    <TD>H Flag (sextractor)</TD>
+  </TR>
+  <TR>
+    <TD>KS_APER2</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.IR.K</TD>
+    <TD>float</TD>
+    <TD>Ks fixed aperture magnitude (2",AB) [detection image]</TD>
+  </TR>
+  <TR>
+    <TD>KS_APER2_ERR</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.IR.K</TD>
+    <TD>float</TD>
+    <TD>Ks fixed aperture mag error (2",AB) [detection image]</TD>
+  </TR>
+  <TR>
+    <TD>KS_APER7</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.IR.K</TD>
+    <TD>float</TD>
+    <TD>Ks fixed aperture magnitude (7.1",AB) [detection image]</TD>
+  </TR>
+  <TR>
+    <TD>KS_APER7_ERR</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.IR.K</TD>
+    <TD>float</TD>
+    <TD>Ks fixed aperture mag error (7.1",AB) [detection image]</TD>
+  </TR>
+  <TR>
+    <TD>KS_AUTO</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.IR.K</TD>
+    <TD>float</TD>
+    <TD>Ks auto magnitude (AB) [detection image]</TD>
+  </TR>
+  <TR>
+    <TD>KS_AUTO_ERR</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.IR.K</TD>
+    <TD>float</TD>
+    <TD>Ks auto mag error (AB) [detection image]</TD>
+  </TR>
+  <TR>
+    <TD>KS_FLUX_RADIUS</TD>
+    <TD>pixel</TD>
+    <TD>instr.obsty.seeing;em.IR.K</TD>
+    <TD>float</TD>
+    <TD>Radius of aperture containing half the flux of KS_MAG_AUTO</TD>
+  </TR>
+  <TR>
+    <TD>KS_FLAG</TD>
+    <TD></TD>
+    <TD>meta.code;phot.mag;em.IR.K</TD>
+    <TD>short</TD>
+    <TD>Ks Flag (sextractor) [detection image]</TD>
+  </TR>
+  <TR>
+    <TD>NB118_APER2</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.IR</TD>
+    <TD>float</TD>
+    <TD>NB118 fixed aperture magnitude (2",AB)</TD>
+  </TR>
+  <TR>
+    <TD>NB118_APER2_ERR</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.IR</TD>
+    <TD>float</TD>
+    <TD>NB118 fixed aperture mag error (2",AB)</TD>
+  </TR>
+  <TR>
+    <TD>NB118_APER7</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.IR</TD>
+    <TD>float</TD>
+    <TD>NB118 fixed aperture magnitude (7.1",AB)</TD>
+  </TR>
+  <TR>
+    <TD>NB118_APER7_ERR</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.IR</TD>
+    <TD>float</TD>
+    <TD>NB118 fixed aperture mag error (7.1",AB)</TD>
+  </TR>
+  <TR>
+    <TD>NB118_AUTO</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.IR</TD>
+    <TD>float</TD>
+    <TD>NB118 auto magnitude (AB)</TD>
+  </TR>
+  <TR>
+    <TD>NB118_AUTO_ERR</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.IR</TD>
+    <TD>float</TD>
+    <TD>NB118 auto mag error (AB)</TD>
+  </TR>
+  <TR>
+    <TD>NB118_FLUX_RADIUS</TD>
+    <TD>pixel</TD>
+    <TD>instr.obsty.seeing;em.IR</TD>
+    <TD>float</TD>
+    <TD>Radius of aperture containing half the flux of NB118_MAG_AUTO</TD>
+  </TR>
+  <TR>
+    <TD>NB118_FLAG</TD>
+    <TD></TD>
+    <TD>meta.code;phot.mag;em.IR</TD>
+    <TD>short</TD>
+    <TD>NB118 Flag (sextractor)</TD>
+  </TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

@@ -1,0 +1,4 @@
+headers = [["content-disposition", "attachment; filename=\"439a74b5-6853-47ab-8632-cf805b29375d.xml\""], ["content-type", "application/xml"]]
+method = "POST"
+status = 400
+url = "https://archive.eso.org/tap_obs/sync"

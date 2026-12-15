@@ -85,6 +85,7 @@ tap = ["https://sky.esa.int/esasky-tap/tap"]
 
 [eso]
 data = ["https://dataportal.eso.org/dataPortal/file/"]
+datalink = ["https://archive.eso.org/datalink/links"]
 tap = ["https://archive.eso.org/tap_obs"]
 
 [esocatalogs]

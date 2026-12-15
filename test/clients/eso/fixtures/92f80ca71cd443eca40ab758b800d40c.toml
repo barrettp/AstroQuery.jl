@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-votable+xml;charset=UTF-8"]]
+method = "GET"
+status = 200
+url = "https://archive.eso.org/tap_obs/async/371ac34a-b82e-49b5-ad18-f2ebeef608c5/results/result"

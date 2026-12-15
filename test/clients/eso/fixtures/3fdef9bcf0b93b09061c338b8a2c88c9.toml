@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-votable+xml;content=datalink"]]
+method = "GET"
+status = 200
+url = "https://archive.eso.org/datalink/links?ID=ivo%3A%2F%2Feso.org%2FID%3FADP.2000-01-01T00%3A00%3A00.000"

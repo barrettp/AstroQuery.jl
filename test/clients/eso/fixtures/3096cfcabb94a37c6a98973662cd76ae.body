@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?><VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT DISTANCE(POINT(&apos;ICRS&apos;, s_ra, s_dec), POINT(&apos;ICRS&apos;, 83.63308, 22.01447)) AS dist, * FROM ivoa.ObsCore WHERE 1 = INTERSECTS(CIRCLE(&apos;ICRS&apos;, 83.63308, 22.01447, 0.05), s_region) ORDER BY dist"/>
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD datatype="double" name="abmaglim" ucd="phot.mag;stat.max" unit="mag">
+<DESCRIPTION>ESO-specific field not present in the standard ObsCore. 5-sigma limiting AB (Oke) magnitude. The quoted magnitude should refer to the total flux of a point source. Applicable to the following data product type: cube, image, and measurements.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="access_estsize" ucd="phys.size;meta.file" unit="kbyte" utype="obscore:Access.size">
+<DESCRIPTION>Estimated size of the downloaded file in KBytes.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="access_format" ucd="meta.code.mime" utype="obscore:Access.format">
+<DESCRIPTION>The format of the downloaded file.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="access_url" ucd="meta.ref.url" utype="obscore:Access.reference">
+<DESCRIPTION>A URL that points to the DataLink (VO Standard) service that is used to download the dataset, associated files, their provenance or derived products, etc.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="bib_reference" ucd="meta.bib" utype="obscore:Curation.reference">
+<DESCRIPTION>URL or bibcode to the main publication that refers to the data set.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="calib_level" ucd="meta.code;obs.calib" utype="obscore:ObsDataset.calibLevel">
+<DESCRIPTION>Calibration level: 0-instrument (raw) data in non-standard format, 1-instrumental (raw) data in standard format, 2-science ready data with instrument signature removed, 3-more highly processed data. Ref. PRODLVL keyword in ESO SDP standard if present, otherwise: set to 3 when dataproduct_type contains token deep or tile, set to 4 for catalogs.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="dataproduct_subtype" ucd="meta.code.class" utype="obscore:ObsDataset.dataProductSubtype">
+<DESCRIPTION>A data-provider/collection specific secondary type, e.g. srctbl or catalog for measurements, tile or pawprint for VISTA images, etc.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="dataproduct_type" ucd="meta.code.class" utype="obscore:ObsDataset.dataProductType">
+<DESCRIPTION>Logical data set type (image, spectrum, visibility, cube, measurements, etc.)</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="dp_id" ucd="meta.id">
+<DESCRIPTION>ESO-specific field not present in the standard ObsCore. The original ESO identifier of the main science file. ObsCore uses obs_publisher_did, which returns the full IVO Identifier. This field can be used to join with other ESO (non-VO) tables, like provenance.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="em_max" ucd="em.wl;stat.max" unit="m" utype="obscore:Char.SpectralAxis.Coverage.Bounds.Limits.HiLimit">
+<DESCRIPTION>Maximum spectral value observed, expressed in vacuum wavelength in meters; ref. WAVELMAX keyword in ESO SDP standard.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="em_min" ucd="em.wl;stat.min" unit="m" utype="obscore:Char.SpectralAxis.Coverage.Bounds.Limits.LoLimit">
+<DESCRIPTION>Minimum specrtal value observed, expressed in vacuum wavelength in meters; ref. WAVELMIN keyword in ESO SDP standard.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="em_res_power" ucd="spect.resolution" utype="obscore:Char.SpectralAxis.Resolution.ResolPower.refVal">
+<DESCRIPTION>The characteristic spectral resolving power (lambda/delta(lambda)) of the data set. Ref. SPECRES keyword in ESO SDP standard, computed from em_min and em_max when SPECRES not provided := central lambda / delta(lambda) = 0.5*(wavelmin+wavelmax) / (wavelmax-wavelmin)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="em_xel" ucd="meta.number" utype="obscore:Char.SpectralAxis.numBins">
+<DESCRIPTION>Number of elements on the spectral axis.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="facility_name" ucd="meta.id;instr.tel" utype="obscore:Provenance.ObsConfig.Facility.name">
+<DESCRIPTION>Name of the ESO telescope utilised to gather the photons. Possible values are: APEX-12m ESO-3.6 ESO-NTT ESO-VISTA ESO-VLT-U1 ESO-VLT-U2 ESO-VLT-U3 ESO-VLT-U4 ESO-VST MPG/ESO-2.2, and more to come, plus any combination of those (comma-separated), or the word MULTI.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="filter" ucd="meta.id;instr.filter">
+<DESCRIPTION>ESO-specific field not present in the standard ObsCore. The ESO instrument filter name. ObsCore uses em_min, em_max, and em_res_power to characterise the transmission curve of the bandpass; this field can be used to improve readibility.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="gal_lat" ucd="pos.galactic.lat" unit="deg" utype="galactic:Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C2">
+<DESCRIPTION>ESO-specific field not present in the standard ObsCore. Galactic coordinate: latitude; Image/tile/cube centre, barycentre of image arrays in MEF format ; spectroscopic target position; centre of the survey field in case of catalogues.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="gal_lon" ucd="pos.galactic.lon" unit="deg" utype="galactic:Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C1">
+<DESCRIPTION>ESO-specific field not present in the standard ObsCore. Galactic coordinate: longitude; Image/tile/cube centre, barycentre of image arrays in MEF format ; spectroscopic target position; centre of the survey field in case of catalogues.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="instrument_name" ucd="meta.id;instr" utype="obscore:Provenance.ObsConfig.Instrument.name">
+<DESCRIPTION>Name of the instrument(s) utilised to gather the data; if the data set combines multiple instruments, usually the value MULTI is assigned.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="is_solar">
+<DESCRIPTION>A flag indicating whether the target is the Sun (1) or not (0). It is currently known to be properly set for ALMA products, and for the ESO HELIOS (feeding HARPS and NIRPS) and POET (feeding ESPRESSO) solar telescopes.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="last_mod_date" ucd="time" utype="ssa:Curation.Date" xtype="timestamp">
+<DESCRIPTION>Time stamp of last modification of the metadata</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="multi_ob" ucd="meta.code.multip;obs">
+<DESCRIPTION>ESO-specific field not present in the standard ObsCore. A flag, either M or S. M-Multi OB means that the exposures from different telescope visits have been combined together; S-Single OB means that the product is the result of either a single exposure, or of the combination of exposures taken during the same visit, hence with similar atmospheric conditions, airmasses, etc.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="n_obs" ucd="meta.number;obs">
+<DESCRIPTION>ESO-specific field not present in the standard ObsCore. Number of observations participating into this data product.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="o_calib_status" ucd="meta.code.qual" utype="obscore:Char.ObservableAxis.calibrationStatus">
+<DESCRIPTION>Level of the calibration of the observable (e.g. flux).</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="o_ucd" ucd="meta.ucd" utype="obscore:Char.ObservableAxis.ucd">
+<DESCRIPTION>Nature of the observable within the data set, expressed as an Uniform Content Descriptor (IVOA standard).</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="obs_collection" ucd="meta.id" utype="obscore:DataID.collection">
+<DESCRIPTION>The name of the data collection the data set belongs to.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="obs_creator_did" ucd="meta.id" utype="obscore:DataID.creatorDID">
+<DESCRIPTION>The original file name as assigned by the data producer, in form of a IVOA identifier.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="obs_creator_name" ucd="meta.id" utype="obscore:DataID.creator">
+<DESCRIPTION>The Principal Investigator either of the team that provided the data set to ESO through the Phase 3 process, or of the observing team in case the data have been certified by ESO.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="obs_id" ucd="meta.id" utype="obscore:DataID.observationID">
+<DESCRIPTION>In case multiple data sets are available for an observation, e.g. with different calibration levels, the obs_id value will be the same for each data set the observation comprises. The obs_id should remain identical through time for future reference.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="obs_publisher_did" ucd="meta.ref.ivoid" utype="obscore:Curation.publisherDID">
+<DESCRIPTION>IVOA dataset identifier for the published data set. It must be unique within the namespace controlled by the publisher.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="obs_release_date" ucd="time.release" utype="obscore:Curation.releaseDate" xtype="timestamp">
+<DESCRIPTION>The date when the data set becomes public.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="obs_title" ucd="meta.title;obs" utype="obscore:DataID.title">
+<DESCRIPTION>It should contain a brief description (displayable in less than one line of text) specifying in scientific terms the content of the dataset.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="obstech" ucd="instr.setup">
+<DESCRIPTION>ESO-specific field not present in the standard ObsCore. Technique used during the observation. Normally, OBSTECH should be adopted from the keyword HIERARCH ESO DPR TECH of the original data.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="p3orig" ucd="meta.ref">
+<DESCRIPTION>ESO-specific field not present in the standard ObsCore. Possible values: EDP or IDP. EDP is for products prepared and certified by the astronomical community, IDP is for products generated and certified by ESO.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="pol_states" ucd="meta.code;phys.polarization" utype="obscore:Char.PolarizationAxis.stateList">
+<DESCRIPTION>A list of the polarisation states present in the data set. It is serialised as a concatenated list of the possible values: {I Q U V RR LL RL LR XX YY XY YX POLI POLA} where the list separator is a slash /. Leading and trailing slashes must always be present; example: /YY/.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="pol_xel" ucd="meta.number" utype="obscore:Char.PolarizationAxis.numBins">
+<DESCRIPTION>Number of polarisation states available in the data set.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="preview_html" ucd="meta.ref.url;meta.preview">
+<DESCRIPTION>The web (html) rendering of the preview, both for ALMA and LPO data. (The datalink offered by the access_url does not support ALMA data)</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="proposal_id" ucd="meta.id;obs.proposal" utype="obscore:Provenance.Proposal.identifier">
+<DESCRIPTION>The identifier(s) of the observing programme(s) this data set originates from.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="publication_date" ucd="time.publiYear" xtype="timestamp">
+<DESCRIPTION>ESO-specific field not present in the standard ObsCore. The publication date is the time when the product has been made available to the user community (whether under proprietary period or not).</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="release_description" ucd="meta.ref.url">
+<DESCRIPTION>ESO-specific field. It provides the link to the PDF document describing the release content, the originating observations, the calibration and data reduction procedures, the data quality, the data format, and the scientific context of the programme</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="s_dec" ucd="pos.eq.dec" unit="deg" utype="obscore:Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C2">
+<DESCRIPTION>Equatorial coordinate: Declination (FK5/J2000); Image/tile/cube centre, barycentre of image arrays in MEF format ; spectroscopic target position; centre of the survey field in case of catalogues. Ref. DEC keyword in ESO SDP standard.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="s_fov" ucd="phys.angSize;instr.fov" unit="deg" utype="obscore:Char.SpatialAxis.Coverage.Bounds.Extent.diameter">
+<DESCRIPTION>Angular size of the spatial field of view the photons were collected from.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="s_pixel_scale" ucd="phys.angSize;instr.pixel" unit="arcsec" utype="obscore:Char.SpatialAxis.Sampling.RefVal.SamplingPeriod">
+<DESCRIPTION>Spatial pixel scale</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="s_ra" ucd="pos.eq.ra" unit="deg" utype="obscore:Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C1">
+<DESCRIPTION>Equatorial coordinate: Right Ascension (FK5/J2000); Image/tile/cube centre, barycentre of image arrays in MEF format ; spectroscopic target position; centre of the survey field in case of catalogues. Ref. RA keyword in ESO SDP standard.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="s_region" ucd="pos.outline;obs.field" utype="obscore:Char.SpatialAxis.Coverage.Support.Area" xtype="adql:REGION">
+<DESCRIPTION>The spatial footprint of the data set. For an ESO spectrum, the returned footprint is the position (s_ra,s_dec).</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="s_resolution" ucd="pos.angResolution" unit="arcsec" utype="obscore:Char.SpatialAxis.Resolution.Refval.value">
+<DESCRIPTION>The characteristic spatial resolution of the data set; ref. ESO SDP standard: PSF_FWHM for images, SKY_RES for 3d cubes, assumed to be the APERTURE for spectral data.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="s_xel1" ucd="meta.number" utype="obscore:Char.SpatialAxis.numBins1">
+<DESCRIPTION>Number of elements (e.g. pixels) along the first spatial axis.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="s_xel2" ucd="meta.number" utype="obscore:Char.SpatialAxis.numBins2">
+<DESCRIPTION>Number of elements (e.g. pixels) along the second spatial axis.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="snr" ucd="stat.snr">
+<DESCRIPTION>ESO-specific field not present in the standard ObsCore. The average signal-to-noise ratio of a spectrum. Not applicable to other data product types.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="strehl" ucd="instr.param">
+<DESCRIPTION>Strehl ratio: Ratio of the intensity at the peak of the light distribution of an on-axis point source to the intensity assuming an ideal optical system limited only by diffraction over the aperture. It should be a value between 0 and 1</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="t_exptime" ucd="time.duration;obs.exposure" unit="s" utype="obscore:Char.TimeAxis.Coverage.Support.Extent">
+<DESCRIPTION>Total integration time per pixel (in seconds); ref. EXPTIME keyword in ESO SDP standard.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="t_max" ucd="time.end;obs.exposure" unit="d" utype="obscore:Char.TimeAxis.Coverage.Bounds.Limits.StopTime">
+<DESCRIPTION>Stop time in MJD; ref. MJD-END keyword in ESO SDP standard.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="t_min" ucd="time.start;obs.exposure" unit="d" utype="obscore:Char.TimeAxis.Coverage.Bounds.Limits.StartTime">
+<DESCRIPTION>Start time in MJD; ref MJD-OBS keyword in ESO SDP standard.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="t_resolution" ucd="time.resolution" unit="s" utype="obscore:Char.TimeAxis.Resolution.Refval.value">
+<DESCRIPTION>Temporal resolution (FWHM) in seconds; currently defined as := (t_max-t_min)*86400.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="t_xel" ucd="meta.number" utype="obscore:Char.TimeAxis.numBins">
+<DESCRIPTION>Number of elements along the time axis (currently set to 1 for all observations).</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="target_name" ucd="meta.id;src" utype="obscore:Target.name">
+<DESCRIPTION>The target name as assigned by the Principal Investigator; ref. Ref. OBJECT keyword in ESO SDP standard. For spectroscopic public surveys, the value shall be set to the survey source identifier, which shall be unique within the survey</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+  <TR>
+    <TD>2.4836411917479276E-5</TD>
+    <TD>19.481356425167547</TD>
+    <TD></TD>
+    <TD>text/html</TD>
+    <TD>https://almascience.eso.org/aq?member_ous_id=uid://A001/X879/X417&amp;result_view=observation&amp;science_observations=off</TD>
+    <TD></TD>
+    <TD>2</TD>
+    <TD></TD>
+    <TD>image</TD>
+    <TD>uid://A001/X879/X417.source.Crab_Pulsar.spw.19</TD>
+    <TD>0.0032786735821716782</TD>
+    <TD>0.003209033022904519</TD>
+    <TD>2989.5764</TD>
+    <TD>1</TD>
+    <TD>JAO</TD>
+    <TD>3</TD>
+    <TD>-5.784345237286671</TD>
+    <TD>184.5574678914395</TD>
+    <TD>ALMA</TD>
+    <TD>0</TD>
+    <TD>2026-12-10T03:54:28.727Z</TD>
+    <TD>S</TD>
+    <TD>1</TD>
+    <TD>absolute</TD>
+    <TD>phot.flux.density;instr.beam;phys.polarization</TD>
+    <TD>ALMA</TD>
+    <TD>ivo://jao.alma/project/2016.1.00123.S</TD>
+    <TD>Matthews, Allison</TD>
+    <TD>uid://A001/X879/X417</TD>
+    <TD>ivo://jao.alma/project/2016.1.00123.S</TD>
+    <TD>2018-08-12T16:42:59Z</TD>
+    <TD>ALMA's First Look at the Crab Pulsar</TD>
+    <TD>interferometry</TD>
+    <TD></TD>
+    <TD>/XX/YY/</TD>
+    <TD>2</TD>
+    <TD>https://almascience.eso.org/dataPortal/member.uid___A001_X879_X417.Crab_Pulsar_sci.spw19.cube.I.pbcor.preview.html</TD>
+    <TD>2016.1.00123.S</TD>
+    <TD>2020-07-16T15:21:59Z</TD>
+    <TD></TD>
+    <TD>22.014494444445006</TD>
+    <TD>0.016591025997839296</TD>
+    <TD></TD>
+    <TD>83.63307500001346</TD>
+    <TD>POLYGON J2000 83.62674723608552 22.02036003641388 83.6270653349032 22.020640820994426 83.6273979134133 22.02090679696648 83.6277441703779 22.02115732348548 83.62810327158851 22.021391796927603 83.62847435187639 22.021609652344743 83.62885651719725 22.02181036482631 83.62924884678591 22.021993450764523 83.62965039537546 22.02215846902017 83.6300601954755 22.022305021986032 83.6304772597041 22.022432756545374 83.63090058316786 22.022541364923164 83.63132914588422 22.022630585428058 83.63176191524022 22.022700203083218 83.6321978484817 22.022750050144634 83.63263589522718 22.022780006505442 83.633075 22.02278999998551 83.63351410477281 22.022780006505442 83.6339521515183 22.022750050144637 83.63438808475978 22.022700203083218 83.63482085411577 22.022630585428054 83.63524941683214 22.022541364923164 83.6356727402959 22.022432756545374 83.6360898045245 22.02230502198603 83.63649960462453 22.022158469020166 83.63690115321408 22.021993450764523 83.63729348280275 22.02181036482631 83.6376756481236 22.021609652344743 83.63804672841148 22.0213917969276 83.6384058296221 22.021157323485475 83.63875208658669 22.020906796966475 83.6390846650968 22.020640820994426 83.63940276391448 22.02036003641388 83.63970561670277 22.020065119745446 83.63999249387192 22.019756781555188 83.64026270433699 22.019435764741928 83.64051559718253 22.019102842746765 83.64075056323007 22.018758817688987 83.64096703650527 22.01840451843287 83.64116449560058 22.018040798590153 83.64134246493037 22.017668534462913 83.64150051587568 22.01728862293178 83.64163826781554 22.016901979294676 83.64175538904259 22.016509535061243 83.64185159756084 22.016112235708214 83.6419266617634 22.015711038401303 83.64198040098881 22.015306909688924 83.64201268595467 22.014900823173413 83.64202343906732 22.01449375716536 83.64201263460696 22.014086692326625 83.64198029878787 22.013680609307798 83.64192650969349 22.0132764863858 83.6418513970865 22.012875297107193 83.64175514209447 22.012478007943084 83.64163797677186 22.01208557596106 83.64150018353939 22.011698946519864 83.64134209450205 22.011319050992427 83.64116409064765 22.010946804522543 83.64096660092765 22.010583103820796 83.6407501012226 22.01022882500492 83.6405151131946 22.0098848214898 83.64026220302968 22.009551921932257 83.63999198007306 22.009230928235485 83.63970509536057 22.00892261361795 83.63940224004972 22.008627720751473 83.63908414375459 22.008346959972886 83.63875157278784 22.00808100757357 83.63840532831479 22.007830504171057 83.63804624442355 22.00759605316655 83.63767518611614 22.00737821929207 83.63729304722513 22.007177527250743 83.63690074826116 22.0069944604535 83.63649923419621 22.00682945985521 83.63608947218822 22.00668292289304 83.63567244925224 22.006555202529608 83.635249169884 22.006446606403227 83.63482065364141 22.00635739608726 83.63438793268988 22.0062877864604 83.63395204931736 22.006237945189362 83.63351405342509 22.006207992325244 83.633075 22.006198000014493 83.63263594657491 22.006207992325244 83.63219795068264 22.006237945189362 83.63176206731012 22.006287786460398 83.6313293463586 22.00635739608726 83.63090083011599 22.006446606403227 83.63047755074774 22.00655520252961 83.63006052781178 22.00668292289304 83.62965076580379 22.006829459855215 83.62924925173884 22.0069944604535 83.62885695277487 22.007177527250743 83.62847481388386 22.007378219292068 83.62810375557645 22.00759605316655 83.6277446716852 22.00783050417106 83.62739842721214 22.008081007573573 83.62706585624541 22.00834695997289 83.62674775995028 22.008627720751477 83.62644490463943 22.00892261361795 83.62615801992693 22.009230928235485 83.6258877969703 22.00955192193226 83.6256348868054 22.0098848214898 83.62539989877739 22.010228825004916 83.62518339907234 22.010583103820796 83.62498590935235 22.01094680452254 83.62480790549795 22.01131905099243 83.6246498164606 22.011698946519864 83.62451202322812 22.01208557596106 83.62439485790553 22.012478007943084 83.6242986029135 22.012875297107193 83.6242234903065 22.0132764863858 83.62416970121213 22.0136806093078 83.62413736539304 22.014086692326625 83.62412656093268 22.01449375716536 83.62413731404533 22.014900823173413 83.62416959901118 22.015306909688924 83.62422333823659 22.015711038401303 83.62429840243915 22.016112235708214 83.62439461095741 22.016509535061243 83.62451173218446 22.01690197929468 83.62464948412432 22.01728862293178 83.62480753506962 22.01766853446291 83.62498550439942 22.018040798590153 83.62518296349472 22.01840451843287 83.62539943676992 22.018758817688987 83.62563440281747 22.01910284274677 83.625887295663 22.01943576474192 83.6261575061281 22.019756781555188 83.62644438329723 22.02006511974545</TD>
+    <TD>0.29494991684552974</TD>
+    <TD></TD>
+    <TD></TD>
+    <TD></TD>
+    <TD></TD>
+    <TD>1814.4</TD>
+    <TD>57967.599462777776</TD>
+    <TD>57967.575160451386</TD>
+    <TD>1814.4</TD>
+    <TD>1</TD>
+    <TD>Crab_Pulsar</TD>
+  </TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/></RESOURCE>
+</VOTABLE>

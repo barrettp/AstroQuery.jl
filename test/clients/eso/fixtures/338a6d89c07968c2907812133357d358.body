@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT table_name AS &quot;catalog&quot;, schema_name AS &quot;schema&quot;, description AS &quot;title&quot; FROM TAP_SCHEMA.tables WHERE table_name IN (&apos;safcat.VHS_CAT_V2&apos;, &apos;safcat.VHS_CAT_V3&apos;, &apos;safcat.VEXAS_AllWISE_V1&apos;)"/>
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="catalog"/>
+<FIELD arraysize="*" datatype="char" name="schema"/>
+<FIELD arraysize="*" datatype="char" name="title">
+<DESCRIPTION>Title of the catalog</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>safcat.VHS_CAT_V2</TD><TD>safcat</TD><TD>This catalogue provides aperture photometry for ~1 billion detections. It was published by the ESO Science Archive Group based on available information as provided by the PI of the VHS survey. There is no supporting documentation; MJD-END, UCD and unit definitions are incorrect or incomplete. The current catalogue supersedes the previous version except for 10 tiles that have not been replaced.</TD></TR>
+<TR><TD>safcat.VHS_CAT_V3</TD><TD>safcat</TD><TD>This multi-band source catalogue provides aperture photometry in four near infrared broad-band filters: Y, J, H and Ks for almost 1.4 billion detections. The total coverage of the VHS survey is almost 17000 square degrees in the South Hemisphere.</TD></TR>
+<TR><TD>safcat.VEXAS_AllWISE_V1</TD><TD>safcat</TD><TD>This table contains unique objects with infrared photometry from VHS or VIKING
+and a match in AllWISE within a matching radius of 3".  Photometry is always given in the Vega reference system.</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

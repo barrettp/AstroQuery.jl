@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?><VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT column_name AS &quot;column&quot;, unit AS &quot;unit&quot;, ucd AS &quot;ucd&quot;, datatype AS &quot;datatype&quot;, description AS &quot;description&quot; FROM TAP_SCHEMA.columns WHERE table_name = &apos;ivoa.ObsCore&apos; ORDER BY column_index"/>
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="column"/>
+<FIELD arraysize="*" datatype="char" name="unit">
+<DESCRIPTION>lists the unit used for column values in the tableset</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="ucd">
+<DESCRIPTION>lists the UCDs of columns in the tableset</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="datatype">
+<DESCRIPTION>lists the ADQL datatype of columns in the tableset</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="description">
+<DESCRIPTION>describes the columns in the tableset</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+  <TR>
+    <TD>abmaglim</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;stat.max</TD>
+    <TD>double</TD>
+    <TD>ESO-specific field not present in the standard ObsCore. 5-sigma limiting AB (Oke) magnitude. The quoted magnitude should refer to the total flux of a point source. Applicable to the following data product type: cube, image, and measurements.</TD>
+  </TR>
+  <TR>
+    <TD>access_estsize</TD>
+    <TD>kbyte</TD>
+    <TD>phys.size;meta.file</TD>
+    <TD>long</TD>
+    <TD>Estimated size of the downloaded file in KBytes.</TD>
+  </TR>
+  <TR>
+    <TD>access_format</TD>
+    <TD></TD>
+    <TD>meta.code.mime</TD>
+    <TD>char</TD>
+    <TD>The format of the downloaded file.</TD>
+  </TR>
+  <TR>
+    <TD>access_url</TD>
+    <TD></TD>
+    <TD>meta.ref.url</TD>
+    <TD>char</TD>
+    <TD>A URL that points to the DataLink (VO Standard) service that is used to download the dataset, associated files, their provenance or derived products, etc.</TD>
+  </TR>
+  <TR>
+    <TD>bib_reference</TD>
+    <TD></TD>
+    <TD>meta.bib</TD>
+    <TD>char</TD>
+    <TD>URL or bibcode to the main publication that refers to the data set.</TD>
+  </TR>
+  <TR>
+    <TD>calib_level</TD>
+    <TD></TD>
+    <TD>meta.code;obs.calib</TD>
+    <TD>int</TD>
+    <TD>Calibration level: 0-instrument (raw) data in non-standard format, 1-instrumental (raw) data in standard format, 2-science ready data with instrument signature removed, 3-more highly processed data. Ref. PRODLVL keyword in ESO SDP standard if present, otherwise: set to 3 when dataproduct_type contains token deep or tile, set to 4 for catalogs.</TD>
+  </TR>
+  <TR>
+    <TD>dataproduct_subtype</TD>
+    <TD></TD>
+    <TD>meta.code.class</TD>
+    <TD>char</TD>
+    <TD>A data-provider/collection specific secondary type, e.g. srctbl or catalog for measurements, tile or pawprint for VISTA images, etc.</TD>
+  </TR>
+  <TR>
+    <TD>dataproduct_type</TD>
+    <TD></TD>
+    <TD>meta.code.class</TD>
+    <TD>char</TD>
+    <TD>Logical data set type (image, spectrum, visibility, cube, measurements, etc.)</TD>
+  </TR>
+  <TR>
+    <TD>dp_id</TD>
+    <TD></TD>
+    <TD>meta.id</TD>
+    <TD>char</TD>
+    <TD>ESO-specific field not present in the standard ObsCore. The original ESO identifier of the main science file. ObsCore uses obs_publisher_did, which returns the full IVO Identifier. This field can be used to join with other ESO (non-VO) tables, like provenance.</TD>
+  </TR>
+  <TR>
+    <TD>em_max</TD>
+    <TD>m</TD>
+    <TD>em.wl;stat.max</TD>
+    <TD>double</TD>
+    <TD>Maximum spectral value observed, expressed in vacuum wavelength in meters; ref. WAVELMAX keyword in ESO SDP standard.</TD>
+  </TR>
+  <TR>
+    <TD>em_min</TD>
+    <TD>m</TD>
+    <TD>em.wl;stat.min</TD>
+    <TD>double</TD>
+    <TD>Minimum specrtal value observed, expressed in vacuum wavelength in meters; ref. WAVELMIN keyword in ESO SDP standard.</TD>
+  </TR>
+  <TR>
+    <TD>em_res_power</TD>
+    <TD></TD>
+    <TD>spect.resolution</TD>
+    <TD>double</TD>
+    <TD>The characteristic spectral resolving power (lambda/delta(lambda)) of the data set. Ref. SPECRES keyword in ESO SDP standard, computed from em_min and em_max when SPECRES not provided := central lambda / delta(lambda) = 0.5*(wavelmin+wavelmax) / (wavelmax-wavelmin)</TD>
+  </TR>
+  <TR>
+    <TD>em_xel</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>long</TD>
+    <TD>Number of elements on the spectral axis.</TD>
+  </TR>
+  <TR>
+    <TD>facility_name</TD>
+    <TD></TD>
+    <TD>meta.id;instr.tel</TD>
+    <TD>char</TD>
+    <TD>Name of the ESO telescope utilised to gather the photons. Possible values are: APEX-12m ESO-3.6 ESO-NTT ESO-VISTA ESO-VLT-U1 ESO-VLT-U2 ESO-VLT-U3 ESO-VLT-U4 ESO-VST MPG/ESO-2.2, and more to come, plus any combination of those (comma-separated), or the word MULTI.</TD>
+  </TR>
+  <TR>
+    <TD>filter</TD>
+    <TD></TD>
+    <TD>meta.id;instr.filter</TD>
+    <TD>char</TD>
+    <TD>ESO-specific field not present in the standard ObsCore. The ESO instrument filter name. ObsCore uses em_min, em_max, and em_res_power to characterise the transmission curve of the bandpass; this field can be used to improve readibility.</TD>
+  </TR>
+  <TR>
+    <TD>gal_lat</TD>
+    <TD>deg</TD>
+    <TD>pos.galactic.lat</TD>
+    <TD>double</TD>
+    <TD>ESO-specific field not present in the standard ObsCore. Galactic coordinate: latitude; Image/tile/cube centre, barycentre of image arrays in MEF format ; spectroscopic target position; centre of the survey field in case of catalogues.</TD>
+  </TR>
+  <TR>
+    <TD>gal_lon</TD>
+    <TD>deg</TD>
+    <TD>pos.galactic.lon</TD>
+    <TD>double</TD>
+    <TD>ESO-specific field not present in the standard ObsCore. Galactic coordinate: longitude; Image/tile/cube centre, barycentre of image arrays in MEF format ; spectroscopic target position; centre of the survey field in case of catalogues.</TD>
+  </TR>
+  <TR>
+    <TD>instrument_name</TD>
+    <TD></TD>
+    <TD>meta.id;instr</TD>
+    <TD>char</TD>
+    <TD>Name of the instrument(s) utilised to gather the data; if the data set combines multiple instruments, usually the value MULTI is assigned.</TD>
+  </TR>
+  <TR>
+    <TD>is_solar</TD>
+    <TD></TD>
+    <TD></TD>
+    <TD>short</TD>
+    <TD>A flag indicating whether the target is the Sun (1) or not (0). It is currently known to be properly set for ALMA products, and for the ESO HELIOS (feeding HARPS and NIRPS) and POET (feeding ESPRESSO) solar telescopes.</TD>
+  </TR>
+  <TR>
+    <TD>last_mod_date</TD>
+    <TD></TD>
+    <TD>time</TD>
+    <TD>char</TD>
+    <TD>Time stamp of last modification of the metadata</TD>
+  </TR>
+  <TR>
+    <TD>multi_ob</TD>
+    <TD></TD>
+    <TD>meta.code.multip;obs</TD>
+    <TD>char</TD>
+    <TD>ESO-specific field not present in the standard ObsCore. A flag, either M or S. M-Multi OB means that the exposures from different telescope visits have been combined together; S-Single OB means that the product is the result of either a single exposure, or of the combination of exposures taken during the same visit, hence with similar atmospheric conditions, airmasses, etc.</TD>
+  </TR>
+  <TR>
+    <TD>n_obs</TD>
+    <TD></TD>
+    <TD>meta.number;obs</TD>
+    <TD>int</TD>
+    <TD>ESO-specific field not present in the standard ObsCore. Number of observations participating into this data product.</TD>
+  </TR>
+  <TR>
+    <TD>o_calib_status</TD>
+    <TD></TD>
+    <TD>meta.code.qual</TD>
+    <TD>char</TD>
+    <TD>Level of the calibration of the observable (e.g. flux).</TD>
+  </TR>
+  <TR>
+    <TD>o_ucd</TD>
+    <TD></TD>
+    <TD>meta.ucd</TD>
+    <TD>char</TD>
+    <TD>Nature of the observable within the data set, expressed as an Uniform Content Descriptor (IVOA standard).</TD>
+  </TR>
+  <TR>
+    <TD>obs_collection</TD>
+    <TD></TD>
+    <TD>meta.id</TD>
+    <TD>char</TD>
+    <TD>The name of the data collection the data set belongs to.</TD>
+  </TR>
+  <TR>
+    <TD>obs_creator_did</TD>
+    <TD></TD>
+    <TD>meta.id</TD>
+    <TD>char</TD>
+    <TD>The original file name as assigned by the data producer, in form of a IVOA identifier.</TD>
+  </TR>
+  <TR>
+    <TD>obs_creator_name</TD>
+    <TD></TD>
+    <TD>meta.id</TD>
+    <TD>char</TD>
+    <TD>The Principal Investigator either of the team that provided the data set to ESO through the Phase 3 process, or of the observing team in case the data have been certified by ESO.</TD>
+  </TR>
+  <TR>
+    <TD>obs_id</TD>
+    <TD></TD>
+    <TD>meta.id</TD>
+    <TD>char</TD>
+    <TD>In case multiple data sets are available for an observation, e.g. with different calibration levels, the obs_id value will be the same for each data set the observation comprises. The obs_id should remain identical through time for future reference.</TD>
+  </TR>
+  <TR>
+    <TD>obs_publisher_did</TD>
+    <TD></TD>
+    <TD>meta.ref.ivoid</TD>
+    <TD>char</TD>
+    <TD>IVOA dataset identifier for the published data set. It must be unique within the namespace controlled by the publisher.</TD>
+  </TR>
+  <TR>
+    <TD>obs_release_date</TD>
+    <TD></TD>
+    <TD>time.release</TD>
+    <TD>char</TD>
+    <TD>The date when the data set becomes public.</TD>
+  </TR>
+  <TR>
+    <TD>obs_title</TD>
+    <TD></TD>
+    <TD>meta.title;obs</TD>
+    <TD>char</TD>
+    <TD>It should contain a brief description (displayable in less than one line of text) specifying in scientific terms the content of the dataset.</TD>
+  </TR>
+  <TR>
+    <TD>obstech</TD>
+    <TD></TD>
+    <TD>instr.setup</TD>
+    <TD>char</TD>
+    <TD>ESO-specific field not present in the standard ObsCore. Technique used during the observation. Normally, OBSTECH should be adopted from the keyword HIERARCH ESO DPR TECH of the original data.</TD>
+  </TR>
+  <TR>
+    <TD>p3orig</TD>
+    <TD></TD>
+    <TD>meta.ref</TD>
+    <TD>char</TD>
+    <TD>ESO-specific field not present in the standard ObsCore. Possible values: EDP or IDP. EDP is for products prepared and certified by the astronomical community, IDP is for products generated and certified by ESO.</TD>
+  </TR>
+  <TR>
+    <TD>pol_states</TD>
+    <TD></TD>
+    <TD>meta.code;phys.polarization</TD>
+    <TD>char</TD>
+    <TD>A list of the polarisation states present in the data set. It is serialised as a concatenated list of the possible values: {I Q U V RR LL RL LR XX YY XY YX POLI POLA} where the list separator is a slash /. Leading and trailing slashes must always be present; example: /YY/.</TD>
+  </TR>
+  <TR>
+    <TD>pol_xel</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>long</TD>
+    <TD>Number of polarisation states available in the data set.</TD>
+  </TR>
+  <TR>
+    <TD>preview_html</TD>
+    <TD></TD>
+    <TD>meta.ref.url;meta.preview</TD>
+    <TD>char</TD>
+    <TD>The web (html) rendering of the preview, both for ALMA and LPO data. (The datalink offered by the access_url does not support ALMA data)</TD>
+  </TR>
+  <TR>
+    <TD>proposal_id</TD>
+    <TD></TD>
+    <TD>meta.id;obs.proposal</TD>
+    <TD>char</TD>
+    <TD>The identifier(s) of the observing programme(s) this data set originates from.</TD>
+  </TR>
+  <TR>
+    <TD>publication_date</TD>
+    <TD></TD>
+    <TD>time.publiYear</TD>
+    <TD>char</TD>
+    <TD>ESO-specific field not present in the standard ObsCore. The publication date is the time when the product has been made available to the user community (whether under proprietary period or not).</TD>
+  </TR>
+  <TR>
+    <TD>release_description</TD>
+    <TD></TD>
+    <TD>meta.ref.url</TD>
+    <TD>char</TD>
+    <TD>ESO-specific field. It provides the link to the PDF document describing the release content, the originating observations, the calibration and data reduction procedures, the data quality, the data format, and the scientific context of the programme</TD>
+  </TR>
+  <TR>
+    <TD>s_dec</TD>
+    <TD>deg</TD>
+    <TD>pos.eq.dec</TD>
+    <TD>double</TD>
+    <TD>Equatorial coordinate: Declination (FK5/J2000); Image/tile/cube centre, barycentre of image arrays in MEF format ; spectroscopic target position; centre of the survey field in case of catalogues. Ref. DEC keyword in ESO SDP standard.</TD>
+  </TR>
+  <TR>
+    <TD>s_fov</TD>
+    <TD>deg</TD>
+    <TD>phys.angSize;instr.fov</TD>
+    <TD>double</TD>
+    <TD>Angular size of the spatial field of view the photons were collected from.</TD>
+  </TR>
+  <TR>
+    <TD>s_pixel_scale</TD>
+    <TD>arcsec</TD>
+    <TD>phys.angSize;instr.pixel</TD>
+    <TD>double</TD>
+    <TD>Spatial pixel scale</TD>
+  </TR>
+  <TR>
+    <TD>s_ra</TD>
+    <TD>deg</TD>
+    <TD>pos.eq.ra</TD>
+    <TD>double</TD>
+    <TD>Equatorial coordinate: Right Ascension (FK5/J2000); Image/tile/cube centre, barycentre of image arrays in MEF format ; spectroscopic target position; centre of the survey field in case of catalogues. Ref. RA keyword in ESO SDP standard.</TD>
+  </TR>
+  <TR>
+    <TD>s_region</TD>
+    <TD></TD>
+    <TD>pos.outline;obs.field</TD>
+    <TD>char</TD>
+    <TD>The spatial footprint of the data set. For an ESO spectrum, the returned footprint is the position (s_ra,s_dec).</TD>
+  </TR>
+  <TR>
+    <TD>s_resolution</TD>
+    <TD>arcsec</TD>
+    <TD>pos.angResolution</TD>
+    <TD>double</TD>
+    <TD>The characteristic spatial resolution of the data set; ref. ESO SDP standard: PSF_FWHM for images, SKY_RES for 3d cubes, assumed to be the APERTURE for spectral data.</TD>
+  </TR>
+  <TR>
+    <TD>s_xel1</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>long</TD>
+    <TD>Number of elements (e.g. pixels) along the first spatial axis.</TD>
+  </TR>
+  <TR>
+    <TD>s_xel2</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>long</TD>
+    <TD>Number of elements (e.g. pixels) along the second spatial axis.</TD>
+  </TR>
+  <TR>
+    <TD>snr</TD>
+    <TD></TD>
+    <TD>stat.snr</TD>
+    <TD>double</TD>
+    <TD>ESO-specific field not present in the standard ObsCore. The average signal-to-noise ratio of a spectrum. Not applicable to other data product types.</TD>
+  </TR>
+  <TR>
+    <TD>strehl</TD>
+    <TD></TD>
+    <TD>instr.param</TD>
+    <TD>double</TD>
+    <TD>Strehl ratio: Ratio of the intensity at the peak of the light distribution of an on-axis point source to the intensity assuming an ideal optical system limited only by diffraction over the aperture. It should be a value between 0 and 1</TD>
+  </TR>
+  <TR>
+    <TD>t_exptime</TD>
+    <TD>s</TD>
+    <TD>time.duration;obs.exposure</TD>
+    <TD>double</TD>
+    <TD>Total integration time per pixel (in seconds); ref. EXPTIME keyword in ESO SDP standard.</TD>
+  </TR>
+  <TR>
+    <TD>t_max</TD>
+    <TD>d</TD>
+    <TD>time.end;obs.exposure</TD>
+    <TD>double</TD>
+    <TD>Stop time in MJD; ref. MJD-END keyword in ESO SDP standard.</TD>
+  </TR>
+  <TR>
+    <TD>t_min</TD>
+    <TD>d</TD>
+    <TD>time.start;obs.exposure</TD>
+    <TD>double</TD>
+    <TD>Start time in MJD; ref MJD-OBS keyword in ESO SDP standard.</TD>
+  </TR>
+  <TR>
+    <TD>t_resolution</TD>
+    <TD>s</TD>
+    <TD>time.resolution</TD>
+    <TD>double</TD>
+    <TD>Temporal resolution (FWHM) in seconds; currently defined as := (t_max-t_min)*86400.</TD>
+  </TR>
+  <TR>
+    <TD>t_xel</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>long</TD>
+    <TD>Number of elements along the time axis (currently set to 1 for all observations).</TD>
+  </TR>
+  <TR>
+    <TD>target_name</TD>
+    <TD></TD>
+    <TD>meta.id;src</TD>
+    <TD>char</TD>
+    <TD>The target name as assigned by the Principal Investigator; ref. Ref. OBJECT keyword in ESO SDP standard. For spectroscopic public surveys, the value shall be set to the survey source identifier, which shall be unique within the survey</TD>
+  </TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

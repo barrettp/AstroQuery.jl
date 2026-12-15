@@ -1,0 +1,4 @@
+headers = [["content-disposition", "attachment; filename=\"cb476ffd-0bd3-4321-b21f-3eb86f5ed969.xml\""], ["content-type", "application/x-votable+xml"]]
+method = "POST"
+status = 200
+url = "https://archive.eso.org/tap_cat/sync"
