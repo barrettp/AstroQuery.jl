@@ -18,8 +18,9 @@ resolve
 
 ## Coordinates
 
-Coordinates are those of [SkyCoords.jl](https://github.com/JuliaAstro/SkyCoords.jl), of any
-system it has.
+Coordinates are those of [SkyCoords.jl](https://github.com/JuliaAstro/SkyCoords.jl), version 1.7
+or 2, of any system that converts to ICRS by itself. Horizontal coordinates do not: convert
+them first, saying where and when they were observed.
 
 ```@docs
 parsecoords
