@@ -67,19 +67,30 @@ leaves it out, as ADQL 2.1 prefers; with a service, it is the service's own.
 A box becomes a polygon, so its sides are great circles and each size must be less
 than 180°.
 """
-function within(cone::Cone; ra = "ra", dec = "dec", system = "ICRS")
-    circle = "CIRCLE($(frame(system))$(position(cone.center)), $(cone.radius))"
-    return contains(circle, ra, dec, system)
+function within(area::Union{Cone,Box,AbstractVector{<:AbstractSkyCoords}}; ra = "ra",
+                dec = "dec", system = "ICRS")
+    return contains(shape(area; system), ra, dec, system)
 end
 
-function within(corners::AbstractVector{<:AbstractSkyCoords}; ra = "ra", dec = "dec",
-                system = "ICRS")
+"""
+    AstroQuery.VO.shape(cone; system = "ICRS") -> String
+    AstroQuery.VO.shape(box; ...)
+    AstroQuery.VO.shape(corners; ...)
+
+The ADQL shape, a `CIRCLE` or a `POLYGON`, of a part of the sky, for a condition of another
+kind than [`within`](@ref AstroQuery.VO.within), such as one that the region of an observation
+meets it: `"1 = INTERSECTS(\$(VO.shape(cone)), s_region)"`. The arguments are those of `within`.
+"""
+shape(cone::Cone; system = "ICRS") =
+    "CIRCLE($(frame(system))$(position(cone.center)), $(cone.radius))"
+
+function shape(corners::AbstractVector{<:AbstractSkyCoords}; system = "ICRS")
     length(corners) >= 3 || throw(InvalidQuery("a polygon needs three corners or more"))
     points = join((position(convert(ICRSCoords{Float64}, c)) for c in corners), ", ")
-    return contains("POLYGON($(frame(system))$points)", ra, dec, system)
+    return "POLYGON($(frame(system))$points)"
 end
 
-within(box::Box; kw...) = within(boxcorners(box); kw...)
+shape(box::Box; kw...) = shape(boxcorners(box); kw...)
 
 # The point of the sky at (x, y) on the plane that touches it at `center`, x to the east.
 # Straight lines on that plane are great circles on the sky.

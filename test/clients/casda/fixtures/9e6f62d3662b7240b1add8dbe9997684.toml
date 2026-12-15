@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-votable+xml;charset=UTF-8"]]
+method = "GET"
+status = 200
+url = "https://casda.csiro.au/casda_vo_tools/tap/async/1797347418213A/results/result"

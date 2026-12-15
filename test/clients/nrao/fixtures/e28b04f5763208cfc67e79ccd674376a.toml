@@ -1,0 +1,4 @@
+headers = [["location", "https://data-query.nrao.edu/tap/sync/qmdyrnsq9r8a8blf/run"]]
+method = "POST"
+status = 303
+url = "https://data-query.nrao.edu/tap/sync"

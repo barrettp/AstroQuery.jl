@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK" />
+    <INFO name="QUERY" value="SELECT column_name AS &quot;column&quot;, unit AS &quot;unit&quot;, datatype AS &quot;datatype&quot;, description AS &quot;description&quot; FROM tap_schema.columns WHERE table_name = 'tap_schema.obscore' ORDER BY column_index" />
+    <TABLE>
+      <FIELD name="column" datatype="char" arraysize="64">
+        <DESCRIPTION>the column name</DESCRIPTION>
+      </FIELD>
+      <FIELD name="unit" datatype="char" arraysize="64">
+        <DESCRIPTION>lists the unit used for column values in the tableset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="datatype" datatype="char" arraysize="64">
+        <DESCRIPTION>lists the ADQL datatype of columns in the tableset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="description" datatype="char" arraysize="512">
+        <DESCRIPTION>describes the columns in the tableset</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>dataproduct_type</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>Logical data product type (image etc.)</TD>
+          </TR>
+          <TR>
+            <TD>calib_level</TD>
+            <TD />
+            <TD>votable:int</TD>
+            <TD>Calibration level {0, 1, 2, 3}</TD>
+          </TR>
+          <TR>
+            <TD>obs_collection</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>Name of the data collection</TD>
+          </TR>
+          <TR>
+            <TD>obs_id</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>Observation ID</TD>
+          </TR>
+          <TR>
+            <TD>obs_publisher_did</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>Dataset identifier given by the publisher</TD>
+          </TR>
+          <TR>
+            <TD>access_url</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>URL used to access (download) data</TD>
+          </TR>
+          <TR>
+            <TD>access_format</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>File content format</TD>
+          </TR>
+          <TR>
+            <TD>access_estsize</TD>
+            <TD />
+            <TD>votable:long</TD>
+            <TD>Estimated size of dataset in kbytes</TD>
+          </TR>
+          <TR>
+            <TD>target_name</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>Astronomical object observed, if any</TD>
+          </TR>
+          <TR>
+            <TD>s_ra</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD>Central right ascension, ICRS</TD>
+          </TR>
+          <TR>
+            <TD>s_dec</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD>Central declination, ICRS</TD>
+          </TR>
+          <TR>
+            <TD>s_fov</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD>Diameter (bounds) of the covered region</TD>
+          </TR>
+          <TR>
+            <TD>s_region</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>Region covered as specified in STC or ADQL</TD>
+          </TR>
+          <TR>
+            <TD>s_resolution</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD>Spatial resolution of data as FWHM</TD>
+          </TR>
+          <TR>
+            <TD>t_min</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD>Start time in MJD</TD>
+          </TR>
+          <TR>
+            <TD>t_max</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD>Stop time in MJD</TD>
+          </TR>
+          <TR>
+            <TD>t_exptime</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD>Total exposure time</TD>
+          </TR>
+          <TR>
+            <TD>t_resolution</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD>Temporal resolution in FWHM</TD>
+          </TR>
+          <TR>
+            <TD>freq_min</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD>frequency low end</TD>
+          </TR>
+          <TR>
+            <TD>freq_max</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD>frequency high end</TD>
+          </TR>
+          <TR>
+            <TD>em_min</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD>Start in spectral coordinates</TD>
+          </TR>
+          <TR>
+            <TD>em_max</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD>Stop in spectral coordinates</TD>
+          </TR>
+          <TR>
+            <TD>em_res_power</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD>Spectral resolving power</TD>
+          </TR>
+          <TR>
+            <TD>em_xel</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD />
+          </TR>
+          <TR>
+            <TD>o_ucd</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>UCD of observable (eg. phot. flux density)</TD>
+          </TR>
+          <TR>
+            <TD>pol_states</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>List of polarization states or NULL</TD>
+          </TR>
+          <TR>
+            <TD>facility_name</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>Name of the facility used for observation</TD>
+          </TR>
+          <TR>
+            <TD>instrument_name</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>Name of the instrument for this obs.</TD>
+          </TR>
+          <TR>
+            <TD>configuration</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>Array configuration used</TD>
+          </TR>
+          <TR>
+            <TD>num_antennas</TD>
+            <TD />
+            <TD>votable:short</TD>
+            <TD>Number of antennas used</TD>
+          </TR>
+          <TR>
+            <TD>max_uv_dist</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD>Maximum UV Distance</TD>
+          </TR>
+          <TR>
+            <TD>spw_names</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>Names of the spectral windows in this product, separated by commas, in the same order as the rest of the spectral window fields</TD>
+          </TR>
+          <TR>
+            <TD>center_frequencies</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>Center frequencies of the spectral windows in this product, separated by commas, in the same order as the rest of the spectral window fields</TD>
+          </TR>
+          <TR>
+            <TD>bandwidths</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>Bandwidths of the spectral windows in this product, separated by commas, in the same order as the rest of the spectral window fields</TD>
+          </TR>
+          <TR>
+            <TD>nums_channels</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>Number of channels of each spectral window in this product, separated by commas, in the same order as the rest of the spectral window fields</TD>
+          </TR>
+          <TR>
+            <TD>spectral_resolutions</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>Spectral Resolutions of the spectral windows in this product, separated by commas, in the same order as the rest of the spectral window fields</TD>
+          </TR>
+          <TR>
+            <TD>aggregate_bandwidth</TD>
+            <TD />
+            <TD>votable:double</TD>
+            <TD>Aggregate bandwidth across all spectral windows in this product</TD>
+          </TR>
+          <TR>
+            <TD>scan_num</TD>
+            <TD />
+            <TD>votable:int</TD>
+            <TD>The scan number for this entry.</TD>
+          </TR>
+          <TR>
+            <TD>project_code</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>The project code for this entry.</TD>
+          </TR>
+          <TR>
+            <TD>proprietary_status</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>The proprietary status of this entry</TD>
+          </TR>
+          <TR>
+            <TD>qa_notes</TD>
+            <TD />
+            <TD>votable:char</TD>
+            <TD>QA notes associated with this entry</TD>
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+    <INFO name="QUERY_STATUS" value="OK" />
+  </RESOURCE>
+</VOTABLE>

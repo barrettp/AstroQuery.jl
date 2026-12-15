@@ -1,0 +1,4 @@
+headers = [["content-disposition", "attachment; filename=\"result_yp7wsj4mi53eeo40.xml\""], ["content-type", "application/x-votable+xml"]]
+method = "GET"
+status = 200
+url = "https://data-query.nrao.edu/tap/sync/yp7wsj4mi53eeo40/run"

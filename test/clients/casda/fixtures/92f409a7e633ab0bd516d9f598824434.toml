@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-votable+xml;charset=ISO-8859-1"], ["content-disposition", "attachment; filename=\"result.xml\""]]
+method = "POST"
+status = 200
+url = "https://casda.csiro.au/casda_vo_tools/tap/sync"

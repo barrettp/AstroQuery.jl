@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href='https://casda.csiro.au/casda_vo_tools/votable.xsl' type='text/xsl'?>
+<VOTABLE version="1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC/v1.30" >
+<RESOURCE name="CASDA TAP Result" type='results'>
+<INFO name="QUERY_STATUS" value="OK">Successful query</INFO>
+<INFO name="Instrument" value="ASKAP">Instrument from which data originated </INFO>
+<INFO name="Server" value="https://casda.csiro.au/casda_vo_tools//tap">URL of the CASDA VO endpoint used </INFO>
+<INFO name="Service Short Name" value="CASDA TAP">Short name for the TAP service </INFO>
+<INFO name="Service Title" value="CSIRO ASKAP Science Data Archive TAP service">TAP service title </INFO>
+<INFO name="Identifier" value="ivo://casda.csiro.au/casda/TAP">Unique resource registry identifier</INFO>
+<INFO name="Service Publisher" value="The CASDA team">Publisher for the TAP service</INFO>
+<INFO name="Further Information" value="http://www.atnf.csiro.au/projects/askap/index.html">Link to further information on the data and usage of the service</INFO>
+<INFO name="Contact Person" value="CASDA Support &lt;atnf-datasup@csiro.au&gt;">Who to contact about this service </INFO>
+<INFO name="Copyright" value="Creative Commons Attribution 4.0 International Licence">CASDA's Data license</INFO>
+<INFO name="Query" value="SELECT DISTANCE(POINT(&apos;ICRS&apos;, s_ra, s_dec), POINT(&apos;ICRS&apos;, 49.56685833, -66.49826111)) AS dist, obs_id, dataproduct_type FROM ivoa.obscore WHERE 1 = INTERSECTS(CIRCLE(&apos;ICRS&apos;, 49.56685833, -66.49826111, 0.002777777777777778), s_region) ORDER BY dist">Query submitted by the user</INFO>
+<INFO name="Execution Time" value="79ms">Time taken to execute query</INFO>
+<INFO name="Datetime Requested" value="2026-12-15 15:10:17 UTC">Date and time that the request was received</INFO>
+<INFO name="Table Name" value="ivoa.obscore">Name of the table queried</INFO>
+<INFO name="Table Description" value="ObsCore 1.1">Description of the table queried</INFO>
+<INFO name="Table Long Description" value=" ">Long description of the table queried</INFO>
+<TABLE name="results">
+  <FIELD ID="dist" name="dist" datatype="double"> </FIELD>
+<FIELD name="obs_id" ID="obs_id" datatype="char" arraysize="255" ucd="meta.id" utype="obscore:DataID.observationID" >
+ <DESCRIPTION>Observation ID</DESCRIPTION>
+</FIELD>
+<FIELD name="dataproduct_type" ID="dataproduct_type" datatype="char" arraysize="255" ucd="meta.code.class" utype="obscore:ObsDataset.dataProductType" >
+ <DESCRIPTION>Logical data product type from the IVOA controlled list. Catalogues will be null but described in the dataproduct_subtype field.</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+           <TR><TD>0.3439821785149801</TD><TD>ASKAP-61034</TD><TD>visibility</TD></TR>
+           <TR><TD>0.3439888507962932</TD><TD>ASKAP-72356</TD><TD>visibility</TD></TR>
+           <TR><TD>0.3439888507962932</TD><TD>ASKAP-36457</TD><TD>visibility</TD></TR>
+           <TR><TD>1.8635713465371215</TD><TD>P248</TD><TD>cube</TD></TR>
+           <TR><TD>1.9455856716982225</TD><TD>ASKAP-21890</TD><TD>cube</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW" />
+</RESOURCE>
+</VOTABLE>

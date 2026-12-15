@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-www-form-urlencoded;charset=UTF-8"], ["location", "https://casda.csiro.au/casda_vo_tools/tap/async/1797347418213A"]]
+method = "POST"
+status = 303
+url = "https://casda.csiro.au/casda_vo_tools/tap/async"

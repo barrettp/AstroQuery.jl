@@ -1,6 +1,6 @@
 # Services
 
-SIMBAD, VizieR, MAST, HEASARC, Gaia, NED and IRSA have clients. The others are planned, and their order may change.
+SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO and CASDA have clients. The others are planned, and their order may change.
 
 ## First release
 
@@ -15,6 +15,8 @@ to write them:
 - [Gaia](gaia.md): its sources and tables, and the light curves and spectra of sources.
 - [NED](ned.md): its directory of objects, by name, by region and by their type and redshift.
 - [IRSA](irsa.md): its catalogues, such as 2MASS and WISE, by object, by region or whole.
+- [NRAO](nrao.md): its observations, by object and by region.
+- [CASDA](casda.md): its observations, by the footprint, and the catalogues of its surveys.
 
 The package also lists the [addresses of the data servers](servers.md) of many services,
 including those that have no client yet.
@@ -26,8 +28,9 @@ VOSI and DataLink), and name resolution.
 
 | Order | Services |
 |:--|:--|
+| Next, in this order | NASA ADS (it needs a token), ALMA, ESO, SDSS |
 | Catalogues | X-Match (CDS), NASA Exoplanet Archive, JPL Horizons and SBDB, SVO filters |
-| Archives | MAST's catalogues, mission searches and cutouts, ESO, ALMA, SDSS, ESA missions, SkyView, ADS |
+| Archives | MAST's catalogues, mission searches and cutouts, ESA missions, SkyView |
 | On request | Line lists and smaller services |
 
 Where a Julia package already covers a service, as for Horizons, SBDB and the SVO filters,

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href='https://casda.csiro.au/casda_vo_tools/votable.xsl' type='text/xsl'?>
+<VOTABLE version="1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC/v1.30" >
+<RESOURCE name="CASDA TAP Result" type='results'>
+<INFO name="QUERY_STATUS" value="OK">Successful query</INFO>
+<INFO name="Instrument" value="ASKAP">Instrument from which data originated </INFO>
+<INFO name="Server" value="https://casda.csiro.au/casda_vo_tools//tap">URL of the CASDA VO endpoint used </INFO>
+<INFO name="Service Short Name" value="CASDA TAP">Short name for the TAP service </INFO>
+<INFO name="Service Title" value="CSIRO ASKAP Science Data Archive TAP service">TAP service title </INFO>
+<INFO name="Identifier" value="ivo://casda.csiro.au/casda/TAP">Unique resource registry identifier</INFO>
+<INFO name="Service Publisher" value="The CASDA team">Publisher for the TAP service</INFO>
+<INFO name="Further Information" value="http://www.atnf.csiro.au/projects/askap/index.html">Link to further information on the data and usage of the service</INFO>
+<INFO name="Contact Person" value="CASDA Support &lt;atnf-datasup@csiro.au&gt;">Who to contact about this service </INFO>
+<INFO name="Copyright" value="Creative Commons Attribution 4.0 International Licence">CASDA's Data license</INFO>
+<INFO name="Query" value="SELECT DISTANCE(POINT(&apos;ICRS&apos;, s_ra, s_dec), POINT(&apos;ICRS&apos;, 20.0, -29.999999999999996)) AS dist, * FROM ivoa.obscore WHERE 1 = INTERSECTS(CIRCLE(&apos;ICRS&apos;, 20.0, -29.999999999999996, 0.01), s_region) ORDER BY dist">Query submitted by the user</INFO>
+<INFO name="Execution Time" value="105ms">Time taken to execute query</INFO>
+<INFO name="Datetime Requested" value="2026-12-15 15:10:11 UTC">Date and time that the request was received</INFO>
+<INFO name="Table Name" value="ivoa.obscore">Name of the table queried</INFO>
+<INFO name="Table Description" value="ObsCore 1.1">Description of the table queried</INFO>
+<INFO name="Table Long Description" value=" ">Long description of the table queried</INFO>
+<TABLE name="results">
+  <FIELD ID="dist" name="dist" datatype="double"> </FIELD>
+<FIELD name="dataproduct_type" ID="dataproduct_type" datatype="char" arraysize="255" ucd="meta.code.class" utype="obscore:ObsDataset.dataProductType" >
+ <DESCRIPTION>Logical data product type from the IVOA controlled list. Catalogues will be null but described in the dataproduct_subtype field.</DESCRIPTION>
+</FIELD>
+<FIELD name="calib_level" ID="calib_level" datatype="int" ucd="meta.code;obs.calib" utype="obscore:ObsDataset.calibLevel" >
+ <DESCRIPTION>Calibration level {0, 1, 2, 3}</DESCRIPTION>
+</FIELD>
+<FIELD name="obs_collection" ID="obs_collection" datatype="char" arraysize="255" ucd="meta.id" utype="obscore:DataID.Collection" >
+ <DESCRIPTION>Name of the data collection</DESCRIPTION>
+</FIELD>
+<FIELD name="obs_id" ID="obs_id" datatype="char" arraysize="255" ucd="meta.id" utype="obscore:DataID.observationID" >
+ <DESCRIPTION>Observation ID</DESCRIPTION>
+</FIELD>
+<FIELD name="obs_publisher_did" ID="obs_publisher_did" datatype="char" arraysize="255" ucd="meta.ref.ivoid" utype="obscore:Curation.PublisherDID" >
+ <DESCRIPTION>Dataset identifier given by the publisher</DESCRIPTION>
+</FIELD>
+<FIELD name="access_url" ID="access_url" datatype="char" arraysize="2000" ucd="meta.ref.url" utype="obscore:Access.Reference" >
+ <DESCRIPTION>URL used to access (download) dataset</DESCRIPTION>
+</FIELD>
+<FIELD name="access_format" ID="access_format" datatype="char" arraysize="255" ucd="meta.code.mime" utype="obscore:Access.Format" >
+ <DESCRIPTION>File content format</DESCRIPTION>
+</FIELD>
+<FIELD name="access_estsize" ID="access_estsize" datatype="long" unit="kbyte" ucd="phys.size;meta.file" utype="obscore:Access.Size" >
+ <DESCRIPTION>Estimated size of dataset in kilobytes</DESCRIPTION>
+</FIELD>
+<FIELD name="target_name" ID="target_name" datatype="char" arraysize="255" ucd="meta.id;src" utype="obscore:Target.Name" >
+ <DESCRIPTION>Astronomical object observed, if any</DESCRIPTION>
+</FIELD>
+<FIELD name="s_ra" ID="s_ra" datatype="double" unit="deg" ucd="pos.eq.ra" utype="obscore:Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C1" >
+ <DESCRIPTION>Central right ascension, ICRS</DESCRIPTION>
+</FIELD>
+<FIELD name="s_dec" ID="s_dec" datatype="double" unit="deg" ucd="pos.eq.dec" utype="obscore:Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C2" >
+ <DESCRIPTION>Central declination, ICRS</DESCRIPTION>
+</FIELD>
+<FIELD name="s_fov" ID="s_fov" datatype="double" unit="deg" ucd="phys.angSize;instr.fov" utype="obscore:Char.SpatialAxis.Coverage.Bounds.Extent.diameter" >
+ <DESCRIPTION>Diameter (bounds) of the covered region</DESCRIPTION>
+</FIELD>
+<FIELD name="s_region" ID="s_region" datatype="char" arraysize="200" ucd="pos.outline;obs.field" utype="obscore:Char.SpatialAxis.Coverage.Support.Area" >
+ <DESCRIPTION>Region covered as specified in STC or ADQL</DESCRIPTION>
+</FIELD>
+<FIELD name="s_resolution" ID="s_resolution" datatype="double" unit="arcsec" ucd="pos.angResolution" utype="obscore:Char.SpatialAxis.Resolution.Refval.value" >
+ <DESCRIPTION>Spatial resolution of data as FWHM</DESCRIPTION>
+</FIELD>
+<FIELD name="s_xel1" ID="s_xel1" datatype="long" ucd="meta.number" utype="obscore:Char.SpatialAxis.numBins1" >
+ <DESCRIPTION>Number of elements along the first coordinate of the spatial axis</DESCRIPTION>
+</FIELD>
+<FIELD name="s_xel2" ID="s_xel2" datatype="long" ucd="meta.number" utype="obscore:Char.SpatialAxis.numBins2" >
+ <DESCRIPTION>Number of elements along the second coordinate of the spatial axis</DESCRIPTION>
+</FIELD>
+<FIELD name="t_min" ID="t_min" datatype="double" unit="d" ucd="time.start;obs.exposure" utype="obscore:Char.TimeAxis.Coverage.Bounds.Limits.StartTime" >
+ <DESCRIPTION>Start time in MJD</DESCRIPTION>
+</FIELD>
+<FIELD name="t_max" ID="t_max" datatype="double" unit="d" ucd="time.end;obs.exposure" utype="obscore:Char.TimeAxis.Coverage.Bounds.Limits.StopTime" >
+ <DESCRIPTION>Stop time in MJD</DESCRIPTION>
+</FIELD>
+<FIELD name="t_exptime" ID="t_exptime" datatype="double" unit="s" ucd="time.duration;obs.exposure" utype="obscore:Char.TimeAxis.Coverage.Support.Extent" >
+ <DESCRIPTION>Total exposure time</DESCRIPTION>
+</FIELD>
+<FIELD name="t_resolution" ID="t_resolution" datatype="double" unit="s" ucd="time.resolution" utype="obscore:Char.TimeAxis.Resolution.Refval.value" >
+ <DESCRIPTION>Temporal resolution FWHM</DESCRIPTION>
+</FIELD>
+<FIELD name="t_xel" ID="t_xel" datatype="long" ucd="meta.number" utype="obscore:Char.TimeAxis.numBins" >
+ <DESCRIPTION>Number of elements along the time axis</DESCRIPTION>
+</FIELD>
+<FIELD name="em_min" ID="em_min" datatype="double" unit="m" ucd="em.wl;stat.min" utype="obscore:Char.SpectralAxis.Coverage.Bounds.Limits.LoLimit" >
+ <DESCRIPTION>Start in spectral coordinates</DESCRIPTION>
+</FIELD>
+<FIELD name="em_max" ID="em_max" datatype="double" unit="m" ucd="em.wl;stat.max" utype="obscore:Char.SpectralAxis.Coverage.Bounds.Limits.HiLimit" >
+ <DESCRIPTION>Stop in spectral coordinates</DESCRIPTION>
+</FIELD>
+<FIELD name="em_res_power" ID="em_res_power" datatype="double" ucd="spect.resolution" utype="obscore:Char.SpectralAxis.Resolution.ResolPower.refVal" >
+ <DESCRIPTION>Spectral resolving power</DESCRIPTION>
+</FIELD>
+<FIELD name="em_xel" ID="em_xel" datatype="long" ucd="meta.number" utype="obscore:Char.SpectralAxis.numBins" >
+ <DESCRIPTION>Number of elements along the spectral axis</DESCRIPTION>
+</FIELD>
+<FIELD name="o_ucd" ID="o_ucd" datatype="char" arraysize="255" ucd="meta.ucd" utype="obscore:Char.ObservableAxis.ucd" >
+ <DESCRIPTION>UCD of observable (e.g. phot. plux. density)</DESCRIPTION>
+</FIELD>
+<FIELD name="pol_states" ID="pol_states" datatype="char" arraysize="255" ucd="meta.code;phys.polarization" utype="obscore:Char.PolarizationAxis.stateList" >
+ <DESCRIPTION>List of polarization states or NULL if not applicable</DESCRIPTION>
+</FIELD>
+<FIELD name="pol_xel" ID="pol_xel" datatype="long" ucd="meta.number" utype="obscore:Char.PolarizationAxis.numBins" >
+ <DESCRIPTION>Number of polarization samples</DESCRIPTION>
+</FIELD>
+<FIELD name="facility_name" ID="facility_name" datatype="char" arraysize="255" ucd="meta.id;instr.tel" utype="obscore:Provenance.ObsConfig.facility.name" >
+ <DESCRIPTION>Name of the facility used for this observation</DESCRIPTION>
+</FIELD>
+<FIELD name="instrument_name" ID="instrument_name" datatype="char" arraysize="255" ucd="meta.id;instr" utype="obscore:Provenance.ObsConfig.instrument.name" >
+ <DESCRIPTION>Name of the instrument used for this observation</DESCRIPTION>
+</FIELD>
+<FIELD name="dataproduct_subtype" ID="dataproduct_subtype" datatype="char" arraysize="255" ucd="meta.code.class" utype="obscore:ObsDataset.dataProductSubtype" >
+ <DESCRIPTION>Further description of the type of data product, including where the dataproduct_type is null.</DESCRIPTION>
+</FIELD>
+<FIELD name="em_ucd" ID="em_ucd" datatype="char" arraysize="255" ucd="meta.ucd" utype="obscore:Char.SpectralAxis.ucd" >
+ <DESCRIPTION>Nature of the spectral axis</DESCRIPTION>
+</FIELD>
+<FIELD name="em_unit" ID="em_unit" datatype="char" arraysize="255" ucd="meta.unit" utype="obscore:Char.SpectralAxis.unit" >
+ <DESCRIPTION>Units along the spectral axis</DESCRIPTION>
+</FIELD>
+<FIELD name="em_resolution" ID="em_resolution" datatype="double" unit="m" ucd="spect.resolution;stat.mean" utype="obscore:Char.SpectralAxis.Resolution.refval.value" >
+ <DESCRIPTION>Value of Resolution along the spectral axis</DESCRIPTION>
+</FIELD>
+<FIELD name="s_resolution_min" ID="s_resolution_min" datatype="double" unit="arcsec" ucd="pos.angResolution;stat.min" utype="obscore:Char.SpatialAxis.Resolution.Bounds.Limits.LoLimit" >
+ <DESCRIPTION>Resolution min value on spatial axis (FHWM of PSF)</DESCRIPTION>
+</FIELD>
+<FIELD name="s_resolution_max" ID="s_resolution_max" datatype="double" unit="arcsec" ucd="pos.angResolution;stat.max" utype="obscore:Char.SpatialAxis.Resolution.Bounds.Limits.HiLimit" >
+ <DESCRIPTION>Resolution max value on spatial axis</DESCRIPTION>
+</FIELD>
+<FIELD name="s_ucd" ID="s_ucd" datatype="char" arraysize="255" ucd="meta.ucd" utype="obscore:Char.SpatialAxis.ucd" >
+ <DESCRIPTION>Ucd for the nature of the spatial axis (pos or u,v data)</DESCRIPTION>
+</FIELD>
+<FIELD name="s_unit" ID="s_unit" datatype="char" arraysize="255" ucd="meta.unit" utype="obscore:Char.SpatialAxis.unit" >
+ <DESCRIPTION>Unit used for spatial axis</DESCRIPTION>
+</FIELD>
+<FIELD name="obs_release_date" ID="obs_release_date" datatype="char" arraysize="24" ucd="time.release" utype="obscore:Curation.releaseDate" >
+ <DESCRIPTION>The date that this data product was released</DESCRIPTION>
+</FIELD>
+<FIELD name="quality_level" ID="quality_level" datatype="char" arraysize="15" ucd="meta.code.qual" >
+ <DESCRIPTION>Indicator of quality level, updated by validators</DESCRIPTION>
+</FIELD>
+<FIELD name="thumbnail_id" ID="thumbnail_id" datatype="long" >
+ <DESCRIPTION>The id of the thumbnail or preview image for this data product.</DESCRIPTION>
+</FIELD>
+<FIELD name="filename" ID="filename" datatype="char" arraysize="1000" ucd="meta.id;meta.file" >
+ <DESCRIPTION>The original filename of the dataset.</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+           <TR><TD>0.2091923853129269</TD><TD>visibility</TD><TD>1</TD><TD>EMU</TD><TD>ASKAP-74455</TD><TD>scan-665601-3596123</TD><TD>https://data.csiro.au/casda_vo_proxy/vo/datalink/links?ID=scan-665601-3596123</TD><TD>application/x-votable+xml;content=datalink</TD><TD>22260730</TD><TD>EMU_0124-28</TD><TD>20.221227576213604</TD><TD>-29.916189131842753</TD><TD>1.65193</TD><TD>POLYGON ICRS 21.047192576213604 -29.916189131842753 21.04556272295986 -29.864326360379728 21.04067959548482 -29.812668267581813 21.032562465261726 -29.761418724340956 21.021243366895213 -29.710779989190634 21.00676697169533 -29.66095191008385 20.989190411380292 -29.612131135684557 20.968583052603698 -29.56451033928521 20.945026223196034 -29.51827745841333 20.918612891200876 -29.473614953127925 20.889447297972506 -29.430699085933 20.857644546782907 -29.38969922614998 20.82333014856173 -29.350777181494365 20.78663952656199 -29.314086559494626 20.747717481906385 -29.279772161273446 20.706717622123357 -29.247969410083854 20.663801754928432 -29.21880381685548 20.619139249643027 -29.192390484860322 20.57290636877115 -29.168833655452662 20.525285572371804 -29.148226296676068 20.476464797972508 -29.130649736361026 20.426636718865723 -29.116173341161144 20.3759979837154 -29.10485424279463 20.324748440474544 -29.096737112571542 20.273090347676632 -29.091853985096492 20.221227576213604 -29.090224131842756 20.169364804750575 -29.091853985096492 20.117706711952664 -29.096737112571542 20.066457168711807 -29.10485424279463 20.015818433561485 -29.116173341161144 19.9659903544547 -29.130649736361026 19.917169580055404 -29.148226296676068 19.869548783656057 -29.168833655452662 19.823315902784184 -29.192390484860322 19.778653397498775 -29.21880381685548 19.73573753030385 -29.247969410083854 19.694737670520826 -29.279772161273446 19.655815625865216 -29.314086559494626 19.619125003865477 -29.350777181494365 19.5848106056443 -29.38969922614998 19.5530078544547 -29.430699085933 19.52384226122633 -29.473614953127925 19.497428929231173 -29.51827745841333 19.47387209982351 -29.56451033928521 19.453264741046915 -29.612131135684557 19.435688180731876 -29.66095191008385 19.421211785531995 -29.710779989190634 19.40989268716548 -29.761418724340956 19.40177555694239 -29.812668267581813 19.396892429467346 -29.864326360379728 19.395262576213604 -29.916189131842753 19.396892429467346 -29.96805190330578 19.40177555694239 -30.019709996103696 19.40989268716548 -30.070959539344553 19.421211785531995 -30.12159827449487 19.435688180731876 -30.171426353601657 19.453264741046915 -30.220247128000953 19.47387209982351 -30.2678679244003 19.497428929231173 -30.31410080527218 19.52384226122633 -30.358763310557578 19.5530078544547 -30.40167917775251 19.5848106056443 -30.44267903753553 19.619125003865477 -30.481601082191144 19.655815625865216 -30.518291704190883 19.694737670520826 -30.552606102412057 19.73573753030385 -30.584408853601655 19.778653397498775 -30.61357444683003 19.823315902784184 -30.63998777882518 19.869548783656057 -30.663544608232847 19.917169580055404 -30.68415196700944 19.9659903544547 -30.701728527324484 20.015818433561485 -30.716204922524366 20.066457168711807 -30.72752402089088 20.117706711952664 -30.735641151113967 20.169364804750575 -30.74052427858901 20.221227576213604 -30.742154131842753 20.273090347676632 -30.74052427858901 20.324748440474544 -30.735641151113967 20.3759979837154 -30.72752402089088 20.426636718865723 -30.716204922524366 20.476464797972508 -30.701728527324484 20.525285572371804 -30.68415196700944 20.57290636877115 -30.663544608232847 20.619139249643027 -30.63998777882518 20.663801754928432 -30.61357444683003 20.706717622123357 -30.584408853601655 20.747717481906385 -30.552606102412057 20.78663952656199 -30.518291704190883 20.82333014856173 -30.481601082191144 20.857644546782907 -30.44267903753553 20.889447297972506 -30.40167917775251 20.918612891200876 -30.358763310557578 20.945026223196034 -30.31410080527218 20.968583052603698 -30.2678679244003 20.989190411380292 -30.220247128000953 21.00676697169533 -30.171426353601657 21.021243366895213 -30.12159827449487 21.032562465261726 -30.070959539344553 21.04067959548482 -30.019709996103696 21.04556272295986 -29.96805190330578</TD><TD></TD><TD></TD><TD></TD><TD>60840.79005787037</TD><TD>60841.20684027778</TD><TD>36010.000000242144</TD><TD></TD><TD>1</TD><TD>0.27542031062623434</TD><TD>0.3745108377212323</TD><TD></TD><TD>288</TD><TD>phys.polarisation</TD><TD>/XX/XY/YX/YY/</TD><TD>4</TD><TD>ASKAP</TD><TD></TD><TD></TD><TD>em.wl</TD><TD>m</TD><TD>3.4406433019096506E-4</TD><TD></TD><TD></TD><TD>pos.eq</TD><TD>deg</TD><TD>2025-06-27T04:20:03.066Z</TD><TD>GOOD</TD><TD></TD><TD>scienceData.EMU_0124-28.SB74455.EMU_0124-28.beam02_averaged_cal.leakage.ms.tar</TD></TR>
+           <TR><TD>0.2091923853129269</TD><TD>visibility</TD><TD>1</TD><TD>The Rapid ASKAP Continuum Survey</TD><TD>ASKAP-71840</TD><TD>scan-758078-3764246</TD><TD>https://data.csiro.au/casda_vo_proxy/vo/datalink/links?ID=scan-758078-3764246</TD><TD>application/x-votable+xml;content=datalink</TD><TD>304600</TD><TD>RACS_0124-28</TD><TD>20.221227576213604</TD><TD>-29.916189131842753</TD><TD>1.14011</TD><TD>POLYGON ICRS 20.791282576213604 -29.916189131842753 20.790157702887782 -29.880395082232475 20.78678752227143 -29.844742295383252 20.781185334927745 -29.80937147655659 20.773373250130785 -29.77442221821499 20.763382098610236 -29.74003244911434 20.75125131087663 -29.70633788996209 20.73702876160712 -29.673471517789622 20.72077058070601 -29.6415630411527 20.702540931785656 -29.610738388231006 20.682411758942013 -29.581119209847166 20.660462502824156 -29.55282239936656 20.636779787118318 -29.525959631372572 20.61145707668378 -29.500636920938042 20.584594308689795 -29.4769542052322 20.556297498209194 -29.455004949114343 20.526678319825354 -29.4348757762707 20.495853666903656 -29.416646127350347 20.46394519026673 -29.400387946449236 20.431078818094267 -29.386165397179724 20.397384258942015 -29.37403460944612 20.362994489841366 -29.36404345792557 20.328045231499768 -29.35623137312861 20.292674412673104 -29.350629185784925 20.257021625823885 -29.347259005168574 20.221227576213604 -29.34613413184275 20.185433526603322 -29.347259005168574 20.149780739754107 -29.350629185784925 20.11440992092744 -29.35623137312861 20.07946066258584 -29.36404345792557 20.045070893485192 -29.37403460944612 20.01137633433294 -29.386165397179727 19.978509962160476 -29.400387946449236 19.94660148552355 -29.416646127350347 19.915776832601853 -29.4348757762707 19.886157654218017 -29.455004949114343 19.857860843737413 -29.4769542052322 19.830998075743427 -29.500636920938042 19.80567536530889 -29.525959631372572 19.78199264960305 -29.55282239936656 19.760043393485194 -29.581119209847166 19.739914220641552 -29.610738388231006 19.721684571721198 -29.6415630411527 19.705426390820087 -29.673471517789622 19.691203841550575 -29.70633788996209 19.67907305381697 -29.74003244911434 19.669081902296423 -29.77442221821499 19.661269817499463 -29.80937147655659 19.65566763015578 -29.844742295383252 19.652297449539425 -29.880395082232475 19.651172576213604 -29.916189131842753 19.652297449539425 -29.951983181453034 19.65566763015578 -29.987635968302257 19.661269817499463 -30.02300678712892 19.669081902296423 -30.05795604547052 19.67907305381697 -30.09234581457116 19.69120384155058 -30.12604037372342 19.705426390820087 -30.15890674589588 19.721684571721198 -30.1908152225328 19.739914220641552 -30.221639875454503 19.760043393485194 -30.251259053838343 19.78199264960305 -30.279555864318944 19.80567536530889 -30.30641863231293 19.830998075743427 -30.331741342747467 19.857860843737413 -30.355424058453305 19.886157654218017 -30.377373314571166 19.915776832601853 -30.39750248741481 19.94660148552355 -30.415732136335162 19.978509962160476 -30.431990317236266 20.01137633433294 -30.44621286650578 20.045070893485192 -30.458343654239386 20.07946066258584 -30.468334805759934 20.11440992092744 -30.476146890556898 20.149780739754107 -30.481749077900577 20.185433526603322 -30.485119258516935 20.221227576213604 -30.486244131842753 20.257021625823885 -30.485119258516935 20.292674412673104 -30.481749077900577 20.328045231499768 -30.476146890556898 20.362994489841366 -30.468334805759934 20.397384258942015 -30.458343654239386 20.431078818094267 -30.44621286650578 20.46394519026673 -30.431990317236266 20.495853666903656 -30.415732136335162 20.526678319825354 -30.39750248741481 20.556297498209194 -30.377373314571166 20.584594308689795 -30.355424058453305 20.61145707668378 -30.331741342747467 20.636779787118318 -30.30641863231293 20.660462502824156 -30.279555864318944 20.682411758942013 -30.251259053838343 20.702540931785656 -30.221639875454503 20.72077058070601 -30.1908152225328 20.73702876160712 -30.15890674589588 20.751251310876633 -30.12604037372342 20.763382098610236 -30.09234581457116 20.773373250130785 -30.05795604547052 20.781185334927745 -30.02300678712892 20.78678752227143 -29.987635968302257 20.790157702887782 -29.951983181453034</TD><TD></TD><TD></TD><TD></TD><TD>60749.28429398148</TD><TD>60749.294895833336</TD><TD>916.0000003874302</TD><TD></TD><TD>1</TD><TD>0.20811828182379133</TD><TD>0.2312337824863803</TD><TD></TD><TD>144</TD><TD>phys.polarisation</TD><TD>/XX/XY/YX/YY/</TD><TD>4</TD><TD>ASKAP</TD><TD></TD><TD></TD><TD>em.wl</TD><TD>m</TD><TD>1.6052431015686782E-4</TD><TD></TD><TD></TD><TD>pos.eq</TD><TD>deg</TD><TD>2025-12-16T07:45:31.181Z</TD><TD>GOOD</TD><TD></TD><TD>scienceData.RACS_0124-28.SB71840.RACS_0124-28.beam02_averaged_cal.leakage.ms.tar</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW" />
+</RESOURCE>
+</VOTABLE>
