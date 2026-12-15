@@ -1,8 +1,8 @@
 # Service clients
 
 This is how a client of a service is written, and what it promises. The clients for
-[SIMBAD](simbad.md), [VizieR](vizier.md) and [MAST](mast.md) are part of AstroQuery, in
-`src/clients`.
+[SIMBAD](simbad.md), [VizieR](vizier.md), [MAST](mast.md) and [HEASARC](heasarc.md) are part
+of AstroQuery, in `src/clients`.
 
 A client is a subtype of [`AstroQuery.AbstractService`](@ref) with methods for what
 [`query`](@ref) calls. The core reads the target and the sizes, so a client does not.
@@ -96,6 +96,7 @@ changes.
 | [`Simbad`](simbad.md) | SIMBAD | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 | [`Vizier`](vizier.md) | VizieR | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 | [`Mast`](mast.md) | MAST | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
+| [`Heasarc`](heasarc.md) | HEASARC | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 
 ## The names
 

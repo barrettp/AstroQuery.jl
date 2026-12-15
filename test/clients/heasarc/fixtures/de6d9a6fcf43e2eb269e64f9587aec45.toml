@@ -1,0 +1,4 @@
+headers = [["content-type", "text/html;charset=ISO-8859-1"]]
+method = "GET"
+status = 200
+url = "https://heasarc.gsfc.nasa.gov/FTP/nustar/data/obs/00/1//10013038008/auxil/"

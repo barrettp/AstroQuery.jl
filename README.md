@@ -27,6 +27,9 @@ mast = Mast()
 found = query(mast, "M 101"; radius = 0.02u"°", filters = "obs_collection" => "JWST")
 products(mast, found.obsid[1])      # and download(mast, ...) gets them
 
+# The NuSTAR observations in HEASARC of an object
+query(Heasarc(), "Crab"; catalog = "numaster")
+
 tap = VO.TAPService("https://gea.esac.esa.int/tap-server/tap")    # any TAP service
 query(tap, "SELECT TOP 10 source_id, ra, dec FROM gaiadr3.gaia_source")
 ```

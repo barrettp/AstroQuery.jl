@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+ <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK">No errors detected in query preprocessing</INFO>
+  <TABLE>
+   <DESCRIPTION>Query result for:&#xA;SELECT name, relation, value FROM metainfo WHERE (relation = &apos;defaultSearchRadius&apos; AND name = &apos;chanmaster&apos;) OR (type = &apos;parameter&apos; AND relation = &apos;order&apos; AND name LIKE &apos;chanmaster.%&apos;)</DESCRIPTION>
+   <FIELD datatype="char" arraysize="*" name="name">
+    <DESCRIPTION>A row identifier in the virtual table</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" name="relation">
+    <DESCRIPTION>The column identifier in the virtual table</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" name="value">
+    <DESCRIPTION>The content of the table cell</DESCRIPTION>
+   </FIELD>
+   <DATA>
+    <BINARY>
+     <STREAM encoding="base64">
+AAAAFmNoYW5tYXN0ZXIucHVibGljX2RhdGUAAAAFb3JkZXIAAAACMTIAAAAQY2hh
+bm1hc3Rlci5jeWNsZQAAAAVvcmRlcgAAAAUtMTEuNQAAAA1jaGFubWFzdGVy
+LnJhAAAABW9yZGVyAAAAATQAAAAUY2hhbm1hc3Rlci5kYXRhX21vZGUAAAAF
+b3JkZXIAAAAFLTEzLjUAAAAPY2hhbm1hc3Rlci50eXBlAAAABW9yZGVyAAAA
+AjEwAAAAE2NoYW5tYXN0ZXIucHJvcG9zYWwAAAAFb3JkZXIAAAAGLTExLjc1
+AAAAE2NoYW5tYXN0ZXIuZGV0ZWN0b3IAAAAFb3JkZXIAAAABNwAAAA9jaGFu
+bWFzdGVyLm5hbWUAAAAFb3JkZXIAAAABMwAAABBjaGFubWFzdGVyLm9ic2lk
+AAAABW9yZGVyAAAAATEAAAAOY2hhbm1hc3Rlci5kZWMAAAAFb3JkZXIAAAAB
+NQAAAA9jaGFubWFzdGVyLnRpbWUAAAAFb3JkZXIAAAABNgAAABpjaGFubWFz
+dGVyLnNlcXVlbmNlX251bWJlcgAAAAVvcmRlcgAAAAUtMTIuNQAAAA1jaGFu
+bWFzdGVyLnBpAAAABW9yZGVyAAAAAjExAAAADmNoYW5tYXN0ZXIuYmlpAAAA
+BW9yZGVyAAAABS01Ljc1AAAAE2NoYW5tYXN0ZXIuY2F0ZWdvcnkAAAAFb3Jk
+ZXIAAAAFLTE0LjUAAAAQY2hhbm1hc3Rlci5jbGFzcwAAAAVvcmRlcgAAAAUt
+MTUuNQAAABNjaGFubWFzdGVyLmV4cG9zdXJlAAAABW9yZGVyAAAAATkAAAAO
+Y2hhbm1hc3Rlci5saWkAAAAFb3JkZXIAAAAELTUuNQAAABJjaGFubWFzdGVy
+LmdyYXRpbmcAAAAFb3JkZXIAAAABOAAAABFjaGFubWFzdGVyLnN0YXR1cwAA
+AAVvcmRlcgAAAAEyAAAACmNoYW5tYXN0ZXIAAAATZGVmYXVsdFNlYXJjaFJh
+ZGl1cwAAAAIyMQ==
+     </STREAM>
+    </BINARY>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>

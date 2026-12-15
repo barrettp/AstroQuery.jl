@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+ <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK">No errors detected in query preprocessing</INFO>
+  <TABLE>
+   <DESCRIPTION>Query result for:&#xA;SELECT name, ra, dec, time, obsid, status, exposure_a, observation_mode, obs_type, processing_date, public_date, issue_flag, __row FROM numaster WHERE obsid IN (&apos;10013038008&apos;, &apos;10610007002&apos;)</DESCRIPTION>
+   <FIELD datatype="char" arraysize="*" ucd="meta.id;meta.main" name="name">
+    <DESCRIPTION>Designation of the Pointed Source</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="deg" datatype="double" ucd="pos.eq.ra;meta.main" precision="F4" name="ra">
+    <DESCRIPTION>Right Ascension (Pointing Position)</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="deg" datatype="double" ucd="pos.eq.dec;meta.main" precision="F4" name="dec">
+    <DESCRIPTION>Declination (Pointing Position)</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="d" datatype="double" ucd="time.start;obs" precision="F4" name="time">
+    <DESCRIPTION>Start Time of the Observation</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" ucd="meta.id;obs" name="obsid" ID="DataLinkID">
+    <DESCRIPTION>Unique Observation/Sequence Number</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" ucd="meta.code.status;obs" name="status">
+    <DESCRIPTION>Observation Status (accepted, scheduled, observed, processed, archived)</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="s" datatype="double" ucd="time.duration;obs.exposure" precision="F0" name="exposure_a">
+    <DESCRIPTION>FPMA Effective Exposure on Source (s)</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" ucd="instr.setup" name="observation_mode">
+    <DESCRIPTION>Observation Mode</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" ucd="meta.code;obs" name="obs_type">
+    <DESCRIPTION>Type of Observation (e.g., TOO)</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="d" datatype="double" ucd="time.processing" precision="F4" name="processing_date">
+    <DESCRIPTION>Date of Processing (TT)</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="d" datatype="int" ucd="time.release" name="public_date">
+    <DESCRIPTION>Date That Data Was or Will Be Made Available to the Public</DESCRIPTION>
+    <VALUES null="-2147483648"/>
+   </FIELD>
+   <FIELD datatype="short" ucd="meta.code.qual" name="issue_flag">
+    <DESCRIPTION>Boolean Flag Indicates Known Issue within Observation</DESCRIPTION>
+    <VALUES null="-32768"/>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" name="__row"/>
+   <DATA>
+    <BINARY>
+     <STREAM encoding="base64">
+AAAACkNyYWJfY2FsMThAVOXtKIznBEA18J1JUYKqQOuJ9QYk3S8AAAALMTAwMTMw
+MzgwMDgAAAAIYXJjaGl2ZWRAoW3Xcxj8UAAAAAdTQ0lFTkNFAAAAA0NBTEDs
+49zMzMzNAADeWwAAAAAABDQ2MzYAAAAPQ3JhYl9QQTMzMF9HUjA3QFTmlenh
+sIpANeMfigkC3kDsyh8G9pRGAAAACzEwNjEwMDA3MDAyAAAACGFyY2hpdmVk
+QMPHCaNuLrIAAAAHU0NJRU5DRQAAAANDQUxA7NS5mZmZmgAA56YAAQAAAAQ0
+NjMw
+     </STREAM>
+    </BINARY>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+ <RESOURCE utype="adhoc:service" type="meta">
+  <PARAM datatype="char" arraysize="*" name="standardID" value="ivo://ivoa.net/std/DataLink#links-1.1"/>
+  <PARAM datatype="char" arraysize="*" name="accessURL" value="https://heasarc.gsfc.nasa.gov/xamin/vo/datalink/numaster?datalink_key&amp;"/>
+  <GROUP name="inputParams">
+   <PARAM ref="DataLinkID" datatype="char" arraysize="*" name="id" value=""/>
+  </GROUP>
+ </RESOURCE>
+</VOTABLE>

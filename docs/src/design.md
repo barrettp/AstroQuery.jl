@@ -2,7 +2,8 @@
 
 This page describes what is intended, and it may change. So far the requests, errors,
 settings, cache, downloads, mirror selection, name resolution, query verbs, TAP queries,
-jobs, DataLink and the SIMBAD, VizieR and MAST clients are written; see [Names, coordinates and queries](queries.md),
+jobs, DataLink and the SIMBAD, VizieR, MAST and HEASARC clients are written; see
+[Names, coordinates and queries](queries.md),
 [Virtual Observatory](vo.md), [Errors and settings](errors.md), [Cache](cache.md) and the
 developer notes.
 
