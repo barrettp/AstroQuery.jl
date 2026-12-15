@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT DISTANCE(POINT(&#039;ICRS&#039;, match_ra, match_dec), POINT(&#039;ICRS&#039;, 83.63308, 22.01447)) AS dist, match_ra, match_dec FROM hsc.hubble_sc WHERE 1 = CONTAINS(POINT(&#039;ICRS&#039;, match_ra, match_dec), CIRCLE(&#039;ICRS&#039;, 83.63308, 22.01447, 0.01)) ORDER BY dist"><![CDATA[SELECT DISTANCE(POINT('ICRS', match_ra, match_dec), POINT('ICRS', 83.63308, 22.01447)) AS dist, match_ra, match_dec FROM hsc.hubble_sc WHERE 1 = CONTAINS(POINT('ICRS', match_ra, match_dec), CIRCLE('ICRS', 83.63308, 22.01447, 0.01)) ORDER BY dist]]></INFO>
+<INFO name="JOBID" value="f95559d5-f8c9-11f1-8f6d-1866daf3f908-O"><![CDATA[f95559d5-f8c9-11f1-8f6d-1866daf3f908-O]]></INFO>
+
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD datatype="double" name="match_ra" ucd="pos.eq.ra;meta.main" unit="deg">
+<DESCRIPTION>Right ascension (j2000)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="match_dec" ucd="pos.eq.dec;meta.main" unit="deg">
+<DESCRIPTION>Declination (j2000)</DESCRIPTION>
+</FIELD>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AD79KCyhWBVPQFTohCJn+OJANgO14OFveQA/AcMcSVaV6kBU6ISK1nyjQDYDsip/
+UQcAPwV9ipPd6q5AVOiEuFS6VkA2A7au5aaU
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>

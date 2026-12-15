@@ -1,0 +1,10 @@
+<VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="ERROR">
+Cannot parse query 'SELECT * FROM ehst.nosuch' for job '1c94f0ed-f8ca-11f1-8f6d-1866daf3f908-O': 1 unresolved identifiers: nosuch [l.1 c.15 - l.1 c.26] !
+ - Unknown table "ehst.nosuch" !
+</INFO>
+<INFO name="HttpErrorCode" value="400"/>
+<INFO name="Action" value="Handling request"/>
+</RESOURCE>
+</VOTABLE>

@@ -3,8 +3,9 @@
 # The methods of HTTP by which a request made twice does no more than made once.
 const REPEATABLE = ("GET", "HEAD", "OPTIONS", "PUT", "DELETE")
 
-# The statuses with which a server says that it cannot answer just now.
-const BUSY = (429, 502, 503, 504)
+# The statuses with which a server says that it cannot answer just now, or that it gave up
+# waiting for a request that was sent on a connection that it had let go of.
+const BUSY = (408, 429, 502, 503, 504)
 
 const PAUSE = 1.0       # before the second attempt, and doubled before each one after
 const LONGEST = 60.0    # a server that asks for longer than this is not waited for

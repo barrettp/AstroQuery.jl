@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT DISTANCE(POINT(&#039;ICRS&#039;, right_ascension, declination), POINT(&#039;ICRS&#039;, 267.9, 67.2)) AS dist, object_id, right_ascension FROM q1.mer_catalogue WHERE 1 = CONTAINS(POINT(&#039;ICRS&#039;, right_ascension, declination), CIRCLE(&#039;ICRS&#039;, 267.9, 67.2, 0.005)) ORDER BY dist"><![CDATA[SELECT DISTANCE(POINT('ICRS', right_ascension, declination), POINT('ICRS', 267.9, 67.2)) AS dist, object_id, right_ascension FROM q1.mer_catalogue WHERE 1 = CONTAINS(POINT('ICRS', right_ascension, declination), CIRCLE('ICRS', 267.9, 67.2, 0.005)) ORDER BY dist]]></INFO>
+<INFO name="JOBID" value="1df620a0-f8ca-11f1-9f68-e8ebd3edb7d7-TPDR"><![CDATA[1df620a0-f8ca-11f1-9f68-e8ebd3edb7d7-TPDR]]></INFO>
+
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD datatype="long" name="object_id" unit="NA">
+<DESCRIPTION>Euclid unique source identifier</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="right_ascension" ucd="pos.eq.ra;meta.main" unit="deg" utype="stc:AstroCoords.Position2D.Value2.C1">
+<DESCRIPTION>Source barycenter RA coordinate (SExtractor ALPHA_J2000) decimal degrees</DESCRIPTION>
+</FIELD>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AD8wrUJupE2xJS22pR+j04xAcL5lpuEZ3QA/S+gSWLP2OyUtp5ZhI//EQHC+Xt7k
+A4QAP05Q46UL6pYlLa0iad6u/UBwvmFeVH/z
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>

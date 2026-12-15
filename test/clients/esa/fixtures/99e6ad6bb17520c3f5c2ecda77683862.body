@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT column_name, ucd FROM TAP_SCHEMA.columns WHERE LOWER(table_name) = &#039;q1.mer_catalogue&#039; AND (ucd = &#039;pos.eq.ra;meta.main&#039; OR ucd = &#039;pos.eq.dec;meta.main&#039;)"><![CDATA[SELECT column_name, ucd FROM TAP_SCHEMA.columns WHERE LOWER(table_name) = 'q1.mer_catalogue' AND (ucd = 'pos.eq.ra;meta.main' OR ucd = 'pos.eq.dec;meta.main')]]></INFO>
+<INFO name="JOBID" value="1e2d0f21-f8ca-11f1-9f68-e8ebd3edb7d7-TPDR"><![CDATA[1e2d0f21-f8ca-11f1-9f68-e8ebd3edb7d7-TPDR]]></INFO>
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="column_name"/>
+<FIELD arraysize="*" datatype="char" name="ucd"/>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AAAAAA9yaWdodF9hc2NlbnNpb24AAAATcG9zLmVxLnJhO21ldGEubWFpbgAAAAAL
+ZGVjbGluYXRpb24AAAAUcG9zLmVxLmRlYzttZXRhLm1haW4=
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

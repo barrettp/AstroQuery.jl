@@ -1,0 +1,10 @@
+<VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="ERROR">
+Cannot parse query 'SELECT DISTANCE(POINT('ICRS', s_ra, s_dec), POINT('ICRS', 83.63308, 22.01447)) AS dist, nosuch FROM ivoa.ObsCore WHERE 1 = INTERSECTS(CIRCLE('ICRS', 83.63308, 22.01447, 0.01), s_region) ORDER BY dist' for job '1c7003cc-f8ca-11f1-8f6d-1866daf3f908-O': 1 unresolved identifiers: nosuch [l.1 c.89 - l.1 c.95] !
+ - Unknown column "nosuch" !
+</INFO>
+<INFO name="HttpErrorCode" value="400"/>
+<INFO name="Action" value="Handling request"/>
+</RESOURCE>
+</VOTABLE>
