@@ -133,6 +133,19 @@ withconfig(cache = false, timeout = 60) do
             @test "safcat.UltraVISTA_V3" in found.catalog
         end
 
+        @testset "SDSS" begin
+            sdss = Sdss()
+            found = twice(() -> columns(sdss, "SpecObj"))
+            @test "specObjID" in found.column && "z" in found.column
+            found = twice(() -> query(sdss, "Mrk 421"; columns = ["objid", "type"], maxrec = 5))
+            @test length(found.objid) == 1 && found.dist[1] < 10 / 3600
+            found = twice(() -> query(sdss, "M 101"; catalog = "SpecObj", maxrec = 3))
+            data = twice(() -> products(sdss, found))
+            @test startswith(data.access_url[1], "https://data.sdss.org/sas/")
+            found = twice(() -> catalogs(sdss; words = "spectra"))
+            @test "SpecObj" in found.catalog
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end

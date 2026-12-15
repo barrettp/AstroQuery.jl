@@ -1,0 +1,17 @@
+#Table1
+catalog,kind,title
+allVisit_MADGICS_dd,U, Summary file of scalar outputs from apMADGICS pipeline processing of all   visit spectra in APOGEE DR17 for star_prior_type = 'dd' 
+allVisit_MADGICS_th,U, Summary file of scalar outputs from apMADGICS pipeline processing of all  visit spectra in APOGEE DR17 for star_prior_type = 'th' 
+DR19Q_prop,U, Spectral measurements of DR19 quasars using PyQSOFit 
+galSpecIndx,U, Index measurements of spectra from the MPA-JHU spectroscopic catalogue. 
+mastar_goodstars_xmatch_gaiadr2,U," Photometry crossmatch value added catalog of the good stars in the MaNGA  Stellar Libary (MaStar).  It includes crossmatch with Gaia DR2, 2MASS,  PanSTARRS1, and object type/spectral type information from Simbad. "
+mastar_goodstars_xmatch_gaiaedr3,U," Photometry crossmatch value added catalog of the good stars in the MaNGA  Stellar Libary (MaStar). It includes crossmatch with Gaia DR2, 2MASS,  PanSTARRS1, and object type/spectral type information from Simbad. "
+mos_sdss_dr16_specobj,U," This table contains the list of all SDSS optical spectra for a given data release, with associated parameters from the 2D and 1D pipelines for each. "
+mos_sdss_dr17_specobj,U," This table contains the list of all SDSS optical spectra for a given data release, with associated parameters from the 2D and 1D pipelines for each. "
+segue1SpecObjAll,V, A view of specObjAll that includes only SEGUE1 spectra 
+segue2SpecObjAll,V, A view of specObjAll that includes only SEGUE2 spectra 
+segueSpecObjAll,V, A view of specObjAll that includes only SEGUE1+SEGUE2 spectra 
+spAll_eFEDS,U, Contains the summary results for combined boss spectra for the eFEDS program. 
+SpecObj,V, A view of Spectro objects that just has the clean spectra. 
+SpecPhoto,V, A view of joined Spectro and Photo objects that have the clean spectra. 
+zooNoSpec,U, Morphology classifications of galaxies without spectra from Galaxy Zoo  

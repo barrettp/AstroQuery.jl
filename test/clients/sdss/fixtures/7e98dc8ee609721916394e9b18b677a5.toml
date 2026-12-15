@@ -1,0 +1,4 @@
+headers = [["content-type", "text/plain"]]
+method = "GET"
+status = 200
+url = "https://skyserver.sdss.org/dr19/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT%20TOP%205%20specobjid%2C%20class%2C%20z%20FROM%20SpecObj%20WHERE%20class%20%3D%20%27QSO%27%20AND%20z%20BETWEEN%202.0%20AND%202.01&format=csv"

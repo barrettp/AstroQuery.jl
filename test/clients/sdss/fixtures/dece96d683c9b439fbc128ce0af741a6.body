@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Sesame xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:noNamespaceSchemaLocation="https://vizier.cds.unistra.fr/xml/sesame_4x.xsd">
+<Target option="SNV">
+  <name>Mrk 421</name>
+  <!-- Q2117544 #1 -->
+  <Resolver name="Sca=Simbad (CfA, via client/server)"><!--delay: 0ms [0] -->
+    <INFO>from cache</INFO>
+    <oid>21088992</oid>
+    <otype>BLL</otype>
+    <jpos>11:04:27.31 +38:12:31.7</jpos>
+    <jradeg>166.11380868</jradeg>
+    <jdedeg>38.20883292</jdedeg>
+    <refPos>2020yCat.1350....0G</refPos>
+    <errRAmas>0.0124</errRAmas><errDEmas>0.0148</errDEmas>
+    <pm>
+      <v>0.119</v><e>0.024</e><q>A</q><r>2020yCat.1350....0G</r>
+      <pa>289</pa>
+      <pmRA>-0.112</pmRA><epmRA>0.017</epmRA>
+      <pmDE>0.039</pmDE><epmDE>0.017</epmDE>
+    </pm>
+    <z><v>0.030</v><q>D</q><r>2016ApJ...818..113N</r></z>
+    <plx><v>0.0037</v><e>0.0182</e><q>A</q><r>2020yCat.1350....0G</r></plx>
+    <oname>Z 184-50</oname>
+    <nrefs>2874</nrefs>
+  </Resolver>
+</Target>
+</Sesame>
+<!--- ====Done (2026-Dec-15,18:30:50z)==== -->

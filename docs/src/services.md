@@ -1,6 +1,6 @@
 # Services
 
-SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA and ESO have clients. The others are planned, and their order may change.
+SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO and SDSS have clients. The others are planned, and their order may change.
 
 ## First release
 
@@ -19,6 +19,7 @@ to write them:
 - [CASDA](casda.md): its observations, by the footprint, and the catalogues of its surveys.
 - [ALMA](alma.md): its observations, by the footprint, the files of its members and their download.
 - [ESO](eso.md): its reduced and raw data, by the footprint, its catalogues, and the files of its datasets.
+- [SDSS](sdss.md): its photometric objects and spectra by position, any table of its database, and the files of spectra.
 
 The package also lists the [addresses of the data servers](servers.md) of many services,
 including those that have no client yet.
@@ -30,7 +31,7 @@ VOSI and DataLink), and name resolution.
 
 | Order | Services |
 |:--|:--|
-| Next, in this order | NASA ADS (it needs a token), SDSS |
+| Next, in this order | NASA ADS (it needs a token) |
 | Catalogues | X-Match (CDS), NASA Exoplanet Archive, JPL Horizons and SBDB, SVO filters |
 | Archives | MAST's catalogues, mission searches and cutouts, ESA missions, SkyView |
 | On request | Line lists and smaller services |

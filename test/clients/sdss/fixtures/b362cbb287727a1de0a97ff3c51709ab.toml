@@ -1,0 +1,4 @@
+headers = [["content-type", "text/plain"]]
+method = "GET"
+status = 200
+url = "https://skyserver.sdss.org/dr19/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT%20name%20AS%20%22column%22%2C%20unit%2C%20ucd%2C%20description%20FROM%20DBColumns%20WHERE%20tablename%20IN%20%28%27NoSuchTable%27%29&format=csv"

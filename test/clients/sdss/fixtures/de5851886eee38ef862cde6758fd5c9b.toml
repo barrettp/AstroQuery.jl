@@ -1,0 +1,4 @@
+headers = [["content-type", "text/plain"]]
+method = "GET"
+status = 200
+url = "https://skyserver.sdss.org/dr19/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT%20TOP%201%20n.distance%20%2F%2060.0%20AS%20dist%2C%20t.%2A%20FROM%20PhotoObj%20AS%20t%20JOIN%20%28SELECT%20objID%20AS%20nearid%2C%20distance%20FROM%20dbo.fGetNearbyObjEq%28180.0%2C%200.0%2C%200.6%29%29%20AS%20n%20ON%20n.nearid%20%3D%20t.objID%20ORDER%20BY%20dist&format=csv"

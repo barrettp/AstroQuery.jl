@@ -1,0 +1,3 @@
+#Table1
+dist,specobjid,plate,mjd,fiberid,ra,dec,class,subclass,z,zerr,zwarning,survey,programname
+0.00020293205848436,1489568922213574656,1323,52797,12,210.80225,54.348924,GALAXY,STARFORMING,0.0008231107,1.602403E-05,0,sdss,legacy

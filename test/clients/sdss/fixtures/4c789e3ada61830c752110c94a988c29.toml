@@ -1,0 +1,4 @@
+headers = [["content-type", "text/plain"]]
+method = "GET"
+status = 200
+url = "https://skyserver.sdss.org/dr19/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT%20specobjid%2C%20plate%2C%20mjd%2C%20fiberid%2C%20dbo.fGetUrlFitsSpectrum%28specObjID%29%20AS%20access_url%20FROM%20SpecObj%20WHERE%20specObjID%20IN%20%281234%29&format=csv"
