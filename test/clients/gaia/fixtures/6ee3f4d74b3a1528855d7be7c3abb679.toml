@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-votable+xml;content=datalink;charset=iso-8859-1"]]
+method = "GET"
+status = 200
+url = "https://gea.esac.esa.int/data-server/datalink/links?ID=Gaia%20DR4%2066714384142368256%2CGaia%20DR4%20604917629355038848"

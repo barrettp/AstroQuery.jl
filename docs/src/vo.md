@@ -155,6 +155,8 @@ adql = "SELECT main_id FROM basic WHERE " * where * " AND otype = " * VO.literal
 AstroQuery.VO.literal
 AstroQuery.VO.identifier
 AstroQuery.VO.within
+AstroQuery.VO.columnname
+AstroQuery.VO.conditions
 ```
 
 ## What a response says

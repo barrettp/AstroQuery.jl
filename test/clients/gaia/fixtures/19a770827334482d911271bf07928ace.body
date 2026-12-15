@@ -1,0 +1,10 @@
+<VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="ERROR">
+Cannot parse query 'SELECT source_id, nosuch FROM gaiadr4.gaia_source' for job 'dd503715-f84b-11f1-a306-bc97e148b76b-O': 1 unresolved identifiers: nosuch [l.1 c.19 - l.1 c.25] !
+ - Unknown column "nosuch" !
+</INFO>
+<INFO name="HttpErrorCode" value="400"/>
+<INFO name="Action" value="Handling request"/>
+</RESOURCE>
+</VOTABLE>

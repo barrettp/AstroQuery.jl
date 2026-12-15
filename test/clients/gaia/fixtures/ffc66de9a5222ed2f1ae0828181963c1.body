@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+
+<INFO name="JOBID" value="95721072-f84b-11f1-a306-bc97e148b76b-O" ucd="meta.id;meta.query"/>
+<INFO name="JOBNAME" value=""/>
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT DISTANCE(POINT(&#039;ICRS&#039;, ra, dec), POINT(&#039;ICRS&#039;, 132.84, 11.81)) AS dist, source_id, phot_g_mean_mag, parallax FROM gaiadr4.gaia_source WHERE 1 = CONTAINS(POINT(&#039;ICRS&#039;, ra, dec), CIRCLE(&#039;ICRS&#039;, 132.84, 11.81, 0.05)) AND phot_g_mean_mag &lt; 14 AND parallax BETWEEN 1.0 AND 1.4 ORDER BY dist" ucd="meta.query"/>
+
+<PARAM name="CITATION" ucd="meta.bib" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/credits">
+<DESCRIPTION>How to cite and acknowledge Gaia:</DESCRIPTION>
+</PARAM>
+<PARAM name="RELEASE" ucd="meta.version" datatype="char" arraysize="*" value="Gaia DR4">
+<DESCRIPTION>Gaia data release</DESCRIPTION>
+</PARAM>
+<PARAM name="HELP" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/archive">
+<DESCRIPTION>Tutorials, documentation, and help:</DESCRIPTION>
+</PARAM>
+<PARAM name="ISSUES" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+<DESCRIPTION>Known issues in the data:</DESCRIPTION>
+</PARAM>
+<PARAM name="DATA" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia/data-access">
+<DESCRIPTION>Gaia data:</DESCRIPTION>
+</PARAM>
+<PARAM name="TERMS" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+<DESCRIPTION>Terms and conditions for use of Gaia data:</DESCRIPTION>
+</PARAM>
+<PARAM name="HOME" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia">
+<DESCRIPTION>Gaia mission home:</DESCRIPTION>
+</PARAM>
+<PARAM name="PUBLISHER" ucd="meta.id;meta.curation" datatype="char" arraysize="*" value="ESA/Gaia/DPAC">
+<DESCRIPTION>Dataset publisher</DESCRIPTION>
+</PARAM>
+<PARAM name="CREATOR" ucd="meta.ref" datatype="char" arraysize="*" value="Gaia Collaboration">
+<DESCRIPTION>Dataset creator</DESCRIPTION>
+</PARAM>
+
+
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD ID="SOURCE_ID" datatype="long" name="source_id" ucd="meta.id">
+<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="phot_g_mean_mag" ucd="phot.mag;em.opt" unit="mag">
+<DESCRIPTION>G-band mean magnitude</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="parallax" ucd="pos.parallax.trig" unit="mas">
+<DESCRIPTION>Parallax</DESCRIPTION>
+</FIELD>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AD96ingwbN8QCGUZYQAUGIBBSQ6ZP/IHdn6OJkQAP4Xi1/mUsZcIZRlhABQlgEEi
+/E4/8gCTuhNT9wA/hisRkuJjiQhlGWEAFBgAQUsjST/yWG8pGZugAD+H7kgcYahO
+CGUZeQAVLwBBUrObP/JQ7hBDSdEAP48VyWCYFJ0IZRlJABQ1AEFY0bM/8maULkxT
+0wA/kPwKWYPWJwhlHCEAFCYAQVu7oT/yZTfGzC/EAD+SN1vOxZu/CGUcIAAIPQBB
+SCbpP/IVt8lzPP4AP5OuV8wwk3oIZRlZABUyAEEfEEs/8eFMProa+gA/lGZO0BfH
+nwhlGWgACEAAQVG6XT/yCU2jKvURAD+WGjh6PTBQCGUZaQAwngBBVKUJP/JeMq5r
+7c0AP5a3iH6tQB4IZRl4AAg3gEE0HSQ/8eoTNxBUfwA/l48cGy7kMAhlGTEAFBsA
+QUaEbT/yHH4dILxbAD+YEMA0c4EuCGUZwQAT/YBBVaXHP/Igri6nw3UAP5iE9/PS
+BAcIZRkZABQsAEFKZZY/8gwK1fZwJgA/msdH0J7V4AhlGRkAFCuAQVVeST/yVm7I
+QRZlAD+buUjb7GHvCGUcKAAIMYBBRoPkP/Ij/9ncOgkAP5we5otSB4YIZRkRABQ6
+gEFAmbM/8iQOl+zKuAA/nTmvHPsvSQhlGUEAFEGAQUXsOj/yHdPjuiVOAD+eKZI9
+XHzWCGUcOQAUJIBBVf5PP/IiEVHF5v0AP573WBWFgJ0IZRnBABPzgEFK7NQ/8dbp
+yHNgKwA/nx9CWHh8ZAhlHCkAFBIAQV0UcD/xzTf+usNuAD+gOs9CBrSWCGUZQAAI
+XQBBT0XiP/ISeICg7XkAP6BjH1KB23EIZRkRABQ1gEFRCtg/8hr6Hyw3EAA/oIzN
+Z/T6AQhlGRAACGIAQUpAJj/x2JyxGJkoAD+hmXQa9etOCGUZUQAUVIBBSyzJP/IW
+QLMgnU0AP6K7Dolg1T0IZRmRABPwAEE9L0k/9hXSb49ykwA/ouPSCUyibQhlGZAA
+HlyAQVLEGD/xZlA0oJ3GAD+jJzEtJk3XCGUcMAAILoBBSrb3P/H4bw/MEsYAP6Oa
+Qm/5fuAIZRwBABRRgEFcUxI/8jSU1K9OZAA/o/qIgHwgAQhlGREAFEKAQUzFmT/y
+IB7H6mgyAD+kLuCvK2chCGUcOQAUIABBUJ6oP/G/P1RnvxgAP6Tdi+99aD4IZRw5
+ABQeAEEtzik/8io9pjSToAA/pOxhJ+5KrghlHBEAFFCAQVpZRD/x9sJya0yPAD+l
+TzKCDpHHCGUZAQAUPwBBMqJXP/I/sqGNv7EAP6WdCMCGwp4IZRkQAAhqgEFQ8Rc/
+8iLoxJH8HwA/pq8fCM2tHAhlGdkAE+YAQSQQqT/yOdNWacM5AD+nETeiB8SeCGUZ
+KQAT8gBBSRzMP/NejtUzP5kAP6cr3Z+GUBQIZRxgAAgpAEFUDCA/8iuOlU4lLQA/
+pzzN39SeDghlE6gACG8AQUIHkz/ydivbmD3nAD+naslfEuTACGUTqQAUR4BBUGy3
+P/HysTXQnJoAP6d1TiwE2/MIZRkpABPygEFH8Hc/8mbhDu8yggA/p3oI3JIFEwhl
+E7kAFFqAQVyxGz/x+11BiZk9AD+nhK7fhL0JCGUcaQAUI4BBTJ7mP/IGVhJCNXkA
+P6fh0e89s+kIZRyQAAghAEFNDps/8mAC/Y/hvAA/qBmMIzepjAhlHGAACCoAQUKz
+nT/xDLStWMS3AD+or7juz/V8CGUcmQAT9oBBUqLrP/IdEapFc8wAP6kmWp0YY1gI
+ZRxhABQ0AEFYCBE/8nZ856bMvwA/qUhr6VcQjQhlGckAE9wAQUgKqT/whRI68us7
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+</RESOURCE>
+<RESOURCE type="meta" utype="adhoc:service" name="ancillary">
+    <DESCRIPTION>Retrieve DataLink file containing ancillary data for source</DESCRIPTION>
+    <PARAM name="standardID" datatype="char" arraysize="*" value="ivo://ivoa.net/std/DataLink#links-1.0"/>
+    <PARAM name="accessURL" datatype="char" arraysize="*" value="https://gea.esac.esa.int/data-server/datalink/links"/>
+    <PARAM name="contentType" datatype="char" arraysize="*" value="application/x-votable+xml;content=datalink"/>
+    <GROUP name="inputParams">
+        <PARAM name="ID"  datatype="long"  value="" ref="SOURCE_ID"/>
+        <PARAM name="RELEASE" datatype="char" arraysize="*" value="Gaia DR4"/>
+    </GROUP>
+</RESOURCE>
+</VOTABLE>

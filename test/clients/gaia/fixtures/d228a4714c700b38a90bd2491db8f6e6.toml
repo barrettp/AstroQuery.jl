@@ -1,0 +1,4 @@
+headers = [["content-type", "text/plain;charset=UTF-8"]]
+method = "GET"
+status = 200
+url = "https://gea.esac.esa.int/tap-server/tap/async/c1c40ddc-f84b-11f1-a306-bc97e148b76b-O/phase"

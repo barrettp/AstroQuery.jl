@@ -71,6 +71,13 @@ withconfig(cache = false, timeout = 60) do
             @test data.content_type == ["directory"]
         end
 
+        @testset "Gaia" begin
+            gaia = Gaia()
+            found = twice(() -> query(gaia; columns = "designation",
+                                      filters = "source_id" => 66714384142368256))
+            @test found.designation == ["Gaia DR4 66714384142368256"]
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end

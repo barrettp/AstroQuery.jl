@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+
+<INFO name="JOBID" value="8ca715ea-f84b-11f1-a306-bc97e148b76b-O" ucd="meta.id;meta.query"/>
+<INFO name="JOBNAME" value=""/>
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT DISTANCE(POINT(&#039;ICRS&#039;, ra, dec), POINT(&#039;ICRS&#039;, 132.84, 11.81)) AS dist, source_id, ra FROM gaiadr4.gaia_source WHERE 1 = CONTAINS(POINT(&#039;ICRS&#039;, ra, dec), CIRCLE(&#039;ICRS&#039;, 132.84, 11.81, 0.026925823591214773)) AND 1 = CONTAINS(POINT(&#039;ICRS&#039;, ra, dec), POLYGON(&#039;ICRS&#039;, 132.8655397205352, 11.79999886056794, 132.8144602794648, 11.79999886056794, 132.8144584153233, 11.819998858580844, 132.86554158467672, 11.819998858580844)) ORDER BY dist" ucd="meta.query"/>
+
+<PARAM name="CITATION" ucd="meta.bib" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/credits">
+<DESCRIPTION>How to cite and acknowledge Gaia:</DESCRIPTION>
+</PARAM>
+<PARAM name="RELEASE" ucd="meta.version" datatype="char" arraysize="*" value="Gaia DR4">
+<DESCRIPTION>Gaia data release</DESCRIPTION>
+</PARAM>
+<PARAM name="HELP" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/archive">
+<DESCRIPTION>Tutorials, documentation, and help:</DESCRIPTION>
+</PARAM>
+<PARAM name="ISSUES" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+<DESCRIPTION>Known issues in the data:</DESCRIPTION>
+</PARAM>
+<PARAM name="DATA" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia/data-access">
+<DESCRIPTION>Gaia data:</DESCRIPTION>
+</PARAM>
+<PARAM name="TERMS" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+<DESCRIPTION>Terms and conditions for use of Gaia data:</DESCRIPTION>
+</PARAM>
+<PARAM name="HOME" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia">
+<DESCRIPTION>Gaia mission home:</DESCRIPTION>
+</PARAM>
+<PARAM name="PUBLISHER" ucd="meta.id;meta.curation" datatype="char" arraysize="*" value="ESA/Gaia/DPAC">
+<DESCRIPTION>Dataset publisher</DESCRIPTION>
+</PARAM>
+<PARAM name="CREATOR" ucd="meta.ref" datatype="char" arraysize="*" value="Gaia Collaboration">
+<DESCRIPTION>Dataset creator</DESCRIPTION>
+</PARAM>
+
+<COOSYS ID="GAIADR4" epoch="J2017.5" system="ICRS" />
+
+<RESOURCE>
+  <COOSYS ID="t130794-coosys-1" epoch="J2017.5" system="ICRS"/>
+</RESOURCE>
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD ID="SOURCE_ID" datatype="long" name="source_id" ucd="meta.id">
+<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ra" ref="t130794-coosys-1" ucd="pos.eq.ra;meta.main" unit="deg" utype="stc:AstroCoords.Position3D.Value3.C1">
+<DESCRIPTION>Right ascension</DESCRIPTION>
+</FIELD>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AD9pe015EITrCGUZYQAUIIBAYJrzQnz18QA/apyeCFyZPAhlGXEABYSAQGCaxmLQ
+XuEAP2y3Mjn+03QIZRlxAAVnAEBgmvlFRq7EAD9tV7Qru+76CGUZcQAFZoBAYJr5
+So6O9AA/cAkGnp5NgQhlGXEAFCsAQGCawkSETbIAP3Pk0of2lVMIZRlxABZsAEBg
+msepOxtYAD96ingwbN8QCGUZYQAUGIBAYJsNr64DswA/fLdFA/IB/whlGXAACo8A
+QGCaprhhqBYAP3z6h1KI7Q8IZRlxAAcSAEBgmqcduC5xAD9901CgyX4uCGUZYQAU
+GoBAYJsaE2EjagA/fiU62Xh6gQhlGXEAFTAAQGCa4X3KeDoAP3/qeVxksvoIZRlJ
+ABQtAEBgmtg1FH98AD+ErZaVOeRVCGUZWAAKhABAYJqPb2gYsgA/hMGDYWhdOQhl
+GWEABV6AQGCbKy2NMHsAP4XHlbJW9rQIZRlgACwzgEBgmzeX8R2kAD+F4tf5lLGX
+CGUZYQAUJYBAYJsJ60mIsAA/hisRkuJjiQhlGWEAFBgAQGCbNbWyO4kAP4avimdE
+gRsIZRlYAAqHgEBgmoT2mJCFAD+HLI6wOr6UCGUZeQAUEQBAYJshzZVzDQA/h3j0
+kzjUHQhlGVgACoSAQGCah0sNyjoAP487moqLl94IZRlpABQPAEBgm1M3XMdnAD+Q
+Rw+6qw8yCGUZMQAVM4BAYJtPkzTrHwA/kI4SDTD7yghlGWEAFBOAQGCbXhmnVPkA
+P5EMdXkhD58IZRloAAqlgEBgm2V1lftbAD+R3kubWwwlCGUZaQAUDQBAYJtxmpvh
+DQA/kokpM+Fc6ghlGWkAFA+AQGCbd2ocTGAAP5MHNs43TXwIZRlYABzYgEBgmkY2
+6NECAD+TOYdIqqAqCGUZWQAVMIBAYJpFoi3BaAA/k65XzDCTeghlGVkAFTIAQGCa
+RzX6fIQAP5RmTtAXx58IZRloAAhAAEBgm3VpT9l4AD+Vy3IFq9kfCGUZaQAwnYBA
+YJuTFSKZTwA/ldbvVD6ktQhlGWkALEGAQGCbk3nDQPgAP5YaOHo9MFAIZRlpADCe
+AEBgm5W9oNHwAD+WhOoDP/DwCGUcCQAUNIBAYJox/KmGjQA/mLZMhoW10QhlGTkA
+FA4AQGCboe+nXxYAP5lHmWp2KsUIZRlZABUxAEBgmhgeAXdn
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+</RESOURCE>
+<RESOURCE type="meta" utype="adhoc:service" name="ancillary">
+    <DESCRIPTION>Retrieve DataLink file containing ancillary data for source</DESCRIPTION>
+    <PARAM name="standardID" datatype="char" arraysize="*" value="ivo://ivoa.net/std/DataLink#links-1.0"/>
+    <PARAM name="accessURL" datatype="char" arraysize="*" value="https://gea.esac.esa.int/data-server/datalink/links"/>
+    <PARAM name="contentType" datatype="char" arraysize="*" value="application/x-votable+xml;content=datalink"/>
+    <GROUP name="inputParams">
+        <PARAM name="ID"  datatype="long"  value="" ref="SOURCE_ID"/>
+        <PARAM name="RELEASE" datatype="char" arraysize="*" value="Gaia DR4"/>
+    </GROUP>
+</RESOURCE>
+</VOTABLE>
