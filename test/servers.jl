@@ -1,7 +1,7 @@
 using Tables: Tables
 using URIs: URI
 
-const KINDS = ("api", "conesearch", "data", "datalink", "registry", "sesame", "sia", "ssa",
+const KINDS = ("api", "conesearch", "data", "datalink", "lookup", "registry", "sesame", "sia", "ssa",
                "tap", "web")
 
 @testset "the list of servers" begin

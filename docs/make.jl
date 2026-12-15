@@ -14,7 +14,7 @@ makedocs(;
         "Home" => "index.md",
         "Services" => ["Overview" => "services.md", "Server addresses" => "servers.md",
                        "SIMBAD" => "simbad.md", "VizieR" => "vizier.md",
-                       "MAST" => "mast.md", "HEASARC" => "heasarc.md", "Gaia" => "gaia.md"],
+                       "MAST" => "mast.md", "HEASARC" => "heasarc.md", "Gaia" => "gaia.md", "NED" => "ned.md"],
         "Design" => "design.md",
         "Names, coordinates and queries" => "queries.md",
         "Virtual Observatory" => "vo.md",

@@ -1,6 +1,6 @@
 # Services
 
-SIMBAD, VizieR, MAST, HEASARC and Gaia have clients. The others are planned, and their order may change.
+SIMBAD, VizieR, MAST, HEASARC, Gaia and NED have clients. The others are planned, and their order may change.
 
 ## First release
 
@@ -13,6 +13,7 @@ to write them:
 - [MAST](mast.md): observations, their data products and downloads.
 - [HEASARC](heasarc.md): its catalogues, the data of their rows and downloads.
 - [Gaia](gaia.md): its sources and tables, and the light curves and spectra of sources.
+- [NED](ned.md): its directory of objects, by name, by region and by their type and redshift.
 
 The package also lists the [addresses of the data servers](servers.md) of many services,
 including those that have no client yet.
@@ -24,7 +25,7 @@ VOSI and DataLink), and name resolution.
 
 | Order | Services |
 |:--|:--|
-| Catalogues | X-Match (CDS), NED, IRSA, NASA Exoplanet Archive, JPL Horizons and SBDB, SVO filters |
+| Catalogues | X-Match (CDS), IRSA, NASA Exoplanet Archive, JPL Horizons and SBDB, SVO filters |
 | Archives | MAST's catalogues, mission searches and cutouts, ESO, ALMA, SDSS, ESA missions, SkyView, ADS |
 | On request | Line lists and smaller services |
 

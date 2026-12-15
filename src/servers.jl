@@ -19,8 +19,9 @@ interface. Where a service has several addresses of one kind, they are mirrors, 
 first is preferred.
 
 The kinds `tap`, `sia`, `ssa`, `conesearch`, `datalink`, `registry` and `sesame`
-are protocols. An `api` is a service's own interface for programs, `web` a form or CGI
-program made for people, and `data` where files or tables are fetched.
+are protocols. An `api` is a service's own interface for programs, `lookup` its look-up of
+object names, `web` a form or CGI program made for people, and `data` where files or tables
+are fetched.
 
 ```julia
 servers()                             # every address

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="PROVIDER" value="NASA/IPAC Extragalatic Database (NED)">NED VO Table Access Protocol (TAP) Service</INFO>
+<INFO name="QUERY" value="SELECT * FROM NEDTAP.objdir WHERE CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 10.68479292, 41.269065, 0.0002777777777777778)) = 1 AND prefname = 'Messier 031'"/>
+<TABLE name="result_S1797322839155">
+<FIELD arraysize="*" datatype="char" name="prefname" ucd="meta.id.cross">
+<DESCRIPTION>preferred object name</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ra" ucd="pos.eq.ra" unit="deg">
+<DESCRIPTION>RA in decimal degrees of the object Equatorial Coordinate System, J2000.0</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="dec" ucd="pos.eq.dec" unit="deg">
+<DESCRIPTION>DEC in decimal degrees of the object Equatorial Coordinate System, J2000.0</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="uncmaja" ucd="stat.error;pos.errorEllipse;stat.max" unit="arcsec">
+<DESCRIPTION>Uncertainty Ellipse, Semimajor Axis in arcseconds</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="uncmina" ucd="stat.error;pos.errorEllipse;stat.min" unit="arcsec">
+<DESCRIPTION>Uncertainty Ellipse, Semiminor Axis in arcseconds</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="uncposa" ucd="stat.error;pos.posAng" unit="deg">
+<DESCRIPTION>Uncertainty Ellipse, PA in degrees (East of North)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="gallon" ucd="pos.galactic.lon" unit="deg">
+<DESCRIPTION>Galactic Longitude in degrees of the object</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="gallat" ucd="pos.galactic.lat" unit="deg">
+<DESCRIPTION>Galactic Latitude in degrees of the object</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="pos_bibcode" ucd="meta.bib.bibcode;pos">
+<DESCRIPTION>Reference Code for the object position</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="prefphytype" ucd="src.class">
+<DESCRIPTION>NED preferred object type</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="z" ucd="src.redshift">
+<DESCRIPTION>Redshift in z.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="zunc" ucd="stat.error;src.redshift">
+<DESCRIPTION>Redshift Uncertainty</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="z_bibcode" ucd="meta.bib.bibcode;src.redshift">
+<DESCRIPTION>Reference Code for redshift of this object</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="zflag" ucd="meta.code;src.redshift">
+<DESCRIPTION>Redshift flag</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="n_crosref" ucd="meta.number">
+<DESCRIPTION>Number of references</DESCRIPTION>
+<VALUES null='-2147483648'/>
+</FIELD>
+<FIELD datatype="int" name="n_notes" ucd="meta.number">
+<DESCRIPTION>Number of notes data frames</DESCRIPTION>
+<VALUES null='-2147483648'/>
+</FIELD>
+<FIELD datatype="int" name="n_gphot" ucd="meta.number">
+<DESCRIPTION>Number of photometric data frames</DESCRIPTION>
+<VALUES null='-2147483648'/>
+</FIELD>
+<FIELD datatype="int" name="n_posd" ucd="meta.number">
+<DESCRIPTION>Number of position data frames</DESCRIPTION>
+<VALUES null='-2147483648'/>
+</FIELD>
+<FIELD datatype="int" name="n_zdf" ucd="meta.number">
+<DESCRIPTION>Number of redshift data frames</DESCRIPTION>
+<VALUES null='-2147483648'/>
+</FIELD>
+<FIELD datatype="int" name="n_ddf" ucd="meta.number">
+<DESCRIPTION>Number of diameter data frames</DESCRIPTION>
+<VALUES null='-2147483648'/>
+</FIELD>
+<FIELD datatype="int" name="n_dist" ucd="meta.number">
+<DESCRIPTION>Number of distance data frames</DESCRIPTION>
+<VALUES null='-2147483648'/>
+</FIELD>
+<FIELD datatype="int" name="n_class" ucd="meta.number">
+<DESCRIPTION>Number of classification data frames</DESCRIPTION>
+<VALUES null='-2147483648'/>
+</FIELD>
+<FIELD datatype="int" name="n_images" ucd="meta.number">
+<DESCRIPTION>Number of image data frames</DESCRIPTION>
+<VALUES null='-2147483648'/>
+</FIELD>
+<FIELD datatype="int" name="n_spectra" ucd="meta.number">
+<DESCRIPTION>Number of spectra data frames</DESCRIPTION>
+<VALUES null='-2147483648'/>
+</FIELD>
+<FIELD datatype="long" name="objid" ucd="meta.id;src">
+<DESCRIPTION>Internal identifier for the object in NED</DESCRIPTION>
+<VALUES null='-9223372036854775808'/>
+</FIELD>
+<FIELD datatype="int" name="type_key" ucd="meta.number">
+<DESCRIPTION>physicaltype key</DESCRIPTION>
+<VALUES null='-2147483648'/>
+</FIELD>
+<DATA>
+<BINARY>
+<STREAM encoding='base64'>
+AAAAC01lc3NpZXIgMDMxQCVenS1bQp1ARKJwuM+/xj+0euFAAAAAP7R64UAAAAAA
+AAAAAAAAAEBeSylzs3/uwDWSq+6zE94AAAATMjAxMEFwSlMuLjE4OS4uLjM3RQAA
+AAFHv1A8jiXIEKU+ySpzcRDkVAAAABMyMDAwVVpDLi4uQy4uLi4uLjBGAAAAA1NV
+TgAAFqAAAAAXAAAAsAAAAEQAAAA0AAAADQAAAZcAAADHAAABLgAAAAUAAAAAAADj
+HQAAADc=
+</STREAM>
+</BINARY>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

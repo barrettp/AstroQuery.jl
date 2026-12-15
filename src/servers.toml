@@ -2,8 +2,8 @@
 # addresses, they are mirrors of one another, and the first is preferred.
 #
 # Kinds: tap, sia, ssa, conesearch, datalink, registry and sesame are protocols; api is
-# a service's own interface for programs; web is a form or CGI program made for people; data
-# is where files or tables are fetched.
+# a service's own interface for programs, and lookup its look-up of object names; web is a
+# form or CGI program made for people; data is where files or tables are fetched.
 #
 # Most addresses are those that astroquery uses (astropy/astroquery, commit 6d9da23081).
 # Login servers are not listed, nor two hosts whose names no longer resolve.
@@ -209,6 +209,7 @@ web = ["https://cgi.minorplanetcenter.net/cgi-bin/mpeph2.cgi"]
 
 [ned]
 api = ["https://ned.ipac.caltech.edu/NED::API/"]
+lookup = ["https://ned.ipac.caltech.edu/srs/ObjectLookup"]
 tap = ["https://ned.ipac.caltech.edu/tap"]
 web = ["https://ned.ipac.caltech.edu/cgi-bin/"]
 

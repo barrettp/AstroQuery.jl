@@ -1,0 +1,4 @@
+headers = [["content-type", "content-type: application/json; charset=utf-8"]]
+method = "GET"
+status = 200
+url = "https://ned.ipac.caltech.edu/srs/ObjectLookup?name=Andromeda"
