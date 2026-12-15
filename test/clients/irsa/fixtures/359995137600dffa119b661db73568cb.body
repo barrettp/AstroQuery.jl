@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC/v1.30" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/STC/v1.30 http://www.ivoa.net/xml/STC/v1.30">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OVERFLOW"/>
+    <TABLE>
+      <FIELD name="dist" datatype="double" ID="col_0" precision="F6" unit="arcsec"/>
+      <FIELD name="ra" datatype="double" ID="col_1" precision="F6" ucd="pos.eq.ra;meta.main" unit="deg">
+        <DESCRIPTION>right ascension (J2000 decimal deg)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dec" datatype="double" ID="col_2" precision="F6" ucd="pos.eq.dec;meta.main" unit="deg">
+        <DESCRIPTION>declination (J2000 decimal deg)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="err_maj" datatype="float" ID="col_3" precision="F2" unit="arcsec">
+        <DESCRIPTION>Semi-major axis length of the one sigma position uncertainty ellipse</DESCRIPTION>
+      </FIELD>
+      <FIELD name="err_min" datatype="float" ID="col_4" precision="F2" unit="arcsec">
+        <DESCRIPTION>Semi-minor axis length of the one sigma position uncertainty ellipse</DESCRIPTION>
+      </FIELD>
+      <FIELD name="err_ang" datatype="int" ID="col_5" unit="deg">
+        <DESCRIPTION>angle of error ellipse major axis (E of N)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="designation" datatype="char" arraysize="*" ID="col_6" ucd="meta.id;meta.main">
+        <DESCRIPTION>source designation formed from sexigesimal coordinates</DESCRIPTION>
+      </FIELD>
+      <FIELD name="j_m" datatype="float" ID="col_7" precision="F3" ucd="phot.mag;em.IR.J" unit="mag">
+        <DESCRIPTION>J band selected &quot;default&quot; magnitude</DESCRIPTION>
+      </FIELD>
+      <FIELD name="j_cmsig" datatype="float" ID="col_8" precision="F3" unit="mag">
+        <DESCRIPTION>corrected J band photometric uncertainty</DESCRIPTION>
+      </FIELD>
+      <FIELD name="j_msigcom" datatype="float" ID="col_9" precision="F3" unit="mag">
+        <DESCRIPTION>combined (total) J band photometric uncertainty</DESCRIPTION>
+      </FIELD>
+      <FIELD name="j_snr" datatype="double" ID="col_10" precision="F1">
+        <DESCRIPTION>J band &quot;scan&quot; signal-to-noise ratio</DESCRIPTION>
+      </FIELD>
+      <FIELD name="h_m" datatype="float" ID="col_11" precision="F3" ucd="phot.mag;em.IR.H" unit="mag">
+        <DESCRIPTION>H band selected &quot;default&quot; magnitude</DESCRIPTION>
+      </FIELD>
+      <FIELD name="h_cmsig" datatype="float" ID="col_12" precision="F3" unit="mag">
+        <DESCRIPTION>corrected H band photometric uncertainty</DESCRIPTION>
+      </FIELD>
+      <FIELD name="h_msigcom" datatype="float" ID="col_13" precision="F3" unit="mag">
+        <DESCRIPTION>combined (total) H band photometric uncertainty</DESCRIPTION>
+      </FIELD>
+      <FIELD name="h_snr" datatype="double" ID="col_14" precision="F1">
+        <DESCRIPTION>H band &quot;scan&quot; signal-to-noise ratio</DESCRIPTION>
+      </FIELD>
+      <FIELD name="k_m" datatype="float" ID="col_15" precision="F3" ucd="phot.mag;em.IR.K" unit="mag">
+        <DESCRIPTION>K band selected &quot;default&quot; magnitude</DESCRIPTION>
+      </FIELD>
+      <FIELD name="k_cmsig" datatype="float" ID="col_16" precision="F3" unit="mag">
+        <DESCRIPTION>corrected K band photometric uncertainty</DESCRIPTION>
+      </FIELD>
+      <FIELD name="k_msigcom" datatype="float" ID="col_17" precision="F3" unit="mag">
+        <DESCRIPTION>combined (total) K band photometric uncertainty</DESCRIPTION>
+      </FIELD>
+      <FIELD name="k_snr" datatype="double" ID="col_18" precision="F1">
+        <DESCRIPTION>K band &quot;scan&quot; signal-to-noise ratio</DESCRIPTION>
+      </FIELD>
+      <FIELD name="ph_qual" datatype="char" arraysize="*" ID="col_19" ucd="meta.code.qual">
+        <DESCRIPTION>flag indicating photometric quality of source</DESCRIPTION>
+      </FIELD>
+      <FIELD name="rd_flg" datatype="char" arraysize="*" ID="col_20">
+        <DESCRIPTION>source of JHK &quot;default&quot; mags (AKA &quot;read flag&quot;)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="bl_flg" datatype="char" arraysize="*" ID="col_21">
+        <DESCRIPTION>indicates # JHK components fit simultaneously to source</DESCRIPTION>
+      </FIELD>
+      <FIELD name="cc_flg" datatype="char" arraysize="*" ID="col_22">
+        <DESCRIPTION>indicates JHK artifact contamination and/or confusion</DESCRIPTION>
+      </FIELD>
+      <FIELD name="ndet" datatype="char" arraysize="*" ID="col_23">
+        <DESCRIPTION>number of &gt;3-sig. ap. mag measurements, # possible (jjhhkk)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="prox" datatype="float" ID="col_24" precision="F1" unit="arcsec">
+        <DESCRIPTION>distance in arcsec to nearest catalog point source</DESCRIPTION>
+      </FIELD>
+      <FIELD name="pxpa" datatype="int" ID="col_25" unit="deg">
+        <DESCRIPTION>angle (deg E of N) to nearest catalog point source</DESCRIPTION>
+      </FIELD>
+      <FIELD name="pxcntr" datatype="long" ID="col_26">
+        <DESCRIPTION>cntr of nearest catalog point source</DESCRIPTION>
+      </FIELD>
+      <FIELD name="gal_contam" datatype="int" ID="col_27">
+        <DESCRIPTION>flag indicating if src is contaminated by extended source</DESCRIPTION>
+      </FIELD>
+      <FIELD name="mp_flg" datatype="int" ID="col_28">
+        <DESCRIPTION>src is positionally associated with an asteroid, comet, etc</DESCRIPTION>
+      </FIELD>
+      <FIELD name="cntr" datatype="long" ID="col_29" ucd="meta.record;meta.main">
+        <DESCRIPTION>entry key (counter) number (unique within table)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="hemis" datatype="char" arraysize="*" ID="col_30">
+        <DESCRIPTION>hemisphere (N/S) of facility from which src was observed</DESCRIPTION>
+      </FIELD>
+      <FIELD name="xdate" datatype="char" arraysize="*" ID="col_31">
+        <DESCRIPTION>observation reference date</DESCRIPTION>
+      </FIELD>
+      <FIELD name="scan" datatype="int" ID="col_32">
+        <DESCRIPTION>scan number (unique within date)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="glon" datatype="double" ID="col_33" precision="F3" ucd="pos.galactic.lon" unit="deg">
+        <DESCRIPTION>galactic longitude (decimal deg)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="glat" datatype="double" ID="col_34" precision="F3" ucd="pos.galactic.lat" unit="deg">
+        <DESCRIPTION>galactic latitude (decimal deg)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="x" datatype="double" ID="col_35" precision="F16" ucd="pos.cartesian.x">
+        <DESCRIPTION>unit sphere x value</DESCRIPTION>
+      </FIELD>
+      <FIELD name="y" datatype="double" ID="col_36" precision="F16" ucd="pos.cartesian.y">
+        <DESCRIPTION>unit sphere y value</DESCRIPTION>
+      </FIELD>
+      <FIELD name="z" datatype="double" ID="col_37" precision="F16" ucd="pos.cartesian.z">
+        <DESCRIPTION>unit sphere z value</DESCRIPTION>
+      </FIELD>
+      <FIELD name="x_scan" datatype="float" ID="col_38" precision="F1" unit="arcsec">
+        <DESCRIPTION>x (cross-scan) position (U-Scan coord.)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="jdate" datatype="double" ID="col_39" precision="F4" ucd="time;obs.exposure" unit="d">
+        <DESCRIPTION>julian date of source measurement to +/- 30 sec</DESCRIPTION>
+      </FIELD>
+      <FIELD name="j_psfchi" datatype="float" ID="col_40" precision="F2">
+        <DESCRIPTION>J band reduced chi-squared goodness-of-fit value</DESCRIPTION>
+      </FIELD>
+      <FIELD name="h_psfchi" datatype="float" ID="col_41" precision="F2">
+        <DESCRIPTION>H band reduced chi-squared goodness-of-fit value</DESCRIPTION>
+      </FIELD>
+      <FIELD name="k_psfchi" datatype="float" ID="col_42" precision="F2">
+        <DESCRIPTION>K band reduced chi-squared goodness-of-fit value</DESCRIPTION>
+      </FIELD>
+      <FIELD name="j_m_stdap" datatype="float" ID="col_43" precision="F3" unit="mag">
+        <DESCRIPTION>J band standard (r=4&quot;) aperture magnitude</DESCRIPTION>
+      </FIELD>
+      <FIELD name="j_msig_stdap" datatype="float" ID="col_44" precision="F3" unit="mag">
+        <DESCRIPTION>J band standard (r=4&quot;) aperture mag uncertainty</DESCRIPTION>
+      </FIELD>
+      <FIELD name="h_m_stdap" datatype="float" ID="col_45" precision="F3" unit="mag">
+        <DESCRIPTION>H band standard (r=4&quot;) aperture magnitude</DESCRIPTION>
+      </FIELD>
+      <FIELD name="h_msig_stdap" datatype="float" ID="col_46" precision="F3" unit="mag">
+        <DESCRIPTION>H band standard (r=4&quot;) aperture mag uncertainty</DESCRIPTION>
+      </FIELD>
+      <FIELD name="k_m_stdap" datatype="float" ID="col_47" precision="F3" unit="mag">
+        <DESCRIPTION>K band standard (r=4&quot;) aperture magnitude</DESCRIPTION>
+      </FIELD>
+      <FIELD name="k_msig_stdap" datatype="float" ID="col_48" precision="F3" unit="mag">
+        <DESCRIPTION>K band standard (r=4&quot;) aperture mag uncertainty</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dist_edge_ns" datatype="float" ID="col_49" precision="F0" unit="arcsec">
+        <DESCRIPTION>distance to nearest north or south full-coverage scan edge</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dist_edge_ew" datatype="float" ID="col_50" precision="F0" unit="arcsec">
+        <DESCRIPTION>distance to nearest east or west full-coverage scan edge</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dist_edge_flg" datatype="char" arraysize="*" ID="col_51">
+        <DESCRIPTION>flag indicating which edges ([n|s][e|w]) are nearest to src</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dup_src" datatype="int" ID="col_52">
+        <DESCRIPTION>duplicate source extractions flag (overlap areas)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="use_src" datatype="int" ID="col_53">
+        <DESCRIPTION>use source flag -- source is to be used in catalog</DESCRIPTION>
+      </FIELD>
+      <FIELD name="a" datatype="char" arraysize="*" ID="col_54">
+        <DESCRIPTION>optical source catalog identifier of closest match within 5&quot;</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dist_opt" datatype="float" ID="col_55" precision="F1" unit="arcsec">
+        <DESCRIPTION>distance in arcsec relative to associated optical source</DESCRIPTION>
+      </FIELD>
+      <FIELD name="phi_opt" datatype="int" ID="col_56" unit="deg">
+        <DESCRIPTION>position angle relative to optical source (E of N)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="b_m_opt" datatype="float" ID="col_57" precision="F2" unit="mag">
+        <DESCRIPTION>catalog blue mag of associated optical source</DESCRIPTION>
+      </FIELD>
+      <FIELD name="vr_m_opt" datatype="float" ID="col_58" precision="F2" unit="mag">
+        <DESCRIPTION>catalog visual or red mag of associated optical source</DESCRIPTION>
+      </FIELD>
+      <FIELD name="nopt_mchs" datatype="int" ID="col_59">
+        <DESCRIPTION>number of optical sources matched to this 2MASS source</DESCRIPTION>
+      </FIELD>
+      <FIELD name="ext_key" datatype="long" ID="col_60">
+        <DESCRIPTION>key to extended source data DB record</DESCRIPTION>
+      </FIELD>
+      <FIELD name="scan_key" datatype="long" ID="col_61">
+        <DESCRIPTION>key to scan data record in the scan information table</DESCRIPTION>
+      </FIELD>
+      <FIELD name="coadd_key" datatype="long" ID="col_62">
+        <DESCRIPTION>key to coadd data record in the atlas image data table</DESCRIPTION>
+      </FIELD>
+      <FIELD name="coadd" datatype="int" ID="col_63">
+        <DESCRIPTION>number of atlas image in which the source falls</DESCRIPTION>
+      </FIELD>
+      <FIELD name="htm20" datatype="long" ID="col_64" ucd="pos.HTM">
+        <DESCRIPTION>HTM 20 spatial (x,y,z) index key</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>0.179528</TD>
+            <TD>10.684737</TD>
+            <TD>41.269035</TD>
+            <TD>0.08</TD>
+            <TD>0.07</TD>
+            <TD>87</TD>
+            <TD>00424433+4116085</TD>
+            <TD>9.453</TD>
+            <TD>0.051</TD>
+            <TD>0.052</TD>
+            <TD>5385.6</TD>
+            <TD>8.668</TD>
+            <TD>0.050</TD>
+            <TD>0.051</TD>
+            <TD>5089.9</TD>
+            <TD>8.475</TD>
+            <TD>0.050</TD>
+            <TD>0.051</TD>
+            <TD>3684.8</TD>
+            <TD>EEE</TD>
+            <TD>222</TD>
+            <TD>111</TD>
+            <TD>000</TD>
+            <TD>556655</TD>
+            <TD>3.1</TD>
+            <TD>53</TD>
+            <TD>1287659813</TD>
+            <TD>2</TD>
+            <TD>0</TD>
+            <TD>1287659830</TD>
+            <TD>n</TD>
+            <TD>1997-10-24</TD>
+            <TD>8</TD>
+            <TD>121.174</TD>
+            <TD>-21.573</TD>
+            <TD>0.7385892822560000</TD>
+            <TD>0.1393541268100000</TD>
+            <TD>0.6595955575030000</TD>
+            <TD>89.2</TD>
+            <TD>2450745.8589</TD>
+            <TD>33.50</TD>
+            <TD>27.95</TD>
+            <TD>42.14</TD>
+            <TD>9.101</TD>
+            <TD>0.011</TD>
+            <TD>8.342</TD>
+            <TD>0.007</TD>
+            <TD>8.089</TD>
+            <TD>0.008</TD>
+            <TD>2678</TD>
+            <TD>162</TD>
+            <TD>nw</TD>
+            <TD>0</TD>
+            <TD>1</TD>
+            <TD>0</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>0</TD>
+            <TD></TD>
+            <TD>69157</TD>
+            <TD>1590591</TD>
+            <TD>33</TD>
+            <TD>4805203678364068864</TD>
+          </TR>
+          <TR>
+            <TD>2.924379</TD>
+            <TD>10.685657</TD>
+            <TD>41.269550</TD>
+            <TD>0.13</TD>
+            <TD>0.12</TD>
+            <TD>90</TD>
+            <TD>00424455+4116103</TD>
+            <TD>10.773</TD>
+            <TD>0.067</TD>
+            <TD>0.069</TD>
+            <TD>1596.7</TD>
+            <TD>8.532</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>8.254</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>EUU</TD>
+            <TD>200</TD>
+            <TD>200</TD>
+            <TD>c00</TD>
+            <TD>550000</TD>
+            <TD>1.0</TD>
+            <TD>73</TD>
+            <TD>1287659811</TD>
+            <TD>2</TD>
+            <TD>0</TD>
+            <TD>1287659813</TD>
+            <TD>n</TD>
+            <TD>1997-10-24</TD>
+            <TD>8</TD>
+            <TD>121.175</TD>
+            <TD>-21.572</TD>
+            <TD>0.7385812185880000</TD>
+            <TD>0.1393648870250000</TD>
+            <TD>0.6596023133780000</TD>
+            <TD>86.7</TD>
+            <TD>2450745.8589</TD>
+            <TD>19.72</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>9.364</TD>
+            <TD>0.012</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>2676</TD>
+            <TD>164</TD>
+            <TD>nw</TD>
+            <TD>0</TD>
+            <TD>1</TD>
+            <TD>0</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>0</TD>
+            <TD></TD>
+            <TD>69157</TD>
+            <TD>1590591</TD>
+            <TD>33</TD>
+            <TD>4805203678367348736</TD>
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

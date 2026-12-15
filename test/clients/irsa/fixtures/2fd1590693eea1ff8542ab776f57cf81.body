@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC/v1.30" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/STC/v1.30 http://www.ivoa.net/xml/STC/v1.30">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK"/>
+    <TABLE>
+      <FIELD name="catalog" datatype="char" arraysize="*" ID="col_0">
+        <DESCRIPTION>the table name</DESCRIPTION>
+      </FIELD>
+      <FIELD name="schema" datatype="char" arraysize="*" ID="col_1">
+        <DESCRIPTION>the project this table belongs to</DESCRIPTION>
+      </FIELD>
+      <FIELD name="title" datatype="char" arraysize="*" ID="col_2">
+        <DESCRIPTION>describes tables in the tableset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="rows" datatype="long" ID="col_3">
+        <DESCRIPTION>Number of rows in a table</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>allwise_p3as_psd</TD>
+            <TD>wise</TD>
+            <TD>AllWISE Source Catalog</TD>
+            <TD>747634026</TD>
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

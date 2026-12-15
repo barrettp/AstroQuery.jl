@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-votable+xml"], ["location", "https://irsa.ipac.caltech.edu/TAP/async/34355934"]]
+method = "POST"
+status = 303
+url = "https://irsa.ipac.caltech.edu/TAP/async"

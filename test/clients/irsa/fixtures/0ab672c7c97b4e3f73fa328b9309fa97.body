@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC/v1.30" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/STC/v1.30 http://www.ivoa.net/xml/STC/v1.30">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK"/>
+    <TABLE>
+      <FIELD name="dist" datatype="double" ID="col_0" precision="F6" unit="arcsec"/>
+      <FIELD name="designation" datatype="char" arraysize="*" ID="col_1" ucd="meta.id;meta.main">
+        <DESCRIPTION>source designation formed from sexigesimal coordinates</DESCRIPTION>
+      </FIELD>
+      <FIELD name="j_m" datatype="float" ID="col_2" precision="F3" ucd="phot.mag;em.IR.J" unit="mag">
+        <DESCRIPTION>J band selected &quot;default&quot; magnitude</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>1.028929</TD>
+            <TD>00424433+4116085</TD>
+            <TD>9.453</TD>
+          </TR>
+          <TR>
+            <TD>3.405643</TD>
+            <TD>00424403+4116069</TD>
+            <TD>9.321</TD>
+          </TR>
+          <TR>
+            <TD>3.857924</TD>
+            <TD>00424455+4116103</TD>
+            <TD>10.773</TD>
+          </TR>
+          <TR>
+            <TD>3.955818</TD>
+            <TD>00424464+4116092</TD>
+            <TD>9.299</TD>
+          </TR>
+          <TR>
+            <TD>4.736135</TD>
+            <TD>00424403+4116108</TD>
+            <TD>11.507</TD>
+          </TR>
+          <TR>
+            <TD>4.747301</TD>
+            <TD>00424464+4116106</TD>
+            <TD>9.399</TD>
+          </TR>
+          <TR>
+            <TD>6.047682</TD>
+            <TD>00424446+4116016</TD>
+            <TD>12.070</TD>
+          </TR>
+          <TR>
+            <TD>6.082407</TD>
+            <TD>00424398+4116028</TD>
+            <TD>12.136</TD>
+          </TR>
+          <TR>
+            <TD>6.667466</TD>
+            <TD>00424420+4116009</TD>
+            <TD>10.065</TD>
+          </TR>
+          <TR>
+            <TD>6.957764</TD>
+            <TD>00424377+4116045</TD>
+            <TD>12.446</TD>
+          </TR>
+          <TR>
+            <TD>7.163474</TD>
+            <TD>00424386+4116123</TD>
+            <TD>9.977</TD>
+          </TR>
+          <TR>
+            <TD>7.323548</TD>
+            <TD>00424460+4116141</TD>
+            <TD>9.880</TD>
+          </TR>
+          <TR>
+            <TD>7.726737</TD>
+            <TD>00424414+4116000</TD>
+            <TD>12.565</TD>
+          </TR>
+          <TR>
+            <TD>7.958773</TD>
+            <TD>00424416+4116152</TD>
+            <TD>10.063</TD>
+          </TR>
+          <TR>
+            <TD>8.145001</TD>
+            <TD>00424385+4116014</TD>
+            <TD>10.176</TD>
+          </TR>
+          <TR>
+            <TD>8.354570</TD>
+            <TD>00424497+4116034</TD>
+            <TD>12.371</TD>
+          </TR>
+          <TR>
+            <TD>9.134911</TD>
+            <TD>00424484+4116145</TD>
+            <TD>12.872</TD>
+          </TR>
+          <TR>
+            <TD>9.227454</TD>
+            <TD>00424487+4116005</TD>
+            <TD>10.450</TD>
+          </TR>
+          <TR>
+            <TD>9.638645</TD>
+            <TD>00424502+4116130</TD>
+            <TD>13.055</TD>
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

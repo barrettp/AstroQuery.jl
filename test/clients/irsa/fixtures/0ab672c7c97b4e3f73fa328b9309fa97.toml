@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-votable+xml"]]
+method = "POST"
+status = 200
+url = "https://irsa.ipac.caltech.edu/TAP/sync"

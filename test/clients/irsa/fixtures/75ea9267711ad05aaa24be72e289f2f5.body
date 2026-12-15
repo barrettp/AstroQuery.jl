@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC/v1.30" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/STC/v1.30 http://www.ivoa.net/xml/STC/v1.30">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK"/>
+    <TABLE>
+      <FIELD name="catalog" datatype="char" arraysize="*" ID="col_0">
+        <DESCRIPTION>the table name</DESCRIPTION>
+      </FIELD>
+      <FIELD name="schema" datatype="char" arraysize="*" ID="col_1">
+        <DESCRIPTION>the project this table belongs to</DESCRIPTION>
+      </FIELD>
+      <FIELD name="title" datatype="char" arraysize="*" ID="col_2">
+        <DESCRIPTION>describes tables in the tableset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="rows" datatype="long" ID="col_3">
+        <DESCRIPTION>Number of rows in a table</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>cf_info</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Calibration Merged Point Source Information Table</TD>
+            <TD>456480</TD>
+          </TR>
+          <TR>
+            <TD>cf_link</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Calibration Merged Point Source Link Table</TD>
+            <TD>204143440</TD>
+          </TR>
+          <TR>
+            <TD>coadd_dat</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Survey Atlas Image Info</TD>
+            <TD>1626376</TD>
+          </TR>
+          <TR>
+            <TD>coadd_dat_6x2</TD>
+            <TD>2mass</TD>
+            <TD>2MASS 6X w/LMC/SMC Atlas Image Info</TD>
+            <TD>23229</TD>
+          </TR>
+          <TR>
+            <TD>coadd_dat_c</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Calibration Atlas Image Info</TD>
+            <TD>292920</TD>
+          </TR>
+          <TR>
+            <TD>coadd_dat_sc</TD>
+            <TD>2mass</TD>
+            <TD>2MASS LMC/SMC Calibration Atlas Image Info</TD>
+            <TD>14616</TD>
+          </TR>
+          <TR>
+            <TD>deepcal_src</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Combined Calibration Field Source Table</TD>
+            <TD>246760</TD>
+          </TR>
+          <TR>
+            <TD>ecf_info</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Calibration Merged Extended Source Information Table</TD>
+            <TD>2146</TD>
+          </TR>
+          <TR>
+            <TD>ecf_link</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Calibration Merged Extended Source Link Table</TD>
+            <TD>473971</TD>
+          </TR>
+          <TR>
+            <TD>escf_info</TD>
+            <TD>2mass</TD>
+            <TD>2MASS LMC/SMC Calibration Merged Extended Source Information Table</TD>
+            <TD>101</TD>
+          </TR>
+          <TR>
+            <TD>escf_link</TD>
+            <TD>2mass</TD>
+            <TD>2MASS LMC/SMC Calibration Merged Extended Source Link Table</TD>
+            <TD>8660</TD>
+          </TR>
+          <TR>
+            <TD>esixxf_info</TD>
+            <TD>2mass</TD>
+            <TD>2MASS 6X w/LMC/SMC Merged Extended Source Information Table</TD>
+            <TD>30252</TD>
+          </TR>
+          <TR>
+            <TD>esixxf_link</TD>
+            <TD>2mass</TD>
+            <TD>2MASS 6X w/LMC/SMC Merged Extended Source Link Table</TD>
+            <TD>74636</TD>
+          </TR>
+          <TR>
+            <TD>ewsdbf_info</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Survey Merged Extended Source Information Table</TD>
+            <TD>406636</TD>
+          </TR>
+          <TR>
+            <TD>ewsdbf_link</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Survey Merged Extended Source Link Table</TD>
+            <TD>960841</TD>
+          </TR>
+          <TR>
+            <TD>ext_src_6x2</TD>
+            <TD>2mass</TD>
+            <TD>2MASS 6X w/LMC/SMC Extended Source Working Database / Catalog (&lt;a href=&apos;/applications/Gator/GatorAid/2MASS/6xcat.README.html&apos; target=&apos;doc&apos;&gt;README&lt;/a&gt;)</TD>
+            <TD>247091</TD>
+          </TR>
+          <TR>
+            <TD>ext_src_c</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Calibration Extended Source Working Database</TD>
+            <TD>403811</TD>
+          </TR>
+          <TR>
+            <TD>ext_src_cat</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Second Incremental Release Extended Source Catalog (XSC)</TD>
+            <TD>585056</TD>
+          </TR>
+          <TR>
+            <TD>ext_src_cat1</TD>
+            <TD>2mass</TD>
+            <TD>2MASS First Incremental Release Extended Source Catalog (XSC)</TD>
+            <TD>73980</TD>
+          </TR>
+          <TR>
+            <TD>ext_src_rej</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Survey Extended Source Reject Table</TD>
+            <TD>943441</TD>
+          </TR>
+          <TR>
+            <TD>ext_src_sc</TD>
+            <TD>2mass</TD>
+            <TD>2MASS LMC/SMC Calibration Extended Source Working Database</TD>
+            <TD>15881</TD>
+          </TR>
+          <TR>
+            <TD>exts_samp_cat</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Sampler Extended Source Catalog (XSC)</TD>
+            <TD>2134</TD>
+          </TR>
+          <TR>
+            <TD>fp_coadd_dat</TD>
+            <TD>2mass</TD>
+            <TD>2MASS All-Sky Survey Atlas Image Info</TD>
+            <TD>1373813</TD>
+          </TR>
+          <TR>
+            <TD>fp_psc</TD>
+            <TD>2mass</TD>
+            <TD>2MASS All-Sky Point Source Catalog (PSC)</TD>
+            <TD>470992970</TD>
+          </TR>
+          <TR>
+            <TD>fp_scan_dat</TD>
+            <TD>2mass</TD>
+            <TD>2MASS All-Sky Survey Scan Info (&lt;a href=&apos;/applications/Gator/GatorAid/irsa/scan.html&apos; target=&apos;doc&apos;&gt;README&lt;/a&gt;)</TD>
+            <TD>59731</TD>
+          </TR>
+          <TR>
+            <TD>fp_xsc</TD>
+            <TD>2mass</TD>
+            <TD>2MASS All-Sky Extended Source Catalog (XSC)</TD>
+            <TD>1647599</TD>
+          </TR>
+          <TR>
+            <TD>lga_v2</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Large Galaxy Atlas</TD>
+            <TD>656</TD>
+          </TR>
+          <TR>
+            <TD>pscan_dat</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Survey Scan Info</TD>
+            <TD>70712</TD>
+          </TR>
+          <TR>
+            <TD>pscan_dat_6x2</TD>
+            <TD>2mass</TD>
+            <TD>2MASS 6X w/LMC/SMC Scan Info</TD>
+            <TD>1328</TD>
+          </TR>
+          <TR>
+            <TD>pscan_dat_c</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Calibration Scan Info</TD>
+            <TD>73230</TD>
+          </TR>
+          <TR>
+            <TD>pscan_dat_sc</TD>
+            <TD>2mass</TD>
+            <TD>2MASS LMC/SMC Calibration Scan Info</TD>
+            <TD>3654</TD>
+          </TR>
+          <TR>
+            <TD>pt_src_6x2</TD>
+            <TD>2mass</TD>
+            <TD>2MASS 6X w/LMC/SMC Point Source Working Database / Catalog (&lt;a href=&apos;/applications/Gator/GatorAid/2MASS/6xcat.README.html&apos; target=&apos;doc&apos;&gt;README&lt;/a&gt;)</TD>
+            <TD>24023702</TD>
+          </TR>
+          <TR>
+            <TD>pt_src_c</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Calibration Point Source Working Database</TD>
+            <TD>191464020</TD>
+          </TR>
+          <TR>
+            <TD>pt_src_cat</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Second Incremental Release Point Source Catalog (PSC)</TD>
+            <TD>162213354</TD>
+          </TR>
+          <TR>
+            <TD>pt_src_cat1</TD>
+            <TD>2mass</TD>
+            <TD>2MASS First Incremental Release Point Source Catalog (PSC)</TD>
+            <TD>20204378</TD>
+          </TR>
+          <TR>
+            <TD>pt_src_rej</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Survey Point Source Reject Table</TD>
+            <TD>843988897</TD>
+          </TR>
+          <TR>
+            <TD>pt_src_sc</TD>
+            <TD>2mass</TD>
+            <TD>2MASS LMC/SMC Calibration Point Source Working Database</TD>
+            <TD>12936690</TD>
+          </TR>
+          <TR>
+            <TD>pts_samp_cat</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Sampler Point Source Catalog (PSC)</TD>
+            <TD>227197</TD>
+          </TR>
+          <TR>
+            <TD>scan_dat</TD>
+            <TD>2mass</TD>
+            <TD>2MASS First Incremental Release Survey Scan Info</TD>
+            <TD>3391</TD>
+          </TR>
+          <TR>
+            <TD>scan_dat_2</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Second Incremental Release Survey Scan Info</TD>
+            <TD>27493</TD>
+          </TR>
+          <TR>
+            <TD>scf_info</TD>
+            <TD>2mass</TD>
+            <TD>2MASS LMC/SMC Calibration Merged Point Source Information Table</TD>
+            <TD>35278</TD>
+          </TR>
+          <TR>
+            <TD>scf_link</TD>
+            <TD>2mass</TD>
+            <TD>2MASS LMC/SMC Calibration Merged Point Source Link Table</TD>
+            <TD>4250232</TD>
+          </TR>
+          <TR>
+            <TD>sixxf_info</TD>
+            <TD>2mass</TD>
+            <TD>2MASS 6X w/LMC/SMC Merged Point Source Information Table</TD>
+            <TD>4771737</TD>
+          </TR>
+          <TR>
+            <TD>sixxf_link</TD>
+            <TD>2mass</TD>
+            <TD>2MASS 6X w/LMC/SMC Merged Point Source Link Table</TD>
+            <TD>12267173</TD>
+          </TR>
+          <TR>
+            <TD>twomass.allsky_images</TD>
+            <TD>2mass</TD>
+            <TD>2MASS All-Sky Release Survey Images (&lt;a href=&apos;/applications/Radar/IM/2massImg.html&apos; target=&apos;doc&apos;&gt;README&lt;/a&gt;)</TD>
+            <TD>4121439</TD>
+          </TR>
+          <TR>
+            <TD>twomass.calibration_images</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Calibration Images (&lt;a href=&apos;/applications/Radar/IM/2massImg.html&apos; target=&apos;doc&apos;&gt;README&lt;/a&gt;)</TD>
+            <TD>878616</TD>
+          </TR>
+          <TR>
+            <TD>twomass.full_images</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Full Survey Images</TD>
+            <TD>4879128</TD>
+          </TR>
+          <TR>
+            <TD>twomass.lga_images</TD>
+            <TD>2mass</TD>
+            <TD>2MASS All-Sky Large Galaxy Atlas</TD>
+            <TD>1947</TD>
+          </TR>
+          <TR>
+            <TD>twomass.lh_images</TD>
+            <TD>2mass</TD>
+            <TD>Lockman Hole (LH) Ancillary Data Atlas</TD>
+            <TD>2415</TD>
+          </TR>
+          <TR>
+            <TD>twomass.sixdeg_mosaic_images</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Six Degree Mosaic Image Metadata</TD>
+            <TD>878616</TD>
+          </TR>
+          <TR>
+            <TD>twomass.sixx_catalog_images</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Six-times (6x) Catalog Images (&lt;a href=&apos;/applications/Radar/IM/2massImg.html&apos; target=&apos;doc&apos;&gt;README&lt;/a&gt;)</TD>
+            <TD>52671</TD>
+          </TR>
+          <TR>
+            <TD>twomass.sixx_full_images</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Six-times (6x) Full Images (&lt;a href=&apos;/applications/Radar/IM/2massImg.html&apos; target=&apos;doc&apos;&gt;README&lt;/a&gt;)</TD>
+            <TD>69687</TD>
+          </TR>
+          <TR>
+            <TD>wsdb_info</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Survey Merged Point Source Information Table</TD>
+            <TD>165942357</TD>
+          </TR>
+          <TR>
+            <TD>wsdb_link</TD>
+            <TD>2mass</TD>
+            <TD>2MASS Survey Merged Point Source Link Table</TD>
+            <TD>396697288</TD>
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>
