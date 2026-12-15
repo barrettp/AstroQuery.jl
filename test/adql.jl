@@ -52,4 +52,13 @@ end
     end
     @test startswith(VO.within(Box(center, 1, 1)), "1 = CONTAINS(POINT('ICRS', ra, dec), POLYGON(")
     @test_throws InvalidQuery VO.within(Box(center, 180, 1))
+
+    # The shape alone, for conditions that are not of a point in it.
+    @test VO.shape(cone) == "CIRCLE('ICRS', 10.0, 20.0, 0.5)"
+    @test VO.shape(cone; system = nothing) == "CIRCLE(10.0, 20.0, 0.5)"
+    @test startswith(VO.shape(Box(center, 1, 1)), "POLYGON('ICRS', ")
+    @test startswith(VO.shape(corners), "POLYGON('ICRS', ")
+    @test VO.within(cone) == "1 = CONTAINS(POINT('ICRS', ra, dec), $(VO.shape(cone)))"
+    @test_throws InvalidQuery VO.shape(corners[1:2])
+    @test_throws InvalidQuery VO.shape(Box(center, 180, 1))
 end

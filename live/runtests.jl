@@ -85,14 +85,29 @@ withconfig(cache = false, timeout = 60) do
         end
 
         @testset "IRSA" begin
-    irsa = Irsa()
-    found = twice(() -> query(irsa; catalog = "fp_psc", columns = ["designation", "j_m"],
-                              filters = "designation" => "00424433+4116085"))
-    @test found.designation == ["00424433+4116085"]
-    @test only(found.j_m) ≈ 9.453 atol = 0.01
-end
+            irsa = Irsa()
+            found = twice(() -> query(irsa; catalog = "fp_psc", columns = ["designation", "j_m"],
+                                      filters = "designation" => "00424433+4116085"))
+            @test found.designation == ["00424433+4116085"]
+            @test only(found.j_m) ≈ 9.453 atol = 0.01
+        end
 
-@testset "jobs of SIMBAD" begin
+        @testset "NRAO" begin
+            nrao = Nrao()
+            id = "uid://alma/execblock/09f4a251-851d-48f6-ab0b-9852fe9eb723"
+            found = twice(() -> query(nrao; columns = "obs_id", filters = "obs_id" => id, maxrec = 1))
+            @test found.obs_id == [id]
+        end
+
+        @testset "CASDA" begin
+            casda = Casda()
+            found = twice(() -> columns(casda))
+            @test "s_region" in found.column && "access_url" in found.column
+            found = twice(() -> query(casda; columns = "dataproduct_type", maxrec = 1))
+            @test length(found.dataproduct_type) == 1
+        end
+
+        @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end
 

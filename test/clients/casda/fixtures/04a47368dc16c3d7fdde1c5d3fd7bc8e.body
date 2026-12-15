@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href='https://casda.csiro.au/casda_vo_tools/votable.xsl' type='text/xsl'?>
+<VOTABLE version="1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC/v1.30" >
+<RESOURCE name="CASDA TAP Result" type='results'>
+<INFO name="QUERY_STATUS" value="OK">Successful query</INFO>
+<INFO name="Instrument" value="ASKAP">Instrument from which data originated </INFO>
+<INFO name="Server" value="https://casda.csiro.au/casda_vo_tools//tap">URL of the CASDA VO endpoint used </INFO>
+<INFO name="Service Short Name" value="CASDA TAP">Short name for the TAP service </INFO>
+<INFO name="Service Title" value="CSIRO ASKAP Science Data Archive TAP service">TAP service title </INFO>
+<INFO name="Identifier" value="ivo://casda.csiro.au/casda/TAP">Unique resource registry identifier</INFO>
+<INFO name="Service Publisher" value="The CASDA team">Publisher for the TAP service</INFO>
+<INFO name="Further Information" value="http://www.atnf.csiro.au/projects/askap/index.html">Link to further information on the data and usage of the service</INFO>
+<INFO name="Contact Person" value="CASDA Support &lt;atnf-datasup@csiro.au&gt;">Who to contact about this service </INFO>
+<INFO name="Copyright" value="Creative Commons Attribution 4.0 International Licence">CASDA's Data license</INFO>
+<INFO name="Query" value="SELECT column_name, ucd FROM TAP_SCHEMA.columns WHERE table_name = &apos;AS110.racs_low2_v02&apos; AND (ucd = &apos;pos.eq.ra;meta.main&apos; OR ucd = &apos;pos.eq.dec;meta.main&apos;)">Query submitted by the user</INFO>
+<INFO name="Execution Time" value="30ms">Time taken to execute query</INFO>
+<INFO name="Datetime Requested" value="2026-12-15 15:10:12 UTC">Date and time that the request was received</INFO>
+<INFO name="Table Name" value="TAP_SCHEMA.columns">Name of the table queried</INFO>
+<INFO name="Table Description" value="null">Description of the table queried</INFO>
+<INFO name="Table Long Description" value=" ">Long description of the table queried</INFO>
+<TABLE name="results">
+<FIELD name="column_name" ID="column_name" datatype="char" arraysize="64" >
+ <DESCRIPTION>Column name</DESCRIPTION>
+</FIELD>
+<FIELD name="ucd" ID="ucd" datatype="char" arraysize="128" >
+ <DESCRIPTION>UCD of column if any</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+           <TR><TD>ra</TD><TD>pos.eq.ra;meta.main</TD></TR>
+           <TR><TD>dec</TD><TD>pos.eq.dec;meta.main</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

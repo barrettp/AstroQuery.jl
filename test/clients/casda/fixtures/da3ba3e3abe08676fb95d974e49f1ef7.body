@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Sesame xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:noNamespaceSchemaLocation="https://vizier.cds.unistra.fr/xml/sesame_4x.xsd">
+<Target option="SNV">
+  <name>NGC 1313</name>
+  <!-- Q2108790 #1 -->
+  <Resolver name="Sca=Simbad (CfA, via client/server)"><!--delay: 0ms [0] -->
+    <INFO>from cache</INFO>
+    <oid>3166551</oid>
+    <otype>AG?</otype>
+    <jpos>03:18:16.04 -66:29:53.7</jpos>
+    <jradeg>49.56685833</jradeg>
+    <jdedeg>-66.49826111</jdedeg>
+    <refPos>2006AJ....131.1163S</refPos>
+    <Vel><v>469.6</v><q>C</q><r>2004MNRAS.350.1195M</r></Vel>
+    <MType>SB(s)d</MType>
+    <oname>NGC  1313</oname>
+    <nrefs>732</nrefs>
+  </Resolver>
+</Target>
+</Sesame>
+<!--- ====Done (2026-Dec-15,15:10:18z)==== -->

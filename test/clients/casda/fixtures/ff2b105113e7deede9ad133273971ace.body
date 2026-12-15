@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href='https://casda.csiro.au/casda_vo_tools/votable.xsl' type='text/xsl'?>
+<VOTABLE version="1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC/v1.30" >
+<RESOURCE name="CASDA TAP Result" type='results'>
+<INFO name="QUERY_STATUS" value="OK">Successful query</INFO>
+<INFO name="Instrument" value="ASKAP">Instrument from which data originated </INFO>
+<INFO name="Server" value="https://casda.csiro.au/casda_vo_tools//tap">URL of the CASDA VO endpoint used </INFO>
+<INFO name="Service Short Name" value="CASDA TAP">Short name for the TAP service </INFO>
+<INFO name="Service Title" value="CSIRO ASKAP Science Data Archive TAP service">TAP service title </INFO>
+<INFO name="Identifier" value="ivo://casda.csiro.au/casda/TAP">Unique resource registry identifier</INFO>
+<INFO name="Service Publisher" value="The CASDA team">Publisher for the TAP service</INFO>
+<INFO name="Further Information" value="http://www.atnf.csiro.au/projects/askap/index.html">Link to further information on the data and usage of the service</INFO>
+<INFO name="Contact Person" value="CASDA Support &lt;atnf-datasup@csiro.au&gt;">Who to contact about this service </INFO>
+<INFO name="Copyright" value="Creative Commons Attribution 4.0 International Licence">CASDA's Data license</INFO>
+<INFO name="Query" value="SELECT column_name AS &quot;column&quot;, unit AS &quot;unit&quot;, ucd AS &quot;ucd&quot;, datatype AS &quot;datatype&quot;, description AS &quot;description&quot; FROM TAP_SCHEMA.columns WHERE table_name = &apos;ivoa.obscore&apos;">Query submitted by the user</INFO>
+<INFO name="Execution Time" value="30ms">Time taken to execute query</INFO>
+<INFO name="Datetime Requested" value="2026-12-15 15:10:20 UTC">Date and time that the request was received</INFO>
+<INFO name="Table Name" value="TAP_SCHEMA.columns">Name of the table queried</INFO>
+<INFO name="Table Description" value="null">Description of the table queried</INFO>
+<INFO name="Table Long Description" value=" ">Long description of the table queried</INFO>
+<TABLE name="results">
+  <FIELD ID="column" name="column" datatype="char" arraysize="*"> </FIELD>
+<FIELD name="unit" ID="unit" datatype="char" arraysize="64" >
+ <DESCRIPTION>Unit in VO std format</DESCRIPTION>
+</FIELD>
+<FIELD name="ucd" ID="ucd" datatype="char" arraysize="128" >
+ <DESCRIPTION>UCD of column if any</DESCRIPTION>
+</FIELD>
+<FIELD name="datatype" ID="datatype" datatype="char" arraysize="16" >
+ <DESCRIPTION>ADQL datatype as in section 2.5</DESCRIPTION>
+</FIELD>
+<FIELD name="description" ID="description" datatype="char" arraysize="256" >
+ <DESCRIPTION>Brief description of column</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+           <TR><TD>s_resolution_min</TD><TD>arcsec</TD><TD>pos.angResolution;stat.min</TD><TD>DOUBLE</TD><TD>Resolution min value on spatial axis (FHWM of PSF)</TD></TR>
+           <TR><TD>s_resolution_max</TD><TD>arcsec</TD><TD>pos.angResolution;stat.max</TD><TD>DOUBLE</TD><TD>Resolution max value on spatial axis</TD></TR>
+           <TR><TD>s_ucd</TD><TD></TD><TD>meta.ucd</TD><TD>VARCHAR</TD><TD>Ucd for the nature of the spatial axis (pos or u,v data)</TD></TR>
+           <TR><TD>s_unit</TD><TD></TD><TD>meta.unit</TD><TD>VARCHAR</TD><TD>Unit used for spatial axis</TD></TR>
+           <TR><TD>obs_release_date</TD><TD></TD><TD>time.release</TD><TD>TIMESTAMP</TD><TD>The date that this data product was released</TD></TR>
+           <TR><TD>quality_level</TD><TD></TD><TD>meta.code.qual</TD><TD>VARCHAR</TD><TD>Indicator of quality level, updated by validators</TD></TR>
+           <TR><TD>thumbnail_id</TD><TD></TD><TD></TD><TD>BIGINT</TD><TD>The id of the thumbnail or preview image for this data product.</TD></TR>
+           <TR><TD>filename</TD><TD></TD><TD>meta.id;meta.file</TD><TD>VARCHAR</TD><TD>The original filename of the dataset.</TD></TR>
+           <TR><TD>dataproduct_type</TD><TD></TD><TD>meta.code.class</TD><TD>VARCHAR</TD><TD>Logical data product type from the IVOA controlled list. Catalogues will be null but described in the dataproduct_subtype field.</TD></TR>
+           <TR><TD>calib_level</TD><TD></TD><TD>meta.code;obs.calib</TD><TD>INTEGER</TD><TD>Calibration level {0, 1, 2, 3}</TD></TR>
+           <TR><TD>obs_collection</TD><TD></TD><TD>meta.id</TD><TD>VARCHAR</TD><TD>Name of the data collection</TD></TR>
+           <TR><TD>obs_id</TD><TD></TD><TD>meta.id</TD><TD>VARCHAR</TD><TD>Observation ID</TD></TR>
+           <TR><TD>obs_publisher_did</TD><TD></TD><TD>meta.ref.ivoid</TD><TD>VARCHAR</TD><TD>Dataset identifier given by the publisher</TD></TR>
+           <TR><TD>access_url</TD><TD></TD><TD>meta.ref.url</TD><TD>CLOB</TD><TD>URL used to access (download) dataset</TD></TR>
+           <TR><TD>access_format</TD><TD></TD><TD>meta.code.mime</TD><TD>VARCHAR</TD><TD>File content format</TD></TR>
+           <TR><TD>access_estsize</TD><TD>kbyte</TD><TD>phys.size;meta.file</TD><TD>BIGINT</TD><TD>Estimated size of dataset in kilobytes</TD></TR>
+           <TR><TD>target_name</TD><TD></TD><TD>meta.id;src</TD><TD>VARCHAR</TD><TD>Astronomical object observed, if any</TD></TR>
+           <TR><TD>s_ra</TD><TD>deg</TD><TD>pos.eq.ra</TD><TD>DOUBLE</TD><TD>Central right ascension, ICRS</TD></TR>
+           <TR><TD>s_dec</TD><TD>deg</TD><TD>pos.eq.dec</TD><TD>DOUBLE</TD><TD>Central declination, ICRS</TD></TR>
+           <TR><TD>s_fov</TD><TD>deg</TD><TD>phys.angSize;instr.fov</TD><TD>DOUBLE</TD><TD>Diameter (bounds) of the covered region</TD></TR>
+           <TR><TD>s_region</TD><TD></TD><TD>pos.outline;obs.field</TD><TD>REGION</TD><TD>Region covered as specified in STC or ADQL</TD></TR>
+           <TR><TD>s_resolution</TD><TD>arcsec</TD><TD>pos.angResolution</TD><TD>DOUBLE</TD><TD>Spatial resolution of data as FWHM</TD></TR>
+           <TR><TD>s_xel1</TD><TD></TD><TD>meta.number</TD><TD>BIGINT</TD><TD>Number of elements along the first coordinate of the spatial axis</TD></TR>
+           <TR><TD>s_xel2</TD><TD></TD><TD>meta.number</TD><TD>BIGINT</TD><TD>Number of elements along the second coordinate of the spatial axis</TD></TR>
+           <TR><TD>t_min</TD><TD>d</TD><TD>time.start;obs.exposure</TD><TD>DOUBLE</TD><TD>Start time in MJD</TD></TR>
+           <TR><TD>t_max</TD><TD>d</TD><TD>time.end;obs.exposure</TD><TD>DOUBLE</TD><TD>Stop time in MJD</TD></TR>
+           <TR><TD>t_exptime</TD><TD>s</TD><TD>time.duration;obs.exposure</TD><TD>DOUBLE</TD><TD>Total exposure time</TD></TR>
+           <TR><TD>t_resolution</TD><TD>s</TD><TD>time.resolution</TD><TD>DOUBLE</TD><TD>Temporal resolution FWHM</TD></TR>
+           <TR><TD>t_xel</TD><TD></TD><TD>meta.number</TD><TD>BIGINT</TD><TD>Number of elements along the time axis</TD></TR>
+           <TR><TD>em_min</TD><TD>m</TD><TD>em.wl;stat.min</TD><TD>DOUBLE</TD><TD>Start in spectral coordinates</TD></TR>
+           <TR><TD>em_max</TD><TD>m</TD><TD>em.wl;stat.max</TD><TD>DOUBLE</TD><TD>Stop in spectral coordinates</TD></TR>
+           <TR><TD>em_res_power</TD><TD></TD><TD>spect.resolution</TD><TD>DOUBLE</TD><TD>Spectral resolving power</TD></TR>
+           <TR><TD>em_xel</TD><TD></TD><TD>meta.number</TD><TD>BIGINT</TD><TD>Number of elements along the spectral axis</TD></TR>
+           <TR><TD>o_ucd</TD><TD></TD><TD>meta.ucd</TD><TD>VARCHAR</TD><TD>UCD of observable (e.g. phot. plux. density)</TD></TR>
+           <TR><TD>pol_states</TD><TD></TD><TD>meta.code;phys.polarization</TD><TD>VARCHAR</TD><TD>List of polarization states or NULL if not applicable</TD></TR>
+           <TR><TD>pol_xel</TD><TD></TD><TD>meta.number</TD><TD>BIGINT</TD><TD>Number of polarization samples</TD></TR>
+           <TR><TD>facility_name</TD><TD></TD><TD>meta.id;instr.tel</TD><TD>VARCHAR</TD><TD>Name of the facility used for this observation</TD></TR>
+           <TR><TD>instrument_name</TD><TD></TD><TD>meta.id;instr</TD><TD>VARCHAR</TD><TD>Name of the instrument used for this observation</TD></TR>
+           <TR><TD>dataproduct_subtype</TD><TD></TD><TD>meta.code.class</TD><TD>VARCHAR</TD><TD>Further description of the type of data product, including where the dataproduct_type is null.</TD></TR>
+           <TR><TD>em_ucd</TD><TD></TD><TD>meta.ucd</TD><TD>VARCHAR</TD><TD>Nature of the spectral axis</TD></TR>
+           <TR><TD>em_unit</TD><TD></TD><TD>meta.unit</TD><TD>VARCHAR</TD><TD>Units along the spectral axis</TD></TR>
+           <TR><TD>em_resolution</TD><TD>m</TD><TD>spect.resolution;stat.mean</TD><TD>DOUBLE</TD><TD>Value of Resolution along the spectral axis</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

@@ -17,7 +17,7 @@ using URIs: URIs, URI
 
 export VO, VOTable, query, resolve, parsecoords, images, imagelist, catalogs, columns,
     products, submit, abort, jobs, istruncated, TableList, servers, Simbad, Vizier, Mast,
-    Heasarc, Gaia, Ned, Irsa
+    Heasarc, Gaia, Ned, Irsa, Nrao, Casda
 export AstroQueryError, QueryTimeout, RemoteServiceError, InvalidQuery, TableParseError,
     ResolveError, EmptyResponse, LoginError, ReplayError, withconfig, clearcache
 
@@ -50,6 +50,8 @@ include("clients/heasarc.jl")
 include("clients/gaia.jl")
 include("clients/ned.jl")
 include("clients/irsa.jl")
+include("clients/nrao.jl")
+include("clients/casda.jl")
 using .SimbadClient: Simbad
 using .VizierClient: Vizier
 using .MastClient: Mast
@@ -57,6 +59,8 @@ using .HeasarcClient: Heasarc
 using .GaiaClient: Gaia
 using .NedClient: Ned
 using .IrsaClient: Irsa
+using .NraoClient: Nrao
+using .CasdaClient: Casda
 
 # The names that code may use beside the exported ones, such as a service client. Julia
 # 1.10 has no `public`.

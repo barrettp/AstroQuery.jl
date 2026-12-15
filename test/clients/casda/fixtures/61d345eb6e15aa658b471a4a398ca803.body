@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href='https://casda.csiro.au/casda_vo_tools/votable.xsl' type='text/xsl'?>
+<VOTABLE version="1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC/v1.30" >
+<RESOURCE name="CASDA TAP Result" type='results'>
+<INFO name="QUERY_STATUS" value="OK">Successful query</INFO>
+<INFO name="Instrument" value="ASKAP">Instrument from which data originated </INFO>
+<INFO name="Server" value="https://casda.csiro.au/casda_vo_tools//tap">URL of the CASDA VO endpoint used </INFO>
+<INFO name="Service Short Name" value="CASDA TAP">Short name for the TAP service </INFO>
+<INFO name="Service Title" value="CSIRO ASKAP Science Data Archive TAP service">TAP service title </INFO>
+<INFO name="Identifier" value="ivo://casda.csiro.au/casda/TAP">Unique resource registry identifier</INFO>
+<INFO name="Service Publisher" value="The CASDA team">Publisher for the TAP service</INFO>
+<INFO name="Further Information" value="http://www.atnf.csiro.au/projects/askap/index.html">Link to further information on the data and usage of the service</INFO>
+<INFO name="Contact Person" value="CASDA Support &lt;atnf-datasup@csiro.au&gt;">Who to contact about this service </INFO>
+<INFO name="Copyright" value="Creative Commons Attribution 4.0 International Licence">CASDA's Data license</INFO>
+<INFO name="Query" value="SELECT column_name AS &quot;column&quot;, unit AS &quot;unit&quot;, ucd AS &quot;ucd&quot;, datatype AS &quot;datatype&quot;, description AS &quot;description&quot; FROM TAP_SCHEMA.columns WHERE table_name = &apos;AS110.racs_low2_v02&apos;">Query submitted by the user</INFO>
+<INFO name="Execution Time" value="30ms">Time taken to execute query</INFO>
+<INFO name="Datetime Requested" value="2026-12-15 15:10:21 UTC">Date and time that the request was received</INFO>
+<INFO name="Table Name" value="TAP_SCHEMA.columns">Name of the table queried</INFO>
+<INFO name="Table Description" value="null">Description of the table queried</INFO>
+<INFO name="Table Long Description" value=" ">Long description of the table queried</INFO>
+<TABLE name="results">
+  <FIELD ID="column" name="column" datatype="char" arraysize="*"> </FIELD>
+<FIELD name="unit" ID="unit" datatype="char" arraysize="64" >
+ <DESCRIPTION>Unit in VO std format</DESCRIPTION>
+</FIELD>
+<FIELD name="ucd" ID="ucd" datatype="char" arraysize="128" >
+ <DESCRIPTION>UCD of column if any</DESCRIPTION>
+</FIELD>
+<FIELD name="datatype" ID="datatype" datatype="char" arraysize="16" >
+ <DESCRIPTION>ADQL datatype as in section 2.5</DESCRIPTION>
+</FIELD>
+<FIELD name="description" ID="description" datatype="char" arraysize="256" >
+ <DESCRIPTION>Brief description of column</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+           <TR><TD>id</TD><TD></TD><TD>meta.record</TD><TD>BIGINT</TD><TD>Primary key</TD></TR>
+           <TR><TD>catalogue_id</TD><TD></TD><TD></TD><TD>BIGINT</TD><TD>Catalogue identifier</TD></TR>
+           <TR><TD>gaussian_id</TD><TD></TD><TD>meta.id;meta.main</TD><TD>VARCHAR</TD><TD>Unique identifier based on the field the component is located in
+and the index assigned by PyBDSF.</TD></TR>
+           <TR><TD>source_id</TD><TD></TD><TD>meta.id</TD><TD>VARCHAR</TD><TD>Unique identifier based on the field the source is located in and
+the index assigned by PyBDSF.</TD></TR>
+           <TR><TD>field_id</TD><TD></TD><TD>meta.id;obs.field</TD><TD>VARCHAR</TD><TD>Field name: RACS_HHMM+/-DD.</TD></TR>
+           <TR><TD>ra</TD><TD>deg</TD><TD>pos.eq.ra;meta.main</TD><TD>DOUBLE</TD><TD>J2000 right ascension of the source.</TD></TR>
+           <TR><TD>dec</TD><TD>deg</TD><TD>pos.eq.dec;meta.main</TD><TD>DOUBLE</TD><TD>J2000 declination of the source.</TD></TR>
+           <TR><TD>dec_corr</TD><TD>deg</TD><TD>pos.eq.dec</TD><TD>DOUBLE</TD><TD>J2000 declination of the source after declination-dependent
+offsets applied.</TD></TR>
+           <TR><TD>e_ra</TD><TD>deg</TD><TD>stat.error;pos.eq.ra</TD><TD>DOUBLE</TD><TD>Uncertainty on right ascension from fitting the source position.</TD></TR>
+           <TR><TD>e_dec</TD><TD>deg</TD><TD>stat.error;pos.eq.dec</TD><TD>DOUBLE</TD><TD>Uncertainty on declination from fitting the source position.</TD></TR>
+           <TR><TD>e_dec_corr</TD><TD>deg</TD><TD>stat.error;pos.eq.dec</TD><TD>DOUBLE</TD><TD>Uncertainty on corrected declination from fitting.</TD></TR>
+           <TR><TD>total_flux</TD><TD>mJy</TD><TD>phot.flux.density;em.radio;stat.fit</TD><TD>DOUBLE</TD><TD>Total flux density of the source.</TD></TR>
+           <TR><TD>e_total_flux_pybdsf</TD><TD>mJy</TD><TD>stat.error;phot.flux.density;em.radio;stat.fit</TD><TD>DOUBLE</TD><TD>Uncertainty in the total flux density from PyBDSF fitting.</TD></TR>
+           <TR><TD>e_total_flux</TD><TD>mJy</TD><TD>stat.error;phot.flux.density;em.radio;stat.fit</TD><TD>DOUBLE</TD><TD>Quadrature sum of the brightness scale and PyBDSF uncertainties
+for total flux density.</TD></TR>
+           <TR><TD>peak_flux</TD><TD>mJy.beam-1</TD><TD>phot.flux.density;stat.max;em.radio;stat.fit</TD><TD>DOUBLE</TD><TD>Peak flux density of the source.</TD></TR>
+           <TR><TD>e_peak_flux_pybdsf</TD><TD>mJy.beam-1</TD><TD>stat.error;phot.flux.density;stat.max;em.radio;stat.fit</TD><TD>DOUBLE</TD><TD>Uncertainty in the peak flux density from PyBDSF fitting.</TD></TR>
+           <TR><TD>e_peak_flux</TD><TD>mJy.beam-1</TD><TD>stat.error;phot.flux.density;stat.max;em.radio;stat.fit</TD><TD>DOUBLE</TD><TD>Quadrature sum of the brightness scale and PyBDSF uncertainties
+for peak flux density.</TD></TR>
+           <TR><TD>maj_axis</TD><TD>arcsec</TD><TD>phys.angSize.smajAxis;em.radio;stat.fit</TD><TD>DOUBLE</TD><TD>Size of the major axis of the source.</TD></TR>
+           <TR><TD>min_axis</TD><TD>arcsec</TD><TD>phys.angSize.sminAxis;em.radio;stat.fit</TD><TD>DOUBLE</TD><TD>Size of the minor axis of the source.</TD></TR>
+           <TR><TD>pa</TD><TD>deg</TD><TD>phys.angSize;pos.posAng;em.radio;stat.fit</TD><TD>DOUBLE</TD><TD>Position angle of the source, east of north.</TD></TR>
+           <TR><TD>e_maj_axis</TD><TD>arcsec</TD><TD>stat.error;phys.angSize.smajAxis;em.radio</TD><TD>DOUBLE</TD><TD>Uncertainty in the source major axis.</TD></TR>
+           <TR><TD>e_min_axis</TD><TD>arcsec</TD><TD>stat.error;phys.angSize.sminAxis;em.radio</TD><TD>DOUBLE</TD><TD>Uncertainty in the source minor axis.</TD></TR>
+           <TR><TD>e_pa</TD><TD>deg</TD><TD>stat.error;phys.angSize;pos.posAng;em.radio</TD><TD>DOUBLE</TD><TD>Uncertainty in the source PA.</TD></TR>
+           <TR><TD>dc_maj_axis</TD><TD>arcsec</TD><TD>phys.angSize.smajAxis;em.radio</TD><TD>DOUBLE</TD><TD>Deconvolved source major axis.</TD></TR>
+           <TR><TD>dc_min_axis</TD><TD>arcsec</TD><TD>phys.angSize.sminAxis;em.radio</TD><TD>DOUBLE</TD><TD>Deconvolved source minor axis.</TD></TR>
+           <TR><TD>dc_pa</TD><TD>deg</TD><TD>phys.angSize;pos.posAng;em.radio</TD><TD>DOUBLE</TD><TD>Deconvolved source PA.</TD></TR>
+           <TR><TD>e_dc_maj_axis</TD><TD>arcsec</TD><TD>stat.error;phys.angSize.smajAxis;em.radio</TD><TD>DOUBLE</TD><TD>Uncertainty in the deconvolved source major axis.</TD></TR>
+           <TR><TD>e_dc_min_axis</TD><TD>arcsec</TD><TD>stat.error;phys.angSize.sminAxis;em.radio</TD><TD>DOUBLE</TD><TD>Uncertainty in the deconvolved source minor axis.</TD></TR>
+           <TR><TD>e_dc_pa</TD><TD>deg</TD><TD>stat.error;phys.angSize;pos.posAng;em.radio</TD><TD>DOUBLE</TD><TD>Uncertainty in the deconvolved source PA.</TD></TR>
+           <TR><TD>noise</TD><TD>mJy.beam-1</TD><TD>stat.stdev;phot.flux.density</TD><TD>DOUBLE</TD><TD>Local estimate of the root-mean-square noise.</TD></TR>
+           <TR><TD>tile_l</TD><TD>deg</TD><TD>pos.dirCos</TD><TD>DOUBLE</TD><TD>Direction cosine l of the source with respect to the field
+centre.</TD></TR>
+           <TR><TD>tile_m</TD><TD>deg</TD><TD>pos.dirCos</TD><TD>DOUBLE</TD><TD>Direction cosine m of the source with respect to the field
+centre.</TD></TR>
+           <TR><TD>tile_sep</TD><TD>deg</TD><TD>pos.angDistance</TD><TD>DOUBLE</TD><TD>Angular separation from the field centre.</TD></TR>
+           <TR><TD>psf_maj</TD><TD>arcsec</TD><TD>instr.det.psf</TD><TD>DOUBLE</TD><TD>Major axis FWHM of the PSF for the field.</TD></TR>
+           <TR><TD>psf_min</TD><TD>arcsec</TD><TD>instr.det.psf</TD><TD>DOUBLE</TD><TD>Minor axis FWHM of the PSF for the field.</TD></TR>
+           <TR><TD>psf_pa</TD><TD>deg</TD><TD>instr.det.psf</TD><TD>DOUBLE</TD><TD>PA of the PSF for the field.</TD></TR>
+           <TR><TD>s_code</TD><TD></TD><TD>meta.code.class</TD><TD>VARCHAR</TD><TD>Source structure classification by PyBDSF.</TD></TR>
+           <TR><TD>flag</TD><TD></TD><TD>meta.code</TD><TD>BIGINT</TD><TD>Source type flag. 0 == unresolved, 1 == resolved, 2 == spurious.</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href='https://casda.csiro.au/casda_vo_tools/votable.xsl' type='text/xsl'?>
+<VOTABLE version="1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC/v1.30" >
+<RESOURCE name="CASDA TAP Result" type='results'>
+<INFO name="QUERY_STATUS" value="OK">Successful query</INFO>
+<INFO name="Instrument" value="ASKAP">Instrument from which data originated </INFO>
+<INFO name="Server" value="https://casda.csiro.au/casda_vo_tools//tap">URL of the CASDA VO endpoint used </INFO>
+<INFO name="Service Short Name" value="CASDA TAP">Short name for the TAP service </INFO>
+<INFO name="Service Title" value="CSIRO ASKAP Science Data Archive TAP service">TAP service title </INFO>
+<INFO name="Identifier" value="ivo://casda.csiro.au/casda/TAP">Unique resource registry identifier</INFO>
+<INFO name="Service Publisher" value="The CASDA team">Publisher for the TAP service</INFO>
+<INFO name="Further Information" value="http://www.atnf.csiro.au/projects/askap/index.html">Link to further information on the data and usage of the service</INFO>
+<INFO name="Contact Person" value="CASDA Support &lt;atnf-datasup@csiro.au&gt;">Who to contact about this service </INFO>
+<INFO name="Copyright" value="Creative Commons Attribution 4.0 International Licence">CASDA's Data license</INFO>
+<INFO name="Query" value="SELECT DISTANCE(POINT(&apos;ICRS&apos;, ra, dec), POINT(&apos;ICRS&apos;, 20.0, -29.999999999999996)) AS dist, gaussian_id, ra, dec, total_flux FROM AS110.racs_low2_v02 WHERE 1 = CONTAINS(POINT(&apos;ICRS&apos;, ra, dec), CIRCLE(&apos;ICRS&apos;, 20.0, -29.999999999999996, 0.5)) ORDER BY dist">Query submitted by the user</INFO>
+<INFO name="Execution Time" value="3006ms">Time taken to execute query</INFO>
+<INFO name="Datetime Requested" value="2026-12-15 15:10:13 UTC">Date and time that the request was received</INFO>
+<INFO name="Table Name" value="AS110.racs_low2_v02">Name of the table queried</INFO>
+<INFO name="Table Description" value="ASKAP Level 7 catalogue">Description of the table queried</INFO>
+<INFO name="Table Long Description" value=" ">Long description of the table queried</INFO>
+<INFO name="Catalogue Name" value="RACS_low2 ">Parameter supplied with Level 7 table (Derived Catalogues)</INFO>
+<INFO name="Principal Fields" value="Gaussian_ID,RA,Dec,Total_flux,E_Total_flux,Maj_axis,Min_axis,PA,Noise ">Parameter supplied with Level 7 table (Derived Catalogues)</INFO>
+<INFO name="Indexed Fields" value="Gaussian_ID,RA,Dec,Total_flux,Peak_flux,Maj_axis,Min_axis,PA,Flag,Field_ID ">Parameter supplied with Level 7 table (Derived Catalogues)</INFO>
+<INFO name="Thisversion" value="v2 ">Parameter supplied with Level 7 table (Derived Catalogues)</INFO>
+<INFO name="Latestversion" value="v2">Parameter supplied with Level 7 table (Derived Catalogues)</INFO>
+<TABLE name="results">
+  <FIELD ID="dist" name="dist" datatype="double"> </FIELD>
+<FIELD name="gaussian_id" ID="gaussian_id" datatype="char" arraysize="18" ucd="meta.id;meta.main" >
+ <DESCRIPTION>Unique identifier based on the field the component is located in
+and the index assigned by PyBDSF.</DESCRIPTION>
+</FIELD>
+<FIELD name="ra" ID="ra" datatype="double" unit="deg" ucd="pos.eq.ra;meta.main" >
+ <DESCRIPTION>J2000 right ascension of the source.</DESCRIPTION>
+</FIELD>
+<FIELD name="dec" ID="dec" datatype="double" unit="deg" ucd="pos.eq.dec;meta.main" >
+ <DESCRIPTION>J2000 declination of the source.</DESCRIPTION>
+</FIELD>
+<FIELD name="total_flux" ID="total_flux" datatype="double" unit="mJy" ucd="phot.flux.density;em.radio;stat.fit" >
+ <DESCRIPTION>Total flux density of the source.</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+           <TR><TD>0.030060217530394808</TD><TD>RACS_0124-31_8502</TD><TD>19.965357</TD><TD>-30.001879</TD><TD>5.34</TD></TR>
+           <TR><TD>0.03457879692515006</TD><TD>RACS_0124-31_8501</TD><TD>19.960219</TD><TD>-30.002972</TD><TD>8.669</TD></TR>
+           <TR><TD>0.03569135243662185</TD><TD>RACS_0124-31_8503</TD><TD>19.959031</TD><TD>-30.003883</TD><TD>2.191</TD></TR>
+           <TR><TD>0.09301245982094496</TD><TD>RACS_0124-31_8610</TD><TD>19.897916</TD><TD>-29.971135</TD><TD>0.889</TD></TR>
+           <TR><TD>0.0948250628063148</TD><TD>RACS_0124-31_8490</TD><TD>19.980236</TD><TD>-30.093269</TD><TD>7.984</TD></TR>
+           <TR><TD>0.09864213423966407</TD><TD>RACS_0124-31_8311</TD><TD>20.098593</TD><TD>-29.950642</TD><TD>9.385</TD></TR>
+           <TR><TD>0.12307700801893663</TD><TD>RACS_0124-31_8395</TD><TD>20.048906</TD><TD>-30.115569</TD><TD>0.815</TD></TR>
+           <TR><TD>0.12484292841691509</TD><TD>RACS_0124-31_8485</TD><TD>19.992701</TD><TD>-30.124683</TD><TD>0.875</TD></TR>
+           <TR><TD>0.13532660636451238</TD><TD>RACS_0124-31_8260</TD><TD>20.146602</TD><TD>-29.953239</TD><TD>1.693</TD></TR>
+           <TR><TD>0.14279185491841812</TD><TD>RACS_0124-31_8469</TD><TD>19.988945</TD><TD>-30.142471</TD><TD>18.86</TD></TR>
+           <TR><TD>0.1476385376644189</TD><TD>RACS_0124-31_8272</TD><TD>20.135212</TD><TD>-29.91015</TD><TD>1.513</TD></TR>
+           <TR><TD>0.15213901700825877</TD><TD>RACS_0124-31_8652</TD><TD>19.866477</TD><TD>-30.098936</TD><TD>0.864</TD></TR>
+           <TR><TD>0.15226926500230803</TD><TD>RACS_0124-31_8720</TD><TD>19.824191</TD><TD>-30.002201</TD><TD>1.341</TD></TR>
+           <TR><TD>0.1673709146717698</TD><TD>RACS_0124-31_8199</TD><TD>20.19149</TD><TD>-29.977517</TD><TD>16.14</TD></TR>
+           <TR><TD>0.16740428283400147</TD><TD>RACS_0124-31_8200</TD><TD>20.191582</TD><TD>-29.977857</TD><TD>21.97</TD></TR>
+           <TR><TD>0.1678305695806593</TD><TD>RACS_0124-31_8637</TD><TD>19.879631</TD><TD>-29.868523</TD><TD>2.588</TD></TR>
+           <TR><TD>0.16851281815564412</TD><TD>RACS_0124-31_8201</TD><TD>20.192638</TD><TD>-29.97638</TD><TD>2.75</TD></TR>
+           <TR><TD>0.17704727186661415</TD><TD>RACS_0124-31_8543</TD><TD>19.947295</TD><TD>-30.171073</TD><TD>1.594</TD></TR>
+           <TR><TD>0.17941576338732212</TD><TD>RACS_0124-31_8558</TD><TD>19.936069</TD><TD>-29.829356</TD><TD>15.95</TD></TR>
+           <TR><TD>0.18197446112636453</TD><TD>RACS_0124-31_8573</TD><TD>19.921586</TD><TD>-30.168852</TD><TD>0.995</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW" />
+</RESOURCE>
+</VOTABLE>

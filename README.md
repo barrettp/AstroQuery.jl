@@ -36,6 +36,10 @@ query(Gaia(), "M 67"; radius = 0.05u"°", columns = ["ra", "dec", "parallax"])
 # An object of NED, under the name that NED prefers
 query(Ned(), "NGC 1068")
 
+# The observations of NRAO of an object, and of CASDA that cover it
+query(Nrao(), "Crab"; columns = ["obs_id", "facility_name"], maxrec = 10)
+query(Casda(), "NGC 1313"; columns = ["obs_id", "obs_collection"], maxrec = 10)
+
 # The 2MASS sources of IRSA around an object, the nearest first
 query(Irsa(), "M 31"; catalog = "fp_psc", radius = 0.01u"°", columns = ["designation", "j_m"])
 

@@ -1,0 +1,4 @@
+headers = [["accept-ranges", "bytes"], ["location", "https://data-query.nrao.edu/tapResults/result_kaig0im2913h2csf.xml"]]
+method = "GET"
+status = 303
+url = "https://data-query.nrao.edu/tap/async/kaig0im2913h2csf/results/result"

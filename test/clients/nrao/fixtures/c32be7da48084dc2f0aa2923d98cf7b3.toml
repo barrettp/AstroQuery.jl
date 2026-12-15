@@ -1,0 +1,4 @@
+headers = [["accept-ranges", "bytes"], ["content-type", "text/plain;charset=ISO-8859-1"]]
+method = "GET"
+status = 200
+url = "https://data-query.nrao.edu/tap/async/kaig0im2913h2csf/phase"

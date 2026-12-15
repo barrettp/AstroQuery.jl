@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK" />
+    <INFO name="QUERY" value="SELECT * FROM tap_schema.obscore WHERE 1 = CONTAINS(POINT('ICRS', s_ra, s_dec), CIRCLE('ICRS', 83.63322, 22.01446, 0.001))" />
+    <TABLE>
+      <FIELD name="dataproduct_type" datatype="char" arraysize="255">
+        <DESCRIPTION>Logical data product type (image etc.)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="calib_level" datatype="int">
+        <DESCRIPTION>Calibration level {0, 1, 2, 3}</DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_collection" datatype="char" arraysize="255">
+        <DESCRIPTION>Name of the data collection</DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_id" datatype="char" arraysize="255">
+        <DESCRIPTION>Observation ID</DESCRIPTION>
+      </FIELD>
+      <FIELD name="s_ra" datatype="double">
+        <DESCRIPTION>Central right ascension, ICRS</DESCRIPTION>
+      </FIELD>
+      <FIELD name="s_dec" datatype="double">
+        <DESCRIPTION>Central declination, ICRS</DESCRIPTION>
+      </FIELD>
+      <FIELD name="s_fov" datatype="double">
+        <DESCRIPTION>Diameter (bounds) of the covered region</DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_publisher_did" datatype="char" arraysize="255">
+        <DESCRIPTION>Dataset identifier given by the publisher</DESCRIPTION>
+      </FIELD>
+      <FIELD name="access_url" datatype="char" arraysize="255">
+        <DESCRIPTION>URL used to access (download) data</DESCRIPTION>
+      </FIELD>
+      <FIELD name="access_format" datatype="char" arraysize="255">
+        <DESCRIPTION>File content format</DESCRIPTION>
+      </FIELD>
+      <FIELD name="target_name" datatype="char" arraysize="255">
+        <DESCRIPTION>Astronomical object observed, if any</DESCRIPTION>
+      </FIELD>
+      <FIELD name="s_region" datatype="char" arraysize="255">
+        <DESCRIPTION>Region covered as specified in STC or ADQL</DESCRIPTION>
+      </FIELD>
+      <FIELD name="s_resolution" datatype="double">
+        <DESCRIPTION>Spatial resolution of data as FWHM</DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_min" datatype="double">
+        <DESCRIPTION>Start time in MJD</DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_max" datatype="double">
+        <DESCRIPTION>Stop time in MJD</DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_exptime" datatype="double">
+        <DESCRIPTION>Total exposure time</DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_resolution" datatype="double">
+        <DESCRIPTION>Temporal resolution in FWHM</DESCRIPTION>
+      </FIELD>
+      <FIELD name="freq_min" datatype="double">
+        <DESCRIPTION>frequency low end</DESCRIPTION>
+      </FIELD>
+      <FIELD name="freq_max" datatype="double">
+        <DESCRIPTION>frequency high end</DESCRIPTION>
+      </FIELD>
+      <FIELD name="em_min" datatype="double">
+        <DESCRIPTION>Start in spectral coordinates</DESCRIPTION>
+      </FIELD>
+      <FIELD name="em_max" datatype="double">
+        <DESCRIPTION>Stop in spectral coordinates</DESCRIPTION>
+      </FIELD>
+      <FIELD name="em_res_power" datatype="double">
+        <DESCRIPTION>Spectral resolving power</DESCRIPTION>
+      </FIELD>
+      <FIELD name="em_xel" datatype="double">
+        <DESCRIPTION />
+      </FIELD>
+      <FIELD name="o_ucd" datatype="char" arraysize="255">
+        <DESCRIPTION>UCD of observable (eg. phot. flux density)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="facility_name" datatype="char" arraysize="255">
+        <DESCRIPTION>Name of the facility used for observation</DESCRIPTION>
+      </FIELD>
+      <FIELD name="instrument_name" datatype="char" arraysize="255">
+        <DESCRIPTION>Name of the instrument for this obs.</DESCRIPTION>
+      </FIELD>
+      <FIELD name="pol_states" datatype="char" arraysize="255">
+        <DESCRIPTION>List of polarization states or NULL</DESCRIPTION>
+      </FIELD>
+      <FIELD name="configuration" datatype="char" arraysize="255">
+        <DESCRIPTION>Array configuration used</DESCRIPTION>
+      </FIELD>
+      <FIELD name="access_estsize" datatype="long">
+        <DESCRIPTION>Estimated size of dataset in kbytes</DESCRIPTION>
+      </FIELD>
+      <FIELD name="num_antennas" datatype="short">
+        <DESCRIPTION>Number of antennas used</DESCRIPTION>
+      </FIELD>
+      <FIELD name="max_uv_dist" datatype="double">
+        <DESCRIPTION>Maximum UV Distance</DESCRIPTION>
+      </FIELD>
+      <FIELD name="spw_names" datatype="char" arraysize="5600">
+        <DESCRIPTION>Names of the spectral windows in this product, separated by commas, in the same order as the rest of the spectral window fields</DESCRIPTION>
+      </FIELD>
+      <FIELD name="center_frequencies" datatype="char" arraysize="5600">
+        <DESCRIPTION>Center frequencies of the spectral windows in this product, separated by commas, in the same order as the rest of the spectral window fields</DESCRIPTION>
+      </FIELD>
+      <FIELD name="bandwidths" datatype="char" arraysize="5600">
+        <DESCRIPTION>Bandwidths of the spectral windows in this product, separated by commas, in the same order as the rest of the spectral window fields</DESCRIPTION>
+      </FIELD>
+      <FIELD name="nums_channels" datatype="char" arraysize="2000">
+        <DESCRIPTION>Number of channels of each spectral window in this product, separated by commas, in the same order as the rest of the spectral window fields</DESCRIPTION>
+      </FIELD>
+      <FIELD name="spectral_resolutions" datatype="char" arraysize="5600">
+        <DESCRIPTION>Spectral Resolutions of the spectral windows in this product, separated by commas, in the same order as the rest of the spectral window fields</DESCRIPTION>
+      </FIELD>
+      <FIELD name="aggregate_bandwidth" datatype="double">
+        <DESCRIPTION>Aggregate bandwidth across all spectral windows in this product</DESCRIPTION>
+      </FIELD>
+      <FIELD name="scan_num" datatype="int">
+        <DESCRIPTION>The scan number for this entry.</DESCRIPTION>
+      </FIELD>
+      <FIELD name="project_code" datatype="char" arraysize="5600">
+        <DESCRIPTION>The project code for this entry.</DESCRIPTION>
+      </FIELD>
+      <FIELD name="proprietary_status" datatype="char" arraysize="5600">
+        <DESCRIPTION>The proprietary status of this entry</DESCRIPTION>
+      </FIELD>
+      <FIELD name="qa_notes" datatype="char" arraysize="5600">
+        <DESCRIPTION>QA notes associated with this entry</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>visibility</TD>
+            <TD>1</TD>
+            <TD />
+            <TD>uid://alma/execblock/09f4a251-851d-48f6-ab0b-9852fe9eb723</TD>
+            <TD>83.63322083333334</TD>
+            <TD>22.01446111111111</TD>
+            <TD>7.979183905028563E-6</TD>
+            <TD>uid___A002_X71e4ae_X1138</TD>
+            <TD>https://data.nrao.edu/portal/#/productViewer/uid___A002_X71e4ae_X1138</TD>
+            <TD>Execution Block</TD>
+            <TD>Crab_nebula</TD>
+            <TD />
+            <TD />
+            <TD>56602.226055555555</TD>
+            <TD>56602.2261</TD>
+            <TD>3.84</TD>
+            <TD>0.48</TD>
+            <TD>9.3994575E10</TD>
+            <TD>1.05994575E11</TD>
+            <TD>0.0031230145870222354</TD>
+            <TD>0.00282837548997201</TD>
+            <TD />
+            <TD />
+            <TD />
+            <TD>ALMA</TD>
+            <TD>ALMA</TD>
+            <TD>XX, YY</TD>
+            <TD />
+            <TD>4238351</TD>
+            <TD>30</TD>
+            <TD>1018.396375999786</TD>
+            <TD>ALMA_RB_03#BB_1#SW-01#FULL_RES , ALMA_RB_03#BB_2#SW-01#FULL_RES , ALMA_RB_03#BB_3#SW-01#FULL_RES , ALMA_RB_03#BB_4#SW-01#FULL_RES</TD>
+            <TD>94994575000,96932075000,105010200000,107010200000</TD>
+            <TD>2000000000,2000000000,2000000000,2000000000</TD>
+            <TD>128,128,128,128</TD>
+            <TD>15625000,15625000,15625000,15625000</TD>
+            <TD>7.9375E9</TD>
+            <TD>8</TD>
+            <TD>2012.1.01099.S</TD>
+            <TD>PUBLIC</TD>
+            <TD />
+          </TR>
+          <TR>
+            <TD>visibility</TD>
+            <TD>1</TD>
+            <TD />
+            <TD>uid://alma/execblock/09f4a251-851d-48f6-ab0b-9852fe9eb723</TD>
+            <TD>83.63322083333334</TD>
+            <TD>22.01446111111111</TD>
+            <TD>7.979183905028563E-6</TD>
+            <TD>uid___A002_X71e4ae_X1138</TD>
+            <TD>https://data.nrao.edu/portal/#/productViewer/uid___A002_X71e4ae_X1138</TD>
+            <TD>Execution Block</TD>
+            <TD>Crab_nebula</TD>
+            <TD />
+            <TD />
+            <TD>56602.226123333334</TD>
+            <TD>56602.22616777778</TD>
+            <TD>3.84</TD>
+            <TD>0.48</TD>
+            <TD>9.3994575E10</TD>
+            <TD>1.05994575E11</TD>
+            <TD>0.0031230145870222354</TD>
+            <TD>0.00282837548997201</TD>
+            <TD />
+            <TD />
+            <TD />
+            <TD>ALMA</TD>
+            <TD>ALMA</TD>
+            <TD>XX, YY</TD>
+            <TD />
+            <TD>4238351</TD>
+            <TD>30</TD>
+            <TD>1018.396375999786</TD>
+            <TD>ALMA_RB_03#BB_1#SW-01#FULL_RES , ALMA_RB_03#BB_2#SW-01#FULL_RES , ALMA_RB_03#BB_3#SW-01#FULL_RES , ALMA_RB_03#BB_4#SW-01#FULL_RES</TD>
+            <TD>94994575000,96932075000,105010200000,107010200000</TD>
+            <TD>2000000000,2000000000,2000000000,2000000000</TD>
+            <TD>128,128,128,128</TD>
+            <TD>15625000,15625000,15625000,15625000</TD>
+            <TD>7.9375E9</TD>
+            <TD>8</TD>
+            <TD>2012.1.01099.S</TD>
+            <TD>PUBLIC</TD>
+            <TD />
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+    <INFO name="QUERY_STATUS" value="OVERFLOW" />
+  </RESOURCE>
+</VOTABLE>
