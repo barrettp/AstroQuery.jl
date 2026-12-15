@@ -6,7 +6,7 @@ written in Julia, along the lines of Python's
 
 !!! warning "Early development"
     TAP services can be queried, also with jobs, object names resolved, and SIMBAD,
-    VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO and SDSS asked through clients of their own. Names may still change.
+    VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS and the NASA Exoplanet Archive asked through clients of their own. Names may still change.
 
 ## Installation
 
@@ -103,6 +103,7 @@ lists the addresses of the data servers of many services.
 - [ALMA](alma.md): its client, `Alma`.
 - [ESO](eso.md): its client, `Eso`.
 - [SDSS](sdss.md): its client, `Sdss`.
+- [Exoplanet Archive](exoplanets.md): its client, `Exoplanets`.
 - [Design](design.md): how the package is meant to behave.
 - [Names, coordinates and queries](queries.md): what you can call.
 - [Virtual Observatory](vo.md): TAP queries and jobs, DataLink, service metadata, ADQL and

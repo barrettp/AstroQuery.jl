@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK"/>
+  <TABLE>
+    <FIELD ID="catalog" arraysize="*" datatype="char" name="catalog"/>
+    <FIELD ID="title" arraysize="*" datatype="char" name="title"/>
+    <DATA>
+      <TABLEDATA>
+        <TR>
+        <TD><![CDATA[CUMULATIVE]]></TD>
+        <TD><![CDATA[Cumulative KOI Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[DI_STARS_EXEP]]></TD>
+        <TD><![CDATA[HWO ExEp Precursor Science Stars]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[K2TARGETS]]></TD>
+        <TD><![CDATA[K2 Stellar Targets]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[KEPLERSTELLAR]]></TD>
+        <TD><![CDATA[Kepler Stellar Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[KEPLERTIMESERIES]]></TD>
+        <TD><![CDATA[Kepler Time Series]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q12_KOI]]></TD>
+        <TD><![CDATA[Q1-Q12 KOI Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q12_KS]]></TD>
+        <TD><![CDATA[Q1-Q12 Kepler Stellar Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q12_TCE]]></TD>
+        <TD><![CDATA[Q1-Q12 TCE Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q16_KOI]]></TD>
+        <TD><![CDATA[Q1-Q16 KOI Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q16_KS]]></TD>
+        <TD><![CDATA[Q1-Q16 Kepler Stellar Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q16_TCE]]></TD>
+        <TD><![CDATA[Q1-Q16 TCE Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q17_DR24_KOI]]></TD>
+        <TD><![CDATA[Q1-Q17 DR24 KOI Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q17_DR24_KS]]></TD>
+        <TD><![CDATA[Q1-Q17 DR24 Kepler Stellar Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q17_DR24_TCE]]></TD>
+        <TD><![CDATA[Q1-Q17 DR24 TCE Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q17_DR25_KOI]]></TD>
+        <TD><![CDATA[Q1-Q17 DR25 KOI Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q17_DR25_KS]]></TD>
+        <TD><![CDATA[Q1-Q17 DR25 Kepler Stellar Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q17_DR25_SUP_KOI]]></TD>
+        <TD><![CDATA[Q1-Q17 DR25 Supplemental KOI Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q17_DR25_SUP_KS]]></TD>
+        <TD><![CDATA[Q1-Q17 DR25 Supplemental Kepler Stellar Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q17_DR25_TCE]]></TD>
+        <TD><![CDATA[Q1-Q17 DR25 TCE Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q6_KOI]]></TD>
+        <TD><![CDATA[Q1-Q6 KOI Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[Q1_Q8_KOI]]></TD>
+        <TD><![CDATA[Q1-Q8 KOI Delivery]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[TD]]></TD>
+        <TD><![CDATA[Transit Detection Table]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[emissionspec]]></TD>
+        <TD><![CDATA[Emission Spectroscopy]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[k2names]]></TD>
+        <TD><![CDATA[K2 Names]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[k2pandc]]></TD>
+        <TD><![CDATA[K2 Planets and Candidates]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[kelttimeseries]]></TD>
+        <TD><![CDATA[KELT]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[keplernames]]></TD>
+        <TD><![CDATA[Kepler Names]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[ml]]></TD>
+        <TD><![CDATA[Microlensing Planets]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[nexolist]]></TD>
+        <TD><![CDATA[NExoList (NASA Exoplanet Archive Atmospheric Observation List)]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[object_aliases]]></TD>
+        <TD><![CDATA[Object Aliases]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[observations]]></TD>
+        <TD><![CDATA[OBSERVATIONS table]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pandora]]></TD>
+        <TD><![CDATA[Pandora Mission]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[ps]]></TD>
+        <TD><![CDATA[Planetary Systems]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pscomppars]]></TD>
+        <TD><![CDATA[PSCOMPPARS]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[spectra]]></TD>
+        <TD><![CDATA[Atmospheric Spectroscopy]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[stellarhosts]]></TD>
+        <TD><![CDATA[Stellar Hosts]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[stellarhosts]]></TD>
+        <TD><![CDATA[Stellar Hosts]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[superwasptimeseries]]></TD>
+        <TD><![CDATA[SuperWASP]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[toi]]></TD>
+        <TD><![CDATA[TESS Project Candidates]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[transitspec]]></TD>
+        <TD><![CDATA[Transit Spectroscopy]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[ukirttimeseries]]></TD>
+        <TD><![CDATA[UKIRT]]></TD>
+        </TR>
+      </TABLEDATA>
+    </DATA>
+  </TABLE>
+  </RESOURCE>
+</VOTABLE>

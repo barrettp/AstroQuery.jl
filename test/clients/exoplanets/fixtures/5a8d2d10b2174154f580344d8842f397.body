@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Sesame xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:noNamespaceSchemaLocation="https://vizier.cds.unistra.fr/xml/sesame_4x.xsd">
+<Target option="SNV">
+  <name>Gl 876</name>
+  <!-- Q2121714 #1 -->
+  <INFO> *** NNNothing found *** </INFO>
+</Target>
+</Sesame>
+<!--- ====Done (2026-Dec-15,19:57:57z)==== -->

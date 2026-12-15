@@ -1,0 +1,655 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK"/>
+  <TABLE>
+    <FIELD ID="column" arraysize="*" datatype="char" name="column"/>
+    <FIELD ID="unit" arraysize="*" datatype="char" name="unit">
+  <DESCRIPTION><![CDATA[ Column unit ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="ucd" arraysize="*" datatype="char" name="ucd">
+  <DESCRIPTION><![CDATA[ Column UCD ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="datatype" arraysize="*" datatype="char" name="datatype">
+  <DESCRIPTION><![CDATA[ Column datatype ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="description" arraysize="*" datatype="char" name="description">
+  <DESCRIPTION><![CDATA[ Column description ]]></DESCRIPTION>
+</FIELD>
+    <DATA>
+      <TABLEDATA>
+        <TR>
+        <TD><![CDATA[tid]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[TESS Input Catalog Identifier (TIC ID)]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[toi]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[TESS Object of Interest Identifier (TOI nnn.xx)]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[toipfx]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[TESS Object of Interest Prefix (Stellar Portion of TOI Name)]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[ctoi_alias]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[Community TESS Object of Interest Alias]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_pnum]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Number of Planets]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[tfopwg_disp]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[TFOPWG Disposition]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_tmag]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar TESS Magnitude Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_tmagerr1]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar TESS Magnitude Upper Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_tmagerr2]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar TESS Magnitude Lower Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_tmagsymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Stellar TESS Magnitude Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_tmaglim]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Stellar TESS Magnitude Limit Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[ra]]></TD>
+        <TD><![CDATA[deg]]></TD>
+        <TD><![CDATA[pos.eq.ra;meta.main]]></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Right Ascension (J2000) Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[raerr1]]></TD>
+        <TD><![CDATA[deg]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Right Ascension (J2000) Upper Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[raerr2]]></TD>
+        <TD><![CDATA[deg]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Right Ascension (J2000) Lower Undertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[rasymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Right Ascension (J2000) Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[rastr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[Right Ascension (J2000) String for Display]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[dec]]></TD>
+        <TD><![CDATA[deg]]></TD>
+        <TD><![CDATA[pos.eq.dec;meta.main]]></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Declination (J2000) Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[decerr1]]></TD>
+        <TD><![CDATA[deg]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Declination (J2000) Upper Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[decerr2]]></TD>
+        <TD><![CDATA[deg]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Declination (J2000) Lower Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[decsymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Declination (J2000) Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[decstr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[Declination (J2000) String for Display]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_pmra]]></TD>
+        <TD><![CDATA[mas/yr]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar Proper Motion in Right Ascension Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_pmraerr1]]></TD>
+        <TD><![CDATA[mas/yr]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar Proper Motion in Right Ascension Upper Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_pmraerr2]]></TD>
+        <TD><![CDATA[mas/yr]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar Proper Motion in Right Ascension Lower Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_pmrasymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Stellar Proper Motion in Right Ascension Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_pmralim]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[stellar proper motion in right ascension limit flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_pmdec]]></TD>
+        <TD><![CDATA[mas/yr]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar Proper Motion in Declination Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_pmdecerr1]]></TD>
+        <TD><![CDATA[mas/yr]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar Proper Motion in Declination Upper Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_pmdecerr2]]></TD>
+        <TD><![CDATA[mas/yr]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar Proper Motion in Declination Lower Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_pmdecsymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Stellar Proper Motion in Declination Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_pmdeclim]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Stellar Proper Motion in Declination Limit Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_tranmid]]></TD>
+        <TD><![CDATA[BJD]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Transit Midpoint Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_tranmiderr1]]></TD>
+        <TD><![CDATA[BJD]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Transit Midpoint Upper Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_tranmiderr2]]></TD>
+        <TD><![CDATA[BJD]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planit Transit Midpoint Lower Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_tranmidsymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Planet Transit Midpoint Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_tranmidlim]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Planet Transit Midpoint Limit Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_orbper]]></TD>
+        <TD><![CDATA[days]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Orbital Period Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_orbpererr1]]></TD>
+        <TD><![CDATA[days]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Orbital Period Upper Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_orbpererr2]]></TD>
+        <TD><![CDATA[days]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Orbital Period Lower Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_orbpersymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Planet Orbital Period Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_orbperlim]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Planet Orbital Period Limit Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_trandurh]]></TD>
+        <TD><![CDATA[hours]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Transit Duration Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_trandurherr1]]></TD>
+        <TD><![CDATA[hours]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Transit Duration Upper Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_trandurherr2]]></TD>
+        <TD><![CDATA[hours]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Transit Duration Lower Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_trandurhsymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Planet Transit Duration Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_trandurhlim]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Planet Transit Duration Limit Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_trandep]]></TD>
+        <TD><![CDATA[ppm]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Transit Depth Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_trandeperr1]]></TD>
+        <TD><![CDATA[ppm]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Transit Depth Upper Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_trandeperr2]]></TD>
+        <TD><![CDATA[ppm]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Transit Depth Lower Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_trandepsymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Planet Transit Depth Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_trandeplim]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Planet Transit Depth Limit Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_rade]]></TD>
+        <TD><![CDATA[R_Earth]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Radius Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_radeerr1]]></TD>
+        <TD><![CDATA[R_Earth]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Radius Upper Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_radeerr2]]></TD>
+        <TD><![CDATA[R_Earth]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Radius Lower Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_radesymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Planet Radius Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_radelim]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Planet Radius Limit Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_insol]]></TD>
+        <TD><![CDATA[Earth flux]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Insolation Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_insolerr1]]></TD>
+        <TD><![CDATA[Earth flux]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Insolation Upper Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_insolerr2]]></TD>
+        <TD><![CDATA[Earth flux]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Insolation Lower Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_insolsymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Planet Insolation Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_insollim]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Planet Insolation Limit Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_eqt]]></TD>
+        <TD><![CDATA[K]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Equilibrium Temperature Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_eqterr1]]></TD>
+        <TD><![CDATA[K]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Equilibrium Temperature Upper Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_eqterr2]]></TD>
+        <TD><![CDATA[K]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Planet Equilibrium Temperature Lower Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_eqtsymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Planet Equilibrium Temperature Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[pl_eqtlim]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Planet Equilibrium Temperature Limit Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_dist]]></TD>
+        <TD><![CDATA[pc]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar Distance Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_disterr1]]></TD>
+        <TD><![CDATA[pc]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar Distance Upper Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_disterr2]]></TD>
+        <TD><![CDATA[pc]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar Distance Lower Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_distsymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Stellar Distance Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_distlim]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Stellar Distance Limit Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_teff]]></TD>
+        <TD><![CDATA[K]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar Effective Temperature Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_tefferr1]]></TD>
+        <TD><![CDATA[K]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar Effective Termperature Upper Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_tefferr2]]></TD>
+        <TD><![CDATA[K]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar Effecitve Temperature Lower Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_teffsymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Stellar Effective Temperature Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_tefflim]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Stellar Effective Temperature Limit Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_logg]]></TD>
+        <TD><![CDATA[cm/s**2]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar log(g) Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_loggerr1]]></TD>
+        <TD><![CDATA[cm/s**2]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar log(g) Upper Uncertanty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_loggerr2]]></TD>
+        <TD><![CDATA[cm/s**2]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar log(g) Lower Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_loggsymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Stellar log(g) Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_logglim]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Stellar log(g) Limit Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_rad]]></TD>
+        <TD><![CDATA[R_Sun]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar Radius Value]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_raderr1]]></TD>
+        <TD><![CDATA[R_Sun]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar Radius Upper Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_raderr2]]></TD>
+        <TD><![CDATA[R_Sun]]></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Stellar Radius Lower Uncertainty]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_radsymerr]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Stellar Radius Symmetric Error Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[st_radlim]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Stellar Radius Limit Flag]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[sectors]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[Sectors (TBD)]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[toi_created]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[TOI Created Date]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[rowupdate]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[Last Update Date]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[release_date]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[Release Date]]></TD>
+        </TR>
+      </TABLEDATA>
+    </DATA>
+  </TABLE>
+  </RESOURCE>
+</VOTABLE>

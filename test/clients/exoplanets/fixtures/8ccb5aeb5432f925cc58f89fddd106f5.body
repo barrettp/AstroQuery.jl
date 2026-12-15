@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK"/>
+  <TABLE>
+    <FIELD ID="dist" datatype="double" name="dist"/>
+    <FIELD ID="pl_name" arraysize="*" datatype="char" name="pl_name">
+  <DESCRIPTION><![CDATA[ Planet Name ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_rade" datatype="double" name="pl_rade" unit="Earth Radius"/>
+    <DATA>
+      <TABLEDATA>
+        <TR>
+        <TD>4.07652602940811e-03</TD>
+        <TD><![CDATA[TRAPPIST-1 d]]></TD>
+        <TD>0.78800000</TD>
+        </TR>
+        <TR>
+        <TD>4.07652602940811e-03</TD>
+        <TD><![CDATA[TRAPPIST-1 g]]></TD>
+        <TD>1.12900000</TD>
+        </TR>
+        <TR>
+        <TD>4.07652602940811e-03</TD>
+        <TD><![CDATA[TRAPPIST-1 b]]></TD>
+        <TD>1.11600000</TD>
+        </TR>
+        <TR>
+        <TD>4.07652602940811e-03</TD>
+        <TD><![CDATA[TRAPPIST-1 e]]></TD>
+        <TD>0.92000000</TD>
+        </TR>
+        <TR>
+        <TD>4.07652602940811e-03</TD>
+        <TD><![CDATA[TRAPPIST-1 f]]></TD>
+        <TD>1.04500000</TD>
+        </TR>
+        <TR>
+        <TD>4.07652602940811e-03</TD>
+        <TD><![CDATA[TRAPPIST-1 h]]></TD>
+        <TD>0.75500000</TD>
+        </TR>
+        <TR>
+        <TD>4.07652602940811e-03</TD>
+        <TD><![CDATA[TRAPPIST-1 c]]></TD>
+        <TD>1.09700000</TD>
+        </TR>
+      </TABLEDATA>
+    </DATA>
+  </TABLE>
+  </RESOURCE>
+</VOTABLE>

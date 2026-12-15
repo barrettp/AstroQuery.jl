@@ -1,0 +1,2417 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OVERFLOW"/>
+  <TABLE>
+    <FIELD ID="dist" datatype="double" name="dist"/>
+    <FIELD ID="systemid" arraysize="*" datatype="char" name="systemid"/>
+    <FIELD ID="sy_name" arraysize="*" datatype="char" name="sy_name"/>
+    <FIELD ID="objectid" arraysize="*" datatype="char" name="objectid"/>
+    <FIELD ID="pl_name" arraysize="*" datatype="char" name="pl_name">
+  <DESCRIPTION><![CDATA[ Planet Name ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_letter" arraysize="*" datatype="char" name="pl_letter">
+  <DESCRIPTION><![CDATA[ Planet Letter ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="hostid" arraysize="*" datatype="char" name="hostid"/>
+    <FIELD ID="hostname" arraysize="*" datatype="char" name="hostname">
+  <DESCRIPTION><![CDATA[ Host Name ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="hd_name" arraysize="*" datatype="char" name="hd_name">
+  <DESCRIPTION><![CDATA[ HD ID ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="hip_name" arraysize="*" datatype="char" name="hip_name">
+  <DESCRIPTION><![CDATA[ HIP ID ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="tic_id" arraysize="*" datatype="char" name="tic_id">
+  <DESCRIPTION><![CDATA[ TIC ID ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="gaia_dr2_id" arraysize="*" datatype="char" name="gaia_dr2_id">
+  <DESCRIPTION><![CDATA[ Gaia DR2_ID ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="ttv_flag" datatype="int" name="ttv_flag"/>
+    <FIELD ID="ptv_flag" datatype="int" name="ptv_flag"/>
+    <FIELD ID="tran_flag" datatype="int" name="tran_flag"/>
+    <FIELD ID="rv_flag" datatype="int" name="rv_flag"/>
+    <FIELD ID="ast_flag" datatype="int" name="ast_flag"/>
+    <FIELD ID="obm_flag" datatype="int" name="obm_flag"/>
+    <FIELD ID="micro_flag" datatype="int" name="micro_flag"/>
+    <FIELD ID="etv_flag" datatype="int" name="etv_flag"/>
+    <FIELD ID="ima_flag" datatype="int" name="ima_flag"/>
+    <FIELD ID="dkin_flag" datatype="int" name="dkin_flag"/>
+    <FIELD ID="pul_flag" datatype="int" name="pul_flag"/>
+    <FIELD ID="pl_controv_flag" datatype="int" name="pl_controv_flag"/>
+    <FIELD ID="pl_pubdate" arraysize="*" datatype="char" name="pl_pubdate"/>
+    <FIELD ID="disc_pubdate" arraysize="*" datatype="char" name="disc_pubdate">
+  <DESCRIPTION><![CDATA[ Discovery Publication Date ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="disc_year" datatype="int" name="disc_year"/>
+    <FIELD ID="disc_refid" datatype="int" name="disc_refid"/>
+    <FIELD ID="disc_method" arraysize="*" datatype="char" name="disc_method"/>
+    <FIELD ID="discoverymethod" arraysize="*" datatype="char" name="discoverymethod">
+  <DESCRIPTION><![CDATA[ Discovery Method ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="disc_locale" arraysize="*" datatype="char" name="disc_locale">
+  <DESCRIPTION><![CDATA[ Discovery Locale ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="disc_facility" arraysize="*" datatype="char" name="disc_facility">
+  <DESCRIPTION><![CDATA[ Discovery Facility ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="disc_instrument" arraysize="*" datatype="char" name="disc_instrument">
+  <DESCRIPTION><![CDATA[ Discovery Instrument ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="disc_telescope" arraysize="*" datatype="char" name="disc_telescope">
+  <DESCRIPTION><![CDATA[ Discovery Telescope ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="disc_refname" arraysize="*" datatype="char" name="disc_refname">
+  <DESCRIPTION><![CDATA[ Discovery Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_snum" datatype="int" name="sy_snum"/>
+    <FIELD ID="sy_pnum" datatype="int" name="sy_pnum"/>
+    <FIELD ID="sy_mnum" datatype="int" name="sy_mnum"/>
+    <FIELD ID="cb_flag" datatype="int" name="cb_flag"/>
+    <FIELD ID="st_nphot" datatype="int" name="st_nphot"/>
+    <FIELD ID="st_nrvc" datatype="int" name="st_nrvc"/>
+    <FIELD ID="st_nspec" datatype="int" name="st_nspec"/>
+    <FIELD ID="pl_nespec" datatype="int" name="pl_nespec"/>
+    <FIELD ID="pl_ntranspec" datatype="int" name="pl_ntranspec"/>
+    <FIELD ID="pl_nnotes" datatype="int" name="pl_nnotes"/>
+    <FIELD ID="ra" datatype="double" name="ra" unit="deg"/>
+    <FIELD ID="raerr1" datatype="double" name="raerr1"/>
+    <FIELD ID="raerr2" datatype="double" name="raerr2"/>
+    <FIELD ID="rasymerr" datatype="int" name="rasymerr"/>
+    <FIELD ID="rastr" arraysize="*" datatype="char" name="rastr" unit="sexagesimal">
+  <DESCRIPTION><![CDATA[ RA ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="ra_solnid" arraysize="*" datatype="char" name="ra_solnid"/>
+    <FIELD ID="ra_reflink" arraysize="*" datatype="char" name="ra_reflink">
+  <DESCRIPTION><![CDATA[ RA Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="dec" datatype="double" name="dec" unit="deg"/>
+    <FIELD ID="decerr1" datatype="double" name="decerr1"/>
+    <FIELD ID="decerr2" datatype="double" name="decerr2"/>
+    <FIELD ID="decsymerr" datatype="int" name="decsymerr"/>
+    <FIELD ID="decstr" arraysize="*" datatype="char" name="decstr" unit="sexagesimal">
+  <DESCRIPTION><![CDATA[ Dec ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="dec_solnid" arraysize="*" datatype="char" name="dec_solnid"/>
+    <FIELD ID="dec_reflink" arraysize="*" datatype="char" name="dec_reflink"/>
+    <FIELD ID="glon" datatype="double" name="glon" unit="deg"/>
+    <FIELD ID="glonerr1" datatype="double" name="glonerr1"/>
+    <FIELD ID="glonerr2" datatype="double" name="glonerr2"/>
+    <FIELD ID="glonsymerr" datatype="double" name="glonsymerr"/>
+    <FIELD ID="glonstr" arraysize="*" datatype="char" name="glonstr"/>
+    <FIELD ID="glon_solnid" arraysize="*" datatype="char" name="glon_solnid"/>
+    <FIELD ID="glon_reflink" arraysize="*" datatype="char" name="glon_reflink"/>
+    <FIELD ID="glat" datatype="double" name="glat" unit="deg"/>
+    <FIELD ID="glaterr1" datatype="double" name="glaterr1"/>
+    <FIELD ID="glaterr2" datatype="double" name="glaterr2"/>
+    <FIELD ID="glatsymerr" datatype="double" name="glatsymerr"/>
+    <FIELD ID="glatstr" arraysize="*" datatype="char" name="glatstr"/>
+    <FIELD ID="glat_solnid" arraysize="*" datatype="char" name="glat_solnid"/>
+    <FIELD ID="glat_reflink" arraysize="*" datatype="char" name="glat_reflink"/>
+    <FIELD ID="elon" datatype="double" name="elon" unit="deg"/>
+    <FIELD ID="elonerr1" datatype="double" name="elonerr1"/>
+    <FIELD ID="elonerr2" datatype="double" name="elonerr2"/>
+    <FIELD ID="elonsymerr" datatype="double" name="elonsymerr"/>
+    <FIELD ID="elonstr" arraysize="*" datatype="char" name="elonstr"/>
+    <FIELD ID="elon_solnid" arraysize="*" datatype="char" name="elon_solnid"/>
+    <FIELD ID="elon_reflink" arraysize="*" datatype="char" name="elon_reflink"/>
+    <FIELD ID="elat" datatype="double" name="elat" unit="deg"/>
+    <FIELD ID="elaterr1" datatype="double" name="elaterr1"/>
+    <FIELD ID="elaterr2" datatype="double" name="elaterr2"/>
+    <FIELD ID="elatsymerr" datatype="double" name="elatsymerr"/>
+    <FIELD ID="elatstr" arraysize="*" datatype="char" name="elatstr"/>
+    <FIELD ID="elat_solnid" arraysize="*" datatype="char" name="elat_solnid"/>
+    <FIELD ID="elat_reflink" arraysize="*" datatype="char" name="elat_reflink"/>
+    <FIELD ID="pl_orbper" datatype="double" name="pl_orbper" unit="days"/>
+    <FIELD ID="pl_orbpererr1" datatype="double" name="pl_orbpererr1" unit="days"/>
+    <FIELD ID="pl_orbpererr2" datatype="double" name="pl_orbpererr2" unit="days"/>
+    <FIELD ID="pl_orbpersymerr" datatype="int" name="pl_orbpersymerr"/>
+    <FIELD ID="pl_orbperlim" datatype="int" name="pl_orbperlim"/>
+    <FIELD ID="pl_orbperstr" arraysize="*" datatype="char" name="pl_orbperstr" unit="days">
+  <DESCRIPTION><![CDATA[ Orbital Period ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_orbperformat" arraysize="*" datatype="char" name="pl_orbperformat"/>
+    <FIELD ID="pl_orbper_solnid" arraysize="*" datatype="char" name="pl_orbper_solnid"/>
+    <FIELD ID="pl_orbper_reflink" arraysize="*" datatype="char" name="pl_orbper_reflink">
+  <DESCRIPTION><![CDATA[ Orbital Period Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_orblper" datatype="double" name="pl_orblper" unit="deg"/>
+    <FIELD ID="pl_orblpererr1" datatype="double" name="pl_orblpererr1" unit="deg"/>
+    <FIELD ID="pl_orblpererr2" datatype="double" name="pl_orblpererr2" unit="deg"/>
+    <FIELD ID="pl_orblpersymerr" datatype="int" name="pl_orblpersymerr"/>
+    <FIELD ID="pl_orblperlim" datatype="int" name="pl_orblperlim"/>
+    <FIELD ID="pl_orblperstr" arraysize="*" datatype="char" name="pl_orblperstr" unit="deg">
+  <DESCRIPTION><![CDATA[ Argument of Periastron ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_orblperformat" arraysize="*" datatype="char" name="pl_orblperformat"/>
+    <FIELD ID="pl_orblper_solnid" arraysize="*" datatype="char" name="pl_orblper_solnid"/>
+    <FIELD ID="pl_orblper_reflink" arraysize="*" datatype="char" name="pl_orblper_reflink">
+  <DESCRIPTION><![CDATA[ Argument of Periastron Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_orbsmax" datatype="double" name="pl_orbsmax"/>
+    <FIELD ID="pl_orbsmaxerr1" datatype="double" name="pl_orbsmaxerr1" unit="au"/>
+    <FIELD ID="pl_orbsmaxerr2" datatype="double" name="pl_orbsmaxerr2" unit="au"/>
+    <FIELD ID="pl_orbsmaxsymerr" datatype="int" name="pl_orbsmaxsymerr"/>
+    <FIELD ID="pl_orbsmaxlim" datatype="int" name="pl_orbsmaxlim"/>
+    <FIELD ID="pl_orbsmaxstr" arraysize="*" datatype="char" name="pl_orbsmaxstr" unit="au">
+  <DESCRIPTION><![CDATA[ Orbit Semi-Major Axis ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_orbsmaxformat" arraysize="*" datatype="char" name="pl_orbsmaxformat"/>
+    <FIELD ID="pl_orbsmax_solnid" arraysize="*" datatype="char" name="pl_orbsmax_solnid"/>
+    <FIELD ID="pl_orbsmax_reflink" arraysize="*" datatype="char" name="pl_orbsmax_reflink">
+  <DESCRIPTION><![CDATA[ Orbit Semi-Major Axis Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_orbincl" datatype="double" name="pl_orbincl" unit="deg"/>
+    <FIELD ID="pl_orbinclerr1" datatype="double" name="pl_orbinclerr1" unit="deg"/>
+    <FIELD ID="pl_orbinclerr2" datatype="double" name="pl_orbinclerr2" unit="deg"/>
+    <FIELD ID="pl_orbinclsymerr" datatype="int" name="pl_orbinclsymerr"/>
+    <FIELD ID="pl_orbincllim" datatype="int" name="pl_orbincllim"/>
+    <FIELD ID="pl_orbinclstr" arraysize="*" datatype="char" name="pl_orbinclstr" unit="deg">
+  <DESCRIPTION><![CDATA[ Inclination ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_orbinclformat" arraysize="*" datatype="char" name="pl_orbinclformat"/>
+    <FIELD ID="pl_orbincl_solnid" arraysize="*" datatype="char" name="pl_orbincl_solnid"/>
+    <FIELD ID="pl_orbincl_reflink" arraysize="*" datatype="char" name="pl_orbincl_reflink">
+  <DESCRIPTION><![CDATA[ Inclination Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_orbtper" datatype="double" name="pl_orbtper" unit="days"/>
+    <FIELD ID="pl_orbtpererr1" datatype="double" name="pl_orbtpererr1" unit="days"/>
+    <FIELD ID="pl_orbtpererr2" datatype="double" name="pl_orbtpererr2" unit="days"/>
+    <FIELD ID="pl_orbtpersymerr" datatype="double" name="pl_orbtpersymerr"/>
+    <FIELD ID="pl_orbtperlim" datatype="int" name="pl_orbtperlim"/>
+    <FIELD ID="pl_orbtperstr" arraysize="*" datatype="char" name="pl_orbtperstr" unit="days">
+  <DESCRIPTION><![CDATA[ Epoch of Periastron ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_orbtperformat" arraysize="*" datatype="char" name="pl_orbtperformat"/>
+    <FIELD ID="pl_orbtper_solnid" arraysize="*" datatype="char" name="pl_orbtper_solnid"/>
+    <FIELD ID="pl_orbtper_reflink" arraysize="*" datatype="char" name="pl_orbtper_reflink">
+  <DESCRIPTION><![CDATA[ Epoch of Periastron Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_orbtper_systemref" arraysize="*" datatype="char" name="pl_orbtper_systemref">
+  <DESCRIPTION><![CDATA[ Time Solnid Frame and Standard ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_orbeccen" datatype="double" name="pl_orbeccen"/>
+    <FIELD ID="pl_orbeccenerr1" datatype="double" name="pl_orbeccenerr1"/>
+    <FIELD ID="pl_orbeccenerr2" datatype="double" name="pl_orbeccenerr2"/>
+    <FIELD ID="pl_orbeccensymerr" datatype="int" name="pl_orbeccensymerr"/>
+    <FIELD ID="pl_orbeccenlim" datatype="int" name="pl_orbeccenlim"/>
+    <FIELD ID="pl_orbeccenstr" arraysize="*" datatype="char" name="pl_orbeccenstr">
+  <DESCRIPTION><![CDATA[ Eccentricity ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_orbeccenformat" arraysize="*" datatype="char" name="pl_orbeccenformat"/>
+    <FIELD ID="pl_orbeccen_solnid" arraysize="*" datatype="char" name="pl_orbeccen_solnid"/>
+    <FIELD ID="pl_orbeccen_reflink" arraysize="*" datatype="char" name="pl_orbeccen_reflink">
+  <DESCRIPTION><![CDATA[ Eccentricity Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_eqt" datatype="double" name="pl_eqt" unit="K"/>
+    <FIELD ID="pl_eqterr1" datatype="double" name="pl_eqterr1" unit="K"/>
+    <FIELD ID="pl_eqterr2" datatype="double" name="pl_eqterr2" unit="K"/>
+    <FIELD ID="pl_eqtsymerr" datatype="int" name="pl_eqtsymerr"/>
+    <FIELD ID="pl_eqtlim" datatype="int" name="pl_eqtlim"/>
+    <FIELD ID="pl_eqtstr" arraysize="*" datatype="char" name="pl_eqtstr" unit="K">
+  <DESCRIPTION><![CDATA[ Equilibrium Temperature ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_eqtformat" arraysize="*" datatype="char" name="pl_eqtformat"/>
+    <FIELD ID="pl_eqt_solnid" arraysize="*" datatype="char" name="pl_eqt_solnid"/>
+    <FIELD ID="pl_eqt_reflink" arraysize="*" datatype="char" name="pl_eqt_reflink">
+  <DESCRIPTION><![CDATA[ Equilibrium Temperature Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_occdep" datatype="double" name="pl_occdep" unit="%"/>
+    <FIELD ID="pl_occdeperr1" datatype="double" name="pl_occdeperr1" unit="%"/>
+    <FIELD ID="pl_occdeperr2" datatype="double" name="pl_occdeperr2" unit="%"/>
+    <FIELD ID="pl_occdepsymerr" datatype="double" name="pl_occdepsymerr"/>
+    <FIELD ID="pl_occdeplim" datatype="int" name="pl_occdeplim"/>
+    <FIELD ID="pl_occdepstr" arraysize="*" datatype="char" name="pl_occdepstr" unit="%">
+  <DESCRIPTION><![CDATA[ Occultation Depth ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_occdepformat" arraysize="*" datatype="char" name="pl_occdepformat"/>
+    <FIELD ID="pl_occdep_solnid" arraysize="*" datatype="char" name="pl_occdep_solnid"/>
+    <FIELD ID="pl_occdep_reflink" arraysize="*" datatype="char" name="pl_occdep_reflink">
+  <DESCRIPTION><![CDATA[ Occultation Depth Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_insol" datatype="double" name="pl_insol" unit="Earth Flux"/>
+    <FIELD ID="pl_insolerr1" datatype="double" name="pl_insolerr1" unit="Earth Flux"/>
+    <FIELD ID="pl_insolerr2" datatype="double" name="pl_insolerr2" unit="Earth Flux"/>
+    <FIELD ID="pl_insolsymerr" datatype="int" name="pl_insolsymerr"/>
+    <FIELD ID="pl_insollim" datatype="int" name="pl_insollim"/>
+    <FIELD ID="pl_insolstr" arraysize="*" datatype="char" name="pl_insolstr" unit="Earth Flux">
+  <DESCRIPTION><![CDATA[ Insolation Flux ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_insolformat" arraysize="*" datatype="char" name="pl_insolformat"/>
+    <FIELD ID="pl_insol_solnid" arraysize="*" datatype="char" name="pl_insol_solnid"/>
+    <FIELD ID="pl_insol_reflink" arraysize="*" datatype="char" name="pl_insol_reflink">
+  <DESCRIPTION><![CDATA[ Insolation Flux Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_dens" datatype="double" name="pl_dens" unit="g/cm**3"/>
+    <FIELD ID="pl_denserr1" datatype="double" name="pl_denserr1" unit="g/cm**3"/>
+    <FIELD ID="pl_denserr2" datatype="double" name="pl_denserr2" unit="g/cm**3"/>
+    <FIELD ID="pl_denssymerr" datatype="int" name="pl_denssymerr"/>
+    <FIELD ID="pl_denslim" datatype="int" name="pl_denslim"/>
+    <FIELD ID="pl_densstr" arraysize="*" datatype="char" name="pl_densstr" unit="g/cm**3">
+  <DESCRIPTION><![CDATA[ Planet Density ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_densformat" arraysize="*" datatype="char" name="pl_densformat"/>
+    <FIELD ID="pl_dens_solnid" arraysize="*" datatype="char" name="pl_dens_solnid"/>
+    <FIELD ID="pl_dens_reflink" arraysize="*" datatype="char" name="pl_dens_reflink">
+  <DESCRIPTION><![CDATA[ Planet Density Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_trandep" datatype="double" name="pl_trandep" unit="%"/>
+    <FIELD ID="pl_trandeperr1" datatype="double" name="pl_trandeperr1" unit="%"/>
+    <FIELD ID="pl_trandeperr2" datatype="double" name="pl_trandeperr2" unit="%"/>
+    <FIELD ID="pl_trandepsymerr" datatype="int" name="pl_trandepsymerr"/>
+    <FIELD ID="pl_trandeplim" datatype="int" name="pl_trandeplim"/>
+    <FIELD ID="pl_trandepstr" arraysize="*" datatype="char" name="pl_trandepstr" unit="%">
+  <DESCRIPTION><![CDATA[ Transit Depth ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_trandepformat" arraysize="*" datatype="char" name="pl_trandepformat"/>
+    <FIELD ID="pl_trandep_solnid" arraysize="*" datatype="char" name="pl_trandep_solnid"/>
+    <FIELD ID="pl_trandep_reflink" arraysize="*" datatype="char" name="pl_trandep_reflink">
+  <DESCRIPTION><![CDATA[ Transit Depth Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_tranmid" datatype="double" name="pl_tranmid" unit="days"/>
+    <FIELD ID="pl_tranmiderr1" datatype="double" name="pl_tranmiderr1" unit="days"/>
+    <FIELD ID="pl_tranmiderr2" datatype="double" name="pl_tranmiderr2" unit="days"/>
+    <FIELD ID="pl_tranmidsymerr" datatype="int" name="pl_tranmidsymerr"/>
+    <FIELD ID="pl_tranmidlim" datatype="int" name="pl_tranmidlim"/>
+    <FIELD ID="pl_tranmidstr" arraysize="*" datatype="char" name="pl_tranmidstr" unit="days">
+  <DESCRIPTION><![CDATA[ Time of Conjunction (Transit Midpoint) ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_tranmidformat" arraysize="*" datatype="char" name="pl_tranmidformat"/>
+    <FIELD ID="pl_tranmid_solnid" arraysize="*" datatype="char" name="pl_tranmid_solnid"/>
+    <FIELD ID="pl_tranmid_reflink" arraysize="*" datatype="char" name="pl_tranmid_reflink">
+  <DESCRIPTION><![CDATA[ Time of Conjunction (Transit Midpoint) Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_tranmid_systemref" arraysize="*" datatype="char" name="pl_tranmid_systemref">
+  <DESCRIPTION><![CDATA[ Time Reference Frame and Standard ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_trandur" datatype="double" name="pl_trandur" unit="hours"/>
+    <FIELD ID="pl_trandurerr1" datatype="double" name="pl_trandurerr1" unit="hours"/>
+    <FIELD ID="pl_trandurerr2" datatype="double" name="pl_trandurerr2" unit="hours"/>
+    <FIELD ID="pl_trandursymerr" datatype="int" name="pl_trandursymerr"/>
+    <FIELD ID="pl_trandurlim" datatype="int" name="pl_trandurlim"/>
+    <FIELD ID="pl_trandurstr" arraysize="*" datatype="char" name="pl_trandurstr" unit="hours">
+  <DESCRIPTION><![CDATA[ Transit Duration ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_trandurformat" arraysize="*" datatype="char" name="pl_trandurformat"/>
+    <FIELD ID="pl_trandur_solnid" arraysize="*" datatype="char" name="pl_trandur_solnid"/>
+    <FIELD ID="pl_trandur_reflink" arraysize="*" datatype="char" name="pl_trandur_reflink">
+  <DESCRIPTION><![CDATA[ Transit Duration Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_rvamp" datatype="double" name="pl_rvamp" unit="m/s"/>
+    <FIELD ID="pl_rvamperr1" datatype="double" name="pl_rvamperr1" unit="m/s"/>
+    <FIELD ID="pl_rvamperr2" datatype="double" name="pl_rvamperr2" unit="m/s"/>
+    <FIELD ID="pl_rvampsymerr" datatype="double" name="pl_rvampsymerr"/>
+    <FIELD ID="pl_rvamplim" datatype="int" name="pl_rvamplim"/>
+    <FIELD ID="pl_rvampstr" arraysize="*" datatype="char" name="pl_rvampstr" unit="m/s">
+  <DESCRIPTION><![CDATA[ Radial Velocity Amplitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_rvampformat" arraysize="*" datatype="char" name="pl_rvampformat"/>
+    <FIELD ID="pl_rvamp_solnid" arraysize="*" datatype="char" name="pl_rvamp_solnid"/>
+    <FIELD ID="pl_rvamp_reflink" arraysize="*" datatype="char" name="pl_rvamp_reflink">
+  <DESCRIPTION><![CDATA[ Radial Velocity Amplitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_radj" datatype="double" name="pl_radj" unit="Jupiter Radius"/>
+    <FIELD ID="pl_radjerr1" datatype="double" name="pl_radjerr1" unit="Jupiter Radius"/>
+    <FIELD ID="pl_radjerr2" datatype="double" name="pl_radjerr2" unit="Jupiter Radius"/>
+    <FIELD ID="pl_radjsymerr" datatype="int" name="pl_radjsymerr"/>
+    <FIELD ID="pl_radjlim" datatype="int" name="pl_radjlim"/>
+    <FIELD ID="pl_radjstr" arraysize="*" datatype="char" name="pl_radjstr" unit="Jupiter Radius">
+  <DESCRIPTION><![CDATA[ Planet Radius ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_radjformat" arraysize="*" datatype="char" name="pl_radjformat"/>
+    <FIELD ID="pl_radj_solnid" arraysize="*" datatype="char" name="pl_radj_solnid"/>
+    <FIELD ID="pl_radj_reflink" arraysize="*" datatype="char" name="pl_radj_reflink">
+  <DESCRIPTION><![CDATA[ Planet Radius Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_rade" datatype="double" name="pl_rade" unit="Earth Radius"/>
+    <FIELD ID="pl_radeerr1" datatype="double" name="pl_radeerr1" unit="Earth Radius"/>
+    <FIELD ID="pl_radeerr2" datatype="double" name="pl_radeerr2" unit="Earth Radius"/>
+    <FIELD ID="pl_radesymerr" datatype="int" name="pl_radesymerr"/>
+    <FIELD ID="pl_radelim" datatype="int" name="pl_radelim"/>
+    <FIELD ID="pl_radestr" arraysize="*" datatype="char" name="pl_radestr" unit="Earth Radius">
+  <DESCRIPTION><![CDATA[ Planet Radius ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_radeformat" arraysize="*" datatype="char" name="pl_radeformat"/>
+    <FIELD ID="pl_rade_solnid" arraysize="*" datatype="char" name="pl_rade_solnid"/>
+    <FIELD ID="pl_rade_reflink" arraysize="*" datatype="char" name="pl_rade_reflink">
+  <DESCRIPTION><![CDATA[ Planet Radius Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_ratror" datatype="double" name="pl_ratror"/>
+    <FIELD ID="pl_ratrorerr1" datatype="double" name="pl_ratrorerr1"/>
+    <FIELD ID="pl_ratrorerr2" datatype="double" name="pl_ratrorerr2"/>
+    <FIELD ID="pl_ratrorsymerr" datatype="int" name="pl_ratrorsymerr"/>
+    <FIELD ID="pl_ratrorlim" datatype="int" name="pl_ratrorlim"/>
+    <FIELD ID="pl_ratrorstr" arraysize="*" datatype="char" name="pl_ratrorstr">
+  <DESCRIPTION><![CDATA[ Ratio of Planet to Stellar Radius ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_ratrorformat" arraysize="*" datatype="char" name="pl_ratrorformat"/>
+    <FIELD ID="pl_ratror_solnid" arraysize="*" datatype="char" name="pl_ratror_solnid"/>
+    <FIELD ID="pl_ratror_reflink" arraysize="*" datatype="char" name="pl_ratror_reflink">
+  <DESCRIPTION><![CDATA[ Ratio of Planet to Stellar Radius Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_ratdor" datatype="double" name="pl_ratdor"/>
+    <FIELD ID="pl_ratdorerr1" datatype="double" name="pl_ratdorerr1"/>
+    <FIELD ID="pl_ratdorerr2" datatype="double" name="pl_ratdorerr2"/>
+    <FIELD ID="pl_ratdorsymerr" datatype="int" name="pl_ratdorsymerr"/>
+    <FIELD ID="pl_ratdorlim" datatype="int" name="pl_ratdorlim"/>
+    <FIELD ID="pl_ratdorstr" arraysize="*" datatype="char" name="pl_ratdorstr">
+  <DESCRIPTION><![CDATA[ Ratio of Semi-Major Axis to Stellar Radius ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_ratdorformat" arraysize="*" datatype="char" name="pl_ratdorformat"/>
+    <FIELD ID="pl_ratdor_solnid" arraysize="*" datatype="char" name="pl_ratdor_solnid"/>
+    <FIELD ID="pl_ratdor_reflink" arraysize="*" datatype="char" name="pl_ratdor_reflink">
+  <DESCRIPTION><![CDATA[ Ratio of Semi-Major Axis to Stellar Radius Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_imppar" datatype="double" name="pl_imppar"/>
+    <FIELD ID="pl_impparerr1" datatype="double" name="pl_impparerr1"/>
+    <FIELD ID="pl_impparerr2" datatype="double" name="pl_impparerr2"/>
+    <FIELD ID="pl_impparsymerr" datatype="int" name="pl_impparsymerr"/>
+    <FIELD ID="pl_impparlim" datatype="int" name="pl_impparlim"/>
+    <FIELD ID="pl_impparstr" arraysize="*" datatype="char" name="pl_impparstr">
+  <DESCRIPTION><![CDATA[ Impact Parameter ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_impparformat" arraysize="*" datatype="char" name="pl_impparformat"/>
+    <FIELD ID="pl_imppar_solnid" arraysize="*" datatype="char" name="pl_imppar_solnid"/>
+    <FIELD ID="pl_imppar_reflink" arraysize="*" datatype="char" name="pl_imppar_reflink">
+  <DESCRIPTION><![CDATA[ Impact Parameter Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_cmassj" datatype="double" name="pl_cmassj"/>
+    <FIELD ID="pl_cmassjerr1" datatype="double" name="pl_cmassjerr1"/>
+    <FIELD ID="pl_cmassjerr2" datatype="double" name="pl_cmassjerr2"/>
+    <FIELD ID="pl_cmassjsymerr" datatype="double" name="pl_cmassjsymerr"/>
+    <FIELD ID="pl_cmassjlim" datatype="double" name="pl_cmassjlim"/>
+    <FIELD ID="pl_cmassjstr" arraysize="*" datatype="char" name="pl_cmassjstr"/>
+    <FIELD ID="pl_cmassjformat" arraysize="*" datatype="char" name="pl_cmassjformat"/>
+    <FIELD ID="pl_cmassj_solnid" arraysize="*" datatype="char" name="pl_cmassj_solnid"/>
+    <FIELD ID="pl_cmassj_reflink" arraysize="*" datatype="char" name="pl_cmassj_reflink"/>
+    <FIELD ID="pl_cmasse" datatype="double" name="pl_cmasse"/>
+    <FIELD ID="pl_cmasseerr1" datatype="double" name="pl_cmasseerr1"/>
+    <FIELD ID="pl_cmasseerr2" datatype="double" name="pl_cmasseerr2"/>
+    <FIELD ID="pl_cmassesymerr" datatype="double" name="pl_cmassesymerr"/>
+    <FIELD ID="pl_cmasselim" datatype="double" name="pl_cmasselim"/>
+    <FIELD ID="pl_cmassestr" arraysize="*" datatype="char" name="pl_cmassestr"/>
+    <FIELD ID="pl_cmasseformat" arraysize="*" datatype="char" name="pl_cmasseformat"/>
+    <FIELD ID="pl_cmasse_solnid" arraysize="*" datatype="char" name="pl_cmasse_solnid"/>
+    <FIELD ID="pl_cmasse_reflink" arraysize="*" datatype="char" name="pl_cmasse_reflink"/>
+    <FIELD ID="pl_massj" datatype="double" name="pl_massj"/>
+    <FIELD ID="pl_massjerr1" datatype="double" name="pl_massjerr1"/>
+    <FIELD ID="pl_massjerr2" datatype="double" name="pl_massjerr2"/>
+    <FIELD ID="pl_massjsymerr" datatype="int" name="pl_massjsymerr"/>
+    <FIELD ID="pl_massjlim" datatype="int" name="pl_massjlim"/>
+    <FIELD ID="pl_massjstr" arraysize="*" datatype="char" name="pl_massjstr"/>
+    <FIELD ID="pl_massjformat" arraysize="*" datatype="char" name="pl_massjformat"/>
+    <FIELD ID="pl_massj_solnid" arraysize="*" datatype="char" name="pl_massj_solnid"/>
+    <FIELD ID="pl_massj_reflink" arraysize="*" datatype="char" name="pl_massj_reflink"/>
+    <FIELD ID="pl_masse" datatype="double" name="pl_masse"/>
+    <FIELD ID="pl_masseerr1" datatype="double" name="pl_masseerr1"/>
+    <FIELD ID="pl_masseerr2" datatype="double" name="pl_masseerr2"/>
+    <FIELD ID="pl_massesymerr" datatype="int" name="pl_massesymerr"/>
+    <FIELD ID="pl_masselim" datatype="int" name="pl_masselim"/>
+    <FIELD ID="pl_massestr" arraysize="*" datatype="char" name="pl_massestr"/>
+    <FIELD ID="pl_masseformat" arraysize="*" datatype="char" name="pl_masseformat"/>
+    <FIELD ID="pl_masse_solnid" arraysize="*" datatype="char" name="pl_masse_solnid"/>
+    <FIELD ID="pl_masse_reflink" arraysize="*" datatype="char" name="pl_masse_reflink"/>
+    <FIELD ID="pl_bmassj" datatype="double" name="pl_bmassj" unit="Jupiter Mass"/>
+    <FIELD ID="pl_bmassjerr1" datatype="double" name="pl_bmassjerr1"/>
+    <FIELD ID="pl_bmassjerr2" datatype="double" name="pl_bmassjerr2"/>
+    <FIELD ID="pl_bmassjsymerr" datatype="int" name="pl_bmassjsymerr"/>
+    <FIELD ID="pl_bmassjlim" datatype="int" name="pl_bmassjlim"/>
+    <FIELD ID="pl_bmassjstr" arraysize="*" datatype="char" name="pl_bmassjstr" unit="Jupiter Mass">
+  <DESCRIPTION><![CDATA[ Planet Mass or Mass*sin(i) ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_bmassjformat" arraysize="*" datatype="char" name="pl_bmassjformat"/>
+    <FIELD ID="pl_bmassj_solnid" arraysize="*" datatype="char" name="pl_bmassj_solnid"/>
+    <FIELD ID="pl_bmassj_reflink" arraysize="*" datatype="char" name="pl_bmassj_reflink">
+  <DESCRIPTION><![CDATA[ Planet Mass or Mass*sin(i) [Jupiter Mass] Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_bmasse" datatype="double" name="pl_bmasse" unit="Earth Mass"/>
+    <FIELD ID="pl_bmasseerr1" datatype="double" name="pl_bmasseerr1"/>
+    <FIELD ID="pl_bmasseerr2" datatype="double" name="pl_bmasseerr2"/>
+    <FIELD ID="pl_bmassesymerr" datatype="int" name="pl_bmassesymerr"/>
+    <FIELD ID="pl_bmasselim" datatype="int" name="pl_bmasselim"/>
+    <FIELD ID="pl_bmassestr" arraysize="*" datatype="char" name="pl_bmassestr" unit="Earth Mass">
+  <DESCRIPTION><![CDATA[ Planet Mass or Mass*sin(i) ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_bmasseformat" arraysize="*" datatype="char" name="pl_bmasseformat"/>
+    <FIELD ID="pl_bmasse_solnid" arraysize="*" datatype="char" name="pl_bmasse_solnid"/>
+    <FIELD ID="pl_bmasse_reflink" arraysize="*" datatype="char" name="pl_bmasse_reflink">
+  <DESCRIPTION><![CDATA[ Planet Mass or Mass*sin(i) [Earth Mass] Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_bmassprov" arraysize="*" datatype="char" name="pl_bmassprov">
+  <DESCRIPTION><![CDATA[ Planet Mass or Mass*sin(i) Provenance ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_msinij" datatype="double" name="pl_msinij"/>
+    <FIELD ID="pl_msinijerr1" datatype="double" name="pl_msinijerr1"/>
+    <FIELD ID="pl_msinijerr2" datatype="double" name="pl_msinijerr2"/>
+    <FIELD ID="pl_msinijsymerr" datatype="double" name="pl_msinijsymerr"/>
+    <FIELD ID="pl_msinijlim" datatype="double" name="pl_msinijlim"/>
+    <FIELD ID="pl_msinijstr" arraysize="*" datatype="char" name="pl_msinijstr"/>
+    <FIELD ID="pl_msinijformat" arraysize="*" datatype="char" name="pl_msinijformat"/>
+    <FIELD ID="pl_msinij_solnid" arraysize="*" datatype="char" name="pl_msinij_solnid"/>
+    <FIELD ID="pl_msinij_reflink" arraysize="*" datatype="char" name="pl_msinij_reflink"/>
+    <FIELD ID="pl_msinie" datatype="double" name="pl_msinie"/>
+    <FIELD ID="pl_msinieerr1" datatype="double" name="pl_msinieerr1"/>
+    <FIELD ID="pl_msinieerr2" datatype="double" name="pl_msinieerr2"/>
+    <FIELD ID="pl_msiniesymerr" datatype="double" name="pl_msiniesymerr"/>
+    <FIELD ID="pl_msinielim" datatype="double" name="pl_msinielim"/>
+    <FIELD ID="pl_msiniestr" arraysize="*" datatype="char" name="pl_msiniestr"/>
+    <FIELD ID="pl_msinieformat" arraysize="*" datatype="char" name="pl_msinieformat"/>
+    <FIELD ID="pl_msinie_solnid" arraysize="*" datatype="char" name="pl_msinie_solnid"/>
+    <FIELD ID="pl_msinie_reflink" arraysize="*" datatype="char" name="pl_msinie_reflink"/>
+    <FIELD ID="pl_projobliq" datatype="double" name="pl_projobliq" unit="deg"/>
+    <FIELD ID="pl_projobliqerr1" datatype="double" name="pl_projobliqerr1" unit="deg"/>
+    <FIELD ID="pl_projobliqerr2" datatype="double" name="pl_projobliqerr2" unit="deg"/>
+    <FIELD ID="pl_projobliqsymerr" datatype="double" name="pl_projobliqsymerr"/>
+    <FIELD ID="pl_projobliqlim" datatype="int" name="pl_projobliqlim"/>
+    <FIELD ID="pl_projobliqstr" arraysize="*" datatype="char" name="pl_projobliqstr" unit="deg">
+  <DESCRIPTION><![CDATA[ Projected Obliquity ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_projobliqformat" arraysize="*" datatype="char" name="pl_projobliqformat"/>
+    <FIELD ID="pl_projobliq_solnid" arraysize="*" datatype="char" name="pl_projobliq_solnid"/>
+    <FIELD ID="pl_projobliq_reflink" arraysize="*" datatype="char" name="pl_projobliq_reflink">
+  <DESCRIPTION><![CDATA[ Projected Obliquity Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_trueobliq" datatype="double" name="pl_trueobliq" unit="deg"/>
+    <FIELD ID="pl_trueobliqerr1" datatype="double" name="pl_trueobliqerr1" unit="deg"/>
+    <FIELD ID="pl_trueobliqerr2" datatype="double" name="pl_trueobliqerr2" unit="deg"/>
+    <FIELD ID="pl_trueobliqsymerr" datatype="double" name="pl_trueobliqsymerr"/>
+    <FIELD ID="pl_trueobliqlim" datatype="int" name="pl_trueobliqlim"/>
+    <FIELD ID="pl_trueobliqstr" arraysize="*" datatype="char" name="pl_trueobliqstr" unit="deg">
+  <DESCRIPTION><![CDATA[ True Obliquity ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_trueobliqformat" arraysize="*" datatype="char" name="pl_trueobliqformat"/>
+    <FIELD ID="pl_trueobliq_solnid" arraysize="*" datatype="char" name="pl_trueobliq_solnid"/>
+    <FIELD ID="pl_trueobliq_reflink" arraysize="*" datatype="char" name="pl_trueobliq_reflink">
+  <DESCRIPTION><![CDATA[ True Obliquity Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_teff" datatype="double" name="st_teff" unit="K"/>
+    <FIELD ID="st_tefferr1" datatype="double" name="st_tefferr1" unit="K"/>
+    <FIELD ID="st_tefferr2" datatype="double" name="st_tefferr2" unit="K"/>
+    <FIELD ID="st_teffsymerr" datatype="int" name="st_teffsymerr"/>
+    <FIELD ID="st_tefflim" datatype="int" name="st_tefflim"/>
+    <FIELD ID="st_teffstr" arraysize="*" datatype="char" name="st_teffstr" unit="K">
+  <DESCRIPTION><![CDATA[ Stellar Effective Temperature ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_teffformat" arraysize="*" datatype="char" name="st_teffformat"/>
+    <FIELD ID="st_teff_solnid" arraysize="*" datatype="char" name="st_teff_solnid"/>
+    <FIELD ID="st_teff_reflink" arraysize="*" datatype="char" name="st_teff_reflink">
+  <DESCRIPTION><![CDATA[ Stellar Effective Temperature Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_log_rhk" datatype="double" name="st_log_rhk"/>
+    <FIELD ID="st_log_rhkerr1" datatype="double" name="st_log_rhkerr1"/>
+    <FIELD ID="st_log_rhkerr2" datatype="double" name="st_log_rhkerr2"/>
+    <FIELD ID="st_log_rhksymerr" datatype="double" name="st_log_rhksymerr"/>
+    <FIELD ID="st_log_rhklim" datatype="double" name="st_log_rhklim"/>
+    <FIELD ID="st_log_rhkstr" arraysize="*" datatype="char" name="st_log_rhkstr"/>
+    <FIELD ID="st_log_rhkformat" arraysize="*" datatype="char" name="st_log_rhkformat"/>
+    <FIELD ID="st_log_rhk_solnid" arraysize="*" datatype="char" name="st_log_rhk_solnid"/>
+    <FIELD ID="st_log_rhk_reflink" arraysize="*" datatype="char" name="st_log_rhk_reflink"/>
+    <FIELD ID="st_met" datatype="double" name="st_met" unit="dex"/>
+    <FIELD ID="st_meterr1" datatype="double" name="st_meterr1" unit="dex"/>
+    <FIELD ID="st_meterr2" datatype="double" name="st_meterr2" unit="dex"/>
+    <FIELD ID="st_metsymerr" datatype="int" name="st_metsymerr"/>
+    <FIELD ID="st_metlim" datatype="int" name="st_metlim"/>
+    <FIELD ID="st_metstr" arraysize="*" datatype="char" name="st_metstr" unit="dex">
+  <DESCRIPTION><![CDATA[ Stellar Metallicity ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_metformat" arraysize="*" datatype="char" name="st_metformat"/>
+    <FIELD ID="st_metratio" arraysize="*" datatype="char" name="st_metratio">
+  <DESCRIPTION><![CDATA[ Stellar Metallicity Ratio ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_met_solnid" arraysize="*" datatype="char" name="st_met_solnid"/>
+    <FIELD ID="st_met_reflink" arraysize="*" datatype="char" name="st_met_reflink">
+  <DESCRIPTION><![CDATA[ Stellar Metallicity Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_metn" datatype="double" name="st_metn"/>
+    <FIELD ID="st_radv" datatype="double" name="st_radv" unit="km/s"/>
+    <FIELD ID="st_radverr1" datatype="double" name="st_radverr1" unit="km/s"/>
+    <FIELD ID="st_radverr2" datatype="double" name="st_radverr2" unit="km/s"/>
+    <FIELD ID="st_radvsymerr" datatype="double" name="st_radvsymerr"/>
+    <FIELD ID="st_radvlim" datatype="int" name="st_radvlim"/>
+    <FIELD ID="st_radvstr" arraysize="*" datatype="char" name="st_radvstr" unit="km/s">
+  <DESCRIPTION><![CDATA[ Systemic Radial Velocity ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_radvformat" arraysize="*" datatype="char" name="st_radvformat"/>
+    <FIELD ID="st_radv_solnid" arraysize="*" datatype="char" name="st_radv_solnid"/>
+    <FIELD ID="st_radv_reflink" arraysize="*" datatype="char" name="st_radv_reflink">
+  <DESCRIPTION><![CDATA[ Systemic Radial Velocity Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_vsin" datatype="double" name="st_vsin" unit="km/s"/>
+    <FIELD ID="st_vsinerr1" datatype="double" name="st_vsinerr1"/>
+    <FIELD ID="st_vsinerr2" datatype="double" name="st_vsinerr2"/>
+    <FIELD ID="st_vsinsymerr" datatype="int" name="st_vsinsymerr"/>
+    <FIELD ID="st_vsinlim" datatype="int" name="st_vsinlim"/>
+    <FIELD ID="st_vsinstr" arraysize="*" datatype="char" name="st_vsinstr" unit="km/s">
+  <DESCRIPTION><![CDATA[ Stellar Rotational Velocity ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_vsinformat" arraysize="*" datatype="char" name="st_vsinformat"/>
+    <FIELD ID="st_vsin_solnid" arraysize="*" datatype="char" name="st_vsin_solnid"/>
+    <FIELD ID="st_vsin_reflink" arraysize="*" datatype="char" name="st_vsin_reflink">
+  <DESCRIPTION><![CDATA[ Stellar Rotational Velocity Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_rotp" datatype="double" name="st_rotp" unit="days"/>
+    <FIELD ID="st_rotperr1" datatype="double" name="st_rotperr1"/>
+    <FIELD ID="st_rotperr2" datatype="double" name="st_rotperr2"/>
+    <FIELD ID="st_rotpsymerr" datatype="int" name="st_rotpsymerr"/>
+    <FIELD ID="st_rotplim" datatype="int" name="st_rotplim"/>
+    <FIELD ID="st_rotpstr" arraysize="*" datatype="char" name="st_rotpstr" unit="days">
+  <DESCRIPTION><![CDATA[ Stellar Rotational Period ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_rotpformat" arraysize="*" datatype="char" name="st_rotpformat"/>
+    <FIELD ID="st_rotp_solnid" arraysize="*" datatype="char" name="st_rotp_solnid"/>
+    <FIELD ID="st_rotp_reflink" arraysize="*" datatype="char" name="st_rotp_reflink">
+  <DESCRIPTION><![CDATA[ Stellar Rotational Period Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_lum" datatype="double" name="st_lum" unit="log(Solar)"/>
+    <FIELD ID="st_lumerr1" datatype="double" name="st_lumerr1" unit="log(Solar)"/>
+    <FIELD ID="st_lumerr2" datatype="double" name="st_lumerr2" unit="log(Solar)"/>
+    <FIELD ID="st_lumsymerr" datatype="int" name="st_lumsymerr"/>
+    <FIELD ID="st_lumlim" datatype="int" name="st_lumlim"/>
+    <FIELD ID="st_lumstr" arraysize="*" datatype="char" name="st_lumstr" unit="log(Solar)">
+  <DESCRIPTION><![CDATA[ Stellar Luminosity ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_lumformat" arraysize="*" datatype="char" name="st_lumformat"/>
+    <FIELD ID="st_lum_solnid" arraysize="*" datatype="char" name="st_lum_solnid"/>
+    <FIELD ID="st_lum_reflink" arraysize="*" datatype="char" name="st_lum_reflink">
+  <DESCRIPTION><![CDATA[ Stellar Luminosity Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_spectype" arraysize="*" datatype="char" name="st_spectype">
+  <DESCRIPTION><![CDATA[ Spectral Type ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_spectype_solnid" arraysize="*" datatype="char" name="st_spectype_solnid"/>
+    <FIELD ID="st_spectype_reflink" arraysize="*" datatype="char" name="st_spectype_reflink">
+  <DESCRIPTION><![CDATA[ Spectral Type Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_logg" datatype="double" name="st_logg" unit="log10(cm/s**2)"/>
+    <FIELD ID="st_loggerr1" datatype="double" name="st_loggerr1" unit="log10(cm/s**2)"/>
+    <FIELD ID="st_loggerr2" datatype="double" name="st_loggerr2" unit="log10(cm/s**2)"/>
+    <FIELD ID="st_loggsymerr" datatype="int" name="st_loggsymerr"/>
+    <FIELD ID="st_logglim" datatype="int" name="st_logglim"/>
+    <FIELD ID="st_loggstr" arraysize="*" datatype="char" name="st_loggstr" unit="log10(cm/s**2)">
+  <DESCRIPTION><![CDATA[ Stellar Surface Gravity ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_loggformat" arraysize="*" datatype="char" name="st_loggformat"/>
+    <FIELD ID="st_logg_solnid" arraysize="*" datatype="char" name="st_logg_solnid"/>
+    <FIELD ID="st_logg_reflink" arraysize="*" datatype="char" name="st_logg_reflink">
+  <DESCRIPTION><![CDATA[ Stellar Surface Gravity Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_age" datatype="double" name="st_age" unit="Gyr"/>
+    <FIELD ID="st_ageerr1" datatype="double" name="st_ageerr1" unit="Gyr"/>
+    <FIELD ID="st_ageerr2" datatype="double" name="st_ageerr2" unit="Gyr"/>
+    <FIELD ID="st_agesymerr" datatype="int" name="st_agesymerr"/>
+    <FIELD ID="st_agelim" datatype="int" name="st_agelim"/>
+    <FIELD ID="st_agestr" arraysize="*" datatype="char" name="st_agestr" unit="Gyr">
+  <DESCRIPTION><![CDATA[ Stellar Age ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_ageformat" arraysize="*" datatype="char" name="st_ageformat"/>
+    <FIELD ID="st_age_solnid" arraysize="*" datatype="char" name="st_age_solnid"/>
+    <FIELD ID="st_age_reflink" arraysize="*" datatype="char" name="st_age_reflink">
+  <DESCRIPTION><![CDATA[ Stellar Age Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_mass" datatype="double" name="st_mass" unit="Solar mass"/>
+    <FIELD ID="st_masserr1" datatype="double" name="st_masserr1" unit="Solar mass"/>
+    <FIELD ID="st_masserr2" datatype="double" name="st_masserr2" unit="Solar mass"/>
+    <FIELD ID="st_masssymerr" datatype="int" name="st_masssymerr"/>
+    <FIELD ID="st_masslim" datatype="int" name="st_masslim"/>
+    <FIELD ID="st_massstr" arraysize="*" datatype="char" name="st_massstr" unit="Solar mass">
+  <DESCRIPTION><![CDATA[ Stellar Mass ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_massformat" arraysize="*" datatype="char" name="st_massformat"/>
+    <FIELD ID="st_mass_solnid" arraysize="*" datatype="char" name="st_mass_solnid"/>
+    <FIELD ID="st_mass_reflink" arraysize="*" datatype="char" name="st_mass_reflink">
+  <DESCRIPTION><![CDATA[ Stellar Mass Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_dens" datatype="double" name="st_dens" unit="g/cm**3"/>
+    <FIELD ID="st_denserr1" datatype="double" name="st_denserr1" unit="g/cm**3"/>
+    <FIELD ID="st_denserr2" datatype="double" name="st_denserr2" unit="g/cm**3"/>
+    <FIELD ID="st_denssymerr" datatype="int" name="st_denssymerr"/>
+    <FIELD ID="st_denslim" datatype="int" name="st_denslim"/>
+    <FIELD ID="st_densstr" arraysize="*" datatype="char" name="st_densstr" unit="g/cm**3">
+  <DESCRIPTION><![CDATA[ Stellar Density ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_densformat" arraysize="*" datatype="char" name="st_densformat"/>
+    <FIELD ID="st_dens_solnid" arraysize="*" datatype="char" name="st_dens_solnid"/>
+    <FIELD ID="st_dens_reflink" arraysize="*" datatype="char" name="st_dens_reflink">
+  <DESCRIPTION><![CDATA[ Stellar Density Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_rad" datatype="double" name="st_rad" unit="Solar Radius"/>
+    <FIELD ID="st_raderr1" datatype="double" name="st_raderr1" unit="Solar Radius"/>
+    <FIELD ID="st_raderr2" datatype="double" name="st_raderr2" unit="Solar Radius"/>
+    <FIELD ID="st_radsymerr" datatype="int" name="st_radsymerr"/>
+    <FIELD ID="st_radlim" datatype="int" name="st_radlim"/>
+    <FIELD ID="st_radstr" arraysize="*" datatype="char" name="st_radstr" unit="Solar Radius">
+  <DESCRIPTION><![CDATA[ Stellar Radius ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="st_radformat" arraysize="*" datatype="char" name="st_radformat"/>
+    <FIELD ID="st_rad_solnid" arraysize="*" datatype="char" name="st_rad_solnid"/>
+    <FIELD ID="st_rad_reflink" arraysize="*" datatype="char" name="st_rad_reflink">
+  <DESCRIPTION><![CDATA[ Stellar Radius Refence ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_pm" datatype="double" name="sy_pm" unit="mas/yr"/>
+    <FIELD ID="sy_pmerr1" datatype="double" name="sy_pmerr1" unit="mas/yr"/>
+    <FIELD ID="sy_pmerr2" datatype="double" name="sy_pmerr2" unit="mas/yr"/>
+    <FIELD ID="sy_pmsymerr" datatype="int" name="sy_pmsymerr"/>
+    <FIELD ID="sy_pmlim" datatype="double" name="sy_pmlim"/>
+    <FIELD ID="sy_pmstr" arraysize="*" datatype="char" name="sy_pmstr" unit="mas/yr">
+  <DESCRIPTION><![CDATA[ Total Proper Motion ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_pmformat" arraysize="*" datatype="char" name="sy_pmformat"/>
+    <FIELD ID="sy_pm_solnid" arraysize="*" datatype="char" name="sy_pm_solnid"/>
+    <FIELD ID="sy_pm_reflink" arraysize="*" datatype="char" name="sy_pm_reflink">
+  <DESCRIPTION><![CDATA[ Total Proper Motion Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_pmra" datatype="double" name="sy_pmra" unit="mas/yr"/>
+    <FIELD ID="sy_pmraerr1" datatype="double" name="sy_pmraerr1"/>
+    <FIELD ID="sy_pmraerr2" datatype="double" name="sy_pmraerr2"/>
+    <FIELD ID="sy_pmrasymerr" datatype="int" name="sy_pmrasymerr"/>
+    <FIELD ID="sy_pmralim" datatype="double" name="sy_pmralim"/>
+    <FIELD ID="sy_pmrastr" arraysize="*" datatype="char" name="sy_pmrastr" unit="mas/yr">
+  <DESCRIPTION><![CDATA[ Proper Motion (RA) ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_pmraformat" arraysize="*" datatype="char" name="sy_pmraformat"/>
+    <FIELD ID="sy_pmra_solnid" arraysize="*" datatype="char" name="sy_pmra_solnid"/>
+    <FIELD ID="sy_pmra_reflink" arraysize="*" datatype="char" name="sy_pmra_reflink"/>
+    <FIELD ID="sy_pmdec" datatype="double" name="sy_pmdec" unit="mas/yr"/>
+    <FIELD ID="sy_pmdecerr1" datatype="double" name="sy_pmdecerr1"/>
+    <FIELD ID="sy_pmdecerr2" datatype="double" name="sy_pmdecerr2"/>
+    <FIELD ID="sy_pmdecsymerr" datatype="int" name="sy_pmdecsymerr"/>
+    <FIELD ID="sy_pmdeclim" datatype="double" name="sy_pmdeclim"/>
+    <FIELD ID="sy_pmdecstr" arraysize="*" datatype="char" name="sy_pmdecstr" unit="mas/yr">
+  <DESCRIPTION><![CDATA[ Proper Motion (Dec) ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_pmdecformat" arraysize="*" datatype="char" name="sy_pmdecformat"/>
+    <FIELD ID="sy_pmdec_solnid" arraysize="*" datatype="char" name="sy_pmdec_solnid"/>
+    <FIELD ID="sy_pmdec_reflink" arraysize="*" datatype="char" name="sy_pmdec_reflink"/>
+    <FIELD ID="sy_plx" datatype="double" name="sy_plx" unit="mas"/>
+    <FIELD ID="sy_plxerr1" datatype="double" name="sy_plxerr1"/>
+    <FIELD ID="sy_plxerr2" datatype="double" name="sy_plxerr2"/>
+    <FIELD ID="sy_plxsymerr" datatype="int" name="sy_plxsymerr"/>
+    <FIELD ID="sy_plxlim" datatype="int" name="sy_plxlim"/>
+    <FIELD ID="sy_plxstr" arraysize="*" datatype="char" name="sy_plxstr" unit="mas">
+  <DESCRIPTION><![CDATA[ Parallax ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_plxformat" arraysize="*" datatype="char" name="sy_plxformat"/>
+    <FIELD ID="sy_plx_solnid" arraysize="*" datatype="char" name="sy_plx_solnid"/>
+    <FIELD ID="sy_plx_reflink" arraysize="*" datatype="char" name="sy_plx_reflink">
+  <DESCRIPTION><![CDATA[ Parallax Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_dist" datatype="double" name="sy_dist" unit="pc"/>
+    <FIELD ID="sy_disterr1" datatype="double" name="sy_disterr1"/>
+    <FIELD ID="sy_disterr2" datatype="double" name="sy_disterr2"/>
+    <FIELD ID="sy_distsymerr" datatype="int" name="sy_distsymerr"/>
+    <FIELD ID="sy_distlim" datatype="int" name="sy_distlim"/>
+    <FIELD ID="sy_diststr" arraysize="*" datatype="char" name="sy_diststr" unit="pc">
+  <DESCRIPTION><![CDATA[ Distance ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_distformat" arraysize="*" datatype="char" name="sy_distformat"/>
+    <FIELD ID="sy_dist_solnid" arraysize="*" datatype="char" name="sy_dist_solnid"/>
+    <FIELD ID="sy_dist_reflink" arraysize="*" datatype="char" name="sy_dist_reflink">
+  <DESCRIPTION><![CDATA[ Distance Refence ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_bmag" datatype="double" name="sy_bmag"/>
+    <FIELD ID="sy_bmagerr1" datatype="double" name="sy_bmagerr1"/>
+    <FIELD ID="sy_bmagerr2" datatype="double" name="sy_bmagerr2"/>
+    <FIELD ID="sy_bmagsymerr" datatype="double" name="sy_bmagsymerr"/>
+    <FIELD ID="sy_bmaglim" datatype="double" name="sy_bmaglim"/>
+    <FIELD ID="sy_bmagstr" arraysize="*" datatype="char" name="sy_bmagstr">
+  <DESCRIPTION><![CDATA[ B (Johnson) Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_bmagformat" arraysize="*" datatype="char" name="sy_bmagformat"/>
+    <FIELD ID="sy_bmag_solnid" arraysize="*" datatype="char" name="sy_bmag_solnid"/>
+    <FIELD ID="sy_bmag_reflink" arraysize="*" datatype="char" name="sy_bmag_reflink">
+  <DESCRIPTION><![CDATA[ B (Johnson) Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_vmag" datatype="double" name="sy_vmag"/>
+    <FIELD ID="sy_vmagerr1" datatype="double" name="sy_vmagerr1"/>
+    <FIELD ID="sy_vmagerr2" datatype="double" name="sy_vmagerr2"/>
+    <FIELD ID="sy_vmaglim" datatype="int" name="sy_vmaglim"/>
+    <FIELD ID="sy_vmagsymerr" datatype="int" name="sy_vmagsymerr"/>
+    <FIELD ID="sy_vmagstr" arraysize="*" datatype="char" name="sy_vmagstr">
+  <DESCRIPTION><![CDATA[ V (Johnson) Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_vmagformat" arraysize="*" datatype="char" name="sy_vmagformat"/>
+    <FIELD ID="sy_vmag_solnid" arraysize="*" datatype="char" name="sy_vmag_solnid"/>
+    <FIELD ID="sy_vmag_reflink" arraysize="*" datatype="char" name="sy_vmag_reflink">
+  <DESCRIPTION><![CDATA[ V (Johnson) Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_jmag" datatype="double" name="sy_jmag"/>
+    <FIELD ID="sy_jmagerr1" datatype="double" name="sy_jmagerr1"/>
+    <FIELD ID="sy_jmagerr2" datatype="double" name="sy_jmagerr2"/>
+    <FIELD ID="sy_jmaglim" datatype="int" name="sy_jmaglim"/>
+    <FIELD ID="sy_jmagsymerr" datatype="int" name="sy_jmagsymerr"/>
+    <FIELD ID="sy_jmagstr" arraysize="*" datatype="char" name="sy_jmagstr">
+  <DESCRIPTION><![CDATA[ J (2MASS) Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_jmagformat" arraysize="*" datatype="char" name="sy_jmagformat"/>
+    <FIELD ID="sy_jmag_solnid" arraysize="*" datatype="char" name="sy_jmag_solnid"/>
+    <FIELD ID="sy_jmag_reflink" arraysize="*" datatype="char" name="sy_jmag_reflink">
+  <DESCRIPTION><![CDATA[ J (2MASS) Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_hmag" datatype="double" name="sy_hmag"/>
+    <FIELD ID="sy_hmagerr1" datatype="double" name="sy_hmagerr1"/>
+    <FIELD ID="sy_hmagerr2" datatype="double" name="sy_hmagerr2"/>
+    <FIELD ID="sy_hmaglim" datatype="int" name="sy_hmaglim"/>
+    <FIELD ID="sy_hmagsymerr" datatype="int" name="sy_hmagsymerr"/>
+    <FIELD ID="sy_hmagstr" arraysize="*" datatype="char" name="sy_hmagstr">
+  <DESCRIPTION><![CDATA[ H (2MASS) Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_hmagformat" arraysize="*" datatype="char" name="sy_hmagformat"/>
+    <FIELD ID="sy_hmag_solnid" arraysize="*" datatype="char" name="sy_hmag_solnid"/>
+    <FIELD ID="sy_hmag_reflink" arraysize="*" datatype="char" name="sy_hmag_reflink">
+  <DESCRIPTION><![CDATA[ H (2MASS) Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_kmag" datatype="double" name="sy_kmag"/>
+    <FIELD ID="sy_kmagerr1" datatype="double" name="sy_kmagerr1"/>
+    <FIELD ID="sy_kmagerr2" datatype="double" name="sy_kmagerr2"/>
+    <FIELD ID="sy_kmaglim" datatype="int" name="sy_kmaglim"/>
+    <FIELD ID="sy_kmagsymerr" datatype="int" name="sy_kmagsymerr"/>
+    <FIELD ID="sy_kmagstr" arraysize="*" datatype="char" name="sy_kmagstr">
+  <DESCRIPTION><![CDATA[ Ks (2MASS) Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_kmagformat" arraysize="*" datatype="char" name="sy_kmagformat"/>
+    <FIELD ID="sy_kmag_solnid" arraysize="*" datatype="char" name="sy_kmag_solnid"/>
+    <FIELD ID="sy_kmag_reflink" arraysize="*" datatype="char" name="sy_kmag_reflink">
+  <DESCRIPTION><![CDATA[ Ks (2MASS) Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_umag" datatype="double" name="sy_umag"/>
+    <FIELD ID="sy_umagerr1" datatype="double" name="sy_umagerr1"/>
+    <FIELD ID="sy_umagerr2" datatype="double" name="sy_umagerr2"/>
+    <FIELD ID="sy_umaglim" datatype="double" name="sy_umaglim"/>
+    <FIELD ID="sy_umagsymerr" datatype="int" name="sy_umagsymerr"/>
+    <FIELD ID="sy_umagstr" arraysize="*" datatype="char" name="sy_umagstr">
+  <DESCRIPTION><![CDATA[ u (Sloan) Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_umagformat" arraysize="*" datatype="char" name="sy_umagformat"/>
+    <FIELD ID="sy_umag_solnid" arraysize="*" datatype="char" name="sy_umag_solnid"/>
+    <FIELD ID="sy_umag_reflink" arraysize="*" datatype="char" name="sy_umag_reflink">
+  <DESCRIPTION><![CDATA[ u (Sloan) Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_rmag" datatype="double" name="sy_rmag"/>
+    <FIELD ID="sy_rmagerr1" datatype="double" name="sy_rmagerr1"/>
+    <FIELD ID="sy_rmagerr2" datatype="double" name="sy_rmagerr2"/>
+    <FIELD ID="sy_rmaglim" datatype="double" name="sy_rmaglim"/>
+    <FIELD ID="sy_rmagsymerr" datatype="int" name="sy_rmagsymerr"/>
+    <FIELD ID="sy_rmagstr" arraysize="*" datatype="char" name="sy_rmagstr">
+  <DESCRIPTION><![CDATA[ r (Sloan) Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_rmagformat" arraysize="*" datatype="char" name="sy_rmagformat"/>
+    <FIELD ID="sy_rmag_solnid" arraysize="*" datatype="char" name="sy_rmag_solnid"/>
+    <FIELD ID="sy_rmag_reflink" arraysize="*" datatype="char" name="sy_rmag_reflink">
+  <DESCRIPTION><![CDATA[ r (Sloan) Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_imag" datatype="double" name="sy_imag"/>
+    <FIELD ID="sy_imagerr1" datatype="double" name="sy_imagerr1"/>
+    <FIELD ID="sy_imagerr2" datatype="double" name="sy_imagerr2"/>
+    <FIELD ID="sy_imaglim" datatype="int" name="sy_imaglim"/>
+    <FIELD ID="sy_imagsymerr" datatype="int" name="sy_imagsymerr"/>
+    <FIELD ID="sy_imagstr" arraysize="*" datatype="char" name="sy_imagstr">
+  <DESCRIPTION><![CDATA[ i (Sloan) Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_imagformat" arraysize="*" datatype="char" name="sy_imagformat"/>
+    <FIELD ID="sy_imag_solnid" arraysize="*" datatype="char" name="sy_imag_solnid"/>
+    <FIELD ID="sy_imag_reflink" arraysize="*" datatype="char" name="sy_imag_reflink">
+  <DESCRIPTION><![CDATA[ i (Sloan) Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_zmag" datatype="double" name="sy_zmag"/>
+    <FIELD ID="sy_zmagerr1" datatype="double" name="sy_zmagerr1"/>
+    <FIELD ID="sy_zmagerr2" datatype="double" name="sy_zmagerr2"/>
+    <FIELD ID="sy_zmaglim" datatype="double" name="sy_zmaglim"/>
+    <FIELD ID="sy_zmagsymerr" datatype="int" name="sy_zmagsymerr"/>
+    <FIELD ID="sy_zmagstr" arraysize="*" datatype="char" name="sy_zmagstr">
+  <DESCRIPTION><![CDATA[ z (Sloan) Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_zmagformat" arraysize="*" datatype="char" name="sy_zmagformat"/>
+    <FIELD ID="sy_zmag_solnid" arraysize="*" datatype="char" name="sy_zmag_solnid"/>
+    <FIELD ID="sy_zmag_reflink" arraysize="*" datatype="char" name="sy_zmag_reflink">
+  <DESCRIPTION><![CDATA[ z (Sloan) Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_w1mag" datatype="double" name="sy_w1mag"/>
+    <FIELD ID="sy_w1magerr1" datatype="double" name="sy_w1magerr1"/>
+    <FIELD ID="sy_w1magerr2" datatype="double" name="sy_w1magerr2"/>
+    <FIELD ID="sy_w1maglim" datatype="double" name="sy_w1maglim"/>
+    <FIELD ID="sy_w1magsymerr" datatype="double" name="sy_w1magsymerr"/>
+    <FIELD ID="sy_w1magstr" arraysize="*" datatype="char" name="sy_w1magstr">
+  <DESCRIPTION><![CDATA[ W1 (WISE) Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_w1magformat" arraysize="*" datatype="char" name="sy_w1magformat"/>
+    <FIELD ID="sy_w1mag_solnid" arraysize="*" datatype="char" name="sy_w1mag_solnid"/>
+    <FIELD ID="sy_w1mag_reflink" arraysize="*" datatype="char" name="sy_w1mag_reflink">
+  <DESCRIPTION><![CDATA[ W1 (WISE) Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_w2mag" datatype="double" name="sy_w2mag"/>
+    <FIELD ID="sy_w2magerr1" datatype="double" name="sy_w2magerr1"/>
+    <FIELD ID="sy_w2magerr2" datatype="double" name="sy_w2magerr2"/>
+    <FIELD ID="sy_w2maglim" datatype="double" name="sy_w2maglim"/>
+    <FIELD ID="sy_w2magsymerr" datatype="double" name="sy_w2magsymerr"/>
+    <FIELD ID="sy_w2magstr" arraysize="*" datatype="char" name="sy_w2magstr">
+  <DESCRIPTION><![CDATA[ W2 (WISE) Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_w2magformat" arraysize="*" datatype="char" name="sy_w2magformat"/>
+    <FIELD ID="sy_w2mag_solnid" arraysize="*" datatype="char" name="sy_w2mag_solnid"/>
+    <FIELD ID="sy_w2mag_reflink" arraysize="*" datatype="char" name="sy_w2mag_reflink">
+  <DESCRIPTION><![CDATA[ W2 (WISE) Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_w3mag" datatype="double" name="sy_w3mag"/>
+    <FIELD ID="sy_w3magerr1" datatype="double" name="sy_w3magerr1"/>
+    <FIELD ID="sy_w3magerr2" datatype="double" name="sy_w3magerr2"/>
+    <FIELD ID="sy_w3maglim" datatype="double" name="sy_w3maglim"/>
+    <FIELD ID="sy_w3magsymerr" datatype="double" name="sy_w3magsymerr"/>
+    <FIELD ID="sy_w3magstr" arraysize="*" datatype="char" name="sy_w3magstr">
+  <DESCRIPTION><![CDATA[ W3 (WISE) Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_w3magformat" arraysize="*" datatype="char" name="sy_w3magformat"/>
+    <FIELD ID="sy_w3mag_solnid" arraysize="*" datatype="char" name="sy_w3mag_solnid"/>
+    <FIELD ID="sy_w3mag_reflink" arraysize="*" datatype="char" name="sy_w3mag_reflink">
+  <DESCRIPTION><![CDATA[ W3 (WISE) Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_w4mag" datatype="double" name="sy_w4mag"/>
+    <FIELD ID="sy_w4magerr1" datatype="double" name="sy_w4magerr1"/>
+    <FIELD ID="sy_w4magerr2" datatype="double" name="sy_w4magerr2"/>
+    <FIELD ID="sy_w4maglim" datatype="double" name="sy_w4maglim"/>
+    <FIELD ID="sy_w4magsymerr" datatype="double" name="sy_w4magsymerr"/>
+    <FIELD ID="sy_w4magstr" arraysize="*" datatype="char" name="sy_w4magstr">
+  <DESCRIPTION><![CDATA[ W4 (WISE) Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_w4magformat" arraysize="*" datatype="char" name="sy_w4magformat"/>
+    <FIELD ID="sy_w4mag_solnid" arraysize="*" datatype="char" name="sy_w4mag_solnid"/>
+    <FIELD ID="sy_w4mag_reflink" arraysize="*" datatype="char" name="sy_w4mag_reflink">
+  <DESCRIPTION><![CDATA[ W4 (WISE) Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_icmag" datatype="double" name="sy_icmag"/>
+    <FIELD ID="sy_icmagerr1" datatype="double" name="sy_icmagerr1"/>
+    <FIELD ID="sy_icmagerr2" datatype="double" name="sy_icmagerr2"/>
+    <FIELD ID="sy_icmaglim" datatype="int" name="sy_icmaglim"/>
+    <FIELD ID="sy_icmagsymerr" datatype="int" name="sy_icmagsymerr"/>
+    <FIELD ID="sy_icmagstr" arraysize="*" datatype="char" name="sy_icmagstr">
+  <DESCRIPTION><![CDATA[ I (Cousins) Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_icmagformat" arraysize="*" datatype="char" name="sy_icmagformat"/>
+    <FIELD ID="sy_icmag_solnid" arraysize="*" datatype="char" name="sy_icmag_solnid"/>
+    <FIELD ID="sy_icmag_reflink" arraysize="*" datatype="char" name="sy_icmag_reflink">
+  <DESCRIPTION><![CDATA[ I (Cousins) Magnitude Solnid ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_gmag" datatype="double" name="sy_gmag"/>
+    <FIELD ID="sy_gmagerr1" datatype="double" name="sy_gmagerr1"/>
+    <FIELD ID="sy_gmagerr2" datatype="double" name="sy_gmagerr2"/>
+    <FIELD ID="sy_gmaglim" datatype="double" name="sy_gmaglim"/>
+    <FIELD ID="sy_gmagsymerr" datatype="int" name="sy_gmagsymerr"/>
+    <FIELD ID="sy_gmagstr" arraysize="*" datatype="char" name="sy_gmagstr">
+  <DESCRIPTION><![CDATA[ g (Sloan) Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_gmagformat" arraysize="*" datatype="char" name="sy_gmagformat"/>
+    <FIELD ID="sy_gmag_solnid" arraysize="*" datatype="char" name="sy_gmag_solnid"/>
+    <FIELD ID="sy_gmag_reflink" arraysize="*" datatype="char" name="sy_gmag_reflink">
+  <DESCRIPTION><![CDATA[ g (Sloan) Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_gaiamag" datatype="double" name="sy_gaiamag"/>
+    <FIELD ID="sy_gaiamagerr1" datatype="double" name="sy_gaiamagerr1"/>
+    <FIELD ID="sy_gaiamagerr2" datatype="double" name="sy_gaiamagerr2"/>
+    <FIELD ID="sy_gaiamaglim" datatype="double" name="sy_gaiamaglim"/>
+    <FIELD ID="sy_gaiamagsymerr" datatype="int" name="sy_gaiamagsymerr"/>
+    <FIELD ID="sy_gaiamagstr" arraysize="*" datatype="char" name="sy_gaiamagstr">
+  <DESCRIPTION><![CDATA[ Gaia Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_gaiamagformat" arraysize="*" datatype="char" name="sy_gaiamagformat"/>
+    <FIELD ID="sy_gaiamag_solnid" arraysize="*" datatype="char" name="sy_gaiamag_solnid"/>
+    <FIELD ID="sy_gaiamag_reflink" arraysize="*" datatype="char" name="sy_gaiamag_reflink">
+  <DESCRIPTION><![CDATA[ Gaia Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_tmag" datatype="double" name="sy_tmag"/>
+    <FIELD ID="sy_tmagerr1" datatype="double" name="sy_tmagerr1"/>
+    <FIELD ID="sy_tmagerr2" datatype="double" name="sy_tmagerr2"/>
+    <FIELD ID="sy_tmaglim" datatype="double" name="sy_tmaglim"/>
+    <FIELD ID="sy_tmagsymerr" datatype="int" name="sy_tmagsymerr"/>
+    <FIELD ID="sy_tmagstr" arraysize="*" datatype="char" name="sy_tmagstr">
+  <DESCRIPTION><![CDATA[ TESS Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_tmagformat" arraysize="*" datatype="char" name="sy_tmagformat"/>
+    <FIELD ID="sy_tmag_solnid" arraysize="*" datatype="char" name="sy_tmag_solnid"/>
+    <FIELD ID="sy_tmag_reflink" arraysize="*" datatype="char" name="sy_tmag_reflink">
+  <DESCRIPTION><![CDATA[ TESS Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_kepmag" datatype="double" name="sy_kepmag"/>
+    <FIELD ID="sy_kepmagerr1" datatype="double" name="sy_kepmagerr1"/>
+    <FIELD ID="sy_kepmagerr2" datatype="double" name="sy_kepmagerr2"/>
+    <FIELD ID="sy_kepmaglim" datatype="double" name="sy_kepmaglim"/>
+    <FIELD ID="sy_kepmagsymerr" datatype="int" name="sy_kepmagsymerr"/>
+    <FIELD ID="sy_kepmagstr" arraysize="*" datatype="char" name="sy_kepmagstr">
+  <DESCRIPTION><![CDATA[ Kepler Magnitude ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="sy_kepformat" arraysize="*" datatype="char" name="sy_kepformat"/>
+    <FIELD ID="sy_kepmag_solnid" arraysize="*" datatype="char" name="sy_kepmag_solnid"/>
+    <FIELD ID="sy_kepmag_reflink" arraysize="*" datatype="char" name="sy_kepmag_reflink">
+  <DESCRIPTION><![CDATA[ Kepler Magnitude Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="x" datatype="double" name="x"/>
+    <FIELD ID="y" datatype="double" name="y"/>
+    <FIELD ID="z" datatype="double" name="z"/>
+    <FIELD ID="htm20" datatype="int" name="htm20"/>
+    <FIELD ID="pl_angsep" datatype="double" name="pl_angsep" unit="mas"/>
+    <FIELD ID="pl_angseperr1" datatype="double" name="pl_angseperr1" unit="mas"/>
+    <FIELD ID="pl_angseperr2" datatype="double" name="pl_angseperr2" unit="mas"/>
+    <FIELD ID="pl_angseplim" datatype="double" name="pl_angseplim"/>
+    <FIELD ID="pl_angsepformat" arraysize="*" datatype="char" name="pl_angsepformat"/>
+    <FIELD ID="pl_angsepstr" arraysize="*" datatype="char" name="pl_angsepstr" unit="mas">
+  <DESCRIPTION><![CDATA[ Angular Separation ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_angsepsymerr" datatype="double" name="pl_angsepsymerr"/>
+    <FIELD ID="pl_angsep_solnid" arraysize="*" datatype="char" name="pl_angsep_solnid"/>
+    <FIELD ID="pl_angsep_reflink" arraysize="*" datatype="char" name="pl_angsep_reflink">
+  <DESCRIPTION><![CDATA[ Angular Separation Reference ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_ndispec" datatype="int" name="pl_ndispec"/>
+    <FIELD ID="gaia_dr3_id" arraysize="*" datatype="char" name="gaia_dr3_id">
+  <DESCRIPTION><![CDATA[ Gaia DR3_ID ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="gaia_dr4_id" arraysize="*" datatype="char" name="gaia_dr4_id">
+  <DESCRIPTION><![CDATA[ Gaia DR4_ID ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_nobs_jwst_tran" datatype="int" name="pl_nobs_jwst_tran"/>
+    <FIELD ID="pl_nobs_jwst_e" datatype="int" name="pl_nobs_jwst_e"/>
+    <FIELD ID="pl_nobs_jwst_di" datatype="int" name="pl_nobs_jwst_di"/>
+    <FIELD ID="pl_nobs_jwst_pc" datatype="int" name="pl_nobs_jwst_pc"/>
+    <FIELD ID="pl_tsm" datatype="double" name="pl_tsm"/>
+    <FIELD ID="pl_tsmerr1" datatype="double" name="pl_tsmerr1"/>
+    <FIELD ID="pl_tsmerr2" datatype="double" name="pl_tsmerr2"/>
+    <FIELD ID="pl_tsm_reflink" arraysize="*" datatype="char" name="pl_tsm_reflink">
+  <DESCRIPTION><![CDATA[ Transit Spectroscopy Metric ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_tsm_solnid" arraysize="*" datatype="char" name="pl_tsm_solnid">
+  <DESCRIPTION><![CDATA[ Transit Spectroscopy Metric ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_tsmstr" datatype="int" name="pl_tsmstr"/>
+    <FIELD ID="pl_tsmlim" datatype="int" name="pl_tsmlim"/>
+    <FIELD ID="pl_esm" datatype="double" name="pl_esm"/>
+    <FIELD ID="pl_esmerr1" datatype="double" name="pl_esmerr1"/>
+    <FIELD ID="pl_esmerr2" datatype="double" name="pl_esmerr2"/>
+    <FIELD ID="pl_esm_reflink" arraysize="*" datatype="char" name="pl_esm_reflink">
+  <DESCRIPTION><![CDATA[ Emission Spectroscopy Metric ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_esm_solnid" arraysize="*" datatype="char" name="pl_esm_solnid">
+  <DESCRIPTION><![CDATA[ Emission Spectroscopy Metric ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="pl_esmstr" datatype="int" name="pl_esmstr"/>
+    <FIELD ID="pl_esmlim" datatype="int" name="pl_esmlim"/>
+    <DATA>
+      <TABLEDATA>
+        <TR>
+        <TD>4.07652602940811e-03</TD>
+        <TD><![CDATA[1.103803]]></TD>
+        <TD><![CDATA[TRAPPIST-1]]></TD>
+        <TD><![CDATA[3.11878]]></TD>
+        <TD><![CDATA[TRAPPIST-1 d]]></TD>
+        <TD><![CDATA[d]]></TD>
+        <TD><![CDATA[2.103803]]></TD>
+        <TD><![CDATA[TRAPPIST-1]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[TIC 278892590]]></TD>
+        <TD><![CDATA[Gaia DR2 2635476908753563008]]></TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD></TD>
+        <TD><![CDATA[2016-05]]></TD>
+        <TD>2016</TD>
+        <TD>3799</TD>
+        <TD><![CDATA[tran]]></TD>
+        <TD><![CDATA[Transit]]></TD>
+        <TD><![CDATA[Ground]]></TD>
+        <TD><![CDATA[La Silla Observatory]]></TD>
+        <TD><![CDATA[TRAPPISTCAM]]></TD>
+        <TD><![CDATA[0.60 m Transiting Planets and Planetesimals Small Telescope]]></TD>
+        <TD><![CDATA[<a refstr=GILLON_ET_AL__2016 href=https://ui.adsabs.harvard.edu/abs/2016Natur.533..221G/abstract target=ref>Gillon et al. 2016</a>]]></TD>
+        <TD>1</TD>
+        <TD>7</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>3</TD>
+        <TD>3</TD>
+        <TD>346.6263919</TD>
+        <TD>3.02652777777778e-08</TD>
+        <TD>-3.02652777777778e-08</TD>
+        <TD>1</TD>
+        <TD><![CDATA[23h06m30.33s]]></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>-5.0434618</TD>
+        <TD>2.57793611111111e-08</TD>
+        <TD>-2.57793611111111e-08</TD>
+        <TD>1</TD>
+        <TD><![CDATA[-05d02m36.46s]]></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>69.71519</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[69.71519]]></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>-56.64891</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[-56.64891]]></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>345.73298</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[345.73298]]></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>0.62982</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[.62982]]></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>4.04921900000</TD>
+        <TD>0.00002600000</TD>
+        <TD>-0.00002600000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[4.049219&plusmn;0.000026]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>-8.7300</TD>
+        <TD>6.1700</TD>
+        <TD>-6.1700</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[-8.73&plusmn;6.17]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4634.1]]></TD>
+        <TD><![CDATA[<a refstr=GRIMM_ET_AL__2018 href=https://ui.adsabs.harvard.edu/abs/2018A&A...613A..68G/abstract target=ref>Grimm et al. 2018</a>]]></TD>
+        <TD>0.0222700000</TD>
+        <TD>0.0001900000</TD>
+        <TD>-0.0001900000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.02227&plusmn;0.00019]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>89.89600</TD>
+        <TD>0.07700</TD>
+        <TD>-0.07700</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[89.896&plusmn;0.077]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>0.008370</TD>
+        <TD>0.000930</TD>
+        <TD>-0.000930</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.00837&plusmn;0.00093]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4634.1]]></TD>
+        <TD><![CDATA[<a refstr=GRIMM_ET_AL__2018 href=https://ui.adsabs.harvard.edu/abs/2018A&A...613A..68G/abstract target=ref>Grimm et al. 2018</a>]]></TD>
+        <TD>286.20</TD>
+        <TD>2.80</TD>
+        <TD>-2.80</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[286.2&plusmn;2.8]]></TD>
+        <TD></TD>
+        <TD><![CDATA[5039.1]]></TD>
+        <TD><![CDATA[<a refstr=DUCROT_ET_AL__2020 href=https://ui.adsabs.harvard.edu/abs/2020A&A...640A.112D/abstract target=ref>Ducrot et al. 2020</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>1.1150</TD>
+        <TD>0.0430</TD>
+        <TD>-0.0430</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[1.115&plusmn;0.043]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>4.366784</TD>
+        <TD>0.154381</TD>
+        <TD>-0.165408</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">4.37</span><span class="superscript">+0.15</span><span class="subscript">-0.17</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>0.36760000</TD>
+        <TD>0.00630000</TD>
+        <TD>-0.00630000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.3676&plusmn;0.0063]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>2457670.14630140</TD>
+        <TD>0.00001840</TD>
+        <TD>-0.00001840</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[2457670.1463014&plusmn;0.0000184]]></TD>
+        <TD></TD>
+        <TD><![CDATA[5039.1]]></TD>
+        <TD><![CDATA[<a refstr=DUCROT_ET_AL__2020 href=https://ui.adsabs.harvard.edu/abs/2020A&A...640A.112D/abstract target=ref>Ducrot et al. 2020</a>]]></TD>
+        <TD><![CDATA[BJD-TDB]]></TD>
+        <TD>0.8145000</TD>
+        <TD>0.0040000</TD>
+        <TD>-0.0040000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.8145&plusmn;0.0040]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>0.07030077</TD>
+        <TD>0.00098136</TD>
+        <TD>-0.00089214</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">0.0703</span><span class="superscript">+0.0010</span><span class="subscript">-0.0009</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>0.78800000</TD>
+        <TD>0.01100000</TD>
+        <TD>-0.01000000</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">0.788</span><span class="superscript">+0.011</span><span class="subscript">-0.010</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>0.06063000</TD>
+        <TD>0.00052000</TD>
+        <TD>-0.00052000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.06063&plusmn;0.00052]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>40.216000</TD>
+        <TD>0.182000</TD>
+        <TD>-0.299000</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">40.216</span><span class="superscript">+0.182</span><span class="subscript">-0.299</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>0.063000</TD>
+        <TD>0.063000</TD>
+        <TD>-0.043000</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">0.0630</span><span class="superscript">+0.0630</span><span class="subscript">-0.0430</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>1.22078452225952e-03</TD>
+        <TD>3.77562223379234e-05</TD>
+        <TD>-3.77562223379234e-05</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.00122&plusmn;0.00004]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>3.88000000000000e-01</TD>
+        <TD>1.20000000000000e-02</TD>
+        <TD>-1.20000000000000e-02</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.388&plusmn;0.012]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>0.00122078</TD>
+        <TD>0.00003776</TD>
+        <TD>-0.00003776</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.00122&plusmn;0.00004]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>0.38800000</TD>
+        <TD>0.01200000</TD>
+        <TD>-0.01200000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.388&plusmn;0.012]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD><![CDATA[Mass]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>2566.00</TD>
+        <TD>26.00</TD>
+        <TD>-26.00</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[2566&plusmn;26]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>0.0520</TD>
+        <TD>0.0730</TD>
+        <TD>-0.0730</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.0520&plusmn;0.0730]]></TD>
+        <TD></TD>
+        <TD><![CDATA[[Fe/H]]]></TD>
+        <TD><![CDATA[5840.1]]></TD>
+        <TD><![CDATA[<a refstr=PIAULET_GHORAYEB_ET_AL__2025 href=https://ui.adsabs.harvard.edu/abs/2025ApJ...989..181P/abstract target=ref>Piaulet-Ghorayeb et al. 2025</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>2.0400</TD>
+        <TD>0.1800</TD>
+        <TD>-0.1600</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">2.04</span><span class="superscript">+0.18</span><span class="subscript">-0.16</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[5136.1]]></TD>
+        <TD><![CDATA[<a refstr=HIRANO_ET_AL__2020 href=https://ui.adsabs.harvard.edu/abs/2020ApJ...890L..27H/abstract target=ref>Hirano et al. 2020</a>]]></TD>
+        <TD>1.40000</TD>
+        <TD>0.05000</TD>
+        <TD>-0.05000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[1.40&plusmn;0.05]]></TD>
+        <TD></TD>
+        <TD><![CDATA[3799.1]]></TD>
+        <TD><![CDATA[<a refstr=GILLON_ET_AL__2016 href=https://ui.adsabs.harvard.edu/abs/2016Natur.533..221G/abstract target=ref>Gillon et al. 2016</a>]]></TD>
+        <TD>-3.25727</TD>
+        <TD>0.01467</TD>
+        <TD>-0.01518</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">-3.26</span><span class="superscript">+0.01</span><span class="subscript">-0.02</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD><![CDATA[M8.0 V]]></TD>
+        <TD><![CDATA[5840.1]]></TD>
+        <TD><![CDATA[<a refstr=PIAULET_GHORAYEB_ET_AL__2025 href=https://ui.adsabs.harvard.edu/abs/2025ApJ...989..181P/abstract target=ref>Piaulet-Ghorayeb et al. 2025</a>]]></TD>
+        <TD>5.239600</TD>
+        <TD>0.005600</TD>
+        <TD>-0.007300</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">5.2396</span><span class="superscript">+0.0056</span><span class="subscript">-0.0073</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>7.6000</TD>
+        <TD>2.2000</TD>
+        <TD>-2.2000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[7.6&plusmn;2.2]]></TD>
+        <TD></TD>
+        <TD><![CDATA[5840.1]]></TD>
+        <TD><![CDATA[<a refstr=PIAULET_GHORAYEB_ET_AL__2025 href=https://ui.adsabs.harvard.edu/abs/2025ApJ...989..181P/abstract target=ref>Piaulet-Ghorayeb et al. 2025</a>]]></TD>
+        <TD>0.089800</TD>
+        <TD>0.002300</TD>
+        <TD>-0.002300</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.0898&plusmn;0.0023]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>75.050000</TD>
+        <TD>1.020000</TD>
+        <TD>-1.660000</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">75.05</span><span class="superscript">+1.02</span><span class="subscript">-1.66</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>0.119200</TD>
+        <TD>0.001300</TD>
+        <TD>-0.001300</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.1192&plusmn;0.0013]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>1026.5792712</TD>
+        <TD>8.0000000</TD>
+        <TD>-8.0000000</TD>
+        <TD>1</TD>
+        <TD></TD>
+        <TD><![CDATA[1026.5792712&plusmn;8.0000000]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>901.0000000</TD>
+        <TD>8.0000000</TD>
+        <TD>-8.0000000</TD>
+        <TD>1</TD>
+        <TD></TD>
+        <TD><![CDATA[901.0&plusmn;8.0]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>-492.0000000</TD>
+        <TD>8.0000000</TD>
+        <TD>-8.0000000</TD>
+        <TD>1</TD>
+        <TD></TD>
+        <TD><![CDATA[-492.0&plusmn;8.0]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>80.4512426</TD>
+        <TD>0.1210767</TD>
+        <TD>-0.1210767</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[80.451242610777669&plusmn;0.121076736607856]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4154.1]]></TD>
+        <TD><![CDATA[<a refstr=GAIA_COLLABORATION_ET_AL__2018 href=https://ui.adsabs.harvard.edu/abs/2018A&A...616A...1G/abstract target=ref>Gaia DR2</a>]]></TD>
+        <TD>12.42988881</TD>
+        <TD>0.01870661</TD>
+        <TD>-0.01870661</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[12.429888806540756&plusmn;0.018706614394702]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4154.1]]></TD>
+        <TD><![CDATA[<a refstr=GAIA_COLLABORATION_ET_AL__2018 href=https://ui.adsabs.harvard.edu/abs/2018A&A...616A...1G/abstract target=ref>Gaia DR2</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>17.0200000</TD>
+        <TD>0.2000000</TD>
+        <TD>-0.2000000</TD>
+        <TD>0</TD>
+        <TD>1</TD>
+        <TD><![CDATA[17.02&plusmn;0.20]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>11.3540000</TD>
+        <TD>0.0220000</TD>
+        <TD>-0.0220000</TD>
+        <TD>0</TD>
+        <TD>1</TD>
+        <TD><![CDATA[11.354&plusmn;0.022]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>10.7180000</TD>
+        <TD>0.0210000</TD>
+        <TD>-0.0210000</TD>
+        <TD>0</TD>
+        <TD>1</TD>
+        <TD><![CDATA[10.718&plusmn;0.021]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>10.2960000</TD>
+        <TD>0.0230000</TD>
+        <TD>-0.0230000</TD>
+        <TD>0</TD>
+        <TD>1</TD>
+        <TD><![CDATA[10.296&plusmn;0.023]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>23.3056000</TD>
+        <TD>0.8036220</TD>
+        <TD>-0.8036220</TD>
+        <TD></TD>
+        <TD>1</TD>
+        <TD><![CDATA[23.305600&plusmn;0.803622]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>17.9963000</TD>
+        <TD>0.0073520</TD>
+        <TD>-0.0073520</TD>
+        <TD></TD>
+        <TD>1</TD>
+        <TD><![CDATA[17.996300&plusmn;0.007352]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>15.0923000</TD>
+        <TD>0.0043390</TD>
+        <TD>-0.0043390</TD>
+        <TD>0</TD>
+        <TD>1</TD>
+        <TD><![CDATA[15.092300&plusmn;0.004339]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>13.4342000</TD>
+        <TD>0.0040633</TD>
+        <TD>-0.0040633</TD>
+        <TD></TD>
+        <TD>1</TD>
+        <TD><![CDATA[13.4342000&plusmn;0.0040633]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>14.000</TD>
+        <TD>0.100</TD>
+        <TD></TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[14.0&plusmn;0.1]]></TD>
+        <TD></TD>
+        <TD><![CDATA[3799.3]]></TD>
+        <TD><![CDATA[<a refstr=GILLON_ET_AL__2016 href=https://ui.adsabs.harvard.edu/abs/2016Natur.533..221G/abstract target=ref>Gillon et al. 2016</a>]]></TD>
+        <TD>19.6235000</TD>
+        <TD>0.0155229</TD>
+        <TD>-0.0155229</TD>
+        <TD></TD>
+        <TD>1</TD>
+        <TD><![CDATA[19.6235000&plusmn;0.0155229]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>15.6451000</TD>
+        <TD>0.0014480</TD>
+        <TD>-0.0014480</TD>
+        <TD></TD>
+        <TD>1</TD>
+        <TD><![CDATA[15.645100&plusmn;0.001448]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>13.8529000</TD>
+        <TD>0.0112926</TD>
+        <TD>-0.0112926</TD>
+        <TD></TD>
+        <TD>1</TD>
+        <TD><![CDATA[13.8529000&plusmn;0.0112926]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>12.917</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>0</TD>
+        <TD><![CDATA[12.917]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>0.96911581413285686</TD>
+        <TD>-0.23040426994395558</TD>
+        <TD>-0.08791138259180598</TD>
+        <TD>915425164</TD>
+        <TD>1.79000</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>0.00000000000e+00</TD>
+        <TD></TD>
+        <TD><![CDATA[1.79]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[<a refstr=CALCULATED_VALUE href=/docs/pscp_calc.html target=_blank>Calculated Value</a>]]></TD>
+        <TD>0</TD>
+        <TD><![CDATA[Gaia DR3 2635476908753563008]]></TD>
+        <TD><![CDATA[Gaia DR4 2635476908753563008]]></TD>
+        <TD>2</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>25.9</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[<a refstr=CALCULATED_VALUE href=/docs/pscp_calc.html target=_blank>Calculated Value</a>]]></TD>
+        <TD></TD>
+        <TD>26</TD>
+        <TD>0</TD>
+        <TD>0.3</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[<a refstr=CALCULATED_VALUE href=/docs/pscp_calc.html target=_blank>Calculated Value</a>]]></TD>
+        <TD></TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        </TR>
+        <TR>
+        <TD>4.07652602940811e-03</TD>
+        <TD><![CDATA[1.103803]]></TD>
+        <TD><![CDATA[TRAPPIST-1]]></TD>
+        <TD><![CDATA[3.11992]]></TD>
+        <TD><![CDATA[TRAPPIST-1 g]]></TD>
+        <TD><![CDATA[g]]></TD>
+        <TD><![CDATA[2.103803]]></TD>
+        <TD><![CDATA[TRAPPIST-1]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[TIC 278892590]]></TD>
+        <TD><![CDATA[Gaia DR2 2635476908753563008]]></TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD></TD>
+        <TD><![CDATA[2017-02]]></TD>
+        <TD>2017</TD>
+        <TD>3950</TD>
+        <TD><![CDATA[tran]]></TD>
+        <TD><![CDATA[Transit]]></TD>
+        <TD><![CDATA[Multiple Locales]]></TD>
+        <TD><![CDATA[Multiple Observatories]]></TD>
+        <TD><![CDATA[Multiple Instruments]]></TD>
+        <TD><![CDATA[Multiple Telescopes]]></TD>
+        <TD><![CDATA[<a refstr=GILLON_ET_AL__2017 href=https://ui.adsabs.harvard.edu/abs/2017Natur.542..456G/abstract target=ref>Gillon et al. 2017</a>]]></TD>
+        <TD>1</TD>
+        <TD>7</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>2</TD>
+        <TD>1</TD>
+        <TD>346.6263919</TD>
+        <TD>3.02652777777778e-08</TD>
+        <TD>-3.02652777777778e-08</TD>
+        <TD>1</TD>
+        <TD><![CDATA[23h06m30.33s]]></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>-5.0434618</TD>
+        <TD>2.57793611111111e-08</TD>
+        <TD>-2.57793611111111e-08</TD>
+        <TD>1</TD>
+        <TD><![CDATA[-05d02m36.46s]]></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>69.71519</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[69.71519]]></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>-56.64891</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[-56.64891]]></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>345.73298</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[345.73298]]></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>0.62982</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[.62982]]></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>12.35244600000</TD>
+        <TD>0.00005400000</TD>
+        <TD>-0.00005400000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[12.352446&plusmn;0.000054]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>191.3400</TD>
+        <TD>13.8300</TD>
+        <TD>-13.8300</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[191.34&plusmn;13.83]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4634.1]]></TD>
+        <TD><![CDATA[<a refstr=GRIMM_ET_AL__2018 href=https://ui.adsabs.harvard.edu/abs/2018A&A...613A..68G/abstract target=ref>Grimm et al. 2018</a>]]></TD>
+        <TD>0.0468300000</TD>
+        <TD>0.0004000000</TD>
+        <TD>-0.0004000000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.04683&plusmn;0.00040]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>89.74200</TD>
+        <TD>0.01200</TD>
+        <TD>-0.01200</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[89.742&plusmn;0.012]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>0.002080</TD>
+        <TD>0.000580</TD>
+        <TD>-0.000580</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.00208&plusmn;0.00058]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4634.1]]></TD>
+        <TD><![CDATA[<a refstr=GRIMM_ET_AL__2018 href=https://ui.adsabs.harvard.edu/abs/2018A&A...613A..68G/abstract target=ref>Grimm et al. 2018</a>]]></TD>
+        <TD>197.30</TD>
+        <TD>1.90</TD>
+        <TD>-1.90</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[197.3&plusmn;1.9]]></TD>
+        <TD></TD>
+        <TD><![CDATA[5039.1]]></TD>
+        <TD><![CDATA[<a refstr=DUCROT_ET_AL__2020 href=https://ui.adsabs.harvard.edu/abs/2020A&A...640A.112D/abstract target=ref>Ducrot et al. 2020</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>0.2520</TD>
+        <TD>0.0100</TD>
+        <TD>-0.0100</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.252&plusmn;0.010]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>5.055986</TD>
+        <TD>0.137840</TD>
+        <TD>-0.159895</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">5.06</span><span class="superscript">+0.14</span><span class="subscript">-0.16</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>0.75550000</TD>
+        <TD>0.00920000</TD>
+        <TD>-0.00920000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.7555&plusmn;0.0092]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>2457665.36284390</TD>
+        <TD>0.00002060</TD>
+        <TD>-0.00002060</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[2457665.3628439&plusmn;0.0000206]]></TD>
+        <TD></TD>
+        <TD><![CDATA[5039.1]]></TD>
+        <TD><![CDATA[<a refstr=DUCROT_ET_AL__2020 href=https://ui.adsabs.harvard.edu/abs/2020A&A...640A.112D/abstract target=ref>Ducrot et al. 2020</a>]]></TD>
+        <TD><![CDATA[BJD-TDB]]></TD>
+        <TD>1.1370000</TD>
+        <TD>0.0047000</TD>
+        <TD>-0.0047000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[1.1370&plusmn;0.0047]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>0.10072281</TD>
+        <TD>0.00133821</TD>
+        <TD>-0.00115978</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">0.1007</span><span class="superscript">+0.0013</span><span class="subscript">-0.0012</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>1.12900000</TD>
+        <TD>0.01500000</TD>
+        <TD>-0.01300000</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">1.129</span><span class="superscript">+0.015</span><span class="subscript">-0.013</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>0.08692000</TD>
+        <TD>0.00053000</TD>
+        <TD>-0.00053000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.08692&plusmn;0.00053]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>84.591000</TD>
+        <TD>0.382000</TD>
+        <TD>-0.628000</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">84.591</span><span class="superscript">+0.382</span><span class="subscript">-0.628</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>0.379000</TD>
+        <TD>0.018000</TD>
+        <TD>-0.014000</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">0.379</span><span class="superscript">+0.018</span><span class="subscript">-0.014</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>4.15633080903306e-03</TD>
+        <TD>1.19561370736757e-04</TD>
+        <TD>-1.19561370736757e-04</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.004156&plusmn;0.000120]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>1.32100000000000e+00</TD>
+        <TD>3.80000000000000e-02</TD>
+        <TD>-3.80000000000000e-02</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[1.321&plusmn;0.038]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>0.00415633</TD>
+        <TD>0.00011956</TD>
+        <TD>-0.00011956</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.004156&plusmn;0.000120]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>1.32100000</TD>
+        <TD>0.03800000</TD>
+        <TD>-0.03800000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[1.321&plusmn;0.038]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD><![CDATA[Mass]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>2566.00</TD>
+        <TD>26.00</TD>
+        <TD>-26.00</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[2566&plusmn;26]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>0.0520</TD>
+        <TD>0.0730</TD>
+        <TD>-0.0730</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.0520&plusmn;0.0730]]></TD>
+        <TD></TD>
+        <TD><![CDATA[[Fe/H]]]></TD>
+        <TD><![CDATA[5840.1]]></TD>
+        <TD><![CDATA[<a refstr=PIAULET_GHORAYEB_ET_AL__2025 href=https://ui.adsabs.harvard.edu/abs/2025ApJ...989..181P/abstract target=ref>Piaulet-Ghorayeb et al. 2025</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>2.0400</TD>
+        <TD>0.1800</TD>
+        <TD>-0.1600</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">2.04</span><span class="superscript">+0.18</span><span class="subscript">-0.16</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[5136.1]]></TD>
+        <TD><![CDATA[<a refstr=HIRANO_ET_AL__2020 href=https://ui.adsabs.harvard.edu/abs/2020ApJ...890L..27H/abstract target=ref>Hirano et al. 2020</a>]]></TD>
+        <TD>1.40000</TD>
+        <TD>0.05000</TD>
+        <TD>-0.05000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[1.40&plusmn;0.05]]></TD>
+        <TD></TD>
+        <TD><![CDATA[3799.1]]></TD>
+        <TD><![CDATA[<a refstr=GILLON_ET_AL__2016 href=https://ui.adsabs.harvard.edu/abs/2016Natur.533..221G/abstract target=ref>Gillon et al. 2016</a>]]></TD>
+        <TD>-3.25727</TD>
+        <TD>0.01467</TD>
+        <TD>-0.01518</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">-3.26</span><span class="superscript">+0.01</span><span class="subscript">-0.02</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD><![CDATA[M8.0 V]]></TD>
+        <TD><![CDATA[5840.1]]></TD>
+        <TD><![CDATA[<a refstr=PIAULET_GHORAYEB_ET_AL__2025 href=https://ui.adsabs.harvard.edu/abs/2025ApJ...989..181P/abstract target=ref>Piaulet-Ghorayeb et al. 2025</a>]]></TD>
+        <TD>5.239600</TD>
+        <TD>0.005600</TD>
+        <TD>-0.007300</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">5.2396</span><span class="superscript">+0.0056</span><span class="subscript">-0.0073</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>7.6000</TD>
+        <TD>2.2000</TD>
+        <TD>-2.2000</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[7.6&plusmn;2.2]]></TD>
+        <TD></TD>
+        <TD><![CDATA[5840.1]]></TD>
+        <TD><![CDATA[<a refstr=PIAULET_GHORAYEB_ET_AL__2025 href=https://ui.adsabs.harvard.edu/abs/2025ApJ...989..181P/abstract target=ref>Piaulet-Ghorayeb et al. 2025</a>]]></TD>
+        <TD>0.089800</TD>
+        <TD>0.002300</TD>
+        <TD>-0.002300</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.0898&plusmn;0.0023]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>75.050000</TD>
+        <TD>1.020000</TD>
+        <TD>-1.660000</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[<div><span class="supersubNumber">75.05</span><span class="superscript">+1.02</span><span class="subscript">-1.66</span></div>]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>0.119200</TD>
+        <TD>0.001300</TD>
+        <TD>-0.001300</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[0.1192&plusmn;0.0013]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4831.1]]></TD>
+        <TD><![CDATA[<a refstr=AGOL_ET_AL__2021 href=https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract target=ref>Agol et al. 2021</a>]]></TD>
+        <TD>1026.5792712</TD>
+        <TD>8.0000000</TD>
+        <TD>-8.0000000</TD>
+        <TD>1</TD>
+        <TD></TD>
+        <TD><![CDATA[1026.5792712&plusmn;8.0000000]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>901.0000000</TD>
+        <TD>8.0000000</TD>
+        <TD>-8.0000000</TD>
+        <TD>1</TD>
+        <TD></TD>
+        <TD><![CDATA[901.0&plusmn;8.0]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>-492.0000000</TD>
+        <TD>8.0000000</TD>
+        <TD>-8.0000000</TD>
+        <TD>1</TD>
+        <TD></TD>
+        <TD><![CDATA[-492.0&plusmn;8.0]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>80.4512426</TD>
+        <TD>0.1210767</TD>
+        <TD>-0.1210767</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[80.451242610777669&plusmn;0.121076736607856]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4154.1]]></TD>
+        <TD><![CDATA[<a refstr=GAIA_COLLABORATION_ET_AL__2018 href=https://ui.adsabs.harvard.edu/abs/2018A&A...616A...1G/abstract target=ref>Gaia DR2</a>]]></TD>
+        <TD>12.42988881</TD>
+        <TD>0.01870661</TD>
+        <TD>-0.01870661</TD>
+        <TD>1</TD>
+        <TD>0</TD>
+        <TD><![CDATA[12.429888806540756&plusmn;0.018706614394702]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4154.1]]></TD>
+        <TD><![CDATA[<a refstr=GAIA_COLLABORATION_ET_AL__2018 href=https://ui.adsabs.harvard.edu/abs/2018A&A...616A...1G/abstract target=ref>Gaia DR2</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>17.0200000</TD>
+        <TD>0.2000000</TD>
+        <TD>-0.2000000</TD>
+        <TD>0</TD>
+        <TD>1</TD>
+        <TD><![CDATA[17.02&plusmn;0.20]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>11.3540000</TD>
+        <TD>0.0220000</TD>
+        <TD>-0.0220000</TD>
+        <TD>0</TD>
+        <TD>1</TD>
+        <TD><![CDATA[11.354&plusmn;0.022]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>10.7180000</TD>
+        <TD>0.0210000</TD>
+        <TD>-0.0210000</TD>
+        <TD>0</TD>
+        <TD>1</TD>
+        <TD><![CDATA[10.718&plusmn;0.021]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>10.2960000</TD>
+        <TD>0.0230000</TD>
+        <TD>-0.0230000</TD>
+        <TD>0</TD>
+        <TD>1</TD>
+        <TD><![CDATA[10.296&plusmn;0.023]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>23.3056000</TD>
+        <TD>0.8036220</TD>
+        <TD>-0.8036220</TD>
+        <TD></TD>
+        <TD>1</TD>
+        <TD><![CDATA[23.305600&plusmn;0.803622]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>17.9963000</TD>
+        <TD>0.0073520</TD>
+        <TD>-0.0073520</TD>
+        <TD></TD>
+        <TD>1</TD>
+        <TD><![CDATA[17.996300&plusmn;0.007352]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>15.0923000</TD>
+        <TD>0.0043390</TD>
+        <TD>-0.0043390</TD>
+        <TD>0</TD>
+        <TD>1</TD>
+        <TD><![CDATA[15.092300&plusmn;0.004339]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>13.4342000</TD>
+        <TD>0.0040633</TD>
+        <TD>-0.0040633</TD>
+        <TD></TD>
+        <TD>1</TD>
+        <TD><![CDATA[13.4342000&plusmn;0.0040633]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>14.000</TD>
+        <TD>0.100</TD>
+        <TD></TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD><![CDATA[14.0&plusmn;0.1]]></TD>
+        <TD></TD>
+        <TD><![CDATA[3799.3]]></TD>
+        <TD><![CDATA[<a refstr=GILLON_ET_AL__2016 href=https://ui.adsabs.harvard.edu/abs/2016Natur.533..221G/abstract target=ref>Gillon et al. 2016</a>]]></TD>
+        <TD>19.6235000</TD>
+        <TD>0.0155229</TD>
+        <TD>-0.0155229</TD>
+        <TD></TD>
+        <TD>1</TD>
+        <TD><![CDATA[19.6235000&plusmn;0.0155229]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>15.6451000</TD>
+        <TD>0.0014480</TD>
+        <TD>-0.0014480</TD>
+        <TD></TD>
+        <TD>1</TD>
+        <TD><![CDATA[15.645100&plusmn;0.001448]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>13.8529000</TD>
+        <TD>0.0112926</TD>
+        <TD>-0.0112926</TD>
+        <TD></TD>
+        <TD>1</TD>
+        <TD><![CDATA[13.8529000&plusmn;0.0112926]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>12.917</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>0</TD>
+        <TD><![CDATA[12.917]]></TD>
+        <TD></TD>
+        <TD><![CDATA[4400.1]]></TD>
+        <TD><![CDATA[<a refstr=STASSUN_ET_AL__2019 href=https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract target=ref>TICv8</a>]]></TD>
+        <TD>0.96911581413285686</TD>
+        <TD>-0.23040426994395558</TD>
+        <TD>-0.08791138259180598</TD>
+        <TD>915425164</TD>
+        <TD>3.77000</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD>0.00000000000e+00</TD>
+        <TD></TD>
+        <TD><![CDATA[3.77]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[<a refstr=CALCULATED_VALUE href=/docs/pscp_calc.html target=_blank>Calculated Value</a>]]></TD>
+        <TD>0</TD>
+        <TD><![CDATA[Gaia DR3 2635476908753563008]]></TD>
+        <TD><![CDATA[Gaia DR4 2635476908753563008]]></TD>
+        <TD>3</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        <TD>15.4</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[<a refstr=CALCULATED_VALUE href=/docs/pscp_calc.html target=_blank>Calculated Value</a>]]></TD>
+        <TD></TD>
+        <TD>15</TD>
+        <TD>0</TD>
+        <TD>0.0</TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[<a refstr=CALCULATED_VALUE href=/docs/pscp_calc.html target=_blank>Calculated Value</a>]]></TD>
+        <TD></TD>
+        <TD>0</TD>
+        <TD>0</TD>
+        </TR>
+      </TABLEDATA>
+    </DATA>
+  </TABLE>
+  </RESOURCE>
+</VOTABLE>

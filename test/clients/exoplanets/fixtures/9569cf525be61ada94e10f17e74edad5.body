@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK"/>
+  <TABLE>
+    <FIELD ID="column" arraysize="*" datatype="char" name="column"/>
+    <FIELD ID="unit" arraysize="*" datatype="char" name="unit">
+  <DESCRIPTION><![CDATA[ Column unit ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="ucd" arraysize="*" datatype="char" name="ucd">
+  <DESCRIPTION><![CDATA[ Column UCD ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="datatype" arraysize="*" datatype="char" name="datatype">
+  <DESCRIPTION><![CDATA[ Column datatype ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="description" arraysize="*" datatype="char" name="description">
+  <DESCRIPTION><![CDATA[ Column description ]]></DESCRIPTION>
+</FIELD>
+  </TABLE>
+  </RESOURCE>
+</VOTABLE>

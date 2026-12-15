@@ -146,6 +146,18 @@ withconfig(cache = false, timeout = 60) do
             @test "SpecObj" in found.catalog
         end
 
+        @testset "Exoplanet Archive" begin
+            exo = Exoplanets()
+            found = twice(() -> query(exo, "TRAPPIST-1"; columns = ["pl_name", "pl_rade"]))
+            @test sort(found.pl_name) == ["TRAPPIST-1 $c" for c in "bcdefgh"]
+            found = twice(() -> query(exo; catalog = "toi", columns = "toi", filters = "toi" => "700.01"))
+            @test found.toi == ["700.01"]
+            found = twice(() -> catalogs(exo; words = "transit"))
+            @test "TD" in found.catalog
+            found = twice(() -> columns(exo))
+            @test "pl_rade" in found.column
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end

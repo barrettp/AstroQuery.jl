@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OVERFLOW"/>
+  <TABLE>
+    <FIELD ID="kepoi_name" arraysize="*" datatype="char" name="kepoi_name">
+  <DESCRIPTION><![CDATA[ Kepler Object of Interest Name ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="koi_disposition" arraysize="*" datatype="char" name="koi_disposition">
+  <DESCRIPTION><![CDATA[ Exoplanet Archive Disposition ]]></DESCRIPTION>
+</FIELD>
+    <DATA>
+      <TABLEDATA>
+        <TR>
+        <TD><![CDATA[K00752.01]]></TD>
+        <TD><![CDATA[CONFIRMED]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[K00752.02]]></TD>
+        <TD><![CDATA[CONFIRMED]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[K00753.01]]></TD>
+        <TD><![CDATA[CANDIDATE]]></TD>
+        </TR>
+      </TABLEDATA>
+    </DATA>
+  </TABLE>
+  </RESOURCE>
+</VOTABLE>
