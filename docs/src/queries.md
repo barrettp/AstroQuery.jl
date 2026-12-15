@@ -43,6 +43,7 @@ UnitfulAngles.jl, or UnitfulAstro.jl, which has them from it. A plain number is 
 query
 images
 imagelist
+products
 listcatalogs
 listcolumns
 ```

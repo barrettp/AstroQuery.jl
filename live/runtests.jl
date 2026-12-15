@@ -54,7 +54,15 @@ withconfig(cache = false, timeout = 60) do
             @test found["I/239/hip_main"].HIP == [91262]
         end
 
-        @testset "jobs of SIMBAD" begin
+        @testset "MAST" begin
+    mast = Mast()
+    found = twice(() -> query(mast; filters = ["obs_collection" => "SDSS",
+                                               "obs_id" => "sdss_spectro_1323-52797-0012"]))
+    @test length(found.obsid) == 1
+    @test "spec-1323-52797-0012.fits" in twice(() -> products(mast, found)).productFilename
+end
+
+@testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end
 

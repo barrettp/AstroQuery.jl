@@ -80,6 +80,7 @@ withconfig(spacing = 0) do
         @testset "clients" begin
             include("clients/simbad/tests.jl")
             include("clients/vizier/tests.jl")
+            include("clients/mast/tests.jl")
             include("clients/names.jl")
         end
 

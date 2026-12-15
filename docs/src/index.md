@@ -5,8 +5,8 @@ written in Julia, along the lines of Python's
 [astroquery](https://astroquery.readthedocs.io).
 
 !!! warning "Early development"
-    TAP services can be queried, also with jobs, object names resolved, and SIMBAD and
-    VizieR asked through clients of their own. Names may still change.
+    TAP services can be queried, also with jobs, object names resolved, and SIMBAD,
+    VizieR and MAST asked through clients of their own. Names may still change.
 
 ## Installation
 
@@ -45,6 +45,14 @@ Ask for the rows of a VizieR catalogue around an object:
 query(Vizier(), "M 31"; radius = 0.02u"°", catalog = "II/246")
 ```
 
+Ask MAST for the observations of a place, and for the files of one of them:
+
+```julia
+mast = Mast()
+found = query(mast, "M 101"; radius = 0.02u"°", filters = "obs_collection" => "JWST")
+files = products(mast, found.obsid[1])
+```
+
 Ask any TAP service, here that of Gaia, with a query in ADQL:
 
 ```julia
@@ -61,6 +69,7 @@ lists the addresses of the data servers of many services.
 - [Services](services.md): which web services are planned, and in what order.
 - [SIMBAD](simbad.md): its client, `Simbad`.
 - [VizieR](vizier.md): its client, `Vizier`.
+- [MAST](mast.md): its client, `Mast`.
 - [Design](design.md): how the package is meant to behave.
 - [Names, coordinates and queries](queries.md): what you can call.
 - [Virtual Observatory](vo.md): TAP queries and jobs, DataLink, service metadata, ADQL and
