@@ -157,13 +157,13 @@ function readtable(request, response, limit)
         VOTable.read(response.body)
     catch err
         err isa VOTable.FormatError || rethrow()
-        throw(VO.readfailure(request, response, "cannot be read: $(err.message)"))
+        throw(VO.failure(request, response, "cannot be read: $(err.message)"))
     end
-    isempty(tables) && throw(VO.readfailure(request, response, "holds no table"))
+    isempty(tables) && throw(VO.failure(request, response, "holds no table"))
     table = first(tables)
     truncated = DataAPI.nrow(table) >= limit
     truncated && @warn "MAST may have more rows than were asked for" maxrec = limit
-    return Result(table; truncated, messages = VO.querystatus(response.body).infos)
+    return Result(table; truncated, messages = VO.status(response).infos)
 end
 
 # Call a service of the portal.

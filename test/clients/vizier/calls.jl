@@ -31,7 +31,7 @@ const CALLS = (
     nocolumn = vizier -> near(vizier; columns = "nosuch"),
     nosort = vizier -> near(vizier; sort = "nosuch"),
     badvalue = vizier -> query(vizier; catalog = HIP, filters = "Vmag" => "<abc"),
-    search = vizier -> listcatalogs(vizier; words = "Hipparcos Tycho", maxrec = 5),
-    columnsof = vizier -> listcolumns(vizier, "II/246"),
-    columnsofnone = vizier -> listcolumns(vizier, "XYZ/999"),
+    search = vizier -> catalogs(vizier; words = "Hipparcos Tycho", maxrec = 5),
+    columnsof = vizier -> columns(vizier, "II/246"),
+    columnsofnone = vizier -> columns(vizier, "XYZ/999"),
 )

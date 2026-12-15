@@ -3,7 +3,7 @@
 module VizierClient
 
 using ..AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, Mirrors,
-    RemoteServiceError, Request, Result, TableList, VO, VOTable, listcatalogs, listcolumns,
+    RemoteServiceError, Request, Result, TableList, VO, VOTable, catalogs, columns,
     perform, preferred, query, region, servers, trymirrors
 using DataAPI: DataAPI
 using Printf: @sprintf
@@ -82,13 +82,13 @@ function ask(parse, vizier::Vizier, form)
         response = perform(request; cacheif = iswhole)
         # The status is read first, and without parsing the whole, as VizieR may quote a
         # condition that it rejects in a way that is not XML.
-        infos = VO.querystatus(response.body).infos
+        infos = VO.status(response).infos
         overflow = judge(url, infos)
         answer = try
             parse(response.body)
         catch err
             err isa VOTable.FormatError || rethrow()
-            throw(VO.readfailure(request, response, "cannot be read: $(err.message)"))
+            throw(VO.failure(request, response, "cannot be read: $(err.message)"))
         end
         (answer, infos, overflow)
     end
@@ -255,37 +255,37 @@ function texttable(name, columns::Pair...)
 end
 
 """
-    listcatalogs(vizier::Vizier; words, maxrec) -> AstroQuery.Result
+    catalogs(vizier::Vizier; words, maxrec) -> AstroQuery.Result
 
 The catalogues that VizieR finds for `words`, such as an author, a mission or a subject, with
 the columns `catalog` and `title`. No more than `maxrec` are asked for, 50 by default.
 
 ```julia
-listcatalogs(Vizier(); words = "Hipparcos")
+catalogs(Vizier(); words = "Hipparcos")
 ```
 """
-function AstroQuery.listcatalogs(vizier::Vizier; words = nothing, maxrec = 50)
+function AstroQuery.catalogs(vizier::Vizier; words = nothing, maxrec = 50)
     text = words === nothing ? "" : join(split(words), " ")
     isempty(text) &&
         throw(InvalidQuery("say what to search for, as in words = \"Hipparcos\""))
     form = ["-words" => text, "-meta" => "", "-meta.max" => string(rowlimit(maxrec))]
     found, = ask(VOTable.resources, vizier, form)
-    catalogs = filter(r -> !isempty(r.name), found)
-    return texttable("catalogs", :catalog => [r.name for r in catalogs],
-                     :title => [r.description for r in catalogs])
+    kept = filter(r -> !isempty(r.name), found)
+    return texttable("catalogs", :catalog => [r.name for r in kept],
+                     :title => [r.description for r in kept])
 end
 
 """
-    listcolumns(vizier::Vizier, catalog) -> AstroQuery.Result
+    columns(vizier::Vizier, catalog) -> AstroQuery.Result
 
 The columns of the tables of a catalogue, or of one table, with the columns `table`,
 `column`, `unit`, `ucd`, `datatype` and `description`.
 
 ```julia
-listcolumns(Vizier(), "II/246")
+columns(Vizier(), "II/246")
 ```
 """
-function AstroQuery.listcolumns(vizier::Vizier, catalog::Union{AbstractString,Symbol})
+function AstroQuery.columns(vizier::Vizier, catalog::Union{AbstractString,Symbol})
     form = ["-source" => sources(catalog), "-meta.all" => ""]
     tables, = ask(VOTable.read, vizier, form)
     isempty(tables) && throw(InvalidQuery("VizieR has no catalogue $(repr(String(catalog)))"))

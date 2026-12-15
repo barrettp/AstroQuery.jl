@@ -139,9 +139,9 @@ end
         body = join("<TR>" * join("<TD>$c</TD>" for c in row) * "</TR>" for row in rows)
         return votable("<TABLE>$fields<DATA><TABLEDATA>$body</TABLEDATA></DATA></TABLE>")
     end
-    catalogs = rowsxml(["table_name", "description"], [["a.b", "Stars"], ["c", ""]])
-    columns = rowsxml(["column_name", "datatype", "unit", "ucd", "description"],
-                      [["ra", "double", "deg", "pos.eq.ra", ""]])
+    tablerows = rowsxml(["table_name", "description"], [["a.b", "Stars"], ["c", ""]])
+    columnrows = rowsxml(["column_name", "datatype", "unit", "ucd", "description"],
+                         [["ra", "double", "deg", "pos.eq.ra", ""]])
     none = rowsxml(["column_name", "datatype", "unit", "ucd", "description"], [])
     function serving(f, responses...)
         t = scripted(responses...)
@@ -152,9 +152,9 @@ end
     # A service that does not give its tables document, or gives an empty one.
     for first in ((500, [], "out of memory"), (200, [], "<html>too large</html>"),
                   (200, [], "<tableset/>"))
-        t = serving(first, (200, [], catalogs)) do
-            @test listcatalogs(tap) == [(name = "a.b", description = "Stars"),
-                                        (name = "c", description = "")]
+        t = serving(first, (200, [], tablerows)) do
+            @test catalogs(tap) == [(name = "a.b", description = "Stars"),
+                                    (name = "c", description = "")]
         end
         @test occursin("FROM%20TAP_SCHEMA.tables", String(copy(t.sent[2].body)))
         @test occursin("MAXREC=1000000", String(copy(t.sent[2].body)))
@@ -162,15 +162,15 @@ end
 
     # A table that the document lists without its columns, or does not list.
     for name in ("ident", "o'neil")
-        t = serving((200, [], TABLESET), (200, [], columns)) do
-            @test listcolumns(tap, name) == [(name = "ra", datatype = "double", unit = "deg",
-                                              ucd = "pos.eq.ra", description = "")]
+        t = serving((200, [], TABLESET), (200, [], columnrows)) do
+            @test columns(tap, name) == [(name = "ra", datatype = "double", unit = "deg",
+                                          ucd = "pos.eq.ra", description = "")]
         end
         @test occursin("table_name = " * VO.literal(name),
                        AstroQuery.URIs.unescapeuri(String(copy(t.sent[2].body))))
     end
     serving((200, [], TABLESET), (200, [], none)) do
-        err = thrown(() -> listcolumns(tap, "nosuch"))
+        err = thrown(() -> columns(tap, "nosuch"))
         @test err isa InvalidQuery && occursin("nosuch", err.message)
     end
 end

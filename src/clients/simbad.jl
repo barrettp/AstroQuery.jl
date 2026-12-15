@@ -64,7 +64,7 @@ SIMBAD does not know gives a result without rows.
 The result has the columns `main_id`, `ra` and `dec`, in degrees of ICRS, the errors of the
 position `coo_err_maj`, `coo_err_min` and `coo_err_angle`, and its `coo_wavelength` and
 `coo_bibcode`. Name further columns of the SIMBAD table `basic` in `columns`, such as
-`"otype"`, `"sp_type"` or `"plx_value"`; `listcolumns` of its TAP service lists them.
+`"otype"`, `"sp_type"` or `"plx_value"`; `columns` of its TAP service lists them.
 """
 function AstroQuery.queryobject(simbad::Simbad, name::String; columns = (), maxrec = nothing)
     object = String(strip(name))

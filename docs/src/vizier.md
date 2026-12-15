@@ -61,8 +61,8 @@ A column or a condition that VizieR does not know is an
 ## Finding catalogues
 
 ```julia
-listcatalogs(vizier; words = "Hipparcos Tycho")     # their names and titles
-listcolumns(vizier, "II/246")                       # the columns, with their units
+catalogs(vizier; words = "Hipparcos Tycho")     # their names and titles
+columns(vizier, "II/246")                       # the columns, with their units
 ```
 
 ## Mirrors
@@ -89,6 +89,6 @@ AstroQuery.Vizier
 AstroQuery.queryobject(::AstroQuery.Vizier, ::String)
 AstroQuery.queryregion(::AstroQuery.Vizier, ::Union{AstroQuery.Cone,AstroQuery.Box})
 AstroQuery.query(::AstroQuery.Vizier)
-AstroQuery.listcatalogs(::AstroQuery.Vizier)
-AstroQuery.listcolumns(::AstroQuery.Vizier, ::Union{AbstractString,Symbol})
+AstroQuery.catalogs(::AstroQuery.Vizier)
+AstroQuery.columns(::AstroQuery.Vizier, ::Union{AbstractString,Symbol})
 ```

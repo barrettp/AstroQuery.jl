@@ -30,11 +30,12 @@ struct QueryStatus
 end
 
 """
-    AstroQuery.VO.querystatus(body) -> QueryStatus
+    AstroQuery.VO.status(response) -> AstroQuery.VO.QueryStatus
 
-Read the status of a query from a VOTable, without reading its data.
+Read the status of a query from the VOTable of a response, without reading its data.
 """
-function querystatus(body::AbstractVector{UInt8})
+function status(response::Response)
+    body = response.body
     found = istext(body) ? readinfos(utf8(body)) : Info[]
     states = [(uppercase(i.value), i) for i in found if uppercase(i.name) == "QUERY_STATUS"]
     errors = [i.text for (value, i) in states if value == "ERROR"]
@@ -44,9 +45,19 @@ function querystatus(body::AbstractVector{UInt8})
     return QueryStatus(:none, "", found)
 end
 
-# The error for a response that cannot be read as a table. A web page in place of one is a
-# failure of the service, and its title often says why.
-function readfailure(request::Request, response::Response, why)
+"""
+    AstroQuery.VO.failure(request, response, why) -> Exception
+    AstroQuery.VO.failure(job) -> Exception
+
+The error for what went wrong, returned for the caller to throw.
+
+For a response that cannot be read as a table, of which `why` says how, it is a
+[`TableParseError`](@ref AstroQuery.TableParseError), or a
+[`RemoteServiceError`](@ref AstroQuery.RemoteServiceError) if the response is a web page,
+which is a failure of the service. For a job that failed, it is what the same query would
+have raised at once.
+"""
+function failure(request::Request, response::Response, why)
     url = redacturl(request)
     text = utf8(response.body)
     iswebpage(text) || return TableParseError("the answer of $url $why")
@@ -56,10 +67,10 @@ end
 # Raise what a response reports as wrong, and otherwise return its status. A request that
 # the service turns down is a bad query; other failures are the service's.
 function checkresponse(request::Request, response::Response)
-    status = querystatus(response.body)
-    failed = status.state === :error
-    failed || response.status >= 400 || return status
-    message = failed ? scrub(status.message, request) : excerpt(response, request)
+    said = status(response)
+    failed = said.state === :error
+    failed || response.status >= 400 || return said
+    message = failed ? scrub(said.message, request) : excerpt(response, request)
     failed && response.status in (200, 400) && throw(InvalidQuery(message))
     throw(RemoteServiceError(redacturl(request), response.status, message))
 end

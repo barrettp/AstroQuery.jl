@@ -69,18 +69,18 @@ client defines it.
 function products end
 
 """
-    listcatalogs(service; kw...)
+    catalogs(service; kw...)
 
 The catalogues of a service. A service client defines it.
 """
-function listcatalogs end
+function catalogs end
 
 """
-    listcolumns(service, catalog; kw...)
+    columns(service, catalog; kw...)
 
 The columns of a catalogue. A service client defines it.
 """
-function listcolumns end
+function columns end
 
 """
     submit(service, query; kw...)
@@ -98,8 +98,8 @@ Stop a job. A job that is already over is left as it is.
 function abort end
 
 """
-    listjobs(service)
+    jobs(service)
 
 The jobs of a service that it lets the user see.
 """
-function listjobs end
+function jobs end

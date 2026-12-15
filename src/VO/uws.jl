@@ -152,7 +152,7 @@ function AstroQuery.submit(service::TAPService, adql::AbstractString; maxrec = n
                            upload = nothing, run = true)
     request = queryrequest(service, "async", adql; maxrec, upload)
     response = perform(request; check = false, redirect = false)
-    (response.status >= 400 || querystatus(response.body).state === :error) &&
+    (response.status >= 400 || status(response).state === :error) &&
         checkresponse(request, response)
     job = Job(jobaddress(service, request, response))
     if run
@@ -247,7 +247,7 @@ function failure(job::Job)
     if isempty(message)
         request = Request("GET", "$(job.url)/error")
         response = perform(request; check = false, upgrade = true)
-        message = querystatus(response.body).message
+        message = status(response).message
         isempty(message) && (message = excerpt(response, request))
     end
     said.errortype == "transient" &&
@@ -278,12 +278,12 @@ function Base.fetch(job::Job; kw...)
 end
 
 """
-    listjobs(service::VO.TAPService) -> Vector of (; job, phase, created)
+    jobs(service::VO.TAPService) -> Vector of (; job, phase, created)
 
 The jobs of a TAP service that it lets you see. A service may show the jobs of others who
 did not log in, or none at all.
 """
-function AstroQuery.listjobs(service::TAPService)
+function AstroQuery.jobs(service::TAPService)
     top = document(service, "async", "jobs"; cache = nothing)
     return [(job = Job("$(service.url)/async/$(node["id"])"),
              phase = Symbol(lowercase(textof(node, "phase"))),
