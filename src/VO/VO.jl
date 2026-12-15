@@ -10,7 +10,7 @@ module VO
 
 using ..AstroQuery: AstroQuery, AbstractService, Box, Cone, FilePart, InvalidQuery,
     QueryTimeout, RemoteServiceError, Request, Response, Result, TableParseError, abort,
-    checkfolder, excerpt, header, istext, iswebpage, listjobs, pagemessage, parseurl, perform,
+    checkfolder, excerpt, header, istext, iswebpage, jobs, pagemessage, parseurl, perform,
     query, redacturl, scrub, submit, unescapexml, upgraded, utf8, withconfig
 using ..AstroQuery.VOTable: VOTable, Info
 using Dates: DateTime, Millisecond
@@ -27,7 +27,7 @@ include("uws.jl")
 include("datalink.jl")
 
 VERSION >= v"1.11.0-DEV.469" && eval(Expr(:public, :TAPService, :availability, :capabilities,
-    :literal, :identifier, :within, :querystatus, :QueryStatus, :readfailure, :Job, :phase, :status,
+    :literal, :identifier, :within, :QueryStatus, :failure, :Job, :phase, :status,
     :JobStatus, :links, :request, :descriptors, :Descriptor))
 
 end

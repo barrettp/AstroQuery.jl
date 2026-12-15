@@ -208,11 +208,11 @@ jobxml(phase; error = "", type = "fatal") = """<?xml version="1.0" encoding="UTF
       </uws:jobref>
       <uws:jobref id="18"><uws:phase>PENDING</uws:phase></uws:jobref></uws:jobs>"""
     t = serving((200, [], list), (200, [], list); cache = true) do
-        jobs = listjobs(tap)
-        @test [j.job.url for j in jobs] == [JOBURL, "$JOBS/18"]
-        @test [j.phase for j in jobs] == [:completed, :pending]
-        @test jobs[1].created == DateTime(2026, 12, 13, 20, 19, 39) && jobs[2].created === nothing
-        listjobs(tap)
+        found = jobs(tap)
+        @test [j.job.url for j in found] == [JOBURL, "$JOBS/18"]
+        @test [j.phase for j in found] == [:completed, :pending]
+        @test found[1].created == DateTime(2026, 12, 13, 20, 19, 39) && found[2].created === nothing
+        jobs(tap)
     end
     @test length(t.sent) == 2                      # not cached
 end

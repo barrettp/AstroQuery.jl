@@ -33,7 +33,7 @@ AstroQuery.queryregion(::Parrot, region; kw...) = (region, values(kw))
             @test length(t.sent) == 1                  # a bad size is found before the name
         end
     end
-    for verb in (images, imagelist, listcatalogs, listcolumns)
+    for verb in (images, imagelist, catalogs, columns)
         @test_throws MethodError verb(Parrot(), "M 31")
     end
 end

@@ -58,19 +58,19 @@ VO.phase(job)                     # :queued, :executing, :completed, ...
 VO.status(job)                    # also its times, its query and why it failed
 ```
 
-`abort(job)` stops a job, and `listjobs(tap)` returns the jobs that a service lets you see,
+`abort(job)` stops a job, and `jobs(tap)` returns the jobs that a service lets you see,
 which may be those of others too, or none. Jobs are not cached.
 
 ```@docs
 AstroQuery.submit
 AstroQuery.VO.Job
 AstroQuery.VO.phase
-AstroQuery.VO.status
+AstroQuery.VO.status(::AstroQuery.VO.Job)
 AstroQuery.VO.JobStatus
 Base.wait(::AstroQuery.VO.Job)
 Base.fetch(::AstroQuery.VO.Job)
 AstroQuery.abort
-AstroQuery.listjobs
+AstroQuery.jobs
 ```
 
 ## DataLink
@@ -128,8 +128,8 @@ query(tap, """
 ```julia
 VO.availability(tap)
 VO.capabilities(tap).outputlimit
-listcatalogs(tap)                 # the tables
-listcolumns(tap, "basic")         # the columns of one, with units and UCDs
+catalogs(tap)                 # the tables
+columns(tap, "basic")         # the columns of one, with units and UCDs
 ```
 
 ```@docs
@@ -137,8 +137,8 @@ AstroQuery.VO
 AstroQuery.VO.TAPService
 AstroQuery.VO.availability
 AstroQuery.VO.capabilities
-AstroQuery.listcatalogs(::AstroQuery.VO.TAPService)
-AstroQuery.listcolumns(::AstroQuery.VO.TAPService, ::AbstractString)
+AstroQuery.catalogs(::AstroQuery.VO.TAPService)
+AstroQuery.columns(::AstroQuery.VO.TAPService, ::AbstractString)
 ```
 
 ## Building a query
@@ -160,8 +160,9 @@ AstroQuery.VO.within
 ## What a response says
 
 ```@docs
-AstroQuery.VO.querystatus
+AstroQuery.VO.status(::AstroQuery.Response)
 AstroQuery.VO.QueryStatus
+AstroQuery.VO.failure
 ```
 
 ## VOTable

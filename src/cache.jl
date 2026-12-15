@@ -36,7 +36,7 @@ usescache(::AbstractTransport) = true
 usescache(::Union{RecordTransport,ReplayTransport}) = false
 
 # A VOTable that says the query failed, in a response that says it did not.
-haserror(response::Response) = VO.querystatus(response.body).state === :error
+haserror(response::Response) = VO.status(response).state === :error
 
 function readcache(entry::AbstractString)
     isfile(entry * ".toml") || return nothing

@@ -91,21 +91,21 @@ function readresult(request::Request, response::Response)
         VOTable.readall(response.body)
     catch err
         err isa VOTable.FormatError || rethrow()
-        throw(readfailure(request, response, "cannot be read: $(err.message)"))
+        throw(failure(request, response, "cannot be read: $(err.message)"))
     end
-    isempty(tables) && throw(readfailure(request, response, "holds no table"))
+    isempty(tables) && throw(failure(request, response, "holds no table"))
     i = findfirst(t -> VOTable.resourcekind(t) == "results", tables)
     return tables[something(i, 1)], resources
 end
 
 # The result that a response holds, or the error that it reports.
 function resultof(request::Request, response::Response; maxrec = nothing)
-    status = checkresponse(request, response)
+    said = checkresponse(request, response)
     table, resources = readresult(request, response)
-    truncated = status.state === :overflow
+    truncated = said.state === :overflow
     asked = maxrec === nothing ? (;) : (; maxrec)   # a job's limit is not known here
     truncated && @warn "the service cut the result short" rows = AstroQuery.DataAPI.nrow(table) asked...
-    return Result(table, truncated, status.infos, resources)
+    return Result(table, truncated, said.infos, resources)
 end
 
 """

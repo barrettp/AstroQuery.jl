@@ -19,7 +19,9 @@ const BADQUERY = votable(""; before = """<INFO name="QUERY_STATUS" value="ERROR"
     </INFO>
     <INFO  name="ERROR_TYPE" value="fatal"/>""")
 
-status(text) = VO.querystatus(Vector{UInt8}(text))
+respond(body) =
+    Response(AstroQuery.URI("https://example.org"), 200, [], Vector{UInt8}(body))
+status(text) = VO.status(respond(text))
 
 @testset "query status" begin
     @test status(votable(DATA)).state === :ok
@@ -38,7 +40,7 @@ status(text) = VO.querystatus(Vector{UInt8}(text))
     @test status("<INFO name=\"QUERY\" value=\"a > 1\"/>").infos == [VO.Info("QUERY", "a > 1", "")]
     @test status("<!-- <INFO name=\"QUERY_STATUS\" value=\"ERROR\"/> -->").state === :none
     @test status("<INFORMATION name=\"QUERY_STATUS\" value=\"ERROR\"/>").state === :none
-    @test VO.querystatus(UInt8[0x00, 0x01]).state === :none
+    @test VO.status(respond(UInt8[0x00, 0x01])).state === :none
     @test status(votable("x"^2_000_000 * OVERFLOW)).state === :overflow
 end
 

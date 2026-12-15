@@ -182,8 +182,8 @@ end
             @test_throws InvalidQuery query(vizier; catalog = HIP, columns = "-out.all")
             @test_throws InvalidQuery query(vizier; catalog = HIP, filters = "-c" => "M31")
             @test_throws InvalidQuery query(vizier; catalog = HIP, sort = "--Vmag")
-            @test_throws InvalidQuery listcatalogs(vizier)
-            @test_throws InvalidQuery listcatalogs(vizier; words = "  ")
+            @test_throws InvalidQuery catalogs(vizier)
+            @test_throws InvalidQuery catalogs(vizier; words = "  ")
             @test_throws ReplayError query(vizier; catalog = "no/such/recording")
         end
     end

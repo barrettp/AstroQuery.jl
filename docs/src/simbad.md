@@ -35,7 +35,7 @@ Every result has the position and its errors. Ask for further columns of the SIM
 
 ```julia
 query(simbad, "Vega"; columns = ["otype", "sp_type", "plx_value"])
-listcolumns(AstroQuery.VO.TAPService("https://simbad.cfa.harvard.edu/simbad/sim-tap"), "basic")
+columns(AstroQuery.VO.TAPService("https://simbad.cfa.harvard.edu/simbad/sim-tap"), "basic")
 ```
 
 Magnitudes and other measurements are in other tables of SIMBAD. Reach them, and anything

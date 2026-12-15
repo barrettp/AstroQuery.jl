@@ -44,8 +44,8 @@ query
 images
 imagelist
 products
-listcatalogs
-listcolumns
+catalogs
+columns
 ```
 
 ## Several tables

@@ -64,12 +64,12 @@ const TABLESET = """<?xml version="1.0" encoding="UTF-8"?>
     end
 
     t = answering(TABLESET) do
-        @test listcatalogs(service) == [(name = "basic", description = "General data"),
-                                        (name = "ident", description = "")]
-        columns = listcolumns(service, "BASIC")
-        @test columns[1] == (name = "ra", datatype = "DOUBLE", unit = "deg", ucd = "pos.eq.ra",
-                             description = "Right ascension")
-        @test [c.name for c in columns] == ["ra", "main_id"]
+        @test catalogs(service) == [(name = "basic", description = "General data"),
+                                    (name = "ident", description = "")]
+        listed = columns(service, "BASIC")
+        @test listed[1] == (name = "ra", datatype = "DOUBLE", unit = "deg", ucd = "pos.eq.ra",
+                            description = "Right ascension")
+        @test [c.name for c in listed] == ["ra", "main_id"]
     end
     @test length(t.sent) == 1                       # cached
 

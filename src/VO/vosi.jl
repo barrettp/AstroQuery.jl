@@ -110,18 +110,18 @@ const SCHEMAROWS = 1_000_000
 # The rows of a query of TAP_SCHEMA, as text.
 function schemarows(service::TAPService, adql)
     result = AstroQuery.query(service, adql; maxrec = SCHEMAROWS)
-    columns = [Tables.getcolumn(Tables.columns(result), i)
-               for i in 1:length(propertynames(result))]
+    cells = [Tables.getcolumn(Tables.columns(result), i)
+             for i in 1:length(propertynames(result))]
     text(value) = value === missing ? "" : String(strip(string(value)))
-    return [map(c -> text(c[row]), columns) for row in eachindex(first(columns))]
+    return [map(c -> text(c[row]), cells) for row in eachindex(first(cells))]
 end
 
 """
-    listcatalogs(service::VO.TAPService) -> Vector of (; name, description)
+    catalogs(service::VO.TAPService) -> Vector of (; name, description)
 
 The tables of a TAP service, from its `tables` document, or else from `TAP_SCHEMA.tables`.
 """
-function AstroQuery.listcatalogs(service::TAPService)
+function AstroQuery.catalogs(service::TAPService)
     tables = publishedtables(service)
     tables === nothing || return [(name = textof(t, "name"),
         description = textof(t, "description")) for t in tables]
@@ -131,21 +131,21 @@ function AstroQuery.listcatalogs(service::TAPService)
 end
 
 """
-    listcolumns(service::VO.TAPService, table) -> Vector of (; name, datatype, unit, ucd, description)
+    columns(service::VO.TAPService, table) -> Vector of (; name, datatype, unit, ucd, description)
 
 The columns of a table of a TAP service, from its `tables` document, or else from
 `TAP_SCHEMA.columns`.
 """
-function AstroQuery.listcolumns(service::TAPService, table::AbstractString)
+function AstroQuery.columns(service::TAPService, table::AbstractString)
     tables = publishedtables(service)
     if tables !== nothing
         names = [textof(t, "name") for t in tables]
         i = something(findfirst(==(table), names),
                       findfirst(n -> lowercase(n) == lowercase(table), names), Some(nothing))
-        columns = i === nothing ? [] : elements(tables[i], "column")
-        isempty(columns) || return [(name = textof(c, "name"), datatype = textof(c, "dataType"),
+        listed = i === nothing ? [] : elements(tables[i], "column")
+        isempty(listed) || return [(name = textof(c, "name"), datatype = textof(c, "dataType"),
             unit = textof(c, "unit"), ucd = textof(c, "ucd"),
-            description = textof(c, "description")) for c in columns]
+            description = textof(c, "description")) for c in listed]
     end
     rows = schemarows(service, "SELECT column_name, datatype, unit, ucd, description " *
         "FROM TAP_SCHEMA.columns WHERE table_name = " * literal(String(table)))

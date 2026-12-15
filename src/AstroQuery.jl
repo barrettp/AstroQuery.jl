@@ -15,8 +15,8 @@ using TOML: TOML
 using Unitful: Quantity, unit, ustrip, @u_str
 using URIs: URIs, URI
 
-export VO, VOTable, query, resolve, parsecoords, images, imagelist, listcatalogs, listcolumns,
-    products, submit, abort, listjobs, istruncated, TableList, servers, Simbad, Vizier, Mast
+export VO, VOTable, query, resolve, parsecoords, images, imagelist, catalogs, columns,
+    products, submit, abort, jobs, istruncated, TableList, servers, Simbad, Vizier, Mast
 export AstroQueryError, QueryTimeout, RemoteServiceError, InvalidQuery, TableParseError,
     ResolveError, EmptyResponse, LoginError, ReplayError, withconfig, clearcache
 
