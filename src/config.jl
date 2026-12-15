@@ -83,6 +83,12 @@ function withconfig(f; timeout = nothing, retries = nothing, spacing = nothing,
     return isempty(settings) ? f() : with(f, settings...)
 end
 
+"""
+    AstroQuery.currenttimeout() -> seconds
+
+The timeout that a request gets: that of [`withconfig`](@ref), or else of the preference
+`timeout`. A client of a slow service can ask for more.
+"""
 function currenttimeout()
     timeout = TIMEOUT[]
     timeout === nothing || return timeout

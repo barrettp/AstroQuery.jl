@@ -22,6 +22,11 @@ query(simbad, "M 1"; radius = 0.05u"°")     # the objects around it
 # The rows of a VizieR catalogue around an object
 query(Vizier(), "M 31"; radius = 0.02u"°", catalog = "II/246")
 
+# The observations in MAST of a place, and the files of one of them
+mast = Mast()
+found = query(mast, "M 101"; radius = 0.02u"°", filters = "obs_collection" => "JWST")
+products(mast, found.obsid[1])      # and download(mast, ...) gets them
+
 tap = VO.TAPService("https://gea.esac.esa.int/tap-server/tap")    # any TAP service
 query(tap, "SELECT TOP 10 source_id, ra, dec FROM gaiadr3.gaia_source")
 ```

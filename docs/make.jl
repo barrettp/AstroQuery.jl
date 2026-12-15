@@ -13,7 +13,8 @@ makedocs(;
     pages = [
         "Home" => "index.md",
         "Services" => ["Overview" => "services.md", "Server addresses" => "servers.md",
-                       "SIMBAD" => "simbad.md", "VizieR" => "vizier.md"],
+                       "SIMBAD" => "simbad.md", "VizieR" => "vizier.md",
+                       "MAST" => "mast.md"],
         "Design" => "design.md",
         "Names, coordinates and queries" => "queries.md",
         "Virtual Observatory" => "vo.md",

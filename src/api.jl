@@ -61,6 +61,14 @@ defines it.
 function imagelist end
 
 """
+    products(service, observations; kw...)
+
+The data products of observations: the files that an archive holds for them. A service
+client defines it.
+"""
+function products end
+
+"""
     listcatalogs(service; kw...)
 
 The catalogues of a service. A service client defines it.

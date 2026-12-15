@@ -23,7 +23,7 @@ function usednames(path)
 end
 
 if isdefined(Base, :ispublic)
-    @testset "$client" for client in ("simbad.jl", "vizier.jl")
+    @testset "$client" for client in ("simbad.jl", "vizier.jl", "mast.jl")
         used = usednames(joinpath(@__DIR__, "..", "..", "src", "clients", client))
         @test length(used) > 10
         @test [name for (m, name) in used if !Base.ispublic(m, name)] == []
