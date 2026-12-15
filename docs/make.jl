@@ -16,7 +16,7 @@ makedocs(;
                        "SIMBAD" => "simbad.md", "VizieR" => "vizier.md",
                        "MAST" => "mast.md", "HEASARC" => "heasarc.md", "Gaia" => "gaia.md",
                        "NED" => "ned.md", "IRSA" => "irsa.md", "NRAO" => "nrao.md",
-                       "CASDA" => "casda.md"],
+                       "CASDA" => "casda.md", "ALMA" => "alma.md"],
         "Design" => "design.md",
         "Names, coordinates and queries" => "queries.md",
         "Virtual Observatory" => "vo.md",

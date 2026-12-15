@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK" />
+    <INFO name="QUERY_TIMESTAMP" value="2026-12-15T16:53:28.181" />
+    <INFO name="QUERY" value="SELECT member_ous_uid, target_name, frequency FROM ivoa.obscore WHERE 1 = INTERSECTS(CIRCLE('ICRS', 83.63308, 22.01447, 0.01), s_region)" />
+    <TABLE>
+      <FIELD name="member_ous_uid" datatype="char" arraysize="64*" xtype="adql:VARCHAR">
+        <DESCRIPTION>Member OUS ID</DESCRIPTION>
+      </FIELD>
+      <FIELD name="target_name" datatype="char" arraysize="256*" ucd="meta.id;src" utype="obscore:Target.Name">
+        <DESCRIPTION>name of intended target</DESCRIPTION>
+      </FIELD>
+      <FIELD name="frequency" datatype="double" ucd="em.freq;obs;meta.main" unit="GHz" utype="obscore:Char.SpectralAxis.Coverage.Location.refval" xtype="adql:DOUBLE">
+        <DESCRIPTION>Observed (tuned) reference frequency on the sky.</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>uid://A001/X879/X417</TD>
+            <TD>Crab_Pulsar</TD>
+            <TD>104.49140828590112</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X879/X417</TD>
+            <TD>Crab_Pulsar</TD>
+            <TD>90.49183255670548</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X879/X417</TD>
+            <TD>Crab_Pulsar</TD>
+            <TD>92.42927384065665</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X879/X417</TD>
+            <TD>Crab_Pulsar</TD>
+            <TD>102.49146889601604</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X879/X41b</TD>
+            <TD>Crab_Pulsar</TD>
+            <TD>332.97539146818644</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X879/X41b</TD>
+            <TD>Crab_Pulsar</TD>
+            <TD>334.9127798504735</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X879/X41b</TD>
+            <TD>Crab_Pulsar</TD>
+            <TD>344.97470015848035</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X879/X41b</TD>
+            <TD>Crab_Pulsar</TD>
+            <TD>346.974584940196</TD>
+          </TR>
+          <TR>
+            <TD>uid://A002/X5d7935/Xff</TD>
+            <TD>Crab_nebula</TD>
+            <TD>92.99843197508406</TD>
+          </TR>
+          <TR>
+            <TD>uid://A002/X5d7935/Xff</TD>
+            <TD>Crab_nebula</TD>
+            <TD>104.99892148279865</TD>
+          </TR>
+          <TR>
+            <TD>uid://A002/X5d7935/Xff</TD>
+            <TD>Crab_nebula</TD>
+            <TD>106.99900306741775</TD>
+          </TR>
+          <TR>
+            <TD>uid://A002/X5d7935/Xff</TD>
+            <TD>Crab_nebula</TD>
+            <TD>94.93601101018382</TD>
+          </TR>
+          <TR>
+            <TD>uid://A002/X5d7935/X101</TD>
+            <TD>Crab_nebula</TD>
+            <TD>104.99920758266022</TD>
+          </TR>
+          <TR>
+            <TD>uid://A002/X5d7935/X101</TD>
+            <TD>Crab_nebula</TD>
+            <TD>106.99929406226153</TD>
+          </TR>
+          <TR>
+            <TD>uid://A002/X5d7935/X101</TD>
+            <TD>Crab_nebula</TD>
+            <TD>92.9986887050523</TD>
+          </TR>
+          <TR>
+            <TD>uid://A002/X5d7935/X101</TD>
+            <TD>Crab_nebula</TD>
+            <TD>94.93627248216609</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X2d6/X8b</TD>
+            <TD>CrabKnot53</TD>
+            <TD>347.1809684192783</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X2d6/X8b</TD>
+            <TD>CrabKnot53</TD>
+            <TD>357.2233338473901</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X2d6/X8b</TD>
+            <TD>CrabKnot53</TD>
+            <TD>359.1146480304599</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X2d6/X8b</TD>
+            <TD>CrabKnot53</TD>
+            <TD>345.6604148045411</TD>
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+    <INFO name="placeholder" value="ignore" />
+  </RESOURCE>
+</VOTABLE>

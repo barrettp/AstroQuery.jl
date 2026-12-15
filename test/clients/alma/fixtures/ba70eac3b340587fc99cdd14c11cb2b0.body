@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK" />
+    <INFO name="QUERY_TIMESTAMP" value="2026-12-15T16:53:29.041" />
+    <INFO name="QUERY" value="SELECT DISTINCT member_ous_uid, target_name FROM ivoa.obscore WHERE 1 = INTERSECTS(POLYGON('ICRS', 83.64386606779297, 22.009469647252818, 83.62229393220704, 22.009469647252818, 83.62229317103804, 22.01946964707561, 83.64386682896198, 22.01946964707561, 83.64386606779297, 22.009469647252818), s_region)" />
+    <TABLE>
+      <FIELD name="member_ous_uid" datatype="char" arraysize="64*" xtype="adql:VARCHAR">
+        <DESCRIPTION>Member OUS ID</DESCRIPTION>
+      </FIELD>
+      <FIELD name="target_name" datatype="char" arraysize="256*" ucd="meta.id;src" utype="obscore:Target.Name">
+        <DESCRIPTION>name of intended target</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>uid://A001/X2d6/X8b</TD>
+            <TD>CrabKnot53</TD>
+          </TR>
+          <TR>
+            <TD>uid://A002/X5d7935/Xff</TD>
+            <TD>Crab_nebula</TD>
+          </TR>
+          <TR>
+            <TD>uid://A002/X5d7935/X101</TD>
+            <TD>Crab_nebula</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X879/X417</TD>
+            <TD>Crab_Pulsar</TD>
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+    <INFO name="placeholder" value="ignore" />
+  </RESOURCE>
+</VOTABLE>

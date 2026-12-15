@@ -15,29 +15,31 @@ api = ["https://api.adsabs.harvard.edu"]
 data = ["http://egg.astro.cornell.edu/alfalfa/data/a40files/a40.datafile1.csv"]
 
 [alma]
+# The address of almascience.org sends on to a mirror, and a redirect loses the form of a
+# request that posts it, so the mirrors come first.
 datalink = [
-    "https://almascience.org/datalink/sync",
     "https://almascience.eso.org/datalink/sync",
     "https://almascience.nrao.edu/datalink/sync",
     "https://almascience.nao.ac.jp/datalink/sync",
+    "https://almascience.org/datalink/sync",
 ]
 sia = [
-    "https://almascience.org/sia2",
     "https://almascience.eso.org/sia2",
     "https://almascience.nrao.edu/sia2",
     "https://almascience.nao.ac.jp/sia2",
+    "https://almascience.org/sia2",
 ]
 tap = [
-    "https://almascience.org/tap",
     "https://almascience.eso.org/tap",
     "https://almascience.nrao.edu/tap",
     "https://almascience.nao.ac.jp/tap",
+    "https://almascience.org/tap",
 ]
 web = [
-    "https://almascience.org",
     "https://almascience.eso.org",
     "https://almascience.nrao.edu",
     "https://almascience.nao.ac.jp",
+    "https://almascience.org",
 ]
 
 [astrometry]

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK" />
+    <INFO name="QUERY_TIMESTAMP" value="2026-12-15T16:53:29.593" />
+    <INFO name="QUERY" value="SELECT member_ous_uid, frequency FROM ivoa.obscore WHERE 1 = INTERSECTS(CIRCLE('ICRS', 83.63308, 22.01447, 0.05), s_region) AND data_rights = 'Public' AND frequency BETWEEN 330 AND 350" />
+    <TABLE>
+      <FIELD name="member_ous_uid" datatype="char" arraysize="64*" xtype="adql:VARCHAR">
+        <DESCRIPTION>Member OUS ID</DESCRIPTION>
+      </FIELD>
+      <FIELD name="frequency" datatype="double" ucd="em.freq;obs;meta.main" unit="GHz" utype="obscore:Char.SpectralAxis.Coverage.Location.refval" xtype="adql:DOUBLE">
+        <DESCRIPTION>Observed (tuned) reference frequency on the sky.</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>uid://A001/X879/X41b</TD>
+            <TD>332.97539146818644</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X879/X41b</TD>
+            <TD>334.9127798504735</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X879/X41b</TD>
+            <TD>344.97470015848035</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X879/X41b</TD>
+            <TD>346.974584940196</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X2d6/X8b</TD>
+            <TD>345.6604056388943</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X2d6/X8b</TD>
+            <TD>347.1809593617995</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X2d6/X8b</TD>
+            <TD>347.1809684192783</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X2d6/X8b</TD>
+            <TD>345.6604148045411</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X2d6/X8b</TD>
+            <TD>345.6604135055422</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X2d6/X8b</TD>
+            <TD>347.18096726305833</TD>
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+    <INFO name="QUERY_STATUS" value="OVERFLOW" />
+  </RESOURCE>
+</VOTABLE>

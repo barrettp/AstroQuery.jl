@@ -60,5 +60,11 @@ end
     @test startswith(VO.shape(corners), "POLYGON('ICRS', ")
     @test VO.within(cone) == "1 = CONTAINS(POINT('ICRS', ra, dec), $(VO.shape(cone)))"
     @test_throws InvalidQuery VO.shape(corners[1:2])
+
+    # A closed polygon repeats its first corner.
+    open, closed = VO.shape(corners), VO.shape(corners; closed = true)
+    @test count(',', closed) == count(',', open) + 2
+    first = match(r"POLYGON\('ICRS', ([^,]+, [^,]+),", open)
+    @test endswith(closed, first[1] * ")")
     @test_throws InvalidQuery VO.shape(Box(center, 180, 1))
 end

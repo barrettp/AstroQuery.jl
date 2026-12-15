@@ -1,0 +1,4 @@
+headers = [["content-disposition", "inline; filename=\"error_nwkdddnpdshg2ons.xml\""], ["content-type", "application/x-votable+xml"]]
+method = "GET"
+status = 400
+url = "https://almascience.eso.org/tap/sync/nwkdddnpdshg2ons/run"

@@ -1,0 +1,4 @@
+headers = [["location", "https://almascience.eso.org/tap/files/result_bvm8wa7h5h3ock5t.xml"]]
+method = "GET"
+status = 303
+url = "https://almascience.eso.org/tap/async/bvm8wa7h5h3ock5t/results/result"

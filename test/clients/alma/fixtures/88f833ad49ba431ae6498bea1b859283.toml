@@ -1,0 +1,4 @@
+headers = [["location", "https://almascience.eso.org/tap/sync/hn1vxqo8j07tymq4/run"]]
+method = "POST"
+status = 303
+url = "https://almascience.eso.org/tap/sync"

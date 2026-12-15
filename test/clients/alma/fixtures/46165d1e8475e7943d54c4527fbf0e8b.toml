@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-votable+xml; content=datalink"]]
+method = "GET"
+status = 200
+url = "https://almascience.eso.org/datalink/sync?ID=uid%3A%2F%2FA001%2FX0%2FX0"
