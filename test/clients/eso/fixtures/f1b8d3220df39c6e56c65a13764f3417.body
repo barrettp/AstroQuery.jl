@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?><VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT DISTANCE(POINT(&apos;ICRS&apos;, ra, dec), POINT(&apos;ICRS&apos;, 83.63308, 22.01447)) AS dist, dp_id, object, ra, dec, instrument, dp_cat, dp_type, exposure, date_obs, prog_id, release_date FROM dbo.raw WHERE 1 = INTERSECTS(CIRCLE(&apos;ICRS&apos;, 83.63308, 22.01447, 0.01), s_region) ORDER BY dist"/>
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD arraysize="*" datatype="char" name="dp_id" ucd="meta.id;meta.dataset">
+<DESCRIPTION>The main unique ESO archive file identifier</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="object" ucd="meta.id;src">
+<DESCRIPTION>Target designation as given by the astronomer, though at times overwritten by the obeservatory, especially for CALIB observations. Compare with the similar field called "target".)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ra" ucd="pos.eq.ra;meta.main" unit="deg">
+<DESCRIPTION>Right Ascension FK5 J2000</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="dec" ucd="pos.eq.dec;meta.main" unit="deg">
+<DESCRIPTION>Declination FK5 J2000</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="instrument" ucd="meta.id;instr">
+<DESCRIPTION>Instrument name</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="dp_cat" ucd="meta.code.class;obs">
+<DESCRIPTION>Observation category: SCIENCE,CALIB,ACQUISITION,TECHNICAL,TEST,SIMULATION,OTHER</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="dp_type" ucd="meta.code.class;obs">
+<DESCRIPTION>Type of observation/exposure</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="exposure" ucd="time.duration;obs.exposure" unit="s">
+<DESCRIPTION>Total exposure time on target.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="date_obs" ucd="time.start;obs.exposure">
+<DESCRIPTION>The content of the DATE_OBS keyword exposed as a string and not a datetime field (ESO_DATEADD_SEC does not work on this column, use exp_start instead).</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="prog_id" ucd="meta.code;obs">
+<DESCRIPTION>ESO program run identification code</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="release_date" ucd="time.release;obs" xtype="timestamp">
+<DESCRIPTION>The date at which the data become publicly available at the end of the proprietary period</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+  <TR>
+    <TD>2.0192460189244048E-5</TD>
+    <TD>FORS2.2016-02-03T00:17:31.356</TD>
+    <TD>CRAB PULSAR</TD>
+    <TD>83.63308305</TD>
+    <TD>22.01449</TD>
+    <TD>FORS2</TD>
+    <TD>ACQUISITION</TD>
+    <TD>SKY</TD>
+    <TD>10.0</TD>
+    <TD>2016-02-03T00:17:31.355</TD>
+    <TD>294.D-5033(A)</TD>
+    <TD>2016-08-01T00:25:54.913Z</TD>
+  </TR>
+  <TR>
+    <TD>2.0192460189244048E-5</TD>
+    <TD>FORS2.2016-02-03T00:17:31.357</TD>
+    <TD>CRAB PULSAR</TD>
+    <TD>83.63308305</TD>
+    <TD>22.01449</TD>
+    <TD>FORS2</TD>
+    <TD>ACQUISITION</TD>
+    <TD>SKY</TD>
+    <TD>10.0</TD>
+    <TD>2016-02-03T00:17:31.355</TD>
+    <TD>294.D-5033(A)</TD>
+    <TD>2016-08-01T00:25:54.913Z</TD>
+  </TR>
+  <TR>
+    <TD>2.0192460189244048E-5</TD>
+    <TD>FORS2.2016-02-03T00:40:23.549</TD>
+    <TD>CRAB PULSAR</TD>
+    <TD>83.63308305</TD>
+    <TD>22.01449</TD>
+    <TD>FORS2</TD>
+    <TD>ACQUISITION</TD>
+    <TD>SKY</TD>
+    <TD>10.008</TD>
+    <TD>2016-02-03T00:40:23.548</TD>
+    <TD>294.D-5033(A)</TD>
+    <TD>2016-08-01T00:45:50.050Z</TD>
+  </TR>
+  <TR>
+    <TD>2.0192460189244048E-5</TD>
+    <TD>FORS2.2016-02-03T00:40:23.550</TD>
+    <TD>CRAB PULSAR</TD>
+    <TD>83.63308305</TD>
+    <TD>22.01449</TD>
+    <TD>FORS2</TD>
+    <TD>ACQUISITION</TD>
+    <TD>SKY</TD>
+    <TD>10.008</TD>
+    <TD>2016-02-03T00:40:23.548</TD>
+    <TD>294.D-5033(A)</TD>
+    <TD>2016-08-01T00:45:50.050Z</TD>
+  </TR>
+  <TR>
+    <TD>2.0530157267683497E-5</TD>
+    <TD>VISIR.2017-11-02T05:14:39.861</TD>
+    <TD>VCM_TAU</TD>
+    <TD>83.633075</TD>
+    <TD>22.01449</TD>
+    <TD>VISIR</TD>
+    <TD>SCIENCE</TD>
+    <TD>OBJECT</TD>
+    <TD>224.899</TD>
+    <TD>2017-11-02T05:14:39.8607</TD>
+    <TD>0100.D-0611(A)</TD>
+    <TD>2018-11-02T05:31:11.307Z</TD>
+  </TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/></RESOURCE>
+</VOTABLE>

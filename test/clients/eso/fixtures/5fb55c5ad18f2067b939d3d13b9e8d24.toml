@@ -1,0 +1,4 @@
+headers = [["location", "https://archive.eso.org/tap_obs/async/371ac34a-b82e-49b5-ad18-f2ebeef608c5"], ["content-type", "application/x-www-form-urlencoded;charset=UTF-8"]]
+method = "POST"
+status = 303
+url = "https://archive.eso.org/tap_obs/async/371ac34a-b82e-49b5-ad18-f2ebeef608c5/phase"

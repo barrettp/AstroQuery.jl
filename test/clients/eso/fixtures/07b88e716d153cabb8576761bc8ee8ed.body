@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT table_name AS &quot;catalog&quot;, schema_name AS &quot;schema&quot;, description AS &quot;title&quot; FROM TAP_SCHEMA.tables WHERE schema_name = &apos;ivoa&apos;"/>
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="catalog"/>
+<FIELD arraysize="*" datatype="char" name="schema"/>
+<FIELD arraysize="*" datatype="char" name="title"/>
+<DATA>
+<TABLEDATA>
+<TR><TD>ivoa.ObsCore</TD><TD>ivoa</TD><TD>Table of all ESO reduced data products. It provides browsing capability and access point to all reduced data (spectra, images, spectral data cubes, visibilities) and derived products (source tables, catalog tiles, catalogs). The table structure (column names, formats, units, UCDs, utypes) and its access is regulated by the ObsCore standard of the Virtual Observatory (v1.1, 2017-05-09); hence, it is guaranteed that the same data discovery query can be sent unchanged to all data centres supporting ObsCore.</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

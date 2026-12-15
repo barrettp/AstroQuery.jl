@@ -88,6 +88,7 @@ withconfig(spacing = 0) do
             include("clients/nrao/tests.jl")
             include("clients/casda/tests.jl")
             include("clients/alma/tests.jl")
+            include("clients/eso/tests.jl")
             include("clients/names.jl")
         end
 

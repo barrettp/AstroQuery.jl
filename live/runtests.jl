@@ -119,6 +119,20 @@ withconfig(cache = false, timeout = 60) do
             @test "#documentation" in data.semantics && "#this" in data.semantics
         end
 
+        @testset "ESO" begin
+            eso = Eso()
+            found = twice(() -> columns(eso))
+            @test "s_region" in found.column && "dp_id" in found.column
+            id = "ADP.2017-05-12T10:03:31.057"
+            found = twice(() -> query(eso; columns = ["dp_id", "instrument_name"],
+                                      filters = "dp_id" => id))
+            @test found.dp_id == [id] && found.instrument_name == ["XSHOOTER"]
+            data = twice(() -> products(eso, id))
+            @test "#this" in data.semantics && "#progenitor" in data.semantics
+            found = twice(() -> catalogs(eso; words = "ultravista"))
+            @test "safcat.UltraVISTA_V3" in found.catalog
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end
