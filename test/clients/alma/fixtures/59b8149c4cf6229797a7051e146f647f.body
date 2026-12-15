@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK" />
+    <INFO name="QUERY_TIMESTAMP" value="2026-12-15T16:53:30.067" />
+    <INFO name="QUERY" value="SELECT proposal_id, member_ous_uid, target_name, s_ra, s_dec, band_list, frequency, spatial_resolution, t_exptime, dataproduct_type, data_rights, obs_release_date FROM ivoa.obscore WHERE 1 = INTERSECTS(CIRCLE('ICRS', 83.63308, 22.01447, 0.01), s_region)" />
+    <TABLE>
+      <FIELD name="proposal_id" datatype="char" arraysize="64*" ucd="meta.id;obs.proposal" utype="obscore:Provenance.Proposal.identifier" xtype="adql:VARCHAR">
+        <DESCRIPTION>Identifier of proposal to which NO observation belongs.</DESCRIPTION>
+      </FIELD>
+      <FIELD name="member_ous_uid" datatype="char" arraysize="64*" xtype="adql:VARCHAR">
+        <DESCRIPTION>Member OUS ID</DESCRIPTION>
+      </FIELD>
+      <FIELD name="target_name" datatype="char" arraysize="256*" ucd="meta.id;src" utype="obscore:Target.Name">
+        <DESCRIPTION>name of intended target</DESCRIPTION>
+      </FIELD>
+      <FIELD name="s_ra" datatype="double" ucd="pos.eq.ra" unit="deg" utype="obscore:Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C1" xtype="adql:DOUBLE">
+        <DESCRIPTION>RA of central coordinates</DESCRIPTION>
+      </FIELD>
+      <FIELD name="s_dec" datatype="double" ucd="pos.eq.dec" unit="deg" utype="obscore:Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C2" xtype="adql:DOUBLE">
+        <DESCRIPTION>DEC of central coordinates</DESCRIPTION>
+      </FIELD>
+      <FIELD name="band_list" datatype="char" arraysize="30*" xtype="adql:VARCHAR">
+        <DESCRIPTION>Space delimited list of bands</DESCRIPTION>
+      </FIELD>
+      <FIELD name="frequency" datatype="double" ucd="em.freq;obs;meta.main" unit="GHz" utype="obscore:Char.SpectralAxis.Coverage.Location.refval" xtype="adql:DOUBLE">
+        <DESCRIPTION>Observed (tuned) reference frequency on the sky.</DESCRIPTION>
+      </FIELD>
+      <FIELD name="spatial_resolution" datatype="double" unit="arcsec" xtype="adql:DOUBLE">
+        <DESCRIPTION>Average of the maximum and minimum spatial resolution values of all spectral windows</DESCRIPTION>
+      </FIELD>
+      <FIELD name="t_exptime" datatype="double" ucd="time.duration;obs.exposure" unit="s" utype="obscore:Char.TimeAxis.Coverage.Support.Extent" xtype="adql:DOUBLE">
+        <DESCRIPTION>exposure time of observation</DESCRIPTION>
+      </FIELD>
+      <FIELD name="dataproduct_type" datatype="char" arraysize="5*" ucd="meta.code.class" utype="obscore:ObsDataset.dataProductType">
+        <DESCRIPTION>type of product</DESCRIPTION>
+      </FIELD>
+      <FIELD name="data_rights" datatype="char" arraysize="11" ucd="meta.code" utype="obscore:Curation.Rights" xtype="adql:VARCHAR">
+        <DESCRIPTION>Access to data.</DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_release_date" datatype="char" arraysize="*" ucd="time.release" utype="obscore:Curation.releaseDate" xtype="adql:TIMESTAMP">
+        <DESCRIPTION>timestamp of date the data becomes publicly available</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>2016.1.00123.S</TD>
+            <TD>uid://A001/X879/X417</TD>
+            <TD>Crab_Pulsar</TD>
+            <TD>83.63307500001346</TD>
+            <TD>22.014494444445006</TD>
+            <TD>3</TD>
+            <TD>104.49140828590112</TD>
+            <TD>0.29494991684552974</TD>
+            <TD>1814.4</TD>
+            <TD>image</TD>
+            <TD>Public</TD>
+            <TD>2018-08-12T16:42:59.000</TD>
+          </TR>
+          <TR>
+            <TD>2016.1.00123.S</TD>
+            <TD>uid://A001/X879/X417</TD>
+            <TD>Crab_Pulsar</TD>
+            <TD>83.63307500001346</TD>
+            <TD>22.014494444445006</TD>
+            <TD>3</TD>
+            <TD>90.49183255670548</TD>
+            <TD>0.29494991684552974</TD>
+            <TD>1814.4</TD>
+            <TD>image</TD>
+            <TD>Public</TD>
+            <TD>2018-08-12T16:42:59.000</TD>
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+    <INFO name="QUERY_STATUS" value="OVERFLOW" />
+  </RESOURCE>
+</VOTABLE>

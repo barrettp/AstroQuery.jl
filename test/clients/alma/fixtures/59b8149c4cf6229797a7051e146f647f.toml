@@ -1,0 +1,4 @@
+headers = [["content-disposition", "inline; filename=\"result_vznctxmqt5wkg8w7.xml\""], ["content-type", "application/x-votable+xml"]]
+method = "GET"
+status = 200
+url = "https://almascience.eso.org/tap/sync/vznctxmqt5wkg8w7/run"

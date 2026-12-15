@@ -74,19 +74,22 @@ end
 
 """
     AstroQuery.VO.shape(cone; system = "ICRS") -> String
-    AstroQuery.VO.shape(box; ...)
-    AstroQuery.VO.shape(corners; ...)
+    AstroQuery.VO.shape(box; closed = false, ...)
+    AstroQuery.VO.shape(corners; closed = false, ...)
 
 The ADQL shape, a `CIRCLE` or a `POLYGON`, of a part of the sky, for a condition of another
 kind than [`within`](@ref AstroQuery.VO.within), such as one that the region of an observation
 meets it: `"1 = INTERSECTS(\$(VO.shape(cone)), s_region)"`. The arguments are those of `within`.
+Some services take a polygon only if it is closed, its first corner given again as the
+last: say `closed = true`.
 """
-shape(cone::Cone; system = "ICRS") =
+shape(cone::Cone; system = "ICRS", closed = false) =
     "CIRCLE($(frame(system))$(position(cone.center)), $(cone.radius))"
 
-function shape(corners::AbstractVector{<:AbstractSkyCoords}; system = "ICRS")
+function shape(corners::AbstractVector{<:AbstractSkyCoords}; system = "ICRS", closed = false)
     length(corners) >= 3 || throw(InvalidQuery("a polygon needs three corners or more"))
-    points = join((position(convert(ICRSCoords{Float64}, c)) for c in corners), ", ")
+    ring = closed ? [corners; corners[1]] : corners
+    points = join((position(convert(ICRSCoords{Float64}, c)) for c in ring), ", ")
     return "POLYGON($(frame(system))$points)"
 end
 

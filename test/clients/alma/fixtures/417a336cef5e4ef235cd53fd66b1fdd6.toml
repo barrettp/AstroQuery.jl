@@ -1,0 +1,4 @@
+headers = [["content-disposition", "inline; filename=\"result_dslfnsfm1f36hhg5.xml\""], ["content-type", "application/x-votable+xml"]]
+method = "GET"
+status = 200
+url = "https://almascience.eso.org/tap/sync/dslfnsfm1f36hhg5/run"

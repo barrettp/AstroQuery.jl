@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK" />
+    <INFO name="QUERY_TIMESTAMP" value="2026-12-15T16:53:33.823" />
+    <INFO name="QUERY" value="SELECT TOP 3 member_ous_uid, target_name FROM ivoa.obscore WHERE proposal_id = '2016.1.00123.S'" />
+    <TABLE>
+      <FIELD name="member_ous_uid" datatype="char" arraysize="64*" xtype="adql:VARCHAR">
+        <DESCRIPTION>Member OUS ID</DESCRIPTION>
+      </FIELD>
+      <FIELD name="target_name" datatype="char" arraysize="256*" ucd="meta.id;src" utype="obscore:Target.Name">
+        <DESCRIPTION>name of intended target</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>uid://A001/X879/X417</TD>
+            <TD>Crab_Pulsar</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X879/X417</TD>
+            <TD>Crab_Pulsar</TD>
+          </TR>
+          <TR>
+            <TD>uid://A001/X879/X417</TD>
+            <TD>Crab_Pulsar</TD>
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+    <INFO name="placeholder" value="ignore" />
+  </RESOURCE>
+</VOTABLE>

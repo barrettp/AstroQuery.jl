@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK" />
+    <INFO name="QUERY_TIMESTAMP" value="2026-12-15T16:53:34.989" />
+    <INFO name="QUERY" value="SELECT column_name AS &quot;column&quot;, unit AS &quot;unit&quot;, ucd AS &quot;ucd&quot;, datatype AS &quot;datatype&quot;, description AS &quot;description&quot; FROM tap_schema.columns WHERE table_name = 'ivoa.obscore' ORDER BY column_index" />
+    <TABLE>
+      <FIELD name="&quot;column&quot;" datatype="char" arraysize="64*">
+        <DESCRIPTION>the column name</DESCRIPTION>
+      </FIELD>
+      <FIELD name="&quot;unit&quot;" datatype="char" arraysize="64*">
+        <DESCRIPTION>lists the unit used for column values in the tableset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="&quot;ucd&quot;" datatype="char" arraysize="64*">
+        <DESCRIPTION>lists the UCDs of columns in the tableset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="&quot;datatype&quot;" datatype="char" arraysize="64*">
+        <DESCRIPTION>lists the ADQL datatype of columns in the tableset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="&quot;description&quot;" datatype="char" arraysize="512*">
+        <DESCRIPTION>describes the columns in the tableset</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>obs_publisher_did</TD>
+            <TD />
+            <TD>meta.ref.ivoid</TD>
+            <TD>char</TD>
+            <TD>publisher dataset identifier</TD>
+          </TR>
+          <TR>
+            <TD>obs_collection</TD>
+            <TD />
+            <TD>meta.id</TD>
+            <TD>char</TD>
+            <TD>short name for the data collection</TD>
+          </TR>
+          <TR>
+            <TD>facility_name</TD>
+            <TD />
+            <TD>meta.id;instr.tel</TD>
+            <TD>char</TD>
+            <TD>telescope name</TD>
+          </TR>
+          <TR>
+            <TD>instrument_name</TD>
+            <TD />
+            <TD>meta.id;instr</TD>
+            <TD>char</TD>
+            <TD>instrument name</TD>
+          </TR>
+          <TR>
+            <TD>obs_id</TD>
+            <TD />
+            <TD>meta.id</TD>
+            <TD>char</TD>
+            <TD>internal dataset identifier</TD>
+          </TR>
+          <TR>
+            <TD>dataproduct_type</TD>
+            <TD />
+            <TD>meta.code.class</TD>
+            <TD>char</TD>
+            <TD>type of product</TD>
+          </TR>
+          <TR>
+            <TD>calib_level</TD>
+            <TD />
+            <TD>meta.code;obs.calib</TD>
+            <TD>int</TD>
+            <TD>calibration level (2 or 3). 2 if product_type = MOUS, 3 if product_type = GOUS</TD>
+          </TR>
+          <TR>
+            <TD>collections</TD>
+            <TD />
+            <TD />
+            <TD>char</TD>
+            <TD>Indicates that there are external products</TD>
+          </TR>
+          <TR>
+            <TD>target_name</TD>
+            <TD />
+            <TD>meta.id;src</TD>
+            <TD>char</TD>
+            <TD>name of intended target</TD>
+          </TR>
+          <TR>
+            <TD>s_ra</TD>
+            <TD>deg</TD>
+            <TD>pos.eq.ra</TD>
+            <TD>double</TD>
+            <TD>RA of central coordinates</TD>
+          </TR>
+          <TR>
+            <TD>s_dec</TD>
+            <TD>deg</TD>
+            <TD>pos.eq.dec</TD>
+            <TD>double</TD>
+            <TD>DEC of central coordinates</TD>
+          </TR>
+          <TR>
+            <TD>s_fov</TD>
+            <TD>deg</TD>
+            <TD>phys.angSize;instr.fov</TD>
+            <TD>double</TD>
+            <TD>size of the region covered (~diameter of minimum bounding circle)</TD>
+          </TR>
+          <TR>
+            <TD>s_region</TD>
+            <TD />
+            <TD>pos.outline;obs.field</TD>
+            <TD>char</TD>
+            <TD>region bounded by observation</TD>
+          </TR>
+          <TR>
+            <TD>s_xel1</TD>
+            <TD />
+            <TD>meta.number</TD>
+            <TD>int</TD>
+            <TD>Number of elements along the first spatial axis</TD>
+          </TR>
+          <TR>
+            <TD>s_xel2</TD>
+            <TD />
+            <TD>meta.number</TD>
+            <TD>int</TD>
+            <TD>Number of elements along the second spatial axis</TD>
+          </TR>
+          <TR>
+            <TD>em_xel</TD>
+            <TD />
+            <TD>meta.number</TD>
+            <TD>int</TD>
+            <TD>Number of elements along the spectral axis</TD>
+          </TR>
+          <TR>
+            <TD>t_xel</TD>
+            <TD />
+            <TD>meta.number</TD>
+            <TD>int</TD>
+            <TD>Number of elements along the time axis</TD>
+          </TR>
+          <TR>
+            <TD>pol_xel</TD>
+            <TD />
+            <TD>meta.number</TD>
+            <TD>int</TD>
+            <TD>Number of polarization samples</TD>
+          </TR>
+          <TR>
+            <TD>s_resolution</TD>
+            <TD>arcsec</TD>
+            <TD>pos.angResolution</TD>
+            <TD>double</TD>
+            <TD>typical spatial resolution</TD>
+          </TR>
+          <TR>
+            <TD>t_min</TD>
+            <TD>d</TD>
+            <TD>time.start;obs.exposure</TD>
+            <TD>double</TD>
+            <TD>start time of observation (MJD)</TD>
+          </TR>
+          <TR>
+            <TD>t_max</TD>
+            <TD>d</TD>
+            <TD>time.end;obs.exposure</TD>
+            <TD>double</TD>
+            <TD>end time of observation (MJD)</TD>
+          </TR>
+          <TR>
+            <TD>t_exptime</TD>
+            <TD>s</TD>
+            <TD>time.duration;obs.exposure</TD>
+            <TD>double</TD>
+            <TD>exposure time of observation</TD>
+          </TR>
+          <TR>
+            <TD>t_resolution</TD>
+            <TD>s</TD>
+            <TD>time.resolution</TD>
+            <TD>double</TD>
+            <TD>typical temporal resolution</TD>
+          </TR>
+          <TR>
+            <TD>em_min</TD>
+            <TD>m</TD>
+            <TD>em.wl;stat.min</TD>
+            <TD>double</TD>
+            <TD>start spectral coordinate value</TD>
+          </TR>
+          <TR>
+            <TD>em_max</TD>
+            <TD>m</TD>
+            <TD>em.wl;stat.max</TD>
+            <TD>double</TD>
+            <TD>stop spectral coordinate value</TD>
+          </TR>
+          <TR>
+            <TD>em_res_power</TD>
+            <TD />
+            <TD>spect.resolution</TD>
+            <TD>double</TD>
+            <TD>typical spectral resolution</TD>
+          </TR>
+          <TR>
+            <TD>pol_states</TD>
+            <TD />
+            <TD>meta.code;phys.polarization</TD>
+            <TD>char</TD>
+            <TD>polarization states present in the data</TD>
+          </TR>
+          <TR>
+            <TD>o_ucd</TD>
+            <TD />
+            <TD>meta.ucd</TD>
+            <TD>char</TD>
+            <TD>UCD describing the observable axis (pixel values)</TD>
+          </TR>
+          <TR>
+            <TD>access_url</TD>
+            <TD />
+            <TD>meta.ref.url</TD>
+            <TD>char</TD>
+            <TD>URL to download the data</TD>
+          </TR>
+          <TR>
+            <TD>access_format</TD>
+            <TD />
+            <TD>meta.code.mime</TD>
+            <TD>char</TD>
+            <TD>Content format of the data</TD>
+          </TR>
+          <TR>
+            <TD>access_estsize</TD>
+            <TD>kbyte</TD>
+            <TD>phys.size;meta.file</TD>
+            <TD>int</TD>
+            <TD>Estimated size of datasets in kilobytes</TD>
+          </TR>
+          <TR>
+            <TD>proposal_id</TD>
+            <TD />
+            <TD>meta.id;obs.proposal</TD>
+            <TD>char</TD>
+            <TD>Identifier of proposal to which NO observation belongs.</TD>
+          </TR>
+          <TR>
+            <TD>data_rights</TD>
+            <TD />
+            <TD>meta.code</TD>
+            <TD>char</TD>
+            <TD>Access to data.</TD>
+          </TR>
+          <TR>
+            <TD>gal_longitude</TD>
+            <TD>deg</TD>
+            <TD>pos.galactic.lon</TD>
+            <TD>double</TD>
+            <TD>Galactic longitude of the observation for RA/Dec. Estimated using PyEphem and RA/Dec.</TD>
+          </TR>
+          <TR>
+            <TD>gal_latitude</TD>
+            <TD>deg</TD>
+            <TD>pos.galactic.lat</TD>
+            <TD>double</TD>
+            <TD>Galactic latitude of the observation for RA/Dec. Estimated using PyEphem and RA/Dec.</TD>
+          </TR>
+          <TR>
+            <TD>band_list</TD>
+            <TD />
+            <TD />
+            <TD>char</TD>
+            <TD>Space delimited list of bands</TD>
+          </TR>
+          <TR>
+            <TD>em_resolution</TD>
+            <TD>m</TD>
+            <TD>spect.resolution;stat.mean</TD>
+            <TD>double</TD>
+            <TD>Estimated frequency resolution from all the spectral windows, using median values of channel widths.</TD>
+          </TR>
+          <TR>
+            <TD>bandwidth</TD>
+            <TD>Hz</TD>
+            <TD>em.freq;instr.bandpass</TD>
+            <TD>double</TD>
+            <TD>Total Bandwidth</TD>
+          </TR>
+          <TR>
+            <TD>antenna_arrays</TD>
+            <TD />
+            <TD>meta.code.member;instr.setup</TD>
+            <TD>char</TD>
+            <TD>Blank-separated list of Pad:Antenna pairs, i.e., A109:DV09 J504:DV02 J505:DV05 for antennas DV09, DV02 and DV05 sitting on pads A109, J504, and J505, respectively.</TD>
+          </TR>
+          <TR>
+            <TD>is_mosaic</TD>
+            <TD />
+            <TD />
+            <TD>char</TD>
+            <TD>Flag to indicate if this ASDM represents a mosaic or not.</TD>
+          </TR>
+          <TR>
+            <TD>obs_release_date</TD>
+            <TD />
+            <TD>time.release</TD>
+            <TD>char</TD>
+            <TD>timestamp of date the data becomes publicly available</TD>
+          </TR>
+          <TR>
+            <TD>spatial_resolution</TD>
+            <TD>arcsec</TD>
+            <TD />
+            <TD>double</TD>
+            <TD>Average of the maximum and minimum spatial resolution values of all spectral windows</TD>
+          </TR>
+          <TR>
+            <TD>frequency_support</TD>
+            <TD>GHz</TD>
+            <TD>em.freq;obs;meta.main</TD>
+            <TD>char</TD>
+            <TD>All frequency ranges used by the field</TD>
+          </TR>
+          <TR>
+            <TD>frequency</TD>
+            <TD>GHz</TD>
+            <TD>em.freq;obs;meta.main</TD>
+            <TD>double</TD>
+            <TD>Observed (tuned) reference frequency on the sky.</TD>
+          </TR>
+          <TR>
+            <TD>velocity_resolution</TD>
+            <TD>m/s</TD>
+            <TD>phys.veloc;spect.resolution</TD>
+            <TD>double</TD>
+            <TD>Estimated velocity resolution from all the spectral windows, from frequency resolution.</TD>
+          </TR>
+          <TR>
+            <TD>obs_creator_name</TD>
+            <TD />
+            <TD>meta.id</TD>
+            <TD>char</TD>
+            <TD>case-insensitive partial match over the full PI name. Wildcards can be used</TD>
+          </TR>
+          <TR>
+            <TD>pub_title</TD>
+            <TD />
+            <TD />
+            <TD>char</TD>
+            <TD>Case insensitive search through the title of the publication.</TD>
+          </TR>
+          <TR>
+            <TD>first_author</TD>
+            <TD />
+            <TD />
+            <TD>char</TD>
+            <TD>The first author as provided by &lt;a href="http://telbib.eso.org"&gt;telbib.eso.org&lt;/a&gt;.</TD>
+          </TR>
+          <TR>
+            <TD>authors</TD>
+            <TD />
+            <TD />
+            <TD>char</TD>
+            <TD>Full list of first author and all co-authors</TD>
+          </TR>
+          <TR>
+            <TD>pub_abstract</TD>
+            <TD />
+            <TD />
+            <TD>char</TD>
+            <TD>Case insensitive text search through the abstract of the publication.</TD>
+          </TR>
+          <TR>
+            <TD>publication_year</TD>
+            <TD />
+            <TD />
+            <TD>int</TD>
+            <TD>The year the publication did appear in the printed version of the refereed journal.</TD>
+          </TR>
+          <TR>
+            <TD>proposal_abstract</TD>
+            <TD />
+            <TD>meta.abstract</TD>
+            <TD>char</TD>
+            <TD>Text search on the proposal abstract. Only abstracts will be returned which contain the given text. The search is case-insensitive.</TD>
+          </TR>
+          <TR>
+            <TD>schedblock_name</TD>
+            <TD />
+            <TD>meta.code;obs;instr.setup</TD>
+            <TD>char</TD>
+            <TD>Name of the Scheduling Block used as a template for executing the ASDM containing this Field.</TD>
+          </TR>
+          <TR>
+            <TD>proposal_authors</TD>
+            <TD />
+            <TD>meta.id.CoI</TD>
+            <TD>char</TD>
+            <TD>Full name of CoIs .</TD>
+          </TR>
+          <TR>
+            <TD>sensitivity_10kms</TD>
+            <TD>mJy/beam</TD>
+            <TD />
+            <TD>double</TD>
+            <TD>Estimated noise in an nominal 10km/s bandwidth. Note this is an indication only, it does not include the effects of flagging or Hanning smoothing, and a 10km/s bandwidth may not be achievable with the data as taken.</TD>
+          </TR>
+          <TR>
+            <TD>cont_sensitivity_bandwidth</TD>
+            <TD>mJy/beam</TD>
+            <TD />
+            <TD>double</TD>
+            <TD>Estimated noise in the aggregated continuum bandwidth. Note this is an indication only, it does not include the effects of flagging or dynamic range limitations.</TD>
+          </TR>
+          <TR>
+            <TD>pwv</TD>
+            <TD>mm</TD>
+            <TD>obs.atmos.extinction</TD>
+            <TD>float</TD>
+            <TD>Estimated precipitable water vapour from the XML_CALWVR_ENTITIES table.</TD>
+          </TR>
+          <TR>
+            <TD>group_ous_uid</TD>
+            <TD />
+            <TD />
+            <TD>char</TD>
+            <TD>Group OUS ID</TD>
+          </TR>
+          <TR>
+            <TD>member_ous_uid</TD>
+            <TD />
+            <TD />
+            <TD>char</TD>
+            <TD>Member OUS ID</TD>
+          </TR>
+          <TR>
+            <TD>asdm_uid</TD>
+            <TD />
+            <TD>meta.id</TD>
+            <TD>char</TD>
+            <TD>UID of the ASDM containing this Field.</TD>
+          </TR>
+          <TR>
+            <TD>obs_title</TD>
+            <TD />
+            <TD>meta.title;obs</TD>
+            <TD>char</TD>
+            <TD>Case-insensitive search over the project title</TD>
+          </TR>
+          <TR>
+            <TD>type</TD>
+            <TD />
+            <TD />
+            <TD>char</TD>
+            <TD>Type flags.</TD>
+          </TR>
+          <TR>
+            <TD>scan_intent</TD>
+            <TD />
+            <TD>meta.code.class;obs</TD>
+            <TD>char</TD>
+            <TD>Scan intent list for the observed field.</TD>
+          </TR>
+          <TR>
+            <TD>science_observation</TD>
+            <TD />
+            <TD>meta.code.class;obs</TD>
+            <TD>char</TD>
+            <TD>Flag to indicate whether this is a science observation.</TD>
+          </TR>
+          <TR>
+            <TD>spatial_scale_max</TD>
+            <TD>arcsec</TD>
+            <TD>pos.angResolution;stat.max</TD>
+            <TD>double</TD>
+            <TD>Due to the fact that radio antennas can not be placed infinitely close, measurements do have a smallest separation which translates into a maximal angular distance beyond which features can not be resolved reliably any more. Adding observations with the ALMA Total Power array can add those missing largest scales.</TD>
+          </TR>
+          <TR>
+            <TD>qa2_passed</TD>
+            <TD />
+            <TD>meta.code</TD>
+            <TD>char</TD>
+            <TD>Quality Assessment 2 status: does the Member / Group OUS fulfil the PI's requirements?</TD>
+          </TR>
+          <TR>
+            <TD>bib_reference</TD>
+            <TD />
+            <TD>meta.bib.bibcode</TD>
+            <TD>char</TD>
+            <TD>Bibliography code</TD>
+          </TR>
+          <TR>
+            <TD>science_keyword</TD>
+            <TD />
+            <TD />
+            <TD>char</TD>
+            <TD />
+          </TR>
+          <TR>
+            <TD>scientific_category</TD>
+            <TD />
+            <TD />
+            <TD>char</TD>
+            <TD />
+          </TR>
+          <TR>
+            <TD>pi_userid</TD>
+            <TD />
+            <TD />
+            <TD>char</TD>
+            <TD />
+          </TR>
+          <TR>
+            <TD>pi_name</TD>
+            <TD />
+            <TD />
+            <TD>char</TD>
+            <TD />
+          </TR>
+          <TR>
+            <TD>spectral_resolution</TD>
+            <TD>kHz</TD>
+            <TD />
+            <TD>double</TD>
+            <TD />
+          </TR>
+          <TR>
+            <TD>lastModified</TD>
+            <TD />
+            <TD />
+            <TD>char</TD>
+            <TD>Time stamp of last modification of the metadata</TD>
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+    <INFO name="placeholder" value="ignore" />
+  </RESOURCE>
+</VOTABLE>

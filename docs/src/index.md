@@ -6,7 +6,7 @@ written in Julia, along the lines of Python's
 
 !!! warning "Early development"
     TAP services can be queried, also with jobs, object names resolved, and SIMBAD,
-    VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO and CASDA asked through clients of their own. Names may still change.
+    VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA and ALMA asked through clients of their own. Names may still change.
 
 ## Installation
 
@@ -100,6 +100,7 @@ lists the addresses of the data servers of many services.
 - [IRSA](irsa.md): its client, `Irsa`.
 - [NRAO](nrao.md): its client, `Nrao`.
 - [CASDA](casda.md): its client, `Casda`.
+- [ALMA](alma.md): its client, `Alma`.
 - [Design](design.md): how the package is meant to behave.
 - [Names, coordinates and queries](queries.md): what you can call.
 - [Virtual Observatory](vo.md): TAP queries and jobs, DataLink, service metadata, ADQL and

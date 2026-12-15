@@ -107,6 +107,18 @@ withconfig(cache = false, timeout = 60) do
             @test length(found.dataproduct_type) == 1
         end
 
+        @testset "ALMA" begin
+            alma = Alma()
+            found = twice(() -> columns(alma))
+            @test "s_region" in found.column && "member_ous_uid" in found.column
+            member = "uid://A001/X879/X41b"
+            found = twice(() -> query(alma; columns = ["member_ous_uid", "data_rights"],
+                                      filters = "member_ous_uid" => member, distinct = true))
+            @test found.member_ous_uid == [member] && found.data_rights == ["Public"]
+            data = twice(() -> products(alma, member))
+            @test "#documentation" in data.semantics && "#this" in data.semantics
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end
