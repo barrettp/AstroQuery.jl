@@ -105,6 +105,7 @@ lists the addresses of the data servers of many services.
 - [SDSS](sdss.md): its client, `Sdss`.
 - [Exoplanet Archive](exoplanets.md): its client, `Exoplanets`.
 - [ESA](esa.md): its client, `Esa`, for Hubble and Euclid.
+- [SkyView](skyview.md): its client, `SkyView`, for images of the sky.
 - [Design](design.md): how the package is meant to behave.
 - [Names, coordinates and queries](queries.md): what you can call.
 - [Virtual Observatory](vo.md): TAP queries and jobs, DataLink, service metadata, ADQL and

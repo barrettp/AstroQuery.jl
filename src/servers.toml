@@ -270,7 +270,7 @@ tap = [
 api = ["https://ssp.imcce.fr/webservices/skybot/api/conesearch.php"]
 
 [skyview]
-web = ["https://skyview.gsfc.nasa.gov/current/cgi/basicform.pl"]
+web = ["https://skyview.gsfc.nasa.gov"]
 
 [splatalogue]
 web = ["https://splatalogue.online"]
