@@ -1,6 +1,6 @@
 # Services
 
-SIMBAD, VizieR and MAST have clients. The others are planned, and their order may change.
+SIMBAD, VizieR, MAST and HEASARC have clients. The others are planned, and their order may change.
 
 ## First release
 
@@ -11,6 +11,7 @@ to write them:
 - [VizieR](vizier.md), at CDS: the tables of a catalogue, by object, by region or whole, and
   the search for catalogues.
 - [MAST](mast.md): observations, their data products and downloads.
+- [HEASARC](heasarc.md): its catalogues, the data of their rows and downloads.
 
 The package also lists the [addresses of the data servers](servers.md) of many services,
 including those that have no client yet.
@@ -23,7 +24,7 @@ VOSI and DataLink), and name resolution.
 | Order | Services |
 |:--|:--|
 | Catalogues | X-Match (CDS), Gaia, NED, IRSA, NASA Exoplanet Archive, JPL Horizons and SBDB, SVO filters |
-| Archives | MAST's catalogues, mission searches and cutouts, [HEASARC](https://heasarc.gsfc.nasa.gov), ESO, ALMA, SDSS, ESA missions, SkyView, ADS |
+| Archives | MAST's catalogues, mission searches and cutouts, ESO, ALMA, SDSS, ESA missions, SkyView, ADS |
 | On request | Line lists and smaller services |
 
 Where a Julia package already covers a service, as for Horizons, SBDB and the SVO filters,

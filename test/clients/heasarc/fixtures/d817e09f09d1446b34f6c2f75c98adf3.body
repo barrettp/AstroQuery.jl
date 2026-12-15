@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+ <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK">No errors detected in query preprocessing</INFO>
+  <TABLE>
+   <DESCRIPTION>Query result for:&#xA;SELECT name, relation, value FROM metainfo WHERE (relation = &apos;defaultSearchRadius&apos; AND name = &apos;numaster&apos;) OR (type = &apos;parameter&apos; AND relation = &apos;order&apos; AND name LIKE &apos;numaster.%&apos;)</DESCRIPTION>
+   <FIELD datatype="char" arraysize="*" name="name">
+    <DESCRIPTION>A row identifier in the virtual table</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" name="relation">
+    <DESCRIPTION>The column identifier in the virtual table</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" name="value">
+    <DESCRIPTION>The content of the table cell</DESCRIPTION>
+   </FIELD>
+   <DATA>
+    <BINARY>
+     <STREAM encoding="base64">
+AAAADW51bWFzdGVyLnRpbWUAAAAFb3JkZXIAAAABNAAAAA1udW1hc3Rlci5uYW1l
+AAAABW9yZGVyAAAAATEAAAALbnVtYXN0ZXIucmEAAAAFb3JkZXIAAAABMgAA
+ABFudW1hc3Rlci5vYnNfdHlwZQAAAAVvcmRlcgAAAAE5AAAADG51bWFzdGVy
+LmRlYwAAAAVvcmRlcgAAAAEzAAAAGW51bWFzdGVyLm9ic2VydmF0aW9uX21v
+ZGUAAAAFb3JkZXIAAAABOAAAABhudW1hc3Rlci5wcm9jZXNzaW5nX2RhdGUA
+AAAFb3JkZXIAAAACMTAAAAAObnVtYXN0ZXIub2JzaWQAAAAFb3JkZXIAAAAB
+NQAAABNudW1hc3Rlci5leHBvc3VyZV9hAAAABW9yZGVyAAAAATcAAAAPbnVt
+YXN0ZXIuc3RhdHVzAAAABW9yZGVyAAAAATYAAAAUbnVtYXN0ZXIucHVibGlj
+X2RhdGUAAAAFb3JkZXIAAAACMTEAAAATbnVtYXN0ZXIuaXNzdWVfZmxhZwAA
+AAVvcmRlcgAAAAIxMgAAAAhudW1hc3RlcgAAABNkZWZhdWx0U2VhcmNoUmFk
+aXVzAAAAAjEy
+     </STREAM>
+    </BINARY>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>

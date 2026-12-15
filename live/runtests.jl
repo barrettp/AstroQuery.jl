@@ -55,14 +55,23 @@ withconfig(cache = false, timeout = 60) do
         end
 
         @testset "MAST" begin
-    mast = Mast()
-    found = twice(() -> query(mast; filters = ["obs_collection" => "SDSS",
-                                               "obs_id" => "sdss_spectro_1323-52797-0012"]))
-    @test length(found.obsid) == 1
-    @test "spec-1323-52797-0012.fits" in twice(() -> products(mast, found)).productFilename
-end
+            mast = Mast()
+            found = twice(() -> query(mast; filters = ["obs_collection" => "SDSS",
+                                                       "obs_id" => "sdss_spectro_1323-52797-0012"]))
+            @test length(found.obsid) == 1
+            @test "spec-1323-52797-0012.fits" in twice(() -> products(mast, found)).productFilename
+        end
 
-@testset "jobs of SIMBAD" begin
+        @testset "HEASARC" begin
+            heasarc = Heasarc()
+            found = twice(() -> query(heasarc; catalog = "numaster",
+                                      filters = "obsid" => "10013038008"))
+            @test found.obsid == ["10013038008"]
+            data = twice(() -> products(heasarc, found))
+            @test data.content_type == ["directory"]
+        end
+
+        @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end
 

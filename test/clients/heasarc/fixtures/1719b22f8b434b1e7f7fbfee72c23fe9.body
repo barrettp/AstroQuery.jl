@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+ <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK"/>
+  <INFO name="standardID" value="ivo://ivoa.net/std/DataLink#links-1.1"/>
+  <TABLE>
+   <FIELD datatype="char" arraysize="*" ucd="meta.id;meta.main" name="ID"/>
+   <FIELD datatype="char" arraysize="*" ucd="meta.ref.url" name="access_url"/>
+   <FIELD datatype="char" arraysize="*" ucd="meta.ref" name="service_def"/>
+   <FIELD datatype="char" arraysize="*" ucd="meta.code.error" name="error_message"/>
+   <FIELD datatype="char" arraysize="*" ucd="meta.note" name="description"/>
+   <FIELD datatype="char" arraysize="*" ucd="meta.code" name="semantics"/>
+   <FIELD datatype="char" arraysize="*" ucd="meta.code.mime" name="content_type"/>
+   <FIELD unit="byte" datatype="long" ucd="phys.size;meta.file" name="content_length"/>
+   <FIELD datatype="char" arraysize="*" name="cloud_access"/>
+   <DATA>
+    <TABLEDATA><TR>
+ <TD>ivo://nasa.heasarc/numaster?4630</TD>
+ <TD>https://heasarc.gsfc.nasa.gov/xamin/vo/datalink?id=ivo://nasa.heasarc/numaster?4630/nustar.obs</TD>
+ <TD/>
+ <TD/>
+ <TD>NuSTAR Observation</TD>
+ <TD>https://heasarc.gsfc.nasa.gov/xamin/jsp/products.jsp#nustar.obs</TD>
+ <TD>application/x-votable+xml;content=datalink</TD>
+ <TD/>
+ <TD/>
+</TR>
+<TR>
+ <TD>ivo://nasa.heasarc/numaster?4630</TD>
+ <TD>https://heasarc.gsfc.nasa.gov/FTP/nustar/data/obs/06/1//10610007002/</TD>
+ <TD/>
+ <TD/>
+ <TD>NuSTAR Observation</TD>
+ <TD>https://heasarc.gsfc.nasa.gov/xamin/jsp/products.jsp#nustar.obs</TD>
+ <TD>directory</TD>
+ <TD>1479761160</TD>
+ <TD>{&quot;aws&quot;:{&quot;bucket_name&quot;:&quot;nasa-heasarc&quot;,&quot;region&quot;:&quot;us-east-1&quot;,&quot;policy&quot;:&quot;open&quot;,&quot;key&quot;:&quot;nustar/data/obs/06/1/10610007002/&quot;}}</TD>
+</TR>
+<TR>
+ <TD>ivo://nasa.heasarc/numaster?4636</TD>
+ <TD>https://heasarc.gsfc.nasa.gov/xamin/vo/datalink?id=ivo://nasa.heasarc/numaster?4636/nustar.obs</TD>
+ <TD/>
+ <TD/>
+ <TD>NuSTAR Observation</TD>
+ <TD>https://heasarc.gsfc.nasa.gov/xamin/jsp/products.jsp#nustar.obs</TD>
+ <TD>application/x-votable+xml;content=datalink</TD>
+ <TD/>
+ <TD/>
+</TR>
+<TR>
+ <TD>ivo://nasa.heasarc/numaster?4636</TD>
+ <TD>https://heasarc.gsfc.nasa.gov/FTP/nustar/data/obs/00/1//10013038008/</TD>
+ <TD/>
+ <TD/>
+ <TD>NuSTAR Observation</TD>
+ <TD>https://heasarc.gsfc.nasa.gov/xamin/jsp/products.jsp#nustar.obs</TD>
+ <TD>directory</TD>
+ <TD>959622669</TD>
+ <TD>{&quot;aws&quot;:{&quot;bucket_name&quot;:&quot;nasa-heasarc&quot;,&quot;region&quot;:&quot;us-east-1&quot;,&quot;policy&quot;:&quot;open&quot;,&quot;key&quot;:&quot;nustar/data/obs/00/1/10013038008/&quot;}}</TD>
+</TR>
+    </TABLEDATA>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>

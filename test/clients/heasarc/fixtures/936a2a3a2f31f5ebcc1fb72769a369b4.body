@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+ <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK">No errors detected in query preprocessing</INFO>
+  <TABLE>
+   <DESCRIPTION>Query result for:&#xA;SELECT column_name, datatype, unit, ucd, description FROM TAP_SCHEMA.columns WHERE table_name = &apos;nosuch&apos;</DESCRIPTION>
+   <FIELD datatype="char" arraysize="*" name="column_name"/>
+   <FIELD datatype="char" arraysize="*" name="datatype"/>
+   <FIELD datatype="char" arraysize="*" name="unit"/>
+   <FIELD datatype="char" arraysize="*" name="ucd"/>
+   <FIELD datatype="char" arraysize="*" name="description"/>
+   <DATA>
+    <BINARY>
+     <STREAM encoding="base64">
+
+     </STREAM>
+    </BINARY>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>

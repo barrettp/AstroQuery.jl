@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+ <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK">No errors detected in query preprocessing</INFO>
+  <TABLE>
+   <DESCRIPTION>Query result for:&#xA;SELECT name, relation, value FROM metainfo WHERE (relation = &apos;defaultSearchRadius&apos; AND name = &apos;nosuch&apos;) OR (type = &apos;parameter&apos; AND relation = &apos;order&apos; AND name LIKE &apos;nosuch.%&apos;)</DESCRIPTION>
+   <FIELD datatype="char" arraysize="*" name="name">
+    <DESCRIPTION>A row identifier in the virtual table</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" name="relation">
+    <DESCRIPTION>The column identifier in the virtual table</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" name="value">
+    <DESCRIPTION>The content of the table cell</DESCRIPTION>
+   </FIELD>
+   <DATA>
+    <BINARY>
+     <STREAM encoding="base64">
+
+     </STREAM>
+    </BINARY>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>

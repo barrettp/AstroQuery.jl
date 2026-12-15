@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-votable+xml; content=datalink"]]
+method = "POST"
+status = 200
+url = "https://heasarc.gsfc.nasa.gov/xamin/vo/datalink/nosuch"
