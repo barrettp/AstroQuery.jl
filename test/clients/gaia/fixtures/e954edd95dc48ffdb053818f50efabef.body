@@ -1,0 +1,10 @@
+<VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="ERROR">
+Cannot parse query 'SELECT * FROM gaiadr4.nosuch' for job 'de2fc1b6-f84b-11f1-a306-bc97e148b76b-O': 1 unresolved identifiers: nosuch [l.1 c.15 - l.1 c.29] !
+ - Unknown table "gaiadr4.nosuch" !
+</INFO>
+<INFO name="HttpErrorCode" value="400"/>
+<INFO name="Action" value="Handling request"/>
+</RESOURCE>
+</VOTABLE>

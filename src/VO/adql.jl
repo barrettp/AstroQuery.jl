@@ -97,3 +97,63 @@ function boxcorners(box::Box)
     return [deproject(box.center, east * x, north * y)
             for (east, north) in ((1, -1), (-1, -1), (-1, 1), (1, 1))]
 end
+
+# Conditions
+
+"""
+    AstroQuery.VO.columnname(name) -> String
+
+The name of a column, in lower case and checked, so that it can go into a query as it is. Only
+letters, digits and `_` pass. Some services cannot read a name in quotes, such as those that
+[`AstroQuery.VO.identifier`](@ref) writes, when it is also a word of ADQL.
+"""
+function columnname(name::Union{AbstractString,Symbol})
+    column = lowercase(strip(String(name)))
+    occursin(r"^[a-z_][a-z0-9_]*$", column) ||
+        throw(InvalidQuery("not the name of a column: $(repr(name))"))
+    return String(column)
+end
+
+columnname(name) = throw(InvalidQuery("not the name of a column: $(repr(name))"))
+
+# What a column may hold: a value, one of several, a number in a range or one beyond a limit.
+const Comparison = Union{Base.Fix2{typeof(<)},Base.Fix2{typeof(>)},Base.Fix2{typeof(<=)},
+                         Base.Fix2{typeof(>=)},Base.Fix2{typeof(!=)}}
+
+operator(::typeof(<)) = "<"
+operator(::typeof(>)) = ">"
+operator(::typeof(<=)) = "<="
+operator(::typeof(>=)) = ">="
+operator(::typeof(!=)) = "<>"
+
+condition(column, value, say) = "$column = $(say(value))"
+condition(column, compared::Comparison, say) =
+    "$column $(operator(compared.f)) $(say(compared.x))"
+condition(column, range::Tuple{Real,Real}, say) =
+    "$column BETWEEN $(say(range[1])) AND $(say(range[2]))"
+
+function condition(column, values::Union{AbstractVector,AbstractSet}, say)
+    isempty(values) && throw(InvalidQuery("a filter needs a value"))
+    return "$column IN ($(join((say(v) for v in values), ", ")))"
+end
+
+"""
+    AstroQuery.VO.conditions(filters; literal = VO.literal) -> Vector of String
+
+The conditions of an ADQL `WHERE` clause that `filters` stand for: pairs of a column and what
+it may hold, as a pair, several of them or a named tuple. A column may hold a value, one of a
+vector or set of values, a `(from, to)` pair of numbers for a range, or what a comparison
+such as `>(1000)` allows. `literal` writes each value.
+
+```jldoctest
+julia> AstroQuery.VO.conditions(["ra" => (10, 20), "name" => "M 1"])
+2-element Vector{String}:
+ "ra BETWEEN 10 AND 20"
+ "name = 'M 1'"
+```
+"""
+conditions(::Nothing; literal = VO.literal) = String[]
+conditions(filter::Pair; literal = VO.literal) = conditions((filter,); literal)
+conditions(filters::NamedTuple; literal = VO.literal) = conditions(pairs(filters); literal)
+conditions(filters; literal = VO.literal) =
+    String[condition(columnname(column), value, literal) for (column, value) in filters]

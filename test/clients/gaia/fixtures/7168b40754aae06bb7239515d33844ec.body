@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+
+<INFO name="JOBID" value="9c4818c6-f84b-11f1-a306-bc97e148b76b-O" ucd="meta.id;meta.query"/>
+<INFO name="JOBNAME" value=""/>
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT DISTANCE(POINT(&#039;ICRS&#039;, ra, dec), POINT(&#039;ICRS&#039;, 132.84, 11.81)) AS dist, * FROM gaiadr4.gaia_source WHERE 1 = CONTAINS(POINT(&#039;ICRS&#039;, ra, dec), CIRCLE(&#039;ICRS&#039;, 132.84, 11.81, 0.01)) ORDER BY dist" ucd="meta.query"/>
+
+<PARAM name="CITATION" ucd="meta.bib" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/credits">
+<DESCRIPTION>How to cite and acknowledge Gaia:</DESCRIPTION>
+</PARAM>
+<PARAM name="RELEASE" ucd="meta.version" datatype="char" arraysize="*" value="Gaia DR4">
+<DESCRIPTION>Gaia data release</DESCRIPTION>
+</PARAM>
+<PARAM name="HELP" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/archive">
+<DESCRIPTION>Tutorials, documentation, and help:</DESCRIPTION>
+</PARAM>
+<PARAM name="ISSUES" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+<DESCRIPTION>Known issues in the data:</DESCRIPTION>
+</PARAM>
+<PARAM name="DATA" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia/data-access">
+<DESCRIPTION>Gaia data:</DESCRIPTION>
+</PARAM>
+<PARAM name="TERMS" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+<DESCRIPTION>Terms and conditions for use of Gaia data:</DESCRIPTION>
+</PARAM>
+<PARAM name="HOME" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia">
+<DESCRIPTION>Gaia mission home:</DESCRIPTION>
+</PARAM>
+<PARAM name="PUBLISHER" ucd="meta.id;meta.curation" datatype="char" arraysize="*" value="ESA/Gaia/DPAC">
+<DESCRIPTION>Dataset publisher</DESCRIPTION>
+</PARAM>
+<PARAM name="CREATOR" ucd="meta.ref" datatype="char" arraysize="*" value="Gaia Collaboration">
+<DESCRIPTION>Dataset creator</DESCRIPTION>
+</PARAM>
+
+<COOSYS ID="GAIADR4" epoch="J2017.5" system="ICRS" />
+
+<RESOURCE>
+  <COOSYS ID="t130848-coosys-1" epoch="J2017.5" system="ICRS"/>
+</RESOURCE>
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD datatype="long" name="solution_id" ucd="meta.version">
+<DESCRIPTION>Solution Identifier</DESCRIPTION>
+</FIELD>
+<FIELD ID="DESIGNATION" arraysize="*" datatype="char" name="designation" ucd="meta.id;meta.main">
+<DESCRIPTION>Unique source designation (unique across all Data Releases)</DESCRIPTION>
+</FIELD>
+<FIELD ID="SOURCE_ID" datatype="long" name="source_id" ucd="meta.id">
+<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="winning_source_id_astro" ucd="meta.id">
+<DESCRIPTION>Identifier of the source that provided the astrometry</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="winning_source_id_phot" ucd="meta.id">
+<DESCRIPTION>Identifier of the source that provided the G-band photometry</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="random_index" ucd="meta.code">
+<DESCRIPTION>Random index for use when selecting subsets</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="astrometry_origin" ucd="meta.code">
+<DESCRIPTION>Flag indicating which module provided the astrometry for this source</DESCRIPTION>
+</FIELD>
+<FIELD datatype="boolean" name="unreliable_astrometry" ucd="meta.code.status">
+<DESCRIPTION>Unreliable AGIS astrometry</DESCRIPTION>
+</FIELD>
+<FIELD datatype="boolean" name="unreliable_g_photometry" ucd="meta.code.status">
+<DESCRIPTION>Unreliable G-band mean flux</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ref_epoch" ucd="meta.ref;time.epoch" unit="yr" utype="stc:AstroCoords.Time.TimeInstant">
+<DESCRIPTION>Reference epoch</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ra" ref="t130848-coosys-1" ucd="pos.eq.ra;meta.main" unit="deg" utype="stc:AstroCoords.Position3D.Value3.C1">
+<DESCRIPTION>Right ascension</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="ra_error" ucd="stat.error;pos.eq.ra" unit="mas" utype="stc:AstroCoords.Position3D.Error3.C1">
+<DESCRIPTION>Standard error of right ascension</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="dec" ref="t130848-coosys-1" ucd="pos.eq.dec;meta.main" unit="deg" utype="stc:AstroCoords.Position3D.Value3.C2">
+<DESCRIPTION>Declination</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="dec_error" ucd="stat.error;pos.eq.dec" unit="mas" utype="stc:AstroCoords.Position3D.Error3.C2">
+<DESCRIPTION>Standard error of declination</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="parallax" ucd="pos.parallax.trig" unit="mas">
+<DESCRIPTION>Parallax</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="parallax_error" ucd="stat.error;pos.parallax.trig" unit="mas">
+<DESCRIPTION>Standard error of parallax</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="parallax_over_error" ucd="stat.snr;pos.parallax.trig">
+<DESCRIPTION>Parallax divided by its standard error</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="pm" ucd="pos.pm;pos.eq" unit="mas.yr**-1">
+<DESCRIPTION>Total proper motion</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="pmra" ucd="pos.pm;pos.eq.ra" unit="mas.yr**-1" utype="stc:AstroCoords.Velocity3D.Value3.C1">
+<DESCRIPTION>Proper motion in right ascension direction</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="pmra_error" ucd="stat.error;pos.pm;pos.eq.ra" unit="mas.yr**-1" utype="stc:AstroCoords.Velocity3D.Error3.C1">
+<DESCRIPTION>Standard error of proper motion in right ascension direction</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="pmdec" ucd="pos.pm;pos.eq.dec" unit="mas.yr**-1" utype="stc:AstroCoords.Velocity3D.Value3.C2">
+<DESCRIPTION>Proper motion in declination direction</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="pmdec_error" ucd="stat.error;pos.pm;pos.eq.dec" unit="mas.yr**-1" utype="stc:AstroCoords.Velocity3D.Error3.C2">
+<DESCRIPTION>Standard error of proper motion in declination direction</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="pseudocolour" ucd="em.wavenumber" unit="um**-1">
+<DESCRIPTION>Astrometrically estimated pseudocolour of the source</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="pseudocolour_error" ucd="stat.error;em.wavenumber" unit="um**-1">
+<DESCRIPTION>Standard error of the pseudocolour of the source</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="astrometric_params" ucd="meta.code.class">
+<DESCRIPTION>Bitwise code describing which astrometric parameters are provided</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="tentative_parallax_bias" ucd="stat.error.sys;pos.parallax.trig" unit="mas">
+<DESCRIPTION>Parallax bias correction</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="blended" ucd="meta.code.status">
+<DESCRIPTION>Source update flag indicating use of blended transits</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="ra_dec_corr" ucd="stat.correlation">
+<DESCRIPTION>Correlation between right ascension and declination</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="ra_parallax_corr" ucd="stat.correlation">
+<DESCRIPTION>Correlation between right ascension and parallax</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="ra_pmra_corr" ucd="stat.correlation">
+<DESCRIPTION>Correlation between RA and proper motion in RA</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="ra_pmdec_corr" ucd="stat.correlation">
+<DESCRIPTION>Correlation between right ascension and proper motion in declination</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="dec_parallax_corr" ucd="stat.correlation">
+<DESCRIPTION>Correlation between declination and parallax</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="dec_pmra_corr" ucd="stat.correlation">
+<DESCRIPTION>Correlation between declination and proper motion in right ascension</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="dec_pmdec_corr" ucd="stat.correlation">
+<DESCRIPTION>Correlation between declination and proper motion in declination</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="parallax_pmra_corr" ucd="stat.correlation">
+<DESCRIPTION>Correlation between parallax and proper motion in right ascension</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="parallax_pmdec_corr" ucd="stat.correlation">
+<DESCRIPTION>Correlation between parallax and proper motion in declination</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="pmra_pmdec_corr" ucd="stat.correlation">
+<DESCRIPTION>Correlation between proper motion in RA and proper motion in Dec</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="ra_pseudocolour_corr" ucd="stat.correlation;em.wavenumber;pos.eq.ra">
+<DESCRIPTION>Correlation between right ascension and pseudocolour</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="dec_pseudocolour_corr" ucd="stat.correlation;em.wavenumber;pos.eq.dec">
+<DESCRIPTION>Correlation between declination and pseudocolour</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="parallax_pseudocolour_corr" ucd="stat.correlation;em.wavenumber;pos.parallax">
+<DESCRIPTION>Correlation between parallax and pseudocolour</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="pmra_pseudocolour_corr" ucd="stat.correlation;em.wavenumber;pos.pm;pos.eq.ra">
+<DESCRIPTION>Correlation between proper motion in right asension and pseudocolour</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="pmdec_pseudocolour_corr" ucd="stat.correlation;em.wavenumber;pos.pm;pos.eq.dec">
+<DESCRIPTION>Correlation between proper motion in declination and pseudocolour</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="astrometric_n_obs_al" ucd="meta.number">
+<DESCRIPTION>Total number of observations in the along-scan (AL) direction</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="astrometric_n_obs_ac" ucd="meta.number">
+<DESCRIPTION>Total number of observations in the across-scan (AC) direction</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="astrometric_n_good_obs_al" ucd="meta.number">
+<DESCRIPTION>Number of good observations in the along-scan (AL) direction</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="astrometric_gof_al" ucd="stat.fit.goodness">
+<DESCRIPTION>Goodness of fit statistic of model wrt along-scan observations</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="astrometric_chi2_al" ucd="stat.fit.chi2">
+<DESCRIPTION>AL chi-square value</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="astrometric_excess_noise" ucd="stat.value" unit="mas">
+<DESCRIPTION>Rescaled Excess noise of the source</DESCRIPTION>
+</FIELD>
+<FIELD datatype="boolean" name="astrometric_primary_flag" ucd="meta.code">
+<DESCRIPTION>Primary or secondary</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="rv_used_in_astrometry" ucd="spect.dopplerVeloc.opt;em.opt.I" unit="km.s**-1" utype="stc:AstroCoords.Velocity3D.Value3.C3">
+<DESCRIPTION>Assumed radial velocity used in the astrometric solution</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="nu_eff_used_in_astrometry" ucd="em.wavenumber;em.opt" unit="um**-1">
+<DESCRIPTION>Effective wavenumber of the source used in the astrometric solution</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="astrometric_matched_transits" ucd="meta.number">
+<DESCRIPTION>Matched FOV transits used in the AGIS solution</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="visibility_periods_used" ucd="meta.number">
+<DESCRIPTION>Number of visibility periods used in Astrometric solution</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="astrometric_sigma5d_max" ucd="stat;pos.errorEllipse" unit="mas">
+<DESCRIPTION>The longest semi-major axis of the 5-d error ellipsoid</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="ipd_gof_harmonic_amplitude" ucd="stat.value">
+<DESCRIPTION>Amplitude of the IPD GoF versus position angle of scan</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="ipd_gof_harmonic_phase" ucd="pos.posAng;stat.value" unit="deg">
+<DESCRIPTION>Phase of the IPD GoF versus position angle of scan</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="ipd_frac_multi_peak" ucd="stat.value">
+<DESCRIPTION>Percent of successful-IPD windows with more than one peak</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="ipd_frac_odd_win" ucd="stat.value">
+<DESCRIPTION>Percent of transits with truncated windows or multiple gate</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="ipd_frac_high_gof" ucd="stat.value">
+<DESCRIPTION>Percent of successful-IPD windows with only one peak but high GoF</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="ruwe" ucd="stat.error">
+<DESCRIPTION>Renormalised unit weight error</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="g_photometry_origin" ucd="meta.code">
+<DESCRIPTION>Flag indicating which module provided the G photometry</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="phot_g_n_obs" ucd="meta.number">
+<DESCRIPTION>Number of observations contributing to G photometry</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="phot_g_mean_flux" ucd="phot.flux;em.opt" unit="'electron'.s**-1">
+<DESCRIPTION>G-band mean flux</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="phot_g_mean_flux_error" ucd="stat.error;phot.flux;em.opt" unit="'electron'.s**-1">
+<DESCRIPTION>Error on G-band mean flux</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="phot_g_mean_flux_over_error" ucd="stat.snr;phot.flux;em.opt">
+<DESCRIPTION>G-band mean flux divided by its error</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="phot_g_mean_mag" ucd="phot.mag;em.opt" unit="mag">
+<DESCRIPTION>G-band mean magnitude</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="colour_origin" ucd="meta.code">
+<DESCRIPTION>Flag indicating which module provided the XP photometry</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="phot_bp_n_obs" ucd="meta.number">
+<DESCRIPTION>Number of observations contributing to BP photometry</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="phot_bp_mean_flux" ucd="phot.flux;em.opt.B" unit="'electron'.s**-1">
+<DESCRIPTION>Integrated BP mean flux</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="phot_bp_mean_flux_error" ucd="stat.error;phot.flux;em.opt.B" unit="'electron'.s**-1">
+<DESCRIPTION>Error on the integrated BP mean flux</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="phot_bp_mean_flux_over_error" ucd="stat.snr;phot.flux;em.opt.B">
+<DESCRIPTION>Integrated BP mean flux divided by its error</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="phot_bp_mean_mag" ucd="phot.mag;em.opt.B" unit="mag">
+<DESCRIPTION>Integrated BP mean magnitude</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="phot_rp_n_obs" ucd="meta.number">
+<DESCRIPTION>Number of observations contributing to RP photometry</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="phot_rp_mean_flux" ucd="phot.flux;em.opt.R" unit="'electron'.s**-1">
+<DESCRIPTION>Integrated RP mean flux</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="phot_rp_mean_flux_error" ucd="stat.error;phot.flux;em.opt.R" unit="'electron'.s**-1">
+<DESCRIPTION>Error on the integrated RP mean flux</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="phot_rp_mean_flux_over_error" ucd="stat.snr;phot.flux;em.opt.R">
+<DESCRIPTION>Integrated RP mean flux divided by its error</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="phot_rp_mean_mag" ucd="phot.mag;em.opt.R" unit="mag">
+<DESCRIPTION>Integrated RP mean magnitude</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="phot_proc_flag" ucd="meta.code.status">
+<DESCRIPTION>Source-level processing information for photometry</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="bp_rp" ucd="phot.color;em.opt.B;em.opt.R" unit="mag">
+<DESCRIPTION>BP - RP colour</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="radial_velocity_origin" ucd="meta.code">
+<DESCRIPTION>Flag indicating which module provided the radial velocity</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="radial_velocity" ucd="spect.dopplerVeloc.opt;em.opt.I" unit="km.s**-1" utype="stc:AstroCoords.Velocity3D.Value3.C3">
+<DESCRIPTION>Radial velocity</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="radial_velocity_error" ucd="stat.error;spect.dopplerVeloc.opt;em.opt.I" unit="km.s**-1" utype="stc:AstroCoords.Velocity3D.Error3.C3">
+<DESCRIPTION>Radial velocity error</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="rv_nb_transits" ucd="meta.number">
+<DESCRIPTION>Number of transits used to compute the radial velocity</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="rv_expected_sig_to_noise" ucd="stat.snr">
+<DESCRIPTION>Expected signal to noise in the spectrum used for radial velocity</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="rv_renormalised_gof" ucd="stat.fit.goodness">
+<DESCRIPTION>Radial velocity renormalised goodness of fit</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="rv_invalid_reason" ucd="meta.code.qual">
+<DESCRIPTION>The reason why the radial velocity is set as invalid</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="rv_single_outlier_probability" ucd="stat.probability">
+<DESCRIPTION>Probability for radial velocity to be an outlier</DESCRIPTION>
+</FIELD>
+<FIELD datatype="boolean" name="has_systemic_rv" ucd="meta.code.status">
+<DESCRIPTION>Indicates whether the source has a systemic radial velocity</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="vbroad_origin" ucd="meta.code">
+<DESCRIPTION>Flag indicating which module provided the vbroad for this source</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="vbroad" ucd="spect.line.broad;em.opt.I" unit="km.s**-1" utype="stc:AstroCoords.Velocity3D.Value3.C3">
+<DESCRIPTION>Spectral line broadening parameter</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="vbroad_error" ucd="stat.error;spect.line.broad;em.opt.I" unit="km.s**-1" utype="stc:AstroCoords.Velocity3D.Error3.C3">
+<DESCRIPTION>Uncertainty on the spectral line broadening</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="vbroad_nb_transits" ucd="meta.number">
+<DESCRIPTION>Number of transits used to compute vbroad</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="vbroad_invalid_reason" ucd="meta.code.qual">
+<DESCRIPTION>The reason why vbroad is set as invalid</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="grvs_mag" ucd="phot.mag;em.opt.I" unit="mag" utype="stc:AstroCoords.Velocity3D.Value3.C3">
+<DESCRIPTION>Integrated Grvs magnitude</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="grvs_mag_error" ucd="stat.error;phot.mag;em.opt.I" unit="mag" utype="stc:AstroCoords.Velocity3D.Error3.C3">
+<DESCRIPTION>Grvs magnitude uncertainty</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="grvs_mag_nb_transits" ucd="meta.number">
+<DESCRIPTION>Number of transits used to compute Grvs</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="grvs_mag_invalid_reason" ucd="meta.code.status">
+<DESCRIPTION>The reason why Grvs magnitude is set as invalid</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="rvs_spec_sig_to_noise" ucd="stat.snr">
+<DESCRIPTION>Signal to noise ratio in the mean RVS spectrum</DESCRIPTION>
+</FIELD>
+<FIELD datatype="boolean" name="rv_assumed_sb2" ucd="meta.code.status">
+<DESCRIPTION>the star is assumed to be an SB2</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="fraction_double_lined" ucd="stat.value">
+<DESCRIPTION>Ratio of occurrences of multiple components in radial velocity</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="fraction_emission_lines" ucd="stat.value">
+<DESCRIPTION>ratio of occurrences of emission lines</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="external_apparent_grvs" ucd="phot.mag;em.opt" unit="mag">
+<DESCRIPTION>Apparent Grvs obtained from non-RVS data</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="external_apparent_grvs_origin" ucd="meta.code.class">
+<DESCRIPTION>Origin of external apparent Grvs</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="phot_variable_flag" ucd="meta.code;src.var">
+<DESCRIPTION>Photometric variability flag</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="phot_variable_score" ucd="meta.code.status">
+<DESCRIPTION>Photometric variability score between 0 and 1</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="phot_variable_best_class" ucd="meta.code.class">
+<DESCRIPTION>Photometric best variability class</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="classprob_dsc_combmod_quasar" ucd="stat.probability">
+<DESCRIPTION>Probability from DSC-Combmod of being a quasar</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="classprob_dsc_combmod_galaxy" ucd="stat.probability">
+<DESCRIPTION>Probability from DSC-Combmod of being a galaxy</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="classprob_dsc_combmod_star" ucd="stat.probability">
+<DESCRIPTION>Probability from DSC-Combmod of being a single star</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="distance_gspphot" ucd="pos.distance" unit="pc">
+<DESCRIPTION>Distance from GSP-Phot Aeneas best library using BP/RP spectra</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="ap_origin" ucd="meta.code.status">
+<DESCRIPTION>Origin of effective temperature, surface gravity, and metallicity</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="teff" ucd="phys.temperature.effective" unit="K">
+<DESCRIPTION>Stellar effective temperature</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="logg" ucd="phys.gravity" unit="log(cm.s**-2)">
+<DESCRIPTION>Stellar surface gravity</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="mh" ucd="phys.abund.Z" unit="'dex'">
+<DESCRIPTION>Stellar metallicity</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="extinction_origin" ucd="meta.code.status">
+<DESCRIPTION>Origin of extinction in G band and reddening</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="ag" ucd="phys.absorption;em.opt" unit="mag">
+<DESCRIPTION>Extinction in G band</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="ebpminrp" ucd="phot.color.excess;em.opt" unit="mag">
+<DESCRIPTION>Reddening in BP minus RP colour</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="l" ucd="pos.galactic.lon" unit="deg" utype="stc:AstroCoords.Position2D.Value2.C1">
+<DESCRIPTION>Galactic longitude</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="b" ucd="pos.galactic.lat" unit="deg" utype="stc:AstroCoords.Position2D.Value2.C2">
+<DESCRIPTION>Galactic latitude</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ecl_lon" ucd="pos.ecliptic.lon" unit="deg" utype="stc:AstroCoords.Position2D.Value2.C1">
+<DESCRIPTION>Ecliptic longitude</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ecl_lat" ucd="pos.ecliptic.lat" unit="deg" utype="stc:AstroCoords.Position2D.Value2.C2">
+<DESCRIPTION>Ecliptic latitude</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="healpix_id" ucd="pos.healpix">
+<DESCRIPTION>Level 12 HEALPix identification string</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="healpix29" ucd="pos.healpix">
+<DESCRIPTION>Level 29 HEALPix index for HATS</DESCRIPTION>
+</FIELD>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AAAAAAAAAAAAAAR4CCAAAD9pe015EITrFrXkAAAAAAcAAAAbR2FpYSBEUjQgNjA0
+OTE3NjI5MzU1MDQwODk2CGUZYQAUIIAIZRlhABQggAhlGWEAFCCAAAAAAA/IgxwA
+AAAVYWxsX3NvdXJjZV9hc3Ryb21ldHJ5RkZAn4YAAAAAAEBgmvNCfPXxPQee6EAn
+nZF5vawePL2AIT/xftsVAuS/PRIOn0H1Uh9BNYA5wCXZH3Qy4Xw8r1d3wAh1Mkxg
+osY8ZtWOP76R8Dv6gtkAX7+vz8cjqgjMAAC90vEXPXFocj4gYYw90OKIvR7ylj3p
+ULQ+zAljPWlUgr2+y8m9CqgpPSdbt74HNHG86iPDPcjMaT10lCACAQAAAdxBBHkC
+RFJY3T6B98hGAAAAAD++iaYAOAAePWky0D4hZwxBNup0AAAAAAAAP6P6yQAAABVh
+bGxfc291cmNlX3Bob3RvbWV0cnkBn0DG0OrgefjhQFeip0VYsjNBd0dtAAAAFWFs
+bF9zb3VyY2VfcGhvdG9tZXRyeQAeQLaG6MKOSatCF8G/QxgBA0F+3RsAMEDDRb8Q
+Kp61Qi9bYUNhFWZBbKBRAAQ/keZQAAAADmFsbF9zb3VyY2VfcnZzQpilB0FRfAwA
+GUAobDp/wAAAAAAAAAAAAAA+YUeuRgAAAAB/wAAAf8AAAAAAAABBY+n4Pi5ubwAQ
+AABAK0YhRn/AAAAAAAAAQWh2hgAEAAAADE5PTl9WQVJJQUJMRTwE1J0AAAAAKeNq
+DCtSciU/gAAARFaaTwAAAAVhcF94cEWlXm5Aj7wCPYiaAgAAAAVhcF94cD61TJg+
+M9B9QGr2RbKZ+EZAP+ovveuJ6kBgfyyJFTexwBZwFAfIX38AAAANMTAwMzAyMjAz
+MDIzMAQyjLLZMg/6AAAAAAAAAAAAAP///yP8AD9qnJ4IXJk8FrXkAAAAAAcAAAAb
+R2FpYSBEUjQgNjA0OTE3Njk4MDczNTYwMTkyCGUZcQAFhIAIZRlxAAWEgAhlGXEA
+BYSAAAAAACJAF5YAAAAVYWxsX3NvdXJjZV9hc3Ryb21ldHJ5RkZAn4YAAAAAAEBg
+msZi0F7hP0DdHkAnnvayG7qtPwKhu7/bcrDLgIPfP1o9u78AyaM+czLOv8YRQ47C
+Ovw/Aiylv8TopMqKFn8+l4kWP8C5LD2b6fQAX7+p79vY3TjSAAA9aJVePlFzxz7K
+kD8+JBmcPsR7dT57JXk/Cyv6PrACvT5HpYE9L4rrPKWu/71FXmg8rhYrPUQwSz1x
+cWUBSwAAAUo/3EyTQ8n1nD+dYeFGgAAAAD++mNAAJwAXP7UQ/T4iewZCy1dSAAAA
+AAAAP4idygAAABVhbGxfc291cmNlX3Bob3RvbWV0cnkBOEBXlLnTYqIePxvNGEMa
+/ENBpX9PAAAAFWFsbF9zb3VyY2VfcGhvdG9tZXRyeQAVQEiSDHcEPSJBCPo+QLeu
+ZEGo0mMACkBYtgAbY3JHQYmcTUC34ZpBnkxbAAQ/qGCAAAAAAH/AAAB/wAAAAAB/
+wAAAf8AAAAAAAAAAAAAAf8AAACAAAAAAf8AAAH/AAAAAAAAAf8AAAH/AAAAAAAAA
+f8AAACB/wAAAf8AAAH/AAAAAAAAAAAxOT05fVkFSSUFCTEU9G33lAAAAADqPlNo3
+MRmnP3+3hH/AAAAAAAAAf8AAAH/AAAB/wAAAAAAAAH/AAAB/wAAAQGr2GCa17TRA
+P+k7YVIM50Bgfvv27orQwBZu4nfW+LgAAAANMTAwMzAyMjAzMDIzMgQyjLhp+VO6
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+<RESOURCE type="meta" utype="adhoc:service" name="ancillary">
+    <DESCRIPTION>Retrieve DataLink file containing ancillary data for source</DESCRIPTION>
+    <PARAM name="standardID" datatype="char" arraysize="*" value="ivo://ivoa.net/std/DataLink#links-1.0"/>
+    <PARAM name="accessURL" datatype="char" arraysize="*" value="https://gea.esac.esa.int/data-server/datalink/links"/>
+    <PARAM name="contentType" datatype="char" arraysize="*" value="application/x-votable+xml;content=datalink"/>
+    <GROUP name="inputParams">
+        <PARAM name="ID"  datatype="char" arraysize="*" value="" ref="DESIGNATION"/>
+    </GROUP>
+</RESOURCE>
+</VOTABLE>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+
+<INFO name="JOBID" value="d6d65894-f84b-11f1-a306-bc97e148b76b-O" ucd="meta.id;meta.query"/>
+<INFO name="JOBNAME" value=""/>
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT table_name AS &quot;catalog&quot;, description AS &quot;title&quot; FROM TAP_SCHEMA.tables WHERE table_name NOT LIKE &#039;tap%&#039; AND (LOWER(table_name) LIKE &#039;%dr4%&#039; OR LOWER(description) LIKE &#039;%dr4%&#039;) AND (LOWER(table_name) LIKE &#039;%rrlyrae%&#039; OR LOWER(description) LIKE &#039;%rrlyrae%&#039;) ORDER BY table_name" ucd="meta.query"/>
+
+<PARAM name="CITATION" ucd="meta.bib" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/credits">
+<DESCRIPTION>How to cite and acknowledge Gaia:</DESCRIPTION>
+</PARAM>
+<PARAM name="HELP" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/archive">
+<DESCRIPTION>Tutorials, documentation, and help:</DESCRIPTION>
+</PARAM>
+<PARAM name="ISSUES" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+<DESCRIPTION>Known issues in the data:</DESCRIPTION>
+</PARAM>
+<PARAM name="DATA" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia/data-access">
+<DESCRIPTION>Gaia data:</DESCRIPTION>
+</PARAM>
+<PARAM name="TERMS" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+<DESCRIPTION>Terms and conditions for use of Gaia data:</DESCRIPTION>
+</PARAM>
+<PARAM name="HOME" ucd="meta.ref.url" datatype="char" arraysize="*" value="https://www.cosmos.esa.int/web/gaia">
+<DESCRIPTION>Gaia mission home:</DESCRIPTION>
+</PARAM>
+<PARAM name="PUBLISHER" ucd="meta.id;meta.curation" datatype="char" arraysize="*" value="ESA/Gaia/DPAC">
+<DESCRIPTION>Dataset publisher</DESCRIPTION>
+</PARAM>
+<PARAM name="CREATOR" ucd="meta.ref" datatype="char" arraysize="*" value="Gaia Collaboration">
+<DESCRIPTION>Dataset creator</DESCRIPTION>
+</PARAM>
+
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="catalog"/>
+<FIELD arraysize="*" datatype="char" name="title"/>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AAAAABRnYWlhZHI0LmFwX3J2c19lcG9jaAAAAMRUaGlzIHRhYmxlIGNvbnRhaW5z
+IHRoZSBhc3Ryb3BoeXNpY2FsIHBhcmFtZXRlcnMsIGFuZCBpbiBzb21lIGNhc2Vz
+IHRoZSBhYnVuZGFuY2VzLCBkZXJpdmVkIGZyb20gdGhlIGVwb2NoIFJWUyBzcGVj
+dHJhIGZvciBSUkx5cmFlIGFuZCBDZXBoZWlkcyBieSBHU1AtU3BlYyBhcyBwYXJ0
+IG9mIHRoZSBBcHNpcyBwcm9jZXNzaW5nIGNoYWluLiAgAAAAABRnYWlhZHI0LnZh
+cmlfcnJseXJhZQAAAChUaGlzIHRhYmxlIGRlc2NyaWJlcyB0aGUgUlIgTHlyYWUg
+c3RhcnMu
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

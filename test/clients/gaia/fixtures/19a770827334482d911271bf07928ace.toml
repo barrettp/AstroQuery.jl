@@ -1,0 +1,4 @@
+headers = [["content-type", "application/xml;charset=UTF-8"]]
+method = "POST"
+status = 400
+url = "https://gea.esac.esa.int/tap-server/tap/sync"

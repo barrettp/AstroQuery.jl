@@ -27,7 +27,8 @@ include("uws.jl")
 include("datalink.jl")
 
 VERSION >= v"1.11.0-DEV.469" && eval(Expr(:public, :TAPService, :availability, :capabilities,
-    :literal, :identifier, :within, :QueryStatus, :failure, :Job, :phase, :status,
+    :literal, :identifier, :within,
+    :columnname, :conditions, :QueryStatus, :failure, :Job, :phase, :status,
     :JobStatus, :links, :request, :descriptors, :Descriptor))
 
 end

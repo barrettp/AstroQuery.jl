@@ -6,7 +6,7 @@ written in Julia, along the lines of Python's
 
 !!! warning "Early development"
     TAP services can be queried, also with jobs, object names resolved, and SIMBAD,
-    VizieR, MAST and HEASARC asked through clients of their own. Names may still change.
+    VizieR, MAST, HEASARC and Gaia asked through clients of their own. Names may still change.
 
 ## Installation
 
@@ -59,6 +59,12 @@ Ask HEASARC for the NuSTAR observations of the Crab:
 query(Heasarc(), "Crab"; catalog = "numaster")
 ```
 
+Ask Gaia for the sources around an object, the nearest first:
+
+```julia
+query(Gaia(), "M 67"; radius = 0.05u"°", columns = ["ra", "dec", "parallax"])
+```
+
 Ask any TAP service, here that of Gaia, with a query in ADQL:
 
 ```julia
@@ -77,6 +83,7 @@ lists the addresses of the data servers of many services.
 - [VizieR](vizier.md): its client, `Vizier`.
 - [MAST](mast.md): its client, `Mast`.
 - [HEASARC](heasarc.md): its client, `Heasarc`.
+- [Gaia](gaia.md): its client, `Gaia`.
 - [Design](design.md): how the package is meant to behave.
 - [Names, coordinates and queries](queries.md): what you can call.
 - [Virtual Observatory](vo.md): TAP queries and jobs, DataLink, service metadata, ADQL and

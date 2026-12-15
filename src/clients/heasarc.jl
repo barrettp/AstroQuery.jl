@@ -75,44 +75,8 @@ end
 
 catalogname(name) = throw(InvalidQuery("not the name of a catalogue: $(repr(name))"))
 
-# A column name goes into the query as it is, so it is checked. It is not put in quotes, as
-# HEASARC cannot read some names that are, such as "filter".
-function columnname(name)
-    column = lowercase(strip(String(name)))
-    occursin(r"^[a-z_][a-z0-9_]*$", column) ||
-        throw(InvalidQuery("not the name of a column: $(repr(name))"))
-    return String(column)
-end
-
-columnnames(column::Union{AbstractString,Symbol}) = [columnname(column)]
-columnnames(columns) = String[columnname(c) for c in columns]
-
-# What a column may hold: a value, one of several, a number in a range or one beyond a limit.
-const COMPARISONS = Union{Base.Fix2{typeof(<)},Base.Fix2{typeof(>)},Base.Fix2{typeof(<=)},
-                          Base.Fix2{typeof(>=)},Base.Fix2{typeof(!=)}}
-
-operator(::typeof(<)) = "<"
-operator(::typeof(>)) = ">"
-operator(::typeof(<=)) = "<="
-operator(::typeof(>=)) = ">="
-operator(::typeof(!=)) = "<>"
-
-condition(column, value) = "$column = $(VO.literal(value))"
-condition(column, compared::COMPARISONS) =
-    "$column $(operator(compared.f)) $(VO.literal(compared.x))"
-condition(column, range::Tuple{Real,Real}) =
-    "$column BETWEEN $(VO.literal(range[1])) AND $(VO.literal(range[2]))"
-
-function condition(column, values::Union{AbstractVector,AbstractSet})
-    isempty(values) && throw(InvalidQuery("a filter needs a value"))
-    return "$column IN ($(join((VO.literal(v) for v in values), ", ")))"
-end
-
-conditions(::Nothing) = String[]
-conditions(filter::Pair) = conditions((filter,))
-conditions(filters::NamedTuple) = conditions(pairs(filters))
-conditions(filters) =
-    String[condition(columnname(column), value) for (column, value) in filters]
+columnnames(column::Union{AbstractString,Symbol}) = [VO.columnname(column)]
+columnnames(columns) = String[VO.columnname(c) for c in columns]
 
 # What HEASARC says of a catalogue: the radius to search around an object, in arcminutes,
 # and the columns that it shows unless others are asked for, in their order.
@@ -200,7 +164,7 @@ or coordinates. The other keywords are those of a query by name.
 """
 function AstroQuery.queryregion(heasarc::Heasarc, area::Union{Cone,Box}; catalog = nothing,
                                 columns = (), filters = nothing, maxrec = nothing)
-    where = [VO.within(area); conditions(filters)]
+    where = [VO.within(area); VO.conditions(filters)]
     return select(heasarc, catalogname(catalog), columns, where; maxrec)
 end
 
@@ -216,7 +180,7 @@ query(Heasarc(); catalog = "numaster", filters = "obsid" => "10013038008")
 """
 function AstroQuery.query(heasarc::Heasarc; catalog = nothing, columns = (), filters = nothing,
                           maxrec = nothing)
-    return select(heasarc, catalogname(catalog), columns, conditions(filters); maxrec)
+    return select(heasarc, catalogname(catalog), columns, VO.conditions(filters); maxrec)
 end
 
 # Catalogues and their columns

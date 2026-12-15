@@ -1,0 +1,4 @@
+headers = [["content-disposition", "attachment;filename=\"db5c5632-f84b-11f1-a306-bc97e148b76b-O-result.vot\""], ["content-type", "application/x-votable+xml"]]
+method = "POST"
+status = 200
+url = "https://gea.esac.esa.int/tap-server/tap/sync"
