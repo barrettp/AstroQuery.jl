@@ -36,6 +36,9 @@ query(Gaia(), "M 67"; radius = 0.05u"°", columns = ["ra", "dec", "parallax"])
 # An object of NED, under the name that NED prefers
 query(Ned(), "NGC 1068")
 
+# The 2MASS sources of IRSA around an object, the nearest first
+query(Irsa(), "M 31"; catalog = "fp_psc", radius = 0.01u"°", columns = ["designation", "j_m"])
+
 tap = VO.TAPService("https://gea.esac.esa.int/tap-server/tap")    # any TAP service
 query(tap, "SELECT TOP 10 source_id, ra, dec FROM gaiadr3.gaia_source")
 ```

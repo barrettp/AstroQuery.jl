@@ -2,7 +2,7 @@
 
 This is how a client of a service is written, and what it promises. The clients for
 [SIMBAD](simbad.md), [VizieR](vizier.md), [MAST](mast.md), [HEASARC](heasarc.md),
-[Gaia](gaia.md) and [NED](ned.md) are part of AstroQuery, in `src/clients`.
+[Gaia](gaia.md), [NED](ned.md) and [IRSA](irsa.md) are part of AstroQuery, in `src/clients`.
 
 A client is a subtype of [`AstroQuery.AbstractService`](@ref) with methods for what
 [`query`](@ref) calls. The core reads the target and the sizes, so a client does not.
@@ -99,6 +99,7 @@ changes.
 | [`Heasarc`](heasarc.md) | HEASARC | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 | [`Gaia`](gaia.md) | Gaia archive | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 | [`Ned`](ned.md) | NED | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
+| [`Irsa`](irsa.md) | IRSA | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 
 ## The names
 

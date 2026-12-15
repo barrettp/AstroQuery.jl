@@ -84,7 +84,15 @@ withconfig(cache = false, timeout = 60) do
             @test found.prefname == ["Messier 031"] && found.prefphytype == ["G"]
         end
 
-        @testset "jobs of SIMBAD" begin
+        @testset "IRSA" begin
+    irsa = Irsa()
+    found = twice(() -> query(irsa; catalog = "fp_psc", columns = ["designation", "j_m"],
+                              filters = "designation" => "00424433+4116085"))
+    @test found.designation == ["00424433+4116085"]
+    @test only(found.j_m) ≈ 9.453 atol = 0.01
+end
+
+@testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end
 

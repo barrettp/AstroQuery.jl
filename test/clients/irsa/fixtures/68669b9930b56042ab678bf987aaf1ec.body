@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC/v1.30" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/STC/v1.30 http://www.ivoa.net/xml/STC/v1.30">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK"/>
+    <TABLE>
+      <FIELD name="column" datatype="char" arraysize="*" ID="col_0">
+        <DESCRIPTION>the column name</DESCRIPTION>
+      </FIELD>
+      <FIELD name="unit" datatype="char" arraysize="*" ID="col_1">
+        <DESCRIPTION>list the unit used for column values in the tableset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="ucd" datatype="char" arraysize="*" ID="col_2">
+        <DESCRIPTION>list the UCDs of columns in the tableset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="datatype" datatype="char" arraysize="*" ID="col_3">
+        <DESCRIPTION>lists the ADQL datatype of columns in the tableset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="description" datatype="char" arraysize="*" ID="col_4">
+        <DESCRIPTION>describes the columns in the tableset</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>cntr</TD>
+            <TD></TD>
+            <TD>meta.record;meta.main</TD>
+            <TD>int</TD>
+            <TD>entry counter (key) number (unique within table</TD>
+          </TR>
+          <TR>
+            <TD>ra</TD>
+            <TD></TD>
+            <TD>pos.eq.ra;meta.main</TD>
+            <TD>double</TD>
+            <TD>Right Ascension of image center (degrees, J2000)</TD>
+          </TR>
+          <TR>
+            <TD>dec</TD>
+            <TD></TD>
+            <TD>pos.eq.dec;meta.main</TD>
+            <TD>double</TD>
+            <TD>Declination of image center (degrees, J2000)</TD>
+          </TR>
+          <TR>
+            <TD>cra</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>Right Ascension in sexagesimal format (HHMMSS, J2000)</TD>
+          </TR>
+          <TR>
+            <TD>cdec</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>Declination in sexagesimal format (DDMMSS, J2000)</TD>
+          </TR>
+          <TR>
+            <TD>naxis1</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>int</TD>
+            <TD>The size of the image in pixels for dimension 1</TD>
+          </TR>
+          <TR>
+            <TD>naxis2</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>int</TD>
+            <TD>The size of the image in pixels for dimension 2</TD>
+          </TR>
+          <TR>
+            <TD>ctype1</TD>
+            <TD></TD>
+            <TD>pos.wcs.ctype</TD>
+            <TD>char</TD>
+            <TD>The coordinate system and WCS map projection for dimension 1</TD>
+          </TR>
+          <TR>
+            <TD>ctype2</TD>
+            <TD></TD>
+            <TD>pos.wcs.ctype</TD>
+            <TD>char</TD>
+            <TD>The coordinate system and WCS map projection for dimension 1</TD>
+          </TR>
+          <TR>
+            <TD>crpix1</TD>
+            <TD></TD>
+            <TD>pos.wcs.crpix</TD>
+            <TD>double</TD>
+            <TD>The pixel value of the reference location for dimension 1</TD>
+          </TR>
+          <TR>
+            <TD>crpix2</TD>
+            <TD></TD>
+            <TD>pos.wcs.crpix</TD>
+            <TD>double</TD>
+            <TD>The pixel value of the reference location for dimension 2</TD>
+          </TR>
+          <TR>
+            <TD>crval1</TD>
+            <TD></TD>
+            <TD>pos.wcs.crval</TD>
+            <TD>double</TD>
+            <TD>The 1st coordinate of the reference location on the sky</TD>
+          </TR>
+          <TR>
+            <TD>crval2</TD>
+            <TD></TD>
+            <TD>pos.wcs.crval</TD>
+            <TD>double</TD>
+            <TD>The 2nd coordinate of the reference location on the sky</TD>
+          </TR>
+          <TR>
+            <TD>cdelt1</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>double</TD>
+            <TD>The pixel scale (degrees) at the reference location for dimension 1</TD>
+          </TR>
+          <TR>
+            <TD>cdelt2</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>double</TD>
+            <TD>The pixel scale (degrees) at the reference location for dimension 2</TD>
+          </TR>
+          <TR>
+            <TD>crota2</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>double</TD>
+            <TD>The rotation angle (degrees) of axis 2 measured W of N</TD>
+          </TR>
+          <TR>
+            <TD>equinox</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>double</TD>
+            <TD>Equinox associated with the coordinate system</TD>
+          </TR>
+          <TR>
+            <TD>ra1</TD>
+            <TD></TD>
+            <TD>pos.eq.ra</TD>
+            <TD>double</TD>
+            <TD>RA position of the lower left image corner</TD>
+          </TR>
+          <TR>
+            <TD>dec1</TD>
+            <TD></TD>
+            <TD>pos.eq.dec</TD>
+            <TD>double</TD>
+            <TD>DEC position of the lower left image corner</TD>
+          </TR>
+          <TR>
+            <TD>ra2</TD>
+            <TD></TD>
+            <TD>pos.eq.ra</TD>
+            <TD>double</TD>
+            <TD>RA position of the lower right image corner</TD>
+          </TR>
+          <TR>
+            <TD>dec2</TD>
+            <TD></TD>
+            <TD>pos.eq.dec</TD>
+            <TD>double</TD>
+            <TD>DEC position of the lower right image corner</TD>
+          </TR>
+          <TR>
+            <TD>ra3</TD>
+            <TD></TD>
+            <TD>pos.eq.ra</TD>
+            <TD>double</TD>
+            <TD>RA position of the upper right image corner</TD>
+          </TR>
+          <TR>
+            <TD>dec3</TD>
+            <TD></TD>
+            <TD>pos.eq.dec</TD>
+            <TD>double</TD>
+            <TD>DEC position of the upper right image corner</TD>
+          </TR>
+          <TR>
+            <TD>ra4</TD>
+            <TD></TD>
+            <TD>pos.eq.ra</TD>
+            <TD>double</TD>
+            <TD>RA position of the upper left image corner</TD>
+          </TR>
+          <TR>
+            <TD>dec4</TD>
+            <TD></TD>
+            <TD>pos.eq.dec</TD>
+            <TD>double</TD>
+            <TD>DEC position of the upper left image corner</TD>
+          </TR>
+          <TR>
+            <TD>&quot;size&quot;</TD>
+            <TD>byte</TD>
+            <TD></TD>
+            <TD>long</TD>
+            <TD>File size</TD>
+          </TR>
+          <TR>
+            <TD>hdu</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>int</TD>
+            <TD>Fits Header Data Unit (extension) of the image data</TD>
+          </TR>
+          <TR>
+            <TD>fname</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>Image file name as stored - useful for reference</TD>
+          </TR>
+          <TR>
+            <TD>facility_name</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>Facility Name</TD>
+          </TR>
+          <TR>
+            <TD>instrument_name</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>Instrument Name</TD>
+          </TR>
+          <TR>
+            <TD>dataproduct_type</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>Data Product Type</TD>
+          </TR>
+          <TR>
+            <TD>file_type</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>File Type</TD>
+          </TR>
+          <TR>
+            <TD>band_name</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>Band Name</TD>
+          </TR>
+          <TR>
+            <TD>wavelength</TD>
+            <TD>m</TD>
+            <TD></TD>
+            <TD>double</TD>
+            <TD>Wavelength</TD>
+          </TR>
+          <TR>
+            <TD>access_estsize</TD>
+            <TD>kB</TD>
+            <TD></TD>
+            <TD>long</TD>
+            <TD>File size</TD>
+          </TR>
+          <TR>
+            <TD>s_fov</TD>
+            <TD>deg**2</TD>
+            <TD></TD>
+            <TD>double</TD>
+            <TD>Field of view</TD>
+          </TR>
+          <TR>
+            <TD>tile</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>int</TD>
+            <TD>Tile number</TD>
+          </TR>
+          <TR>
+            <TD>pt</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>spatial index for point</TD>
+          </TR>
+          <TR>
+            <TD>poly</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>spatial index for polygon</TD>
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>

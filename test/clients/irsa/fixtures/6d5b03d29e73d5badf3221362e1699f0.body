@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC/v1.30" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/STC/v1.30 http://www.ivoa.net/xml/STC/v1.30">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK"/>
+    <TABLE>
+      <FIELD name="column" datatype="char" arraysize="*" ID="col_0">
+        <DESCRIPTION>the column name</DESCRIPTION>
+      </FIELD>
+      <FIELD name="unit" datatype="char" arraysize="*" ID="col_1">
+        <DESCRIPTION>list the unit used for column values in the tableset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="ucd" datatype="char" arraysize="*" ID="col_2">
+        <DESCRIPTION>list the UCDs of columns in the tableset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="datatype" datatype="char" arraysize="*" ID="col_3">
+        <DESCRIPTION>lists the ADQL datatype of columns in the tableset</DESCRIPTION>
+      </FIELD>
+      <FIELD name="description" datatype="char" arraysize="*" ID="col_4">
+        <DESCRIPTION>describes the columns in the tableset</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+          <TR>
+            <TD>ra</TD>
+            <TD>deg</TD>
+            <TD>pos.eq.ra;meta.main</TD>
+            <TD>double</TD>
+            <TD>right ascension (J2000 decimal deg)</TD>
+          </TR>
+          <TR>
+            <TD>dec</TD>
+            <TD>deg</TD>
+            <TD>pos.eq.dec;meta.main</TD>
+            <TD>double</TD>
+            <TD>declination (J2000 decimal deg)</TD>
+          </TR>
+          <TR>
+            <TD>err_maj</TD>
+            <TD>arcsec</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>Semi-major axis length of the one sigma position uncertainty ellipse</TD>
+          </TR>
+          <TR>
+            <TD>err_min</TD>
+            <TD>arcsec</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>Semi-minor axis length of the one sigma position uncertainty ellipse</TD>
+          </TR>
+          <TR>
+            <TD>err_ang</TD>
+            <TD>deg</TD>
+            <TD></TD>
+            <TD>int</TD>
+            <TD>angle of error ellipse major axis (E of N)</TD>
+          </TR>
+          <TR>
+            <TD>designation</TD>
+            <TD></TD>
+            <TD>meta.id;meta.main</TD>
+            <TD>char</TD>
+            <TD>source designation formed from sexigesimal coordinates</TD>
+          </TR>
+          <TR>
+            <TD>j_m</TD>
+            <TD>mag</TD>
+            <TD>phot.mag;em.IR.J</TD>
+            <TD>float</TD>
+            <TD>J band selected &quot;default&quot; magnitude</TD>
+          </TR>
+          <TR>
+            <TD>j_cmsig</TD>
+            <TD>mag</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>corrected J band photometric uncertainty</TD>
+          </TR>
+          <TR>
+            <TD>j_msigcom</TD>
+            <TD>mag</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>combined (total) J band photometric uncertainty</TD>
+          </TR>
+          <TR>
+            <TD>j_snr</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>double</TD>
+            <TD>J band &quot;scan&quot; signal-to-noise ratio</TD>
+          </TR>
+          <TR>
+            <TD>h_m</TD>
+            <TD>mag</TD>
+            <TD>phot.mag;em.IR.H</TD>
+            <TD>float</TD>
+            <TD>H band selected &quot;default&quot; magnitude</TD>
+          </TR>
+          <TR>
+            <TD>h_cmsig</TD>
+            <TD>mag</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>corrected H band photometric uncertainty</TD>
+          </TR>
+          <TR>
+            <TD>h_msigcom</TD>
+            <TD>mag</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>combined (total) H band photometric uncertainty</TD>
+          </TR>
+          <TR>
+            <TD>h_snr</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>double</TD>
+            <TD>H band &quot;scan&quot; signal-to-noise ratio</TD>
+          </TR>
+          <TR>
+            <TD>k_m</TD>
+            <TD>mag</TD>
+            <TD>phot.mag;em.IR.K</TD>
+            <TD>float</TD>
+            <TD>K band selected &quot;default&quot; magnitude</TD>
+          </TR>
+          <TR>
+            <TD>k_cmsig</TD>
+            <TD>mag</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>corrected K band photometric uncertainty</TD>
+          </TR>
+          <TR>
+            <TD>k_msigcom</TD>
+            <TD>mag</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>combined (total) K band photometric uncertainty</TD>
+          </TR>
+          <TR>
+            <TD>k_snr</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>double</TD>
+            <TD>K band &quot;scan&quot; signal-to-noise ratio</TD>
+          </TR>
+          <TR>
+            <TD>ph_qual</TD>
+            <TD></TD>
+            <TD>meta.code.qual</TD>
+            <TD>char</TD>
+            <TD>flag indicating photometric quality of source</TD>
+          </TR>
+          <TR>
+            <TD>rd_flg</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>source of JHK &quot;default&quot; mags (AKA &quot;read flag&quot;)</TD>
+          </TR>
+          <TR>
+            <TD>bl_flg</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>indicates # JHK components fit simultaneously to source</TD>
+          </TR>
+          <TR>
+            <TD>cc_flg</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>indicates JHK artifact contamination and/or confusion</TD>
+          </TR>
+          <TR>
+            <TD>ndet</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>number of &gt;3-sig. ap. mag measurements, # possible (jjhhkk)</TD>
+          </TR>
+          <TR>
+            <TD>prox</TD>
+            <TD>arcsec</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>distance in arcsec to nearest catalog point source</TD>
+          </TR>
+          <TR>
+            <TD>pxpa</TD>
+            <TD>deg</TD>
+            <TD></TD>
+            <TD>int</TD>
+            <TD>angle (deg E of N) to nearest catalog point source</TD>
+          </TR>
+          <TR>
+            <TD>pxcntr</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>long</TD>
+            <TD>cntr of nearest catalog point source</TD>
+          </TR>
+          <TR>
+            <TD>gal_contam</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>int</TD>
+            <TD>flag indicating if src is contaminated by extended source</TD>
+          </TR>
+          <TR>
+            <TD>mp_flg</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>int</TD>
+            <TD>src is positionally associated with an asteroid, comet, etc</TD>
+          </TR>
+          <TR>
+            <TD>cntr</TD>
+            <TD></TD>
+            <TD>meta.record;meta.main</TD>
+            <TD>long</TD>
+            <TD>entry key (counter) number (unique within table)</TD>
+          </TR>
+          <TR>
+            <TD>hemis</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>hemisphere (N/S) of facility from which src was observed</TD>
+          </TR>
+          <TR>
+            <TD>xdate</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>observation reference date</TD>
+          </TR>
+          <TR>
+            <TD>scan</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>int</TD>
+            <TD>scan number (unique within date)</TD>
+          </TR>
+          <TR>
+            <TD>glon</TD>
+            <TD>deg</TD>
+            <TD>pos.galactic.lon</TD>
+            <TD>double</TD>
+            <TD>galactic longitude (decimal deg)</TD>
+          </TR>
+          <TR>
+            <TD>glat</TD>
+            <TD>deg</TD>
+            <TD>pos.galactic.lat</TD>
+            <TD>double</TD>
+            <TD>galactic latitude (decimal deg)</TD>
+          </TR>
+          <TR>
+            <TD>x</TD>
+            <TD></TD>
+            <TD>pos.cartesian.x</TD>
+            <TD>double</TD>
+            <TD>unit sphere x value</TD>
+          </TR>
+          <TR>
+            <TD>y</TD>
+            <TD></TD>
+            <TD>pos.cartesian.y</TD>
+            <TD>double</TD>
+            <TD>unit sphere y value</TD>
+          </TR>
+          <TR>
+            <TD>z</TD>
+            <TD></TD>
+            <TD>pos.cartesian.z</TD>
+            <TD>double</TD>
+            <TD>unit sphere z value</TD>
+          </TR>
+          <TR>
+            <TD>x_scan</TD>
+            <TD>arcsec</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>x (cross-scan) position (U-Scan coord.)</TD>
+          </TR>
+          <TR>
+            <TD>jdate</TD>
+            <TD>d</TD>
+            <TD>time;obs.exposure</TD>
+            <TD>double</TD>
+            <TD>julian date of source measurement to +/- 30 sec</TD>
+          </TR>
+          <TR>
+            <TD>j_psfchi</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>J band reduced chi-squared goodness-of-fit value</TD>
+          </TR>
+          <TR>
+            <TD>h_psfchi</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>H band reduced chi-squared goodness-of-fit value</TD>
+          </TR>
+          <TR>
+            <TD>k_psfchi</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>K band reduced chi-squared goodness-of-fit value</TD>
+          </TR>
+          <TR>
+            <TD>j_m_stdap</TD>
+            <TD>mag</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>J band standard (r=4&quot;) aperture magnitude</TD>
+          </TR>
+          <TR>
+            <TD>j_msig_stdap</TD>
+            <TD>mag</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>J band standard (r=4&quot;) aperture mag uncertainty</TD>
+          </TR>
+          <TR>
+            <TD>h_m_stdap</TD>
+            <TD>mag</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>H band standard (r=4&quot;) aperture magnitude</TD>
+          </TR>
+          <TR>
+            <TD>h_msig_stdap</TD>
+            <TD>mag</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>H band standard (r=4&quot;) aperture mag uncertainty</TD>
+          </TR>
+          <TR>
+            <TD>k_m_stdap</TD>
+            <TD>mag</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>K band standard (r=4&quot;) aperture magnitude</TD>
+          </TR>
+          <TR>
+            <TD>k_msig_stdap</TD>
+            <TD>mag</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>K band standard (r=4&quot;) aperture mag uncertainty</TD>
+          </TR>
+          <TR>
+            <TD>dist_edge_ns</TD>
+            <TD>arcsec</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>distance to nearest north or south full-coverage scan edge</TD>
+          </TR>
+          <TR>
+            <TD>dist_edge_ew</TD>
+            <TD>arcsec</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>distance to nearest east or west full-coverage scan edge</TD>
+          </TR>
+          <TR>
+            <TD>dist_edge_flg</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>flag indicating which edges ([n|s][e|w]) are nearest to src</TD>
+          </TR>
+          <TR>
+            <TD>dup_src</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>int</TD>
+            <TD>duplicate source extractions flag (overlap areas)</TD>
+          </TR>
+          <TR>
+            <TD>use_src</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>int</TD>
+            <TD>use source flag -- source is to be used in catalog</TD>
+          </TR>
+          <TR>
+            <TD>a</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>char</TD>
+            <TD>optical source catalog identifier of closest match within 5&quot;</TD>
+          </TR>
+          <TR>
+            <TD>dist_opt</TD>
+            <TD>arcsec</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>distance in arcsec relative to associated optical source</TD>
+          </TR>
+          <TR>
+            <TD>phi_opt</TD>
+            <TD>deg</TD>
+            <TD></TD>
+            <TD>int</TD>
+            <TD>position angle relative to optical source (E of N)</TD>
+          </TR>
+          <TR>
+            <TD>b_m_opt</TD>
+            <TD>mag</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>catalog blue mag of associated optical source</TD>
+          </TR>
+          <TR>
+            <TD>vr_m_opt</TD>
+            <TD>mag</TD>
+            <TD></TD>
+            <TD>float</TD>
+            <TD>catalog visual or red mag of associated optical source</TD>
+          </TR>
+          <TR>
+            <TD>nopt_mchs</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>int</TD>
+            <TD>number of optical sources matched to this 2MASS source</TD>
+          </TR>
+          <TR>
+            <TD>ext_key</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>long</TD>
+            <TD>key to extended source data DB record</TD>
+          </TR>
+          <TR>
+            <TD>scan_key</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>long</TD>
+            <TD>key to scan data record in the scan information table</TD>
+          </TR>
+          <TR>
+            <TD>coadd_key</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>long</TD>
+            <TD>key to coadd data record in the atlas image data table</TD>
+          </TR>
+          <TR>
+            <TD>coadd</TD>
+            <TD></TD>
+            <TD></TD>
+            <TD>int</TD>
+            <TD>number of atlas image in which the source falls</TD>
+          </TR>
+          <TR>
+            <TD>htm20</TD>
+            <TD></TD>
+            <TD>pos.HTM</TD>
+            <TD>long</TD>
+            <TD>HTM 20 spatial (x,y,z) index key</TD>
+          </TR>
+        </TABLEDATA>
+      </DATA>
+    </TABLE>
+  </RESOURCE>
+</VOTABLE>
