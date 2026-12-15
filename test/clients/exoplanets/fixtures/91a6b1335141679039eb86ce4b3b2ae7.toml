@@ -1,0 +1,4 @@
+headers = [["content-type", "text/plain"]]
+method = "GET"
+status = 200
+url = "https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oxp/SNV?Proxima%20Centauri"

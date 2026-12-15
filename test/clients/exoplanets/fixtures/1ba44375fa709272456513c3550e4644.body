@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK"/>
+  <TABLE>
+    <FIELD ID="dist" datatype="double" name="dist"/>
+    <FIELD ID="pl_name" arraysize="*" datatype="char" name="pl_name">
+  <DESCRIPTION><![CDATA[ Planet Name ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="hostname" arraysize="*" datatype="char" name="hostname">
+  <DESCRIPTION><![CDATA[ Host Name ]]></DESCRIPTION>
+</FIELD>
+    <DATA>
+      <TABLEDATA>
+        <TR>
+        <TD>1.66161155251211e-02</TD>
+        <TD><![CDATA[Proxima Cen d]]></TD>
+        <TD><![CDATA[Proxima Cen]]></TD>
+        </TR>
+        <TR>
+        <TD>1.66161155251211e-02</TD>
+        <TD><![CDATA[Proxima Cen b]]></TD>
+        <TD><![CDATA[Proxima Cen]]></TD>
+        </TR>
+      </TABLEDATA>
+    </DATA>
+  </TABLE>
+  </RESOURCE>
+</VOTABLE>

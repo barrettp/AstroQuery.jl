@@ -36,6 +36,9 @@ query(Gaia(), "M 67"; radius = 0.05u"°", columns = ["ra", "dec", "parallax"])
 # An object of NED, under the name that NED prefers
 query(Ned(), "NGC 1068")
 
+# The planets of a star in the NASA Exoplanet Archive
+query(Exoplanets(), "TRAPPIST-1"; columns = ["pl_name", "pl_rade", "pl_eqt"])
+
 # The photometric objects of SDSS at an object, nearest first
 query(Sdss(), "Mrk 421"; columns = ["objid", "type", "r"])
 

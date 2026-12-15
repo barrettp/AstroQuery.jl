@@ -1,0 +1,4 @@
+headers = [["content-type", "application/xml"]]
+method = "POST"
+status = 400
+url = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"

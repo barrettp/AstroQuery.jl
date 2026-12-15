@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK"/>
+  <TABLE>
+    <FIELD ID="catalog" arraysize="*" datatype="char" name="catalog"/>
+    <FIELD ID="title" arraysize="*" datatype="char" name="title"/>
+    <DATA>
+      <TABLEDATA>
+        <TR>
+        <TD><![CDATA[TD]]></TD>
+        <TD><![CDATA[Transit Detection Table]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[transitspec]]></TD>
+        <TD><![CDATA[Transit Spectroscopy]]></TD>
+        </TR>
+      </TABLEDATA>
+    </DATA>
+  </TABLE>
+  </RESOURCE>
+</VOTABLE>

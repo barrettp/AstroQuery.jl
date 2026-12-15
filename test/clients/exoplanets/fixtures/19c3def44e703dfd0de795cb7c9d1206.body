@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK"/>
+  <TABLE>
+    <FIELD ID="dist" datatype="double" name="dist"/>
+    <FIELD ID="pl_name" arraysize="*" datatype="char" name="pl_name">
+  <DESCRIPTION><![CDATA[ Planet Name ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="hostname" arraysize="*" datatype="char" name="hostname">
+  <DESCRIPTION><![CDATA[ Host Name ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="ra" datatype="double" name="ra" unit="deg"/>
+    <FIELD ID="dec" datatype="double" name="dec" unit="deg"/>
+    <FIELD ID="sy_dist" datatype="double" name="sy_dist" unit="pc"/>
+    <FIELD ID="sy_vmag" datatype="double" name="sy_vmag"/>
+    <FIELD ID="discoverymethod" arraysize="*" datatype="char" name="discoverymethod">
+  <DESCRIPTION><![CDATA[ Discovery Method ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="disc_year" datatype="int" name="disc_year"/>
+    <FIELD ID="pl_orbper" datatype="double" name="pl_orbper" unit="days"/>
+    <FIELD ID="pl_rade" datatype="double" name="pl_rade" unit="Earth Radius"/>
+    <FIELD ID="pl_bmasse" datatype="double" name="pl_bmasse" unit="Earth Mass"/>
+    <FIELD ID="pl_eqt" datatype="double" name="pl_eqt" unit="K"/>
+    <FIELD ID="st_teff" datatype="double" name="st_teff" unit="K"/>
+    <FIELD ID="st_rad" datatype="double" name="st_rad" unit="Solar Radius"/>
+    <FIELD ID="st_mass" datatype="double" name="st_mass" unit="Solar mass"/>
+  </TABLE>
+  </RESOURCE>
+</VOTABLE>
