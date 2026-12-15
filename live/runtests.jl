@@ -172,6 +172,12 @@ withconfig(cache = false, timeout = 60) do
             @test length(found.object_id) == 3
         end
 
+        @testset "SkyView" begin
+            found = twice(() -> catalogs(SkyView(); words = "2MASS"))
+            @test found.catalog == ["2MASS-J", "2MASS-H", "2MASS-K"]
+            @test length(twice(() -> catalogs(SkyView())).catalog) > 100
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end

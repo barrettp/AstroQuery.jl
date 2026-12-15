@@ -1,0 +1,4 @@
+headers = [["content-type", "text/html; charset=utf-8"]]
+method = "GET"
+status = 200
+url = "https://skyview.gsfc.nasa.gov/current/cgi/query.pl"

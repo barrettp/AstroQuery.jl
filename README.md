@@ -39,6 +39,9 @@ query(Ned(), "NGC 1068")
 # The observations of the Hubble Space Telescope at an object
 query(Esa("hubble"), "M 51"; columns = ["obs_id", "instrument_name"], maxrec = 10)
 
+# The addresses of images of the sky in two surveys of SkyView
+imagelist(SkyView(), "M 51"; survey = ["DSS", "2MASS-J"], radius = 0.1u"°")
+
 # The planets of a star in the NASA Exoplanet Archive
 query(Exoplanets(), "TRAPPIST-1"; columns = ["pl_name", "pl_rade", "pl_eqt"])
 
