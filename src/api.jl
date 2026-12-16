@@ -111,6 +111,21 @@ What is known of a body itself. A service client defines it.
 function properties end
 
 """
+    passbands(service; kw...) -> AstroQuery.Result
+
+The filters that a service knows, with where each is in the spectrum and how wide it is. A
+service client defines it.
+"""
+function passbands end
+
+"""
+    transmission(service, filter; kw...) -> AstroQuery.Result
+
+The transmission curve of a filter. A service client defines it.
+"""
+function transmission end
+
+"""
     catalogs(service; kw...)
 
 The catalogues of a service. A service client defines it.

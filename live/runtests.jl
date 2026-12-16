@@ -217,6 +217,15 @@ withconfig(cache = false, timeout = 60) do
             @test "diameter" in found.name
         end
 
+        @testset "SVO filters" begin
+            found = twice(() -> passbands(Svo(); facility = "2MASS"))
+            @test "2MASS/2MASS.J" in found.filterID
+            found = twice(() -> query(Svo(), "2MASS/2MASS.J"; magsystem = "AB"))
+            @test found.ZeroPoint == [3631]
+            found = twice(() -> transmission(Svo(), "2MASS/2MASS.J"))
+            @test length(found.Wavelength) > 100
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end
