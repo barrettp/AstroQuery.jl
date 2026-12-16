@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK" />
+    <INFO name="QUERY_TIMESTAMP" value="2026-12-16T03:25:36.242" />
+    <INFO name="QUERY" value="SELECT obs_collection, obs_id FROM ivoa.ObsCore WHERE 1 = INTERSECTS(s_region, CIRCLE('ICRS', 210.80242917, 54.34875, 0.002777777777777778))" />
+    <TABLE>
+      <FIELD name="obs_collection" datatype="char" arraysize="128*" ucd="meta.id" utype="obscore:DataID.Collection">
+        <DESCRIPTION>short name for the data colection</DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_id" datatype="char" arraysize="128*" ucd="meta.id" utype="obscore:DataID.observationID">
+        <DESCRIPTION>internal dataset identifier</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+<TR><TD>HST</TD><TD>hst_8591_27_wfpc2_pc_f656n_u6712709</TD></TR>
+<TR><TD>HST</TD><TD>hst_14678_01_acs_wfc_f555w_jd6v01tp</TD></TR>
+<TR><TD>SUBARUCADC</TD><TD>SUPA0101666</TD></TR></TABLEDATA>
+      </DATA>
+    </TABLE>
+    <INFO name="QUERY_STATUS" value="OVERFLOW" />
+  </RESOURCE>
+</VOTABLE>

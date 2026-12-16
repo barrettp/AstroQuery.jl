@@ -1,0 +1,4 @@
+headers = [["location", "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/sync/fnjc5dz46nv31zcf/run"]]
+method = "POST"
+status = 303
+url = "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/sync"

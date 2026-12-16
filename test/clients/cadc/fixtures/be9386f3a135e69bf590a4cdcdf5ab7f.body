@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK" />
+    <INFO name="QUERY_TIMESTAMP" value="2026-12-16T03:28:50.683" />
+    <INFO name="QUERY" value="SELECT obs_collection AS collection, SUM(num_tuples) AS rows FROM caom2.ObsCoreEnumField GROUP BY obs_collection ORDER BY obs_collection" />
+    <TABLE>
+      <FIELD name="collection" datatype="char" arraysize="64*" utype="obscore:DataID.Collection">
+        <DESCRIPTION>name of the data collection</DESCRIPTION>
+      </FIELD>
+      <FIELD name="rows" datatype="long" />
+      <DATA>
+        <TABLEDATA>
+<TR><TD>APASS</TD><TD>155929</TD></TR>
+<TR><TD>BLAST</TD><TD>117</TD></TR>
+<TR><TD>BRITE-Constellation</TD><TD>1857</TD></TR>
+<TR><TD>CFHT</TD><TD>3886110</TD></TR>
+<TR><TD>CFHTMEGAPIPE</TD><TD>122792</TD></TR>
+<TR><TD>CFHTTERAPIX</TD><TD>1018</TD></TR>
+<TR><TD>CFHTWIRWOLF</TD><TD>1697</TD></TR>
+<TR><TD>CGPS</TD><TD>594</TD></TR>
+<TR><TD>CHANDRA</TD><TD>27174</TD></TR>
+<TR><TD>DAO</TD><TD>620400</TD></TR>
+<TR><TD>DAOCADC</TD><TD>20416</TD></TR>
+<TR><TD>DAOPLATES</TD><TD>82171</TD></TR>
+<TR><TD>DRAO</TD><TD>3328</TD></TR>
+<TR><TD>EUCLID.DR1</TD><TD>43869</TD></TR>
+<TR><TD>EUCLID.Q1</TD><TD>678</TD></TR>
+<TR><TD>FUSE</TD><TD>5887</TD></TR>
+<TR><TD>GEMINI</TD><TD>1600206</TD></TR>
+<TR><TD>GEMINICADC</TD><TD>7922</TD></TR>
+<TR><TD>HST</TD><TD>3730885</TD></TR>
+<TR><TD>HSTHLA</TD><TD>885868</TD></TR>
+<TR><TD>IRIS</TD><TD>1720</TD></TR>
+<TR><TD>JCMT</TD><TD>1161402</TD></TR>
+<TR><TD>JCMTLS</TD><TD>91</TD></TR>
+<TR><TD>JWST</TD><TD>1539546</TD></TR>
+<TR><TD>LSST.DP1</TD><TD>2644</TD></TR>
+<TR><TD>LSST.DP2</TD><TD>435844</TD></TR>
+<TR><TD>MACHO</TD><TD>237116</TD></TR>
+<TR><TD>MOST</TD><TD>3343</TD></TR>
+<TR><TD>NEOSSAT</TD><TD>761393</TD></TR>
+<TR><TD>NGVS</TD><TD>6085</TD></TR>
+<TR><TD>OMM</TD><TD>664338</TD></TR>
+<TR><TD>POSSUM</TD><TD>14169</TD></TR>
+<TR><TD>RACS</TD><TD>799</TD></TR>
+<TR><TD>SCUBA-LC</TD><TD>4327</TD></TR>
+<TR><TD>SDSS</TD><TD>9288771</TD></TR>
+<TR><TD>SUBARU</TD><TD>129674</TD></TR>
+<TR><TD>SUBARUCADC</TD><TD>76344</TD></TR>
+<TR><TD>TAOSII</TD><TD>16</TD></TR>
+<TR><TD>TESS</TD><TD>28150731</TD></TR>
+<TR><TD>VGPS</TD><TD>39</TD></TR>
+<TR><TD>VLASS</TD><TD>156199</TD></TR>
+<TR><TD>WALLABY</TD><TD>3868</TD></TR>
+<TR><TD>XMM</TD><TD>144239</TD></TR></TABLEDATA>
+      </DATA>
+    </TABLE>
+    <INFO name="placeholder" value="ignore" />
+  </RESOURCE>
+</VOTABLE>

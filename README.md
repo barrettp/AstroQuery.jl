@@ -64,6 +64,10 @@ query(Casda(), "NGC 1313"; columns = ["obs_id", "obs_collection"], maxrec = 10)
 query(Alma(), "Crab"; columns = ["member_ous_uid", "target_name"], distinct = true)
 query(Eso(), "Crab"; columns = ["dp_id", "instrument_name"], maxrec = 10)
 
+# The CFHT observations of CADC that cover a galaxy, and their files
+found = query(Cadc(), "M 101"; filters = "obs_collection" => "CFHT", maxrec = 3)
+products(Cadc(), found)
+
 # The 2MASS sources of IRSA around an object, the nearest first
 query(Irsa(), "M 31"; catalog = "fp_psc", radius = 0.01u"°", columns = ["designation", "j_m"])
 

@@ -6,7 +6,7 @@ written in Julia, along the lines of Python's
 
 !!! warning "Early development"
     TAP services can be queried, also with jobs, object names resolved, and SIMBAD,
-    VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, the NASA Exoplanet Archive and the archives of Hubble and Euclid asked through clients of their own. Names may still change.
+    VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, the NASA Exoplanet Archive and the archives of Hubble and Euclid asked through clients of their own. Names may still change.
 
 ## Installation
 
@@ -106,6 +106,7 @@ lists the addresses of the data servers of many services.
 - [Exoplanet Archive](exoplanets.md): its client, `Exoplanets`.
 - [ESA](esa.md): its client, `Esa`, for Hubble and Euclid.
 - [SkyView](skyview.md): its client, `SkyView`, for images of the sky.
+- [CADC](cadc.md): its client, `Cadc`.
 - [Design](design.md): how the package is meant to behave.
 - [Names, coordinates and queries](queries.md): what you can call.
 - [Virtual Observatory](vo.md): TAP queries and jobs, DataLink, service metadata, ADQL and

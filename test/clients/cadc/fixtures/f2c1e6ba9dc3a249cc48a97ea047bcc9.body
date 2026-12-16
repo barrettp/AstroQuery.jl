@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+  <RESOURCE type="results">
+    <INFO name="standardID" value="ivo://ivoa.net/std/DataLink#links-1.1" />
+    <TABLE>
+      <FIELD name="ID" datatype="char" arraysize="*" ucd="meta.id;meta.main" />
+      <FIELD name="access_url" datatype="char" arraysize="*" ucd="meta.ref.url" />
+      <FIELD name="service_def" datatype="char" arraysize="*" ucd="meta.ref" />
+      <FIELD name="error_message" datatype="char" arraysize="*" ucd="meta.code.error" />
+      <FIELD name="semantics" datatype="char" arraysize="*" ucd="meta.code" />
+      <FIELD name="local_semantics" datatype="char" arraysize="*" ucd="meta.code">
+        <DESCRIPTION>local tag indicating equivalent meaning or role of this link (DataLink-1.1)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="description" datatype="char" arraysize="*" ucd="meta.note" />
+      <FIELD name="content_type" datatype="char" arraysize="*" ucd="meta.code.mime" />
+      <FIELD name="content_length" datatype="long" ucd="phys.size;meta.file" unit="byte" />
+      <FIELD name="content_qualifier" datatype="char" arraysize="*">
+        <DESCRIPTION>the nature of the thing the link will deliver (DataLink-1.1)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="link_auth" datatype="char" arraysize="*" ucd="meta.code">
+        <DESCRIPTION>link supports authentication (DataLink-1.1)</DESCRIPTION>
+      </FIELD>
+      <FIELD name="link_authorized" datatype="boolean" ucd="meta.code">
+        <DESCRIPTION>the current authenticated identity is authorized (DataLink-1.1)</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581072001_02105_00004_mirimage_cal.fits</TD><TD/><TD/><TD>#this</TD><TD/><TD>download mast:JWST/product/jw08581072001_02105_00004_mirimage_cal.fits</TD><TD>application/fits</TD><TD>7488000</TD><TD/><TD>optional</TD><TD>false</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581072001_02105_00004_mirimage_cal.jpg</TD><TD/><TD/><TD>#preview</TD><TD/><TD>download mast:JWST/product/jw08581072001_02105_00004_mirimage_cal.jpg</TD><TD>image/jpeg</TD><TD>68651</TD><TD/><TD>optional</TD><TD>false</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581072001_02105_00004_mirimage_rateints.fits</TD><TD/><TD/><TD>#this</TD><TD/><TD>download mast:JWST/product/jw08581072001_02105_00004_mirimage_rateints.fits</TD><TD>application/fits</TD><TD>63014400</TD><TD/><TD>optional</TD><TD>false</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581072001_02105_00004_mirimage_rateints.jpg</TD><TD/><TD/><TD>#preview</TD><TD/><TD>download mast:JWST/product/jw08581072001_02105_00004_mirimage_rateints.jpg</TD><TD>image/jpeg</TD><TD>72521</TD><TD/><TD>optional</TD><TD>false</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581072001_02105_00004_mirimage_rateints_thumb.jpg</TD><TD/><TD/><TD>#thumbnail</TD><TD/><TD>download mast:JWST/product/jw08581072001_02105_00004_mirimage_rateints_thumb.jpg</TD><TD>image/jpeg</TD><TD>2679</TD><TD/><TD>optional</TD><TD>false</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581072001_02105_00004_mirimage_rate.fits</TD><TD/><TD/><TD>#this</TD><TD/><TD>download mast:JWST/product/jw08581072001_02105_00004_mirimage_rate.fits</TD><TD>application/fits</TD><TD>5336640</TD><TD/><TD>optional</TD><TD>false</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581072001_02105_00004_mirimage_rate.jpg</TD><TD/><TD/><TD>#preview</TD><TD/><TD>download mast:JWST/product/jw08581072001_02105_00004_mirimage_rate.jpg</TD><TD>image/jpeg</TD><TD>55369</TD><TD/><TD>optional</TD><TD>false</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581072001_02105_00004_mirimage_rate_thumb.jpg</TD><TD/><TD/><TD>#thumbnail</TD><TD/><TD>download mast:JWST/product/jw08581072001_02105_00004_mirimage_rate_thumb.jpg</TD><TD>image/jpeg</TD><TD>1572</TD><TD/><TD>optional</TD><TD>false</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581072001_02105_00004_mirimage_i2d.fits</TD><TD/><TD/><TD>#this</TD><TD/><TD>download mast:JWST/product/jw08581072001_02105_00004_mirimage_i2d.fits</TD><TD>application/fits</TD><TD>7467840</TD><TD/><TD>optional</TD><TD>false</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581072001_02105_00004_mirimage_i2d.jpg</TD><TD/><TD/><TD>#preview</TD><TD/><TD>download mast:JWST/product/jw08581072001_02105_00004_mirimage_i2d.jpg</TD><TD>image/jpeg</TD><TD>47167</TD><TD/><TD>optional</TD><TD>false</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581072001_02105_00004_mirimage_i2d_thumb.jpg</TD><TD/><TD/><TD>#thumbnail</TD><TD/><TD>download mast:JWST/product/jw08581072001_02105_00004_mirimage_i2d_thumb.jpg</TD><TD>image/jpeg</TD><TD>1614</TD><TD/><TD>optional</TD><TD>false</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581_20261002t153200_pool.csv</TD><TD/><TD/><TD>#this</TD><TD/><TD>download mast:JWST/product/jw08581_20261002t153200_pool.csv</TD><TD>text/plain</TD><TD>10670</TD><TD/><TD>optional</TD><TD>true</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581-o072_20261002t153200_image2_00001_asn.json</TD><TD/><TD/><TD>#this</TD><TD/><TD>download mast:JWST/product/jw08581-o072_20261002t153200_image2_00001_asn.json</TD><TD>text/plain</TD><TD>1821</TD><TD/><TD>optional</TD><TD>true</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581072001_02105_00004_mirimage_o072_crf.fits</TD><TD/><TD/><TD>#this</TD><TD/><TD>download mast:JWST/product/jw08581072001_02105_00004_mirimage_o072_crf.fits</TD><TD>application/fits</TD><TD>7508160</TD><TD/><TD>optional</TD><TD>false</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581072001_02105_00004_mirimage_o072_crf.jpg</TD><TD/><TD/><TD>#preview</TD><TD/><TD>download mast:JWST/product/jw08581072001_02105_00004_mirimage_o072_crf.jpg</TD><TD>image/jpeg</TD><TD>72480</TD><TD/><TD>optional</TD><TD>false</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://cadc-west-01.canfar.net/raven/files/mast:JWST/product/jw08581072001_02105_00004_mirimage_o072_crf_thumb.jpg</TD><TD/><TD/><TD>#thumbnail</TD><TD/><TD>download mast:JWST/product/jw08581072001_02105_00004_mirimage_o072_crf_thumb.jpg</TD><TD>image/jpeg</TD><TD>2045</TD><TD/><TD>optional</TD><TD>false</TD></TR>
+<TR><TD>ivo://cadc.nrc.ca/mirror/JWST?jw08581072001_02105_00004_mirimage/jw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD>https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/pkg?ID=ivo%3A%2F%2Fcadc.nrc.ca%2Fmirror%2FJWST%3Fjw08581072001_02105_00004_mirimage%2Fjw08581072001_02105_00004_mirimage-CALIBRATED</TD><TD/><TD/><TD>#package</TD><TD/><TD>single download containing all files (previews and thumbnails excluded)</TD><TD>application/x-tar</TD><TD/><TD/><TD>optional</TD><TD>false</TD></TR></TABLEDATA>
+      </DATA>
+    </TABLE>
+    <INFO name="placeholder" value="ignore" />
+  </RESOURCE>
+</VOTABLE>

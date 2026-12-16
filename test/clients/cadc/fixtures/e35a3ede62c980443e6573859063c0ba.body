@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+  <RESOURCE type="results">
+    <INFO name="QUERY_STATUS" value="OK" />
+    <INFO name="QUERY_TIMESTAMP" value="2026-12-16T03:25:32.704" />
+    <INFO name="QUERY" value="SELECT obs_collection, obs_id, obs_publisher_did FROM ivoa.ObsCore WHERE 1 = INTERSECTS(s_region, CIRCLE('ICRS', 210.80227, 54.34895, 0.01)) AND obs_collection = 'CFHT'" />
+    <TABLE>
+      <FIELD name="obs_collection" datatype="char" arraysize="128*" ucd="meta.id" utype="obscore:DataID.Collection">
+        <DESCRIPTION>short name for the data colection</DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_id" datatype="char" arraysize="128*" ucd="meta.id" utype="obscore:DataID.observationID">
+        <DESCRIPTION>internal dataset identifier</DESCRIPTION>
+      </FIELD>
+      <FIELD name="obs_publisher_did" datatype="char" arraysize="256*" ID="ivoaPublisherID" ucd="meta.ref.ivoid" utype="obscore:Curation.PublisherDID" xtype="uri">
+        <DESCRIPTION>publisher dataset identifier</DESCRIPTION>
+      </FIELD>
+      <DATA>
+        <TABLEDATA>
+<TR><TD>CFHT</TD><TD>1173204</TD><TD>ivo://cadc.nrc.ca/CFHT?1173204/1173204p</TD></TR>
+<TR><TD>CFHT</TD><TD>565612</TD><TD>ivo://cadc.nrc.ca/CFHT?565612/565612o</TD></TR>
+<TR><TD>CFHT</TD><TD>592818</TD><TD>ivo://cadc.nrc.ca/CFHT?592818/592818p</TD></TR>
+<TR><TD>CFHT</TD><TD>635464</TD><TD>ivo://cadc.nrc.ca/CFHT?635464/635464o</TD></TR>
+<TR><TD>CFHT</TD><TD>1540888</TD><TD>ivo://cadc.nrc.ca/CFHT?1540888/1540888s</TD></TR></TABLEDATA>
+      </DATA>
+    </TABLE>
+    <INFO name="QUERY_STATUS" value="OVERFLOW" />
+  </RESOURCE>
+  <RESOURCE type="meta" utype="adhoc:service">
+    <PARAM name="resourceIdentifier" datatype="char" arraysize="*" value="ivo://cadc.nrc.ca/caom2ops" />
+    <PARAM name="standardID" datatype="char" arraysize="*" value="ivo://ivoa.net/std/DataLink#links-1.1" />
+    <PARAM name="accessURL" datatype="char" arraysize="61" value="https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/caom2ops/datalink" />
+    <GROUP name="inputParams">
+      <PARAM name="ID" datatype="char" arraysize="*" xtype="uri" ref="ivoaPublisherID" value="" />
+    </GROUP>
+  </RESOURCE>
+</VOTABLE>

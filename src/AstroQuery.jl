@@ -16,8 +16,8 @@ using Unitful: Quantity, unit, ustrip, @u_str
 using URIs: URIs, URI
 
 export VO, VOTable, query, resolve, parsecoords, images, imagelist, catalogs, columns,
-    products, missions, submit, abort, jobs, istruncated, TableList, servers, Simbad, Vizier, Mast,
-    Heasarc, Gaia, Ned, Irsa, Nrao, Casda, Alma, Eso, Sdss, Exoplanets, Esa, SkyView
+    products, missions, collections, submit, abort, jobs, istruncated, TableList, servers, Simbad, Vizier, Mast,
+    Heasarc, Gaia, Ned, Irsa, Nrao, Casda, Alma, Eso, Sdss, Exoplanets, Esa, SkyView, Cadc
 export AstroQueryError, QueryTimeout, RemoteServiceError, InvalidQuery, TableParseError,
     ResolveError, EmptyResponse, LoginError, ReplayError, withconfig, clearcache
 
@@ -59,6 +59,7 @@ include("clients/sdss.jl")
 include("clients/exoplanets.jl")
 include("clients/esa.jl")
 include("clients/skyview.jl")
+include("clients/cadc.jl")
 using .SimbadClient: Simbad
 using .VizierClient: Vizier
 using .MastClient: Mast
@@ -74,6 +75,7 @@ using .SdssClient: Sdss
 using .ExoplanetsClient: Exoplanets
 using .EsaClient: Esa
 using .SkyViewClient: SkyView
+using .CadcClient: Cadc
 
 # The names that code may use beside the exported ones, such as a service client. Julia
 # 1.10 has no `public`.

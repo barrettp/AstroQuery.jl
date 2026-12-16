@@ -1,6 +1,6 @@
 # Services
 
-SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, the NASA Exoplanet Archive and the archives of Hubble and Euclid have clients. The others are planned, and their order may change.
+SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, the NASA Exoplanet Archive and the archives of Hubble and Euclid have clients. The others are planned, and their order may change.
 
 ## First release
 
@@ -23,6 +23,7 @@ to write them:
 - [NASA Exoplanet Archive](exoplanets.md): the confirmed planets and their stars, by name or by position, and its other tables.
 - [ESA](esa.md): the observations and catalogues of the archives of Hubble and Euclid, by place, and the files of the observations.
 - [SkyView](skyview.md): the surveys of SkyView, and the addresses and files of images of any place and size cut out of them.
+- [CADC](cadc.md): the observations of its collections, such as those of CFHT, JCMT and Gemini, by the footprint, and their files.
 
 The package also lists the [addresses of the data servers](servers.md) of many services,
 including those that have no client yet.
