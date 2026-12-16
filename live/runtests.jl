@@ -228,6 +228,15 @@ withconfig(cache = false, timeout = 60) do
             @test length(found.Wavelength) > 100
         end
 
+        @testset "NOIRLab" begin
+            found = twice(() -> query(Noirlab(), "M 83"; filters = "instrument" => "decam", maxrec = 2))
+            @test length(found.url) == 2 && all(==("decam"), found.instrument)
+            found = twice(() -> query(Noirlab(); filters = "instrument" => "decam", maxrec = 2))
+            @test length(found.md5sum) == 2
+            found = twice(() -> columns(Noirlab()))
+            @test "md5sum" in found.column
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end
