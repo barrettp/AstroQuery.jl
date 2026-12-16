@@ -249,6 +249,16 @@ withconfig(cache = false, timeout = 60) do
             @test "CDS/P/DSS2/red" in found.catalog
         end
 
+        @testset "Dust maps" begin
+            place = AstroQuery.ICRSCoords(deg2rad(148.88822), deg2rad(69.0653))
+            found = twice(() -> query(Dust(), place))
+            @test isapprox(first(found.reddening), 0.069; atol = 0.005)
+            found = twice(() -> extinction(Dust(), place))
+            @test "SDSS g" in found.filter
+            found = twice(() -> imagelist(Dust(), place; width = 2u"°"))
+            @test found.map == ["reddening", "emission", "temperature"]
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end

@@ -17,9 +17,9 @@ using URIs: URIs, URI
 
 export VO, VOTable, query, resolve, parsecoords, images, imagelist, catalogs, columns,
     products, missions, collections,
-    ephemeris, vectors, elements, properties, passbands, transmission, submit, abort, jobs, istruncated, TableList, servers, Simbad, Vizier, Mast,
+    ephemeris, vectors, elements, properties, passbands, transmission, extinction, submit, abort, jobs, istruncated, TableList, servers, Simbad, Vizier, Mast,
     Heasarc, Gaia, Ned, Irsa, Nrao, Casda, Alma, Eso, Sdss, Exoplanets, Esa, SkyView, Cadc, Horizons, Sbdb,
-    Svo, Noirlab, Hips, MocServer
+    Svo, Noirlab, Hips, MocServer, Dust
 export AstroQueryError, QueryTimeout, RemoteServiceError, InvalidQuery, TableParseError,
     ResolveError, EmptyResponse, LoginError, ReplayError, withconfig, clearcache
 
@@ -68,6 +68,7 @@ include("clients/sbdb.jl")
 include("clients/svo.jl")
 include("clients/noirlab.jl")
 include("clients/cds.jl")
+include("clients/dust.jl")
 using .SimbadClient: Simbad
 using .VizierClient: Vizier
 using .MastClient: Mast
@@ -89,6 +90,7 @@ using .SbdbClient: Sbdb
 using .SvoClient: Svo
 using .NoirlabClient: Noirlab
 using .CdsClient: Hips, MocServer
+using .DustClient: Dust
 
 # The names that code may use beside the exported ones, such as a service client. Julia
 # 1.10 has no `public`.
