@@ -1,6 +1,6 @@
 # Services
 
-SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, the NASA Exoplanet Archive and the archives of Hubble and Euclid have clients. The others are planned, and their order may change.
+SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, JPL Horizons and SBDB, the NASA Exoplanet Archive and the archives of Hubble and Euclid have clients. The others are planned, and their order may change.
 
 ## First release
 
@@ -24,6 +24,8 @@ to write them:
 - [ESA](esa.md): the observations and catalogues of the archives of Hubble and Euclid, by place, and the files of the observations.
 - [SkyView](skyview.md): the surveys of SkyView, and the addresses and files of images of any place and size cut out of them.
 - [CADC](cadc.md): the observations of its collections, such as those of CFHT, JCMT and Gemini, by the footprint, and their files.
+- [JPL Horizons](horizons.md): where the bodies of the Solar System are: ephemerides, positions and velocities, and orbital elements.
+- [JPL SBDB](sbdb.md): the orbit and physical properties of an asteroid or a comet.
 
 The package also lists the [addresses of the data servers](servers.md) of many services,
 including those that have no client yet.
@@ -36,9 +38,9 @@ VOSI and DataLink), and name resolution.
 | Order | Services |
 |:--|:--|
 | Next, in this order | NASA ADS (it needs a token) |
-| Catalogues | X-Match (CDS), JPL Horizons and SBDB, SVO filters |
+| Catalogues | X-Match (CDS), SVO filters |
 | Archives | The other ESA missions |
 | On request | Line lists and smaller services |
 
-Where a Julia package already covers a service, as for Horizons, SBDB and the SVO filters,
+Where a Julia package already covers a service, as for the SVO filters,
 AstroQuery is meant to use it and not to write it again.

@@ -19,6 +19,7 @@ verified; only the size is, and that the file is not a web page sent in its plac
 AstroQuery.fastestmirror
 AstroQuery.trymirrors
 AstroQuery.readcsv
+AstroQuery.readjson
 AstroQuery.Mirrors
 AstroQuery.preferred
 ```

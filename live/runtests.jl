@@ -203,6 +203,20 @@ withconfig(cache = false, timeout = 60) do
             @test "#this" in files.semantics
         end
 
+        @testset "JPL Horizons" begin
+            found = twice(() -> ephemeris(Horizons(), "499"; times = 2461406.5))
+            @test found.target == ["Mars (499)"] && 162 < found.RA[1] < 163
+            found = twice(() -> elements(Horizons(), "Ceres;"; times = 2461406.5))
+            @test 0.07 < found.EC[1] < 0.09
+        end
+
+        @testset "JPL SBDB" begin
+            found = twice(() -> query(Sbdb(), "Eros"))
+            @test found.des == ["433"]
+            found = twice(() -> properties(Sbdb(), "Eros"))
+            @test "diameter" in found.name
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end

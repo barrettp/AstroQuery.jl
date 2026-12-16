@@ -1,0 +1,4 @@
+headers = [["content-type", "application/json"]]
+method = "GET"
+status = 300
+url = "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=Smith&full-prec=true"

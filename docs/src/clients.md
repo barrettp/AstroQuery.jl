@@ -2,7 +2,7 @@
 
 This is how a client of a service is written, and what it promises. The clients for
 [SIMBAD](simbad.md), [VizieR](vizier.md), [MAST](mast.md), [HEASARC](heasarc.md),
-[Gaia](gaia.md), [NED](ned.md), [IRSA](irsa.md), [NRAO](nrao.md), [CASDA](casda.md), [ALMA](alma.md), [ESO](eso.md), [SDSS](sdss.md), the [NASA Exoplanet Archive](exoplanets.md), [ESA](esa.md), [SkyView](skyview.md) and [CADC](cadc.md) are part of AstroQuery, in `src/clients`.
+[Gaia](gaia.md), [NED](ned.md), [IRSA](irsa.md), [NRAO](nrao.md), [CASDA](casda.md), [ALMA](alma.md), [ESO](eso.md), [SDSS](sdss.md), the [NASA Exoplanet Archive](exoplanets.md), [ESA](esa.md), [SkyView](skyview.md), [CADC](cadc.md), [Horizons](horizons.md) and [SBDB](sbdb.md) are part of AstroQuery, in `src/clients`.
 
 A client is a subtype of [`AstroQuery.AbstractService`](@ref) with methods for what
 [`query`](@ref) calls. The core reads the target and the sizes, so a client does not.
@@ -109,6 +109,8 @@ changes.
 | [`Esa`](esa.md) | ESA archives of Hubble and Euclid | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 | [`SkyView`](skyview.md) | SkyView images of the sky | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 | [`Cadc`](cadc.md) | CADC | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
+| [`Horizons`](horizons.md) | JPL Horizons | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
+| [`Sbdb`](sbdb.md) | JPL Small-Body Database | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 
 ## The names
 
