@@ -1,6 +1,7 @@
 # Queries of MAST, the archive of space telescope data at STScI: its observations, their data
-# products and the files of those, and the catalogues that it holds. The client is written with
-# the public names of AstroQuery only, so that it could be a package of its own.
+# products and the files of those, the catalogues that it holds, and the searches of single
+# missions, which are in missions.jl. The client is written with the public names of
+# AstroQuery only, so that it could be a package of its own.
 #
 # MAST is asked for observations through the API of its portal, which takes a request written
 # in JSON and can answer with a VOTable. The catalogues are asked in ADQL, of a TAP service
@@ -9,9 +10,10 @@ module MastClient
 
 using ..AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, Mirrors,
     QueryTimeout, RemoteServiceError, Request, Result, VO, VOTable, catalogs, columns,
-    currenttimeout, istruncated, perform, preferred, products, query, region, servers, trymirrors,
-    withconfig
+    currenttimeout, istruncated, missions, perform, preferred, products, query, readcsv,
+    region, servers, trymirrors, withconfig
 using DataAPI: DataAPI
+using Dates: Dates
 using Unitful: @u_str
 
 export Mast
@@ -55,6 +57,10 @@ others.
 MAST can take minutes over a query, so each one is given 300 seconds, or the configured
 timeout if that is longer, see [`withconfig`](@ref AstroQuery.withconfig). A `timeout` in seconds, given here, is
 used instead.
+
+The catalogues that MAST holds are asked with a `catalog`, and the records of a single
+mission, such as Hubble or JWST, with a `mission`; [`missions`](@ref AstroQuery.missions)
+lists those.
 
 Only public data can be had, as there is no login yet.
 """
@@ -527,11 +533,12 @@ Among the columns are `obsid`, by which [`products`](@ref) asks for files, `obs_
 
 A column or value that MAST cannot read throws [`InvalidQuery`](@ref AstroQuery.InvalidQuery).
 """
-function AstroQuery.queryobject(mast::Mast, name::String; catalog = nothing, kw...)
+function AstroQuery.queryobject(mast::Mast, name::String; catalog = nothing, mission = nothing,
+                                kw...)
     object = String(strip(name))
     isempty(object) && throw(InvalidQuery("the name of an object cannot be empty"))
-    radius = catalog === nothing ? RADIUS : NEARBY * u"°"
-    return AstroQuery.queryregion(mast, region(object; radius); catalog, kw...)
+    radius = catalog !== nothing ? NEARBY * u"°" : mission !== nothing ? AROUND : RADIUS
+    return AstroQuery.queryregion(mast, region(object; radius); catalog, mission, kw...)
 end
 
 """
@@ -540,15 +547,20 @@ end
 The observations that reach into a circle around `target`, which is an object name or
 coordinates. The other keywords are those of a query by name. A column `distance` says how
 far each observation is from the target, in arcseconds. MAST has no search of a rectangle of
-observations. With a `catalog`, the rows of a catalogue are asked instead.
+observations. With a `catalog`, the rows of a catalogue are asked instead, and with a
+`mission`, the records of that mission, within 30 arcminutes at most; the column `ang_sep`
+then says how far each is, in arcminutes.
 """
-function AstroQuery.queryregion(mast::Mast, cone::Cone; catalog = nothing, columns = :usual,
-                                filters = nothing, maxrec = ROWLIMIT)
+function AstroQuery.queryregion(mast::Mast, cone::Cone; catalog = nothing, mission = nothing,
+                                columns = :usual, filters = nothing, maxrec = ROWLIMIT)
+    checksource(catalog, mission)
+    mission === nothing ||
+        return search(mast, Mission(mission), cone; columns, filters, maxrec)
     catalog === nothing ||
         return search(mast, Catalogue(catalog), cone; columns, filters, maxrec)
     columns === :usual || throw(InvalidQuery(
         "columns are chosen of a catalogue; a query of observations gives all of them"))
-    ra =round(rad2deg(cone.center.ra); digits = 8)
+    ra = round(rad2deg(cone.center.ra); digits = 8)
     dec = round(rad2deg(cone.center.dec); digits = 8)
     radius = round(cone.radius; digits = 10)
     wanted = conditions(filters)
@@ -584,8 +596,10 @@ query(Mast(), "M 101"; catalog = "ps1dr2", radius = 0.01u"°", maxrec = 100)
   returned with a warning, and `istruncated` is then `true`. The service does not sort by
   distance, so these are not necessarily the nearest ones.
 """
-function AstroQuery.queryregion(mast::Mast, box::Box; catalog = nothing, columns = :usual,
-                                filters = nothing, maxrec = ROWLIMIT)
+function AstroQuery.queryregion(mast::Mast, box::Box; catalog = nothing, mission = nothing,
+                                columns = :usual, filters = nothing, maxrec = ROWLIMIT)
+    mission === nothing ||
+        throw(InvalidQuery("a mission is searched by a circle; give a radius"))
     catalog === nothing &&
         throw(InvalidQuery("MAST has no search of a rectangle of observations; give a radius"))
     return search(mast, Catalogue(catalog), box; columns, filters, maxrec)
@@ -601,10 +615,16 @@ query(Mast(); filters = ["obs_collection" => "JWST", "t_min" => (59800, 59801)])
 ```
 
 With a `catalog`, the rows of a catalogue that meet the `filters`, or the first `maxrec` of
-them, with the `columns` asked for.
+them, with the `columns` asked for. With a `mission`, those of the records of a mission.
 """
-function AstroQuery.query(mast::Mast; catalog = nothing, columns = :usual, filters = nothing,
-                          maxrec = ROWLIMIT)
+function AstroQuery.query(mast::Mast; catalog = nothing, mission = nothing, columns = :usual,
+                          filters = nothing, maxrec = ROWLIMIT)
+    checksource(catalog, mission)
+    if mission !== nothing
+        isempty(pairsof(filters)) && maxrec == ROWLIMIT && throw(InvalidQuery(
+            "a mission has too many records to give all of them; add filters or maxrec"))
+        return search(mast, Mission(mission), nothing; columns, filters, maxrec)
+    end
     if catalog !== nothing
         isempty(VO.conditions(filters)) && maxrec == ROWLIMIT && throw(InvalidQuery(
             "a catalogue is too large to give all of it; add filters or maxrec"))
@@ -617,6 +637,9 @@ function AstroQuery.query(mast::Mast; catalog = nothing, columns = :usual, filte
         "say what to look for, as in filters = \"obs_collection\" => \"JWST\""))
     return ask(mast, "Mast.Caom.Filtered", (; columns = "*", filters = wanted); maxrec)
 end
+
+checksource(catalog, mission) = catalog === nothing || mission === nothing ||
+    throw(InvalidQuery("ask a catalogue or a mission, not both"))
 
 # Data products
 
@@ -640,6 +663,9 @@ them. MAST takes long over many, so choose the observations first.
 Files that several observations share are listed too, so that `parent_obsid` is the
 observation that was asked for, and `obsID` the one that a file belongs to.
 
+With a `mission`, the files of data sets of that mission are listed: `observations` is then a
+result of a query of it, the name of a data set or a vector of them.
+
 Among the columns are `productFilename`, `dataURI`, by which `download` gets a
 file, `size` (in bytes), `productType` (such as `"SCIENCE"` or `"PREVIEW"`),
 `productSubGroupDescription`, `calib_level` and `dataRights`. Pick rows as of any table:
@@ -649,7 +675,9 @@ files = products(mast, found)
 science = files.dataURI[isequal.(files.productType, "SCIENCE")]
 ```
 """
-function AstroQuery.products(mast::Mast, observations; maxrec = ROWLIMIT)
+function AstroQuery.products(mast::Mast, observations; mission = nothing, maxrec = ROWLIMIT)
+    mission === nothing ||
+        return datafiles(mast, Mission(mission), observations; maxrec)
     ids = obsids(observations)
     isempty(ids) && throw(InvalidQuery("there are no observations to list the files of"))
     return ask(mast, "Mast.Caom.Products", (; obsid = join(ids, ",")); maxrec)
@@ -717,5 +745,7 @@ function Base.download(mast::Mast, files::Result, folder::AbstractString; kw...)
               for (uri, name) in zip(files.dataURI, files.productFilename) if !ismissing(uri)]
     return downloadall(mast, listed, folder; kw...)
 end
+
+include("missions.jl")
 
 end

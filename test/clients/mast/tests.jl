@@ -1,7 +1,7 @@
 # Tests of the MAST client, which replay recorded answers and so need no network.
 
 module MastTests
-using Test, Tables
+using Test, Tables, Dates
 using AstroQuery: MastClient
 include("calls.jl")
 
@@ -97,6 +97,51 @@ function adqls(call, answer...)
     transport = Catalogues(answer...)
     withconfig(() -> call(); transport, cache = false, retries = 0)
     return adqlof.(transport.asked)
+end
+
+# A server that answers a request for the columns of a mission with those given, a search
+# with the CSV given and a list of products with the JSON given, and keeps the requests.
+struct Missions <: AstroQuery.AbstractTransport
+    columns::String
+    rows::String
+    products::String
+    status::Int
+    asked::Vector{AstroQuery.Request}
+end
+
+described(name, datatype = "char", queryable = "yes") =
+    """{"field_name": "$name", "column_name": "$name", "datatype": "$datatype", """ *
+    """"queryable": "$queryable", "description": "a \\"$name\\""}"""
+
+const HSTCOLUMNS = "[" * join([described("search_pos", "char", "no"),
+    described("sci_data_set_name"), described("sci_pep_id", "long"),
+    described("sci_instrume"), described("sci_start_time"),
+    described("sci_actual_duration", "float"), described("sci_hidden", "char", "no"),
+    described("ang_sep", "float")], ", ") * "]"
+
+Missions(; columns = HSTCOLUMNS, rows = "sci_data_set_name,sci_pep_id\nA1,7\n",
+         products = """{"products": []}""", status = 200) =
+    Missions(columns, rows, products, status, AstroQuery.Request[])
+
+function AstroQuery.send(transport::Missions, request::AstroQuery.Request)
+    push!(transport.asked, request)
+    url = string(request.url)
+    address = request.url
+    listing = occursin("column_list", url)
+    body = listing ? transport.columns :
+           occursin("list_products", url) ? transport.products : transport.rows
+    status = listing ? 200 : transport.status
+    return AstroQuery.Response(address, status, ["content-length" => string(sizeof(body))],
+                               Vector{UInt8}(body))
+end
+
+missioning(call, transport) = withconfig(call; transport, cache = false, retries = 0)
+
+# What a search of a mission sends.
+function searched(call; kw...)
+    transport = Missions(; kw...)
+    missioning(call, transport)
+    return MastClient.readjson(sent(last(transport.asked)))
 end
 
 @testset "MAST" begin
@@ -386,6 +431,149 @@ end
         box = AstroQuery.Box(ICRSCoords(0.0, 0.0), 2.0, 1.0)
         @test inside(box, 0.99, 0.49) && inside(box, 359.01, -0.49)
         @test !inside(box, 1.01, 0) && !inside(box, 0, 0.51) && !inside(box, 180, 0)
+    end
+
+    @testset "missions" begin
+        r = replaying(() -> CALLS.hst(mast))
+        @test propertynames(r)[1:2] == (:sci_data_set_name, :sci_targname)
+        @test length(r.ang_sep) == 5 && issorted(r.ang_sep) && istruncated(r)
+        @test eltype(r.sci_ra) == Union{Missing,Float64} && eltype(r.sci_pep_id) == Union{Missing,Int64}
+        @test !(:search_pos in propertynames(r))
+        angle = only(f for f in VOTable.fields(r) if f.name == "ang_sep")
+        @test angle.unit == "arcmin"
+
+        r = @test_logs (:warn, r"more rows") match_mode = :any replaying(() -> CALLS.hstfiltered(mast))
+        @test propertynames(r) == (:sci_data_set_name, :sci_pep_id, :sci_actual_duration)
+        @test all(==(8591), r.sci_pep_id) && all(<=(100), r.sci_actual_duration)
+
+        r = @test_logs (:warn, r"more rows") match_mode = :any replaying(() -> CALLS.hstname(mast))
+        @test length(r.sci_data_set_name) == 3 && all(<=(3), r.ang_sep)
+
+        r = replaying(() -> CALLS.hstnone(mast))
+        @test isempty(r.sci_data_set_name) && !istruncated(r) && :sci_ra in propertynames(r)
+
+        err = thrown(() -> CALLS.hstbad(mast))
+        @test err isa InvalidQuery && occursin("Bad Request", err.message)
+
+        for (call, key) in ((CALLS.jwst, :fileSetName), (CALLS.iue, :iue_data_id),
+                            (CALLS.classy, :Target))
+            r = withconfig(() -> call(mast); transport = REPLAY, cache = false)
+            @test key in propertynames(r) && length(getproperty(r, key)) == 3
+        end
+    end
+
+    @testset "the listings of missions" begin
+        r = missions(mast)
+        @test r.mission == ["hst", "jwst", "iue", "roman", "ullyses", "classy"]
+        @test propertynames(r) == (:mission, :title) && r.title[1] == "Hubble Space Telescope"
+        r = replaying(() -> CALLS.hstcolumns(mast))
+        @test propertynames(r) == (:column, :title, :datatype, :queryable, :description)
+        @test length(r.column) == 59 && "sci_data_set_name" in r.column
+        @test !any(in(r.column), ("search_pos", "ang_sep"))
+    end
+
+    @testset "the files of data sets" begin
+        r = replaying(() -> CALLS.hstproducts(mast))
+        @test propertynames(r)[1:3] == (:productFilename, :dataURI, :size)
+        @test length(r.dataURI) == 44 && all(startswith("mast:HST/product/"), r.dataURI)
+        @test eltype(r.size) == Union{Missing,Int64} && "obqu01050_x1d.fits" in r.productFilename
+        r = replaying(() -> CALLS.iueproducts(mast))
+        @test length(r.dataURI) == 6 && all(startswith("mast:IUE/"), r.dataURI)
+
+        files = """{"products": [{"filename": "a.fits", "jdaviz_uri": "mast:HST/product/a.fits",
+            "size": 5, "mrp": false, "exposure": 1.5, "note": ""},
+            {"filename": "b.fits", "jdaviz_uri": "mast:HST/product/b.fits", "size": null,
+            "mrp": true, "exposure": 2, "note": null}]}"""
+        transport = Missions(products = files)
+        found = missioning(() -> query(mast; mission = "hst", maxrec = 5), Missions())
+        r = missioning(() -> products(mast, found; mission = "hst"), transport)
+        @test sent(only(transport.asked)) == "{\"dataset_ids\":[\"A1\"]}"
+        @test endswith(string(only(transport.asked).url), "/search/hst/api/v0.1/post_list_products")
+        @test r.productFilename == ["a.fits", "b.fits"] && isequal(r.size, [5, missing])
+        @test r.mrp == [false, true] && r.exposure == [1.5, 2.0] && all(ismissing, r.note)
+        r = @test_logs (:warn, r"more files") missioning(
+            () -> products(mast, "A1"; mission = "hst", maxrec = 1), Missions(products = files))
+        @test r.productFilename == ["a.fits"] && istruncated(r)
+        r = missioning(() -> products(mast, ["A1", "A1", missing]; mission = "hst"), Missions())
+        @test isempty(r.productFilename) && propertynames(r) == (:productFilename, :dataURI, :size)
+
+        for observations in (5, String[], [missing], missing)
+            @test_throws InvalidQuery missioning(
+                () -> products(mast, observations; mission = "hst"), Missions())
+        end
+        @test_throws InvalidQuery missioning(
+            () -> products(mast, found; mission = "jwst"), Missions())
+        for answer in ("", "not json", "{\"products\": 3}", "{\"products\": [1]}", "[")
+            @test_throws RemoteServiceError missioning(
+                () -> products(mast, "A1"; mission = "hst"), Missions(products = answer))
+        end
+    end
+
+    @testset "what a mission is asked" begin
+        body = searched(() -> query(mast, CRAB; mission = "hst", radius = 0.1u"°", maxrec = 7,
+                                    columns = "SCI_PEP_ID"))
+        @test body["target"] == ["83.633 22.014"] && body["radius"] == 6
+        @test body["radius_units"] == "arcminutes" && body["limit"] == 8 && body["skip_count"]
+        @test body["select_cols"] == ["sci_data_set_name", "sci_pep_id"]
+        @test isempty(body["conditions"])
+        body = searched(() -> query(mast; mission = "hst", columns = :all,
+            filters = ["sci_pep_id" => [1, 2], "SCI_ACTUAL_DURATION" => (5, 6.5),
+                       "sci_instrume" => "!WFC3", "sci_start_time" => >(Date(2012, 5, 24))]))
+        @test !haskey(body, "target") && body["limit"] == 50_001
+        @test body["conditions"] == [Dict("sci_pep_id" => "1,2"),
+            Dict("sci_actual_duration" => "5..6.5"), Dict("sci_instrume" => "!WFC3"),
+            Dict("sci_start_time" => ">2012-05-24")]
+        @test body["select_cols"] == ["sci_data_set_name", "sci_pep_id", "sci_instrume",
+                                      "sci_start_time", "sci_actual_duration", "sci_hidden"]
+        body = searched(() -> query(mast; mission = "hst", filters = (; sci_pep_id = <=(3))))
+        @test body["conditions"] == [Dict("sci_pep_id" => "<=3")]
+
+        # The rows are of the types that the columns are said to hold.
+        r = missioning(() -> query(mast; mission = "hst", maxrec = 1), Missions(rows =
+            "sci_data_set_name,sci_pep_id,sci_actual_duration,search_key\n" *
+            "12,7,5,x\n13,,6,y\n"))
+        @test r.sci_data_set_name == ["12"] && r.sci_pep_id == [7] && r.sci_actual_duration == [5.0]
+        @test istruncated(r) && !(:search_key in propertynames(r))
+    end
+
+    @testset "what a mission refuses" begin
+        refused(call; kw...) = @test_throws InvalidQuery missioning(call, Missions(; kw...))
+        refused(() -> query(mast; mission = "kepler", maxrec = 1))
+        refused(() -> query(mast; mission = 3, maxrec = 1))
+        refused(() -> query(mast; mission = "hst"))
+        refused(() -> query(mast; mission = "hst", catalog = "tic", maxrec = 1))
+        refused(() -> query(mast, CRAB; mission = "hst", catalog = "tic", radius = 0.1u"°"))
+        refused(() -> query(mast, CRAB; mission = "hst", radius = 0.6u"°"))
+        refused(() -> query(mast, CRAB; mission = "hst", width = 0.1u"°", height = 0.1u"°"))
+        refused(() -> query(mast; mission = "hst", maxrec = 0))
+        for columns in ("nosuch", String[], :some)
+            refused(() -> query(mast; mission = "hst", columns, maxrec = 1))
+        end
+        for filters in ("nosuch" => 1, "sci_hidden" => "x", "sci_instrume" => "a,b",
+                        "sci_instrume" => "", "sci_instrume" => String[],
+                        "sci_instrume" => missing, "sci_pep_id" => !=(3))
+            refused(() -> query(mast; mission = "hst", filters))
+        end
+        refused(() -> query(mast; mission = "hst", maxrec = 1); status = 400,
+                rows = "{\"detail\":\"Bad Request\"}")
+        for (status, rows) in ((500, "oops"), (200, "<html></html>"), (200, "{}"),
+                               (200, "a,b\n1\n"))
+            @test_throws RemoteServiceError missioning(
+                () -> query(mast; mission = "hst", maxrec = 1), Missions(; status, rows))
+        end
+        @test_throws RemoteServiceError missioning(
+            () -> columns(mast; mission = "hst"), Missions(columns = "[]"))
+    end
+
+    @testset "reading JSON" begin
+        read = MastClient.readjson
+        value = read(""" {"a": [1, -2.5, 3e2, true, false, null, "x\\n\\"y\\u00e9\\ud83d\\ude00é"],
+                        "b": {}, "c": []} """)
+        @test isequal(value["a"], [1, -2.5, 300.0, true, false, missing, "x\n\"yé😀é"])
+        @test value["a"][1] isa Int && isempty(value["b"]) && isempty(value["c"])
+        for text in ("", "{", "[1,]", "{\"a\" 1}", "\"x", "1 2", "nope", "\"\\q\"", "\"\\u12")
+            @test_throws ArgumentError read(text)
+        end
     end
 end
 end

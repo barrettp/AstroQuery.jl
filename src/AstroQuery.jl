@@ -16,7 +16,7 @@ using Unitful: Quantity, unit, ustrip, @u_str
 using URIs: URIs, URI
 
 export VO, VOTable, query, resolve, parsecoords, images, imagelist, catalogs, columns,
-    products, submit, abort, jobs, istruncated, TableList, servers, Simbad, Vizier, Mast,
+    products, missions, submit, abort, jobs, istruncated, TableList, servers, Simbad, Vizier, Mast,
     Heasarc, Gaia, Ned, Irsa, Nrao, Casda, Alma, Eso, Sdss, Exoplanets, Esa, SkyView
 export AstroQueryError, QueryTimeout, RemoteServiceError, InvalidQuery, TableParseError,
     ResolveError, EmptyResponse, LoginError, ReplayError, withconfig, clearcache
@@ -40,6 +40,7 @@ include("resolver.jl")
 include("api.jl")
 include("VOTable/VOTable.jl")
 include("results.jl")
+include("delimited.jl")
 include("VO/VO.jl")
 
 # The service clients, each in a module of its own.
@@ -79,6 +80,7 @@ using .SkyViewClient: SkyView
 VERSION >= v"1.11.0-DEV.469" && eval(Expr(:public, :AbstractService, :queryobject, :queryregion,
     :region, :Cone, :Box, :Request, :Response, :FilePart, :perform, :header, :trymirrors,
     :fastestmirror, :Mirrors, :preferred, :Result, :messages, :AbstractTransport, :send,
-    :DownloadsTransport, :RecordTransport, :ReplayTransport, :downloader, :currenttimeout))
+    :DownloadsTransport, :RecordTransport, :ReplayTransport, :downloader, :currenttimeout,
+    :readcsv))
 
 end

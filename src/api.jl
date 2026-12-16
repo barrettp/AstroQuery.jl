@@ -69,6 +69,13 @@ client defines it.
 function products end
 
 """
+    missions(service) -> AstroQuery.Result
+
+The missions of a service whose own records it can search. A service client defines it.
+"""
+function missions end
+
+"""
     catalogs(service; kw...)
 
 The catalogues of a service. A service client defines it.

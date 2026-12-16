@@ -18,6 +18,7 @@ verified; only the size is, and that the file is not a web page sent in its plac
 ```@docs
 AstroQuery.fastestmirror
 AstroQuery.trymirrors
+AstroQuery.readcsv
 AstroQuery.Mirrors
 AstroQuery.preferred
 ```

@@ -66,6 +66,11 @@ withconfig(cache = false, timeout = 60) do
                 @test !isempty(stars.dist) && issorted(stars.dist)
             end
             @test "tmag" in twice(() -> columns(mast, "tic")).column
+            for mission in ("hst", "jwst", "iue")
+                found = twice(() -> query(mast, crab; mission, radius = 0.1u"°", maxrec = 1000))
+                @test !isempty(found.ang_sep) && issorted(found.ang_sep)
+            end
+            @test !isempty(twice(() -> products(mast, "OBQU01050"; mission = "hst")).dataURI)
         end
 
         @testset "HEASARC" begin

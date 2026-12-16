@@ -45,6 +45,9 @@ imagelist(SkyView(), "M 51"; survey = ["DSS", "2MASS-J"], radius = 0.1u"°")
 # The stars of the TESS Input Catalog near a place
 query(Mast(), "TOI-700"; catalog = "tic", radius = 0.01u"°")
 
+# The observations of a place in Hubble's own records, with their instruments
+query(Mast(), "M 101"; mission = "hst")
+
 # The planets of a star in the NASA Exoplanet Archive
 query(Exoplanets(), "TRAPPIST-1"; columns = ["pl_name", "pl_rade", "pl_eqt"])
 
