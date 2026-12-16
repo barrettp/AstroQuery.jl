@@ -1,7 +1,8 @@
 # Queries of MAST, the archive of space telescope data at STScI: its observations, their data
-# products and the files of those, the catalogues that it holds, and the searches of single
-# missions, which are in missions.jl. The client is written with the public names of
-# AstroQuery only, so that it could be a package of its own.
+# products and the files of those, the catalogues that it holds, the searches of single
+# missions, which are in missions.jl, and image cutouts, which are in cutouts.jl. The client
+# is written with the public names of AstroQuery only, so that it could be a package of its
+# own.
 #
 # MAST is asked for observations through the API of its portal, which takes a request written
 # in JSON and can answer with a VOTable. The catalogues are asked in ADQL, of a TAP service
@@ -10,11 +11,13 @@ module MastClient
 
 using ..AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, Mirrors,
     QueryTimeout, RemoteServiceError, Request, Result, VO, VOTable, catalogs, columns,
-    currenttimeout, istruncated, missions, perform, preferred, products, query, readcsv,
+    currenttimeout, imagelist, istruncated, missions, perform, preferred, products, query,
+    readcsv,
     region, servers, trymirrors, withconfig
 using DataAPI: DataAPI
 using Dates: Dates
 using Unitful: @u_str
+using URIs: URIs
 
 export Mast
 
@@ -60,7 +63,8 @@ used instead.
 
 The catalogues that MAST holds are asked with a `catalog`, and the records of a single
 mission, such as Hubble or JWST, with a `mission`; [`missions`](@ref AstroQuery.missions)
-lists those.
+lists those. [`imagelist`](@ref AstroQuery.imagelist) lists image cutouts, which `download`
+fetches.
 
 Only public data can be had, as there is no login yet.
 """
@@ -686,10 +690,10 @@ end
 # Files
 
 # The request for a file, which MAST names by a URI of its own or by a web address.
-function filerequest(mirror, uri)
+function filerequest(mirror, uri, timeout)
     startswith(uri, "mast:") && return Request(
         "GET", rstrip(mirror, '/') * "/api/v0.1/Download/file"; query = (; uri))
-    occursin(r"^https?://"i, uri) && return Request("GET", uri)
+    occursin(r"^https?://"i, uri) && return Request("GET", uri; timeout)
     throw(InvalidQuery("not the address of a file of MAST: $(repr(uri))"))
 end
 
@@ -703,7 +707,7 @@ there is kept, and a download that stopped is taken up again.
 """
 function Base.download(mast::Mast, uri::AbstractString, path::AbstractString; kw...)
     return trymirrors(mast.mirrors) do mirror
-        download(filerequest(mirror, String(uri)), path; kw...)
+        download(filerequest(mirror, String(uri), patience(mast)), path; kw...)
     end
 end
 
@@ -734,11 +738,15 @@ basenameof(uri) = String(last(split(uri, '/')))
 Download several files into `folder`, under their own names: `files` is a vector of URIs, or
 a result of [`products`](@ref), of which every file is got. A file that is listed twice is
 got once. Two different files of one name are refused.
+
+Of a result of [`imagelist`](@ref AstroQuery.imagelist), each cutout is cut and fetched, and
+the FITS files of it are unpacked into `folder`. A file that is there is kept.
 """
 Base.download(mast::Mast, uris::AbstractVector{<:AbstractString}, folder::AbstractString; kw...) =
     downloadall(mast, [String(uri) => basenameof(uri) for uri in uris], folder; kw...)
 
 function Base.download(mast::Mast, files::Result, folder::AbstractString; kw...)
+    :access_url in propertynames(files) && return downloadcutouts(mast, files, folder; kw...)
     all(in(propertynames(files)), (:dataURI, :productFilename)) ||
         throw(InvalidQuery("the table is not one of products"))
     listed = [String(uri) => String(coalesce(name, basenameof(uri)))
@@ -747,5 +755,6 @@ function Base.download(mast::Mast, files::Result, folder::AbstractString; kw...)
 end
 
 include("missions.jl")
+include("cutouts.jl")
 
 end

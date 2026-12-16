@@ -71,6 +71,7 @@ withconfig(cache = false, timeout = 60) do
                 @test !isempty(found.ang_sep) && issorted(found.ang_sep)
             end
             @test !isempty(twice(() -> products(mast, "OBQU01050"; mission = "hst")).dataURI)
+            @test !isempty(twice(() -> imagelist(mast, crab; survey = "tess", pixels = 5)).sector)
         end
 
         @testset "HEASARC" begin

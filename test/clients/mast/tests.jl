@@ -144,6 +144,55 @@ function searched(call; kw...)
     return MastClient.readjson(sent(last(transport.asked)))
 end
 
+# The cutout that was asked of MAST for the tests: one FITS file of a deep field.
+const DEEP = joinpath(@__DIR__, "data", "deep.zip")
+
+# A zip file of files that are stored as they are, as MAST writes them.
+function zipped(files::Pair...; method = 0x0000, checksum = nothing)
+    io, directory = IOBuffer(), IOBuffer()
+    put(out, values...) = foreach(v -> write(out, htol(v)), values)
+    for (name, content) in files
+        bytes = Vector{UInt8}(content)
+        crc = something(checksum, ~MastClient.crc32(0xffffffff, bytes))
+        offset, size = UInt32(position(io)), UInt32(length(bytes))
+        put(io, 0x04034b50, 0x000a, 0x0000, method, 0x0000, 0x0000, crc, size, size,
+            UInt16(ncodeunits(name)), 0x0000)
+        write(io, name, bytes)
+        put(directory, 0x02014b50, 0x031e, 0x000a, 0x0000, method, 0x0000, 0x0000, crc,
+            size, size, UInt16(ncodeunits(name)), 0x0000, 0x0000, 0x0000, 0x0000,
+            0x00000000, offset)
+        write(directory, name)
+    end
+    start, listing = UInt32(position(io)), take!(directory)
+    write(io, listing)
+    put(io, 0x06054b50, 0x0000, 0x0000, UInt16(length(files)), UInt16(length(files)),
+        UInt32(length(listing)), start, 0x0000)
+    return take!(io)
+end
+
+# A server that gives each address, without its query, a status, headers and bytes, and
+# keeps what it was asked.
+struct Cutter <: AstroQuery.AbstractTransport
+    answers::Dict{String,Any}
+    asked::Vector{AstroQuery.Request}
+end
+
+Cutter(answers::Pair...) = Cutter(Dict{String,Any}(answers...), AstroQuery.Request[])
+
+function AstroQuery.send(transport::Cutter, request::AstroQuery.Request)
+    push!(transport.asked, request)
+    url = first(split(string(request.url), '?'))
+    status, headers, body = get(transport.answers, url, (404, [], "not found"))
+    bytes = Vector{UInt8}(body)
+    headers = [headers; "content-length" => string(length(bytes))]
+    return AstroQuery.Response(request.url, status, Pair{String,String}[headers...], bytes)
+end
+
+const ZCUT = "https://mast.stsci.edu/zcut/api/v0.1/astrocut"
+const TESSCUT = "https://mast.stsci.edu/tesscut/api/v0.1/astrocut"
+
+cutting(call, transport) = withconfig(call; transport, cache = false, retries = 0)
+
 @testset "MAST" begin
     mast = Mast()
 
@@ -573,6 +622,106 @@ end
         @test value["a"][1] isa Int && isempty(value["b"]) && isempty(value["c"])
         for text in ("", "{", "[1,]", "{\"a\" 1}", "\"x", "1 2", "nope", "\"\\q\"", "\"\\u12")
             @test_throws ArgumentError read(text)
+        end
+    end
+
+    @testset "cutouts" begin
+        r = replaying(() -> CALLS.cutouts(mast))
+        @test propertynames(r) == (:survey, :sector, :access_url, :ra, :dec)
+        @test r.sector == [43, 44, 45, 71, 72, 1751] && all(==("tess"), r.survey)
+        @test r.access_url[1] ==
+              "$TESSCUT?ra=83.633&dec=22.014&y=5&x=5&units=px&sector=43"
+        @test r.ra[1] == 83.633 && r.dec[1] == 22.014
+
+        # A size is in pixels, or in degrees, of which a circle makes a square.
+        urls(; kw...) = imagelist(mast, CRAB; kw...).access_url
+        @test urls(survey = "tess", pixels = (5, 7), sector = 3) ==
+              ["$TESSCUT?ra=83.633&dec=22.014&y=7&x=5&units=px&sector=3"]
+        @test length(urls(survey = "TESS", pixels = 1, sector = [1, 2, 1])) == 2
+        @test urls(survey = "hst", radius = 0.01u"°") ==
+              ["https://mast.stsci.edu/hapcut/api/v0.1/astrocut?" *
+               "ra=83.633&dec=22.014&y=0.02&x=0.02&units=d"]
+        @test urls(survey = "deep", width = 0.1u"°", height = 0.2u"°", field = "a b") ==
+              ["$ZCUT?ra=83.633&dec=22.014&y=0.2&x=0.1&units=d&survey=a%20b"]
+        @test all(ismissing, imagelist(mast, CRAB; survey = "hst", pixels = 9).sector)
+
+        nothing_ = """{"results": []}"""
+        transport = Cutter("https://mast.stsci.edu/tesscut/api/v0.1/sector" => (200, [], nothing_))
+        r = cutting(() -> imagelist(mast, CRAB; survey = "tess", pixels = 5), transport)
+        @test isempty(r.access_url) && only(transport.asked).url.query == "ra=83.633&dec=22.014"
+
+        for kw in ((;), (; survey = "wise", pixels = 5), (; survey = 3, pixels = 5),
+                   (; survey = "tess", pixels = 0), (; survey = "tess", pixels = 1.5),
+                   (; survey = "tess", pixels = 5, radius = 1u"°"),
+                   (; survey = "tess", pixels = 5, sector = 0),
+                   (; survey = "tess", pixels = 5, sector = "1"),
+                   (; survey = "hst", pixels = 5, sector = 1),
+                   (; survey = "tess", pixels = 5, field = "x"),
+                   (; survey = "hst", radius = 46u"°"))
+            @test_throws InvalidQuery imagelist(mast, CRAB; kw...)
+        end
+    end
+
+    @testset "unpacking a zip file" begin
+        unpack = MastClient.unpack
+        mktempdir() do folder
+            path = only(unpack(DEEP, joinpath(folder, "deep")))
+            @test basename(path) ==
+                  "3dhst_goods-n_189.4920600_62.2061480_20.0pix-x-20.0pix_astrocut.fits"
+            @test filesize(path) == 100_800 && String(open(io -> read(io, 6), path)) == "SIMPLE"
+            # A file that is there is kept.
+            write(path, "mine")
+            @test unpack(DEEP, joinpath(folder, "deep")) == [path] && read(path, String) == "mine"
+
+            archive(bytes) = (write(joinpath(folder, "a.zip"), bytes); joinpath(folder, "a.zip"))
+            long = rand(UInt8, 200_000)
+            paths = unpack(archive(zipped("a.fits" => long, "b.fits" => "")), joinpath(folder, "two"))
+            @test basename.(paths) == ["a.fits", "b.fits"] && read(paths[1]) == long
+            @test filesize(paths[2]) == 0
+
+            refused = joinpath(folder, "refused")
+            for bytes in (zipped("a" => "x"; method = 0x0008), zipped("a" => "x"; checksum = 0x00000001),
+                          zipped("a" => "x", "a" => "y"), "not a zip", "",
+                          zipped("a" => "x")[1:40])
+                @test_throws ArgumentError unpack(archive(bytes), refused)
+            end
+            for name in ("../a", "a/b", "..", "")
+                @test_throws InvalidQuery unpack(archive(zipped(name => "x")), refused)
+            end
+            @test !isdir(refused) || isempty(readdir(refused))
+        end
+    end
+
+    @testset "downloading cutouts" begin
+        images = imagelist(mast, CRAB; survey = "deep", pixels = 20)
+        zip = read(DEEP)
+        mktempdir() do folder
+            paths = cutting(() -> download(mast, images, folder), Cutter(ZCUT => (200, [], zip)))
+            @test filesize(only(paths)) == 100_800 && readdir(folder) == [basename(paths[1])]
+
+            # One cutout can be had as its zip file.
+            path = cutting(() -> download(mast, images.access_url[1], joinpath(folder, "c.zip")),
+                           Cutter(ZCUT => (200, [], zip)))
+            @test read(path) == zip
+        end
+
+        # TESSCut sends on to where it has put the zip file.
+        staged = "https://stpubdata.s3.amazonaws.com/tess/a.zip"
+        transport = Cutter(TESSCUT => (303, ["location" => staged], ""),
+                           staged => (200, [], zipped("tess.fits" => "SIMPLE")))
+        tess = imagelist(mast, CRAB; survey = "tess", pixels = 5, sector = 43)
+        mktempdir() do folder
+            paths = cutting(() -> download(mast, tess, folder), transport)
+            @test basename.(paths) == ["tess.fits"] && length(transport.asked) == 2
+        end
+
+        mktempdir() do folder
+            for answer in ((200, [], """{"results": []}"""), (200, [], zipped("a" => "x"; method = 0x0008)),
+                           (400, [], """{"detail": "no"}"""))
+                @test_throws RemoteServiceError cutting(
+                    () -> download(mast, images, folder), Cutter(ZCUT => answer))
+            end
+            @test isempty(readdir(folder))
         end
     end
 end

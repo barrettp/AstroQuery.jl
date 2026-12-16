@@ -10,7 +10,7 @@ to write them:
 - [SIMBAD](simbad.md), at CDS: queries by object and by region.
 - [VizieR](vizier.md), at CDS: the tables of a catalogue, by object, by region or whole, and
   the search for catalogues.
-- [MAST](mast.md): observations, their data products and downloads, the catalogues that MAST holds, and the searches of single missions.
+- [MAST](mast.md): observations, their data products and downloads, the catalogues that MAST holds, the searches of single missions, and image cutouts.
 - [HEASARC](heasarc.md): its catalogues, the data of their rows and downloads.
 - [Gaia](gaia.md): its sources and tables, and the light curves and spectra of sources.
 - [NED](ned.md): its directory of objects, by name, by region and by their type and redshift.
@@ -36,7 +36,7 @@ VOSI and DataLink), and name resolution.
 |:--|:--|
 | Next, in this order | NASA ADS (it needs a token) |
 | Catalogues | X-Match (CDS), JPL Horizons and SBDB, SVO filters |
-| Archives | MAST's cutouts, the other ESA missions |
+| Archives | The other ESA missions |
 | On request | Line lists and smaller services |
 
 Where a Julia package already covers a service, as for Horizons, SBDB and the SVO filters,

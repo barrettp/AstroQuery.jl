@@ -23,10 +23,14 @@ function usednames(path)
 end
 
 if isdefined(Base, :ispublic)
-    @testset "$client" for client in ("simbad.jl", "vizier.jl", "mast.jl", "missions.jl",
+    @testset "$client" for client in ("simbad.jl", "vizier.jl", "mast.jl",
                                       "heasarc.jl", "gaia.jl", "ned.jl", "irsa.jl", "nrao.jl",
                                       "casda.jl", "alma.jl", "eso.jl", "sdss.jl", "exoplanets.jl", "esa.jl", "skyview.jl")
-        used = usednames(joinpath(@__DIR__, "..", "..", "src", "clients", client))
+        # A client may be in several files.
+        files = client == "mast.jl" ? [client, "missions.jl", "cutouts.jl"] : [client]
+        used = mapreduce(vcat, files) do file
+            usednames(joinpath(@__DIR__, "..", "..", "src", "clients", file))
+        end
         @test length(used) > 10
         @test [name for (m, name) in used if !Base.ispublic(m, name)] == []
     end
