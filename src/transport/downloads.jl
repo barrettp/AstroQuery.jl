@@ -60,9 +60,16 @@ function exchange(downloader, request::Request, output::IO; timeout, progress = 
         output, timeout, progress, throw = false, downloader)
 end
 
-function failureof(error::Downloads.RequestError, request::Request)
+# How libcurl starts to say that time ran out before there was a connection to send on.
+const UNCONNECTED = r"^(Resolving timed out|Connection time|SSL connection timeout|Failed to connect)"
+
+# The error for a request that failed after `waited` seconds.
+function failureof(error::Downloads.RequestError, request::Request, waited)
     url = redacturl(request)
-    error.code == Int(Curl.CURLE_OPERATION_TIMEDOUT) && return QueryTimeout(url, request.timeout)
+    if error.code == Int(Curl.CURLE_OPERATION_TIMEDOUT)
+        occursin(UNCONNECTED, error.message) || return QueryTimeout(url, request.timeout)
+        return QueryTimeout(url, round(waited; digits = 1); connected = false)
+    end
     message = replace(error.message, string(request.url) => url)
     return RemoteServiceError(url, 0, scrub(message, request))
 end
@@ -90,6 +97,7 @@ function send(transport::DownloadsTransport, request::Request)
     space(request.url.host)
     output = IOBuffer()
     compressed = compressible(request)
+    started = time()
     result = exchange(compressed ? transport.unpacking : transport.downloader, request, output;
                       timeout = request.timeout)
     # Some servers name an encoding that there is none of. Ask again, to take what they send.
@@ -98,9 +106,10 @@ function send(transport::DownloadsTransport, request::Request)
         compressed = false
         space(request.url.host)
         output = IOBuffer()
+        started = time()
         result = exchange(transport.downloader, request, output; timeout = request.timeout)
     end
-    result isa Downloads.RequestError && throw(failureof(result, request))
+    result isa Downloads.RequestError && throw(failureof(result, request, time() - started))
     headers = compressed ? unpacked(result.headers) : result.headers
     return Response(request.url, result.status, headers, take!(output))
 end
@@ -113,8 +122,10 @@ function receive(transport::DownloadsTransport, request::Request, io::IO; progre
     end
     report = progress === nothing ? nothing : (total, now, _, _) -> progress(now)
     continues(request) || space(request.url.host)
+    started = time()
     result = exchange(patient, request, io; timeout = Inf, progress = report)
-    failure = result isa Downloads.RequestError ? failureof(result, request) : nothing
+    failure = result isa Downloads.RequestError ?
+        failureof(result, request, time() - started) : nothing
     response = result isa Downloads.RequestError ? result.response : result
     response.status == 0 && return nothing, failure
     return Response(request.url, response.status, response.headers, UInt8[]), failure
