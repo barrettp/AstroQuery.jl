@@ -1,0 +1,4 @@
+headers = [["content-disposition", "attachment;filename=\"079a0ba7-f950-11f1-8b65-e4434ba09a42-O-result.vot\""], ["content-type", "application/x-votable+xml"]]
+method = "POST"
+status = 200
+url = "https://nxsa.esac.esa.int/tap-server/tap/sync"

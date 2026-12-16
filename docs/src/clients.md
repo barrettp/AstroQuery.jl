@@ -106,7 +106,7 @@ changes.
 | [`Eso`](eso.md) | ESO | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 | [`Sdss`](sdss.md) | SDSS | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 | [`Exoplanets`](exoplanets.md) | NASA Exoplanet Archive | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
-| [`Esa`](esa.md) | ESA archives of Hubble and Euclid | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
+| [`Esa`](esa.md) | ESA archives of Hubble, Euclid and XMM-Newton | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 | [`SkyView`](skyview.md) | SkyView images of the sky | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 | [`Cadc`](cadc.md) | CADC | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 | [`Horizons`](horizons.md) | JPL Horizons | Paul Barrett ([@barrettp](https://github.com/barrettp)) |

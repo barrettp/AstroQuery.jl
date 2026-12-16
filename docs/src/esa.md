@@ -3,7 +3,8 @@
 The science archives of the [European Space Agency](https://www.cosmos.esa.int/) hold the
 data of its missions. The client, [`Esa`](@ref AstroQuery.Esa), is part of AstroQuery. It
 asks the archive of one mission, chosen by its name: `"hubble"` for the Hubble Space
-Telescope, or `"euclid"` for Euclid. It finds the observations by place, the catalogues of
+Telescope, `"euclid"` for Euclid, or `"xmm"` for XMM-Newton. It finds the observations by
+place, the catalogues of
 the missions by place or by what the rows hold, lists the tables and their columns, and
 downloads the files of the observations that are public.
 
@@ -12,14 +13,16 @@ using AstroQuery, SkyCoords, Unitful
 
 hubble = Esa("hubble")
 euclid = Esa("euclid")
+xmm = Esa("xmm")
 ```
 
 The archives of the other missions are not here yet.
 
 ## Observations
 
-A query asks the table of observations, `ivoa.ObsCore`, for the rows whose footprint meets
-the place, nearest first, with the column `dist`, the distance in degrees of the position of
+A query asks the table of observations of the mission for the rows whose footprint meets the
+place, nearest first. That of Hubble and Euclid is `ivoa.ObsCore`, and that of XMM-Newton is
+its own, see [XMM-Newton](@ref). The rows have with the column `dist`, the distance in degrees of the position of
 the row from the middle of the place. A name alone finds those that meet a circle of 10
 arcseconds around the object:
 
@@ -42,6 +45,34 @@ descriptions.
 
 ```julia
 query(euclid, ICRSCoords(deg2rad(267.9), deg2rad(67.2)); radius = 0.05u"°", maxrec = 10)
+```
+
+## XMM-Newton
+
+The observations of XMM-Newton are in `xsa.v_public_observations`, a row for each
+observation that is public. A place is searched by the field of view of the observations, a
+circle of a quarter of a degree around where the telescope pointed, so that a query of an
+object finds the observations that may hold it, also those that were aimed elsewhere:
+
+```julia
+query(xmm, "Crab"; maxrec = 10)
+query(xmm; filters = "target" => "Crab", columns = ["observation_id", "start_utc", "duration"],
+      maxrec = 10)
+```
+
+The usual columns are `observation_id`, `target`, `ra`, `dec`, `revolution`, `start_utc`,
+`end_utc`, `duration` (in seconds), `with_science` and `access_url`. The archive has no
+addresses in its table, so the client makes `access_url` of the `observation_id`; `filters`
+cannot use it.
+
+The catalogues of the archive are searched like any other table,
+such as `xsa.v_epic_source_cat`, the serendipitous sources of the X-ray cameras, and
+`xsa.v_om_source_cat`, those of the optical monitor. A source may have several rows, one for
+each time it was seen.
+
+```julia
+query(xmm, "Crab"; radius = 0.1u"°", catalog = "xsa.v_epic_source_cat",
+      columns = ["iauname", "ra", "dec"], maxrec = 10)
 ```
 
 ## Filters, and the whole table
@@ -106,6 +137,16 @@ found = query(euclid, field; radius = 0.05u"°", columns = ["file_name", "obs_co
 download(euclid, found, "euclid")       # everything: mind the size
 ```
 
+The `access_url` of XMM-Newton gets all the data of an observation in a tar archive, which may
+be hundreds of megabytes. The address takes more to get less, as the
+[data service](https://nxsa.esac.esa.int/nxsa-web/) of XMM-Newton says, such as the products
+of one instrument:
+
+```julia
+found = query(xmm, "Crab"; maxrec = 1)
+download(xmm, found.access_url[1] * "&level=PPS&instname=OM", "optical.tar")
+```
+
 Mind the size: a mosaic of Euclid is hundreds of megabytes. There is no login, so the data
 that are not yet public cannot be had.
 
@@ -124,9 +165,9 @@ result = fetch(job)
 
 ## Settings
 
-The addresses of the TAP services are those of `servers("hubble"; kind = "tap")` and
-`servers("euclid"; kind = "tap")`. Choose others with `Esa("hubble"; mirrors = ...)`, or for
-good with the preferences `hubble` and `euclid`. A query can take a while, and the client
+The addresses of the TAP services are those of `servers("hubble"; kind = "tap")`, and
+likewise for `"euclid"` and `"xmm"`. Choose others with `Esa("hubble"; mirrors = ...)`, or for
+good with the preferences `hubble`, `euclid` and `xmm`. A query can take a while, and the client
 waits for up to five minutes for the answer. The servers of ESA sometimes answer with
 status 408 when a connection that they had let go of is used, and the request is then made
 again.

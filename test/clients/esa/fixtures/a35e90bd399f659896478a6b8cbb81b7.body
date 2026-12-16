@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT DISTANCE(POINT(&#039;ICRS&#039;, ra, dec), POINT(&#039;ICRS&#039;, 83.63308, 22.01447)) AS dist, observation_id, &#039;https://nxsa.esac.esa.int/nxsa-sl/servlet/data-action-aio?obsno=&#039; || observation_id AS access_url FROM xsa.v_public_observations WHERE 1 = INTERSECTS(CIRCLE(&#039;ICRS&#039;, 83.63308, 22.01447, 0.01), observation_fov_scircle) ORDER BY dist"><![CDATA[SELECT DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 83.63308, 22.01447)) AS dist, observation_id, 'https://nxsa.esac.esa.int/nxsa-sl/servlet/data-action-aio?obsno=' || observation_id AS access_url FROM xsa.v_public_observations WHERE 1 = INTERSECTS(CIRCLE('ICRS', 83.63308, 22.01447, 0.01), observation_fov_scircle) ORDER BY dist]]></INFO>
+<INFO name="JOBID" value="049f9052-f950-11f1-8b65-e4434ba09a42-O"><![CDATA[049f9052-f950-11f1-8b65-e4434ba09a42-O]]></INFO>
+
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD arraysize="10" datatype="char" name="observation_id">
+<DESCRIPTION>The XMM-Newton observation identification.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="access_url"/>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AD8u9zKD7EsLMDgxMTAyNjkwMQAAAEpodHRwczovL254c2EuZXNhYy5lc2EuaW50
+L254c2Etc2wvc2VydmxldC9kYXRhLWFjdGlvbi1haW8/b2Jzbm89MDgxMTAyNjkw
+MQA/Lvcyg+xLCzA4MTEwMjcwMDEAAABKaHR0cHM6Ly9ueHNhLmVzYWMuZXNhLmlu
+dC9ueHNhLXNsL3NlcnZsZXQvZGF0YS1hY3Rpb24tYWlvP29ic25vPTA4MTEwMjcw
+MDE=
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>

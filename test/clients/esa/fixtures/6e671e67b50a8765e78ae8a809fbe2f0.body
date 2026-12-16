@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT DISTANCE(POINT(&#039;ICRS&#039;, ra, dec), POINT(&#039;ICRS&#039;, 83.63308, 22.01447)) AS dist, &#039;https://nxsa.esac.esa.int/nxsa-sl/servlet/data-action-aio?obsno=&#039; || observation_id AS access_url, * FROM xsa.v_public_observations WHERE 1 = INTERSECTS(CIRCLE(&#039;ICRS&#039;, 83.63308, 22.01447, 0.01), observation_fov_scircle) ORDER BY dist"><![CDATA[SELECT DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 83.63308, 22.01447)) AS dist, 'https://nxsa.esac.esa.int/nxsa-sl/servlet/data-action-aio?obsno=' || observation_id AS access_url, * FROM xsa.v_public_observations WHERE 1 = INTERSECTS(CIRCLE('ICRS', 83.63308, 22.01447, 0.01), observation_fov_scircle) ORDER BY dist]]></INFO>
+<INFO name="JOBID" value="04d609a3-f950-11f1-8b65-e4434ba09a42-O"><![CDATA[04d609a3-f950-11f1-8b65-e4434ba09a42-O]]></INFO>
+
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD arraysize="*" datatype="char" name="access_url"/>
+<FIELD datatype="double" name="bii" unit="deg">
+<DESCRIPTION>Galactic Latitude [degrees]</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="dec" unit="deg">
+<DESCRIPTION>Declination J2000 [degrees]</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="duration">
+<DESCRIPTION>Exposure on time</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="end_utc">
+<DESCRIPTION>End date of the observation in UTC</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="double" name="footprint_fov" xtype="polygon"/>
+<FIELD datatype="int" name="heasarc_code">
+<DESCRIPTION>HEASARC Object Classification</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="lii" unit="deg">
+<DESCRIPTION>Galactic Longitude [degrees]</DESCRIPTION>
+</FIELD>
+<FIELD datatype="boolean" name="moving_target">
+<DESCRIPTION>If the observation contains a moving target</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="2" datatype="double" name="observation_equatorial_spoint" xtype="point"/>
+<FIELD arraysize="3" datatype="double" name="observation_fov_scircle" xtype="circle"/>
+<FIELD arraysize="2" datatype="double" name="observation_galactic_spoint" xtype="point"/>
+<FIELD arraysize="10" datatype="char" name="observation_id">
+<DESCRIPTION>The XMM-Newton observation identification.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="observation_oid">
+<DESCRIPTION>Internal identifier for the observation</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="odf_proc_date"/>
+<FIELD arraysize="3" datatype="char" name="odf_version"/>
+<FIELD datatype="double" name="position_angle" unit="deg">
+<DESCRIPTION>Position Angle [degrees]</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="pps_proc_date"/>
+<FIELD arraysize="50" datatype="char" name="pps_version"/>
+<FIELD arraysize="6" datatype="char" name="proposal_id"/>
+<FIELD datatype="int" name="proposal_oid">
+<DESCRIPTION>Internal proposal identifier</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="proprietary_end_date">
+<DESCRIPTION>Propietary period expiry date</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ra" unit="deg">
+<DESCRIPTION>Right Ascension [degrees]</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ra_nom" unit="decima hours">
+<DESCRIPTION>Right Ascension</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="revolution">
+<DESCRIPTION>The XMM-Newton revolution number.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="50" datatype="char" name="sas_version"/>
+<FIELD datatype="long" name="seq_id">
+<DESCRIPTION>Pipeline sequence</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="start_utc">
+<DESCRIPTION>Start date of the observation in UTC</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="stc_s"/>
+<FIELD arraysize="*" datatype="char" name="target">
+<DESCRIPTION>Target name</DESCRIPTION>
+</FIELD>
+<FIELD datatype="boolean" name="with_science">
+<DESCRIPTION>Processed observation with science products</DESCRIPTION>
+</FIELD>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AgAABD8u9zKD7EsLAAAASmh0dHBzOi8vbnhzYS5lc2FjLmVzYS5pbnQvbnhzYS1z
+bC9zZXJ2bGV0L2RhdGEtYWN0aW9uLWFpbz9vYnNubz0wODExMDI3MDAxwBci5RAN
+8btANgOyoZB/bgAAAAAAAFl6AAAAFTIwMjYtMDMtMDFUMDE6NDI6MTcuMAAAAAAA
+AAwcQGcR2KbVdK1GQFToiIiIiIhANgOyoZB/bkBU6IiIiIiIQDYDsqGQf24/0AAA
+AAAAAEBnEdim1XSuwBci5RAN8bswODExMDI3MDAxAAAGIwAAABUyMDI2LTAzLTEw
+VDE2OjA5OjQxLjAwMDFAcJb9CrHyzQAAABUyMDI2LTA1LTE5VDEwOjAwOjUzLjAy
+MS41MV8yMDI0MTExNV8xMTEzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+ADA4MTEwMgAAm7AAAAAVMjAyNi0wMy0xMFQwMDowMDowMC4wQFToiIiIiIhAFk1e
+b4CRogAAEsN4bW1zYXNfMjAyNDExMDhfMTE1MC0yMS4wLjAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAA7FEAAAAFTIwMjYtMDItMjhUMTk6MjA6MzEuMAAAAAAA
+AAAEQ3JhYlQ=
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>

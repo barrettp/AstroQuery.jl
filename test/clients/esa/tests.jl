@@ -79,9 +79,40 @@ adql(call; kw...) = last(asked(call; kw...))
         @test VO.TAPService(hubble).url == "https://hst.esac.esa.int/tap-server/tap"
         @test VO.TAPService(euclid).url == "https://eas.esac.esa.int/tap-server/tap"
         @test Esa("hubble"; mirrors = "https://example.org/tap").mirrors[1] == "https://example.org/tap"
-        for mission in ("jwst", "", "hubble; x", "xmm")
+        for mission in ("jwst", "", "hubble; x", "xmm-newton")
             @test_throws InvalidQuery Esa(mission)
         end
+    end
+
+    @testset "observations of XMM-Newton" begin
+        xmm = Esa(" XMM")
+        @test xmm.mission == "xmm" && sprint(show, xmm) == "Esa(\"xmm\")"
+        @test VO.TAPService(xmm).url == "https://nxsa.esac.esa.int/tap-server/tap"
+        data = "https://nxsa.esac.esa.int/nxsa-sl/servlet/data-action-aio?obsno="
+
+        r = @test_logs (:warn, r"cut the result short") match_mode = :any replaying(CALLS.xcone)
+        @test propertynames(r) == (:dist, :observation_id, :target, :ra, :dec, :revolution,
+                                   :start_utc, :end_utc, :duration, :with_science, :access_url)
+        @test length(r.observation_id) == 5 && r.dist == sort(r.dist) && all(<(0.26), r.dist)
+        @test r.access_url == data .* r.observation_id
+
+        r = @test_logs (:warn,) match_mode = :any replaying(CALLS.xpicked)
+        @test propertynames(r) == (:dist, :observation_id, :access_url)
+        @test r.access_url == data .* r.observation_id
+
+        r = @test_logs (:warn,) match_mode = :any replaying(CALLS.xall)
+        @test issubset((:dist, :access_url, :stc_s, :observation_fov_scircle), propertynames(r))
+
+        r = @test_logs (:warn,) match_mode = :any replaying(CALLS.xfilter)
+        @test r.target == fill("Crab", 3)
+
+        r = @test_logs (:warn,) match_mode = :any replaying(CALLS.xsources)
+        @test propertynames(r) == (:dist, :iauname, :ra, :dec) && all(<(0.1), r.dist)
+
+        err = thrown(CALLS.xnoplace)
+        @test err isa InvalidQuery && occursin("xsa.v_proposal", err.message)
+        r = replaying(CALLS.xcolumns)
+        @test "observation_fov_scircle" in r.column && !("access_url" in r.column)
     end
 
     @testset "observations of Hubble" begin

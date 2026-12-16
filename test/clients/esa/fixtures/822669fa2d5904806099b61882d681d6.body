@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT column_name FROM TAP_SCHEMA.columns WHERE LOWER(table_name) = &#039;xsa.v_proposal&#039; AND column_name IN (&#039;ra&#039;, &#039;dec&#039;)"><![CDATA[SELECT column_name FROM TAP_SCHEMA.columns WHERE LOWER(table_name) = 'xsa.v_proposal' AND column_name IN ('ra', 'dec')]]></INFO>
+<INFO name="JOBID" value="079a0ba7-f950-11f1-8b65-e4434ba09a42-O"><![CDATA[079a0ba7-f950-11f1-8b65-e4434ba09a42-O]]></INFO>
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="column_name"/>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>
