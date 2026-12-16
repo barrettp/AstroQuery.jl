@@ -2,6 +2,7 @@
 
 module MastTests
 using Test, Tables
+using AstroQuery: MastClient
 include("calls.jl")
 
 const REPLAY = AstroQuery.ReplayTransport(joinpath(@__DIR__, "fixtures"))
@@ -54,6 +55,48 @@ function asked(call)
     thrown(call; transport)
     body = String(copy(only(transport.asked).body))
     return AstroQuery.URIs.unescapeuri(chopprefix(body, "request="))
+end
+
+# The catalogues
+
+# A server that answers each query with what `answer` makes of its text, and keeps what
+# was asked.
+struct Catalogues <: AstroQuery.AbstractTransport
+    answer::Function
+    asked::Vector{AstroQuery.Request}
+end
+
+Catalogues(answer = adql -> table(["ra" => "double", "dec" => "double"])) =
+    Catalogues(answer, AstroQuery.Request[])
+
+# A VOTable with columns of the types given.
+table(fields, rows...) = """<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3"><RESOURCE type="results"><TABLE>
+$(join(("<FIELD name=\"$n\" datatype=\"$t\"$(t == "char" ? " arraysize=\"*\"" : "")/>" for (n, t) in fields), "\n"))
+<DATA><TABLEDATA>
+$(join(("<TR>" * join(("<TD>$c</TD>" for c in row)) * "</TR>" for row in rows), "\n"))
+</TABLEDATA></DATA></TABLE></RESOURCE></VOTABLE>"""
+
+sent(request) = String(copy(request.body))
+
+function adqlof(request)
+    query = match(r"(?:^|&)QUERY=([^&]*)", sent(request))
+    return query === nothing ? AstroQuery.URIs.unescapeuri(replace(sent(request), '+' => ' ')) :
+           AstroQuery.URIs.unescapeuri(replace(query[1], '+' => ' '))
+end
+
+function AstroQuery.send(transport::Catalogues, request::AstroQuery.Request)
+    push!(transport.asked, request)
+    body = transport.answer(adqlof(request))
+    return AstroQuery.Response(request.url, 200, ["content-length" => string(sizeof(body))],
+                               Vector{UInt8}(body))
+end
+
+# The text of what a query of a catalogue asks, in order.
+function adqls(call, answer...)
+    transport = Catalogues(answer...)
+    withconfig(() -> call(); transport, cache = false, retries = 0)
+    return adqlof.(transport.asked)
 end
 
 @testset "MAST" begin
@@ -119,7 +162,7 @@ end
         @test offline(() -> near(mast; filters = "t_min" => missing))
         @test offline(() -> products(mast, Int[]))
         @test offline(() -> products(mast, "355135699"))
-        @test_throws MethodError query(mast, M101; width = 1u"°", height = 1u"°")
+        @test offline(() -> query(mast, M101; width = 1u"°", height = 1u"°"))
     end
 
     @testset "data products" begin
@@ -196,6 +239,153 @@ end
             @test sort(basename.(paths)) == sort(unique(files.productFilename))
         end
     end
-end
 
+    @testset "catalogues" begin
+        r = replaying(() -> CALLS.tic(mast))
+        @test propertynames(r)[1:4] == (:dist, :id, :ra, :dec) && length(r.id) == 14
+        @test Tables.istable(r) && !istruncated(r) && issorted(r.dist) && all(<=(0.005), r.dist)
+
+        r = @test_logs (:warn, r"more rows") match_mode = :any replaying(() -> CALLS.ticfiltered(mast))
+        @test propertynames(r) == (:dist, :id, :tmag, :ra, :dec) && length(r.id) == 3
+        @test all(<(18), r.tmag) && istruncated(r) && issorted(r.dist)
+
+        r = replaying(() -> CALLS.gaia(mast))
+        @test propertynames(r)[1:4] == (:dist, :source_id, :ra, :dec) && length(r.source_id) == 5
+        @test eltype(r.source_id) == Int64 && issorted(r.dist)
+
+        r = replaying(() -> CALLS.gaiabox(mast))
+        @test propertynames(r) == (:dist, :source_id, :ra, :dec) && length(r.source_id) == 11
+
+        r = @test_logs (:warn, r"more rows") match_mode = :any replaying(() -> CALLS.gaianame(mast))
+        @test length(r.source_id) == 3 && all(<(10 / 3600), r.dist)
+
+        for (call, columns) in ((CALLS.ps1, (:objid, :ramean, :decmean)),
+                                (CALLS.hsc, (:matchid, :matchra, :matchdec)),
+                                (CALLS.skymapper, (:object_id, :raj2000, :dej2000)),
+                                (CALLS.candels, (:objid, :id, :iau_name)))
+            r = withconfig(() -> call(mast); transport = REPLAY, cache = false)
+            @test propertynames(r)[2:4] == columns && issorted(r.dist) && !isempty(r.dist)
+            @test all(<=(0.01), r.dist)
+        end
+
+        r = replaying(() -> CALLS.byid(mast))
+        @test propertynames(r) == (:id, :tmag) && r.id == [261136679]
+
+        for (call, text) in ((CALLS.notindexed, "non-indexed"), (CALLS.nocatcolumn, "Unknown column"),
+                             (CALLS.nocattable, "dbo.nosuch"))
+            err = thrown(() -> call(mast))
+            @test err isa InvalidQuery && occursin(text, err.message)
+        end
+    end
+
+    @testset "the listings of catalogues" begin
+        r = replaying(() -> CALLS.collections(mast))
+        @test propertynames(r) == (:catalog, :title) && r.catalog[1:3] == ["tic", "gaiadr3", "ps1dr2"]
+        @test catalogs(mast; words = ["hubble", "catalog"]).catalog == ["hsc", "hscv2"]
+        @test catalogs(mast; words = ["pan-starrs", "release 1"]).catalog == ["ps1dr1"]
+        r = replaying(() -> CALLS.tables(mast))
+        @test length(r.catalog) == 35 && all(startswith("ps1dr2.dbo."), r.catalog)
+        @test all(i -> occursin("stack", lowercase(r.catalog[i] * coalesce(r.title[i], ""))),
+                  eachindex(r.catalog))
+        r = replaying(() -> CALLS.ticcolumns(mast))
+        @test propertynames(r) == (:column, :unit, :ucd, :datatype, :description)
+        @test length(r.column) == 125 && "tmag" in r.column
+        for words in ("", ["a", " "], 3)
+            @test_throws InvalidQuery catalogs(mast; words)
+        end
+        @test_throws InvalidQuery catalogs(mast; collection = "nosuch")
+    end
+
+    @testset "what a catalogue is asked" begin
+        centre = "83.633, 22.014"
+        text = only(adqls(() -> query(mast, CRAB; catalog = "gaiadr3", radius = 0.01u"°",
+                                      columns = "source_id", filters = "ruwe" => <(1.4))))
+        @test text == "SELECT TOP 50000 source_id, ra, dec FROM dbo.gaia_source WHERE " *
+                      "1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', $centre, 0.01)) " *
+                      "AND ruwe < 1.4"
+        text = only(adqls(() -> query(mast, CRAB; catalog = "GaiaDR3", width = 1u"°", height = 1u"°",
+                                      columns = :all, maxrec = 7)))
+        # A rectangle is asked for as the circle that holds it, and all that are in it.
+        @test startswith(text, "SELECT TOP 100000 * FROM dbo.gaia_source WHERE 1 = CONTAINS(" *
+                               "POINT('ICRS', ra, dec), CIRCLE('ICRS', $centre, 0.707")
+
+        # Ranges, of a catalogue whose service cannot ask about a circle, and all that are in
+        # them, so that the nearest are not missed.
+        places = "SELECT TOP 100000 id, ra, dec FROM dbo.candels_master_view WHERE "
+        ranged(centre; radius = 0.5u"°") = only(adqls(() -> query(mast, centre;
+            catalog = "candels.dbo.candels_master_view", radius, columns = "id", maxrec = 2),
+            adql -> occursin("tap_schema", adql) ?
+                table(["column_name" => "char", "ucd" => "char"], ["ra", "pos.eq.ra;meta.main"],
+                      ["dec", "pos.eq.dec;meta.main"]) :
+                table(["id" => "int", "ra" => "double", "dec" => "double"]))[2:2])
+        @test ranged(ICRSCoords(deg2rad(150), deg2rad(0))) ==
+              places * "dec BETWEEN -0.5 AND 0.5 AND ra BETWEEN 149.5 AND 150.5"
+        @test ranged(ICRSCoords(deg2rad(0.2), deg2rad(0))) ==
+              places * "dec BETWEEN -0.5 AND 0.5 AND (ra >= 359.7 OR ra <= 0.7)"
+        @test ranged(ICRSCoords(deg2rad(10), deg2rad(89.8))) == places * "dec BETWEEN 89.3 AND 90.0"
+
+        # The stars of TIC are found by the portal, and then asked for by their identifiers.
+        portal(ids...) = adql -> occursin("Mast.Catalogs.Tic.Cone", adql) ?
+            table(["ID" => "char"], ([i] for i in ids)...) :
+            table(["id" => "long", "ra" => "double", "dec" => "double"])
+        first_, second = adqls(() -> query(mast, CRAB; catalog = "tic", radius = 0.01u"°",
+                                           columns = "id"), portal("12", "7"))
+        @test occursin("\"params\":{\"ra\":83.633,\"dec\":22.014,\"radius\":0.01}", first_)
+        @test second == "SELECT TOP 100000 id, ra, dec FROM dbo.CatalogRecord WHERE id IN (12, 7)"
+        @test adqls(() -> query(mast, CRAB; catalog = "tic", radius = 0.01u"°", columns = "id"),
+                    portal())[2] == "SELECT TOP 100000 id, ra, dec FROM dbo.CatalogRecord WHERE id IN (-1)"
+
+        # The position of another table is the one that it marks, the plain or mean one.
+        marks(rows...) = adql -> occursin("tap_schema", adql) ?
+            table(["column_name" => "char", "ucd" => "char"], rows...) :
+            table(["x" => "double", "ramean" => "double", "decmean" => "double",
+                   "ra" => "double", "dec" => "double"])
+        lookup, search = adqls(() -> query(mast, CRAB; catalog = "ps1dr2.dbo.StackObjectView",
+                                           radius = 0.01u"°"),
+            marks(["sourcera", "pos.eq.ra;meta.main"], ["ramean", "pos.eq.ra;meta.main;stat.mean"],
+                  ["decmean", "pos.eq.dec;meta.main"], ["sourcedec", "pos.eq.dec;meta.main"]))
+        @test occursin("LOWER(table_name) = 'dbo.stackobjectview' AND ucd LIKE", lookup)
+        @test occursin("SELECT TOP 50000 * FROM dbo.StackObjectView WHERE 1 = CONTAINS(" *
+                       "POINT('ICRS', ramean, decmean)", search)
+        err = thrown(() -> query(mast, CRAB; catalog = "ps1dr2.dbo.filter", radius = 0.01u"°");
+                     transport = Catalogues(marks(["ra", "pos.eq.ra;meta.main"])))
+        @test err isa InvalidQuery && occursin("marks no position", err.message)
+
+        # The whole of a catalogue, with filters or a number of rows.
+        @test only(adqls(() -> query(mast; catalog = "tic", filters = "id" => 5),
+                         adql -> table(["id" => "long"]))) ==
+              "SELECT TOP 50000 id, ra, dec, tmag, vmag, gaiamag, teff, logg, rad, mass, " *
+              "d, plx, pmra, pmdec, objtype FROM dbo.CatalogRecord WHERE id = 5"
+        @test only(adqls(() -> query(mast; catalog = "hsc", maxrec = 3),
+                         adql -> table(["matchid" => "long"]))) ==
+              "SELECT TOP 3 matchid, matchra, matchdec, numimages, numvisits, a_f606w, " *
+              "a_f814w, ci, targetname FROM dbo.SumMagAper2CatView"
+    end
+
+    @testset "what a catalogue refuses" begin
+        refused(call) = @test_throws InvalidQuery withconfig(call; transport = Catalogues(), cache = false)
+        for catalog in ("nosuch", "tic; DROP TABLE x", "tic.a.b.c", "tic.x y", "caom", "", 3,
+                        "3dhst", "mast_catalogs")
+            refused(() -> query(mast, CRAB; catalog, radius = 1u"°"))
+        end
+        refused(() -> query(mast; catalog = "tic"))
+        refused(() -> query(mast, CRAB; catalog = "gaiadr3", radius = 1u"°", columns = "a b"))
+        refused(() -> query(mast, CRAB; catalog = "gaiadr3", radius = 1u"°", columns = String[]))
+        refused(() -> query(mast, CRAB; catalog = "gaiadr3", radius = 1u"°", maxrec = 0))
+        refused(() -> query(mast, CRAB; catalog = "gaiadr3", width = 181u"°", height = 1u"°"))
+        refused(() -> query(mast, CRAB; radius = 1u"°", columns = "s_ra"))
+        refused(() -> query(mast; filters = "obs_collection" => "HST", columns = "s_ra"))
+        refused(() -> query(mast, CRAB; width = 1u"°", height = 1u"°"))
+    end
+
+    @testset "what is in an area" begin
+        inside, separation = MastClient.inside, MastClient.separation
+        cone = AstroQuery.Cone(CRAB, 1.0)
+        @test separation(cone, 83.633, 22.014) == 0 && separation(cone, 83.633, 23.014) ≈ 1
+        @test inside(cone, 83.633, 22.9) && !inside(cone, 83.633, 23.1)
+        box = AstroQuery.Box(ICRSCoords(0.0, 0.0), 2.0, 1.0)
+        @test inside(box, 0.99, 0.49) && inside(box, 359.01, -0.49)
+        @test !inside(box, 1.01, 0) && !inside(box, 0, 0.51) && !inside(box, 180, 0)
+    end
+end
 end

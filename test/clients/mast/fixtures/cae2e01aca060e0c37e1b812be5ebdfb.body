@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with MAST VOTable encoder version 1.0 -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT TOP 100000 id, ra, dec, tmag, vmag, gaiamag, teff, logg, rad, mass, d, plx, pmra, pmdec, objtype FROM dbo.CatalogRecord WHERE id IN (437836906, 437836899, 437836905, 437836909, 437836911, 437836896, 719978500, 437836910, 437836908, 437836915, 437836916, 437836921, 437836897, 437836923)"/>
+<TABLE>
+<FIELD name="id" datatype="long" ucd="meta.id;meta.main">
+<DESCRIPTION>tess input catalog identifier</DESCRIPTION></FIELD>
+<FIELD name="ra" datatype="double" unit="deg" ucd="pos.eq.ra;meta.main">
+<DESCRIPTION>right ascension (j2000)</DESCRIPTION></FIELD>
+<FIELD name="dec" datatype="double" unit="deg" ucd="pos.eq.dec;meta.main">
+<DESCRIPTION>declination (j2000)</DESCRIPTION></FIELD>
+<FIELD name="tmag" datatype="float" unit="mag" ucd="phot.mag;em.opt">
+<DESCRIPTION>tess magnitude</DESCRIPTION></FIELD>
+<FIELD name="vmag" datatype="float" unit="mag" ucd="phot.mag;em.opt.v">
+<DESCRIPTION>johnson v magnitude</DESCRIPTION></FIELD>
+<FIELD name="gaiamag" datatype="float" unit="mag" ucd="phot.mag;em.opt.v">
+<DESCRIPTION>gaiadr2 g magnitude</DESCRIPTION></FIELD>
+<FIELD name="teff" datatype="float" unit="K" ucd="phys.temperature.effective">
+<DESCRIPTION>effective temperature</DESCRIPTION></FIELD>
+<FIELD name="logg" datatype="float" unit="cm/s**2" ucd="phys.gravity">
+<DESCRIPTION>log of the surface gravity</DESCRIPTION></FIELD>
+<FIELD name="rad" datatype="float" unit="solRad" ucd="phys.size.radius">
+<DESCRIPTION>radius</DESCRIPTION></FIELD>
+<FIELD name="mass" datatype="float" unit="solMass" ucd="phys.mass">
+<DESCRIPTION>mass</DESCRIPTION></FIELD>
+<FIELD name="d" datatype="float" unit="pc" ucd="pos.distance;pos.heliocentric">
+<DESCRIPTION>distance</DESCRIPTION></FIELD>
+<FIELD name="plx" datatype="float" unit="mas" ucd="pos.parallax">
+<DESCRIPTION>parallax</DESCRIPTION></FIELD>
+<FIELD name="pmra" datatype="float" unit="mas/yr" ucd="pos.pm;pos.eq.ra">
+<DESCRIPTION>proper motion in right ascension</DESCRIPTION></FIELD>
+<FIELD name="pmdec" datatype="float" unit="mas/yr" ucd="pos.pm;pos.eq.dec">
+<DESCRIPTION>proper motion in declination</DESCRIPTION></FIELD>
+<FIELD name="objtype" datatype="char" arraysize="*" ucd="src.class.stargalaxy">
+<DESCRIPTION>object type (star or extended)</DESCRIPTION></FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>437836896</TD><TD>83.6337974251104</TD><TD>22.0115032519606</TD><TD>16.277299880981445</TD><TD>17.14349937438965</TD><TD>16.87700080871582</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>STAR</TD></TR>
+<TR><TD>437836897</TD><TD>83.637372</TD><TD>22.01158</TD><TD>15.126999855041504</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>STAR</TD></TR>
+<TR><TD>437836899</TD><TD>83.6329629714441</TD><TD>22.0128621859301</TD><TD>17.678499221801758</TD><TD>18.534700393676758</TD><TD>18.273000717163086</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>STAR</TD></TR>
+<TR><TD>437836905</TD><TD>83.634691</TD><TD>22.013645</TD><TD>18.29800033569336</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>STAR</TD></TR>
+<TR><TD>437836906</TD><TD>83.633061035145</TD><TD>22.0144970266685</TD><TD>15.890700340270996</TD><TD>16.58300018310547</TD><TD>16.431400299072266</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>STAR</TD></TR>
+<TR><TD>437836908</TD><TD>83.628948</TD><TD>22.014862</TD><TD>16.652000427246094</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>STAR</TD></TR>
+<TR><TD>437836909</TD><TD>83.6341072888932</TD><TD>22.0155347221893</TD><TD>14.947999954223633</TD><TD>15.979000091552734</TD><TD>15.547100067138672</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>STAR</TD></TR>
+<TR><TD>437836910</TD><TD>83.629359</TD><TD>22.015772</TD><TD>17.44700050354004</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>STAR</TD></TR>
+<TR><TD>437836911</TD><TD>83.631111</TD><TD>22.015774</TD><TD>15.755999565124512</TD><TD>14.487000465393066</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>STAR</TD></TR>
+<TR><TD>437836915</TD><TD>83.629721</TD><TD>22.016808</TD><TD>13.883000373840332</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>STAR</TD></TR>
+<TR><TD>437836916</TD><TD>83.630195</TD><TD>22.017235</TD><TD>14.022000312805176</TD><TD>14.621999740600586</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>STAR</TD></TR>
+<TR><TD>437836921</TD><TD>83.630788</TD><TD>22.018076</TD><TD>15.585000038146973</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>STAR</TD></TR>
+<TR><TD>437836923</TD><TD>83.632709</TD><TD>22.018929</TD><TD>14.928000450134277</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>STAR</TD></TR>
+<TR><TD>719978500</TD><TD>83.6334433801323</TD><TD>22.0109848810673</TD><TD>17.4468994140625</TD><TD>18.117799758911133</TD><TD>17.843599319458008</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>4339.60009765625</TD><TD>-0.3940649926662445</TD><TD>-1.5711699724197388</TD><TD>1.0577900409698486</TD><TD>STAR</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

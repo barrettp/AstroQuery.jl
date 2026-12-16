@@ -60,6 +60,12 @@ withconfig(cache = false, timeout = 60) do
                                                        "obs_id" => "sdss_spectro_1323-52797-0012"]))
             @test length(found.obsid) == 1
             @test "spec-1323-52797-0012.fits" in twice(() -> products(mast, found)).productFilename
+            crab = AstroQuery.ICRSCoords(deg2rad(83.633), deg2rad(22.014))
+            for catalog in ("gaiadr3", "ps1dr2", "tic")
+                stars = twice(() -> query(mast, crab; catalog, radius = 0.005u"°", maxrec = 1000))
+                @test !isempty(stars.dist) && issorted(stars.dist)
+            end
+            @test "tmag" in twice(() -> columns(mast, "tic")).column
         end
 
         @testset "HEASARC" begin

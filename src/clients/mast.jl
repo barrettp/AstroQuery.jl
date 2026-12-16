@@ -1,14 +1,16 @@
 # Queries of MAST, the archive of space telescope data at STScI: its observations, their data
-# products and the files of those. The client is written with the public names of AstroQuery
-# only, so that it could be a package of its own.
+# products and the files of those, and the catalogues that it holds. The client is written with
+# the public names of AstroQuery only, so that it could be a package of its own.
 #
-# MAST is asked through the API of its portal, which takes a request written in JSON and can
-# answer with a VOTable.
+# MAST is asked for observations through the API of its portal, which takes a request written
+# in JSON and can answer with a VOTable. The catalogues are asked in ADQL, of a TAP service
+# for each collection of them.
 module MastClient
 
-using ..AstroQuery: AstroQuery, AbstractService, Cone, InvalidQuery, Mirrors, QueryTimeout,
-    RemoteServiceError, Request, Result, VO, VOTable, currenttimeout, perform, preferred,
-    products, query, region, servers, trymirrors
+using ..AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, Mirrors,
+    QueryTimeout, RemoteServiceError, Request, Result, VO, VOTable, catalogs, columns,
+    currenttimeout, istruncated, perform, preferred, products, query, region, servers, trymirrors,
+    withconfig
 using DataAPI: DataAPI
 using Unitful: @u_str
 
@@ -178,6 +180,332 @@ function ask(mast::Mast, service, params; maxrec = ROWLIMIT)
     end
 end
 
+# Catalogues
+
+# The collections of catalogues, each a TAP service of its own, with what it holds.
+const COLLECTIONS = [
+    "tic" => "TESS Input Catalog",
+    "gaiadr3" => "Gaia data release 3",
+    "ps1dr2" => "Pan-STARRS1 data release 2",
+    "ps1dr1" => "Pan-STARRS1 data release 1",
+    "hsc" => "Hubble Source Catalog, version 3",
+    "hscv2" => "Hubble Source Catalog, version 2",
+    "skymapperdr4" => "SkyMapper data release 4",
+    "3dhst" => "3D-HST",
+    "candels" => "CANDELS",
+    "deepspace" => "DEEPSPACE",
+    "goods" => "GOODS",
+    "ullyses" => "ULLYSES",
+    "classy" => "CLASSY",
+    "mast_catalogs" => "catalogues that MAST holds in one service",
+]
+
+# The collections whose service can ask quickly whether a position is in a circle. Of the
+# others, a place is asked for as ranges of right ascension and declination, and the rows
+# outside of it are left out here.
+const INDEXED = ("gaiadr3", "ps1dr2", "ps1dr1", "hsc", "hscv2", "skymapperdr4",
+                 "mast_catalogs")
+
+# TIC is too large for its service to search by position, but the portal finds what is in a
+# circle of it, and the rows are then asked for by their identifiers. This is the service of
+# the portal, and the most identifiers that are taken from it.
+const TICCONE = "Mast.Catalogs.Tic.Cone"
+const MOSTIDS = 10_000
+
+# The most rows that a service gives.
+const MOSTROWS = 100_000
+
+# The table of a collection that is asked unless another is named.
+const DEFAULTS = Dict("tic" => "dbo.CatalogRecord", "gaiadr3" => "dbo.gaia_source",
+                      "ps1dr2" => "dbo.MeanObjectView", "ps1dr1" => "dbo.MeanObjectView",
+                      "hsc" => "dbo.SumMagAper2CatView", "hscv2" => "dbo.SumMagAper2CatView",
+                      "skymapperdr4" => "dr4.master")
+
+const PS1 = (["objid", "ramean", "decmean", "ndetections", "gmeanpsfmag", "rmeanpsfmag",
+              "imeanpsfmag", "zmeanpsfmag", "ymeanpsfmag"], ("ramean", "decmean"))
+const HSC = (["matchid", "matchra", "matchdec", "numimages", "numvisits", "a_f606w",
+              "a_f814w", "ci", "targetname"], ("matchra", "matchdec"))
+
+# The usual columns of those tables, and the columns of their positions.
+const USUAL = Dict(
+    "tic" => (["id", "ra", "dec", "tmag", "vmag", "gaiamag", "teff", "logg", "rad", "mass",
+               "d", "plx", "pmra", "pmdec", "objtype"], ("ra", "dec")),
+    "gaiadr3" => (["source_id", "ra", "dec", "parallax", "pmra", "pmdec", "phot_g_mean_mag",
+                   "phot_bp_mean_mag", "phot_rp_mean_mag", "radial_velocity"], ("ra", "dec")),
+    "ps1dr2" => PS1, "ps1dr1" => PS1, "hsc" => HSC, "hscv2" => HSC,
+    "skymapperdr4" => (["object_id", "raj2000", "dej2000", "u_psf", "v_psf", "g_psf",
+                        "r_psf", "i_psf", "z_psf"], ("raj2000", "dej2000")))
+
+# The radius around an object in a catalogue, in degrees, unless one is given.
+const NEARBY = 10 / 3600
+
+# A catalogue by its name: the collection, and the table of it.
+struct Catalogue
+    collection::String
+    table::String
+end
+
+function Catalogue(name::Union{AbstractString,Symbol})
+    text = String(strip(String(name)))
+    parts = split(text, '.'; limit = 2)
+    collection = lowercase(parts[1])
+    any(c -> first(c) == collection, COLLECTIONS) || throw(InvalidQuery(
+        "not a catalogue of MAST: $(repr(text)); `catalogs(Mast())` lists the collections"))
+    table = length(parts) == 2 ? String(parts[2]) : get(DEFAULTS, collection, "")
+    isempty(table) && throw(InvalidQuery(
+        "name a table of $collection; " *
+        "`catalogs(Mast(); collection = $(repr(collection)))` lists them"))
+    occursin(r"^([A-Za-z][A-Za-z0-9_]*\.)?[A-Za-z][A-Za-z0-9_]*$", table) ||
+        throw(InvalidQuery("not the name of a table: $(repr(table))"))
+    occursin('.', table) || (table = "dbo." * table)
+    return Catalogue(collection, table)
+end
+
+Catalogue(name) = throw(InvalidQuery("not a catalogue of MAST: $(repr(name))"))
+
+isdefault(c::Catalogue) = lowercase(c.table) == lowercase(get(DEFAULTS, c.collection, ""))
+
+# Whether the columns of a table are known here.
+isknown(c::Catalogue) = isdefault(c) && haskey(USUAL, c.collection)
+
+# Send ADQL to the service of a collection.
+function ask(mast::Mast, collection::AbstractString, adql::AbstractString)
+    return withconfig(timeout = patience(mast)) do
+        trymirrors(mast.mirrors) do mirror
+            url = rstrip(mirror, '/') * "/vo-tap/api/v0.1/" * collection
+            query(VO.TAPService(url; name = "mast"), adql)
+        end
+    end
+end
+
+# The columns of the positions of a table: those of a usual table, or those that it marks.
+function positions(mast::Mast, catalogue::Catalogue)
+    isknown(catalogue) && return last(USUAL[catalogue.collection])
+    found = ask(mast, catalogue.collection,
+        "SELECT TOP 100 column_name, ucd FROM tap_schema.columns WHERE LOWER(table_name) = " *
+        "$(VO.literal(lowercase(catalogue.table))) AND ucd LIKE 'pos.eq.%meta.main%'")
+    marked(axis) = [String(c) for (c, u) in zip(found.column_name, found.ucd)
+                    if !ismissing(u) && startswith(u, "pos.eq.$axis;meta.main")]
+    ra, dec = marked("ra"), marked("dec")
+    (isempty(ra) || isempty(dec)) && throw(InvalidQuery(
+        "MAST marks no position in the table $(repr(catalogue.table)) to search by; " *
+        "use filters, or write the query in ADQL"))
+    # A table may mark several; the plain or the mean one is taken.
+    best(names, wanted) = names[something(findfirst(in(wanted), lowercase.(names)), 1)]
+    return (VO.columnname(best(ra, ("ra", "ramean", "matchra", "raj2000"))),
+            VO.columnname(best(dec, ("dec", "decmean", "matchdec", "dej2000"))))
+end
+
+# The columns to select: every one, or a list of names.
+function selection(asked, catalogue::Catalogue)
+    asked === :all && return "*"
+    asked === :usual && return isknown(catalogue) ? copy(first(USUAL[catalogue.collection])) : "*"
+    wanted = asked isa Union{AbstractString,Symbol} ? (asked,) : asked
+    chosen = String[VO.columnname(c) for c in wanted]
+    isempty(chosen) && throw(InvalidQuery("name the columns, or ask for :usual or :all"))
+    return unique!(chosen)
+end
+
+selected(columns::AbstractString) = columns
+selected(columns::Vector{String}) = join(columns, ", ")
+
+# The columns with those of the position among them, so that the distance can be found.
+with(columns::AbstractString, position) = columns
+with(columns::Vector{String}, position) = union(columns, position)
+
+# The radius, in degrees, of a circle that holds an area.
+reach(cone::Cone) = cone.radius
+reach(box::Box) = atand(hypot(tand(box.width / 2), tand(box.height / 2)))
+
+short(x) = round(x; digits = 8)
+
+# Conditions that hold for every position in an area, as ranges of the two coordinates.
+function ranges(area, ra, dec)
+    alpha, delta = rad2deg(area.center.ra), rad2deg(area.center.dec)
+    radius = reach(area)
+    south, north = max(delta - radius, -90.0), min(delta + radius, 90.0)
+    where = ["$dec BETWEEN $(short(south)) AND $(short(north))"]
+    # A circle that holds a pole has every right ascension.
+    abs(delta) + radius >= 90 && return where
+    half = asind(min(sind(radius) / cosd(delta), 1.0))
+    west, east = mod(alpha - half, 360), mod(alpha + half, 360)
+    push!(where, west <= east ? "$ra BETWEEN $(short(west)) AND $(short(east))" :
+                 "($ra >= $(short(west)) OR $ra <= $(short(east)))")
+    return where
+end
+
+checkarea(::Cone) = nothing
+checkarea(box::Box) = box.width < 180 && box.height < 180 ||
+    throw(InvalidQuery("a rectangle must be less than 180° wide and high"))
+
+# The services that can ask about a circle cannot all ask about a polygon, so a rectangle is
+# asked for as the circle that holds it.
+place(catalogue::Catalogue, area, ra, dec) = catalogue.collection in INDEXED ?
+    [VO.within(Cone(area.center, reach(area)); ra, dec)] : ranges(area, ra, dec)
+
+# Whether the service leaves out every row outside of an area, so that the rows asked for are
+# all in it.
+exact(catalogue::Catalogue, area) = area isa Cone && catalogue.collection in INDEXED
+
+# The distance of a position from the middle of an area, in degrees.
+function separation(area, ra, dec)
+    alpha, delta = rad2deg(area.center.ra), rad2deg(area.center.dec)
+    h = sind((dec - delta) / 2)^2 + cosd(dec) * cosd(delta) * sind((ra - alpha) / 2)^2
+    return 2 * asind(min(sqrt(h), 1.0))
+end
+
+# Whether a position is in an area. A rectangle is one on the plane that touches the sky at
+# its middle.
+inside(cone::Cone, ra, dec) = separation(cone, ra, dec) <= cone.radius
+
+function inside(box::Box, ra, dec)
+    alpha, delta = rad2deg(box.center.ra), rad2deg(box.center.dec)
+    towards = sind(delta) * sind(dec) + cosd(delta) * cosd(dec) * cosd(ra - alpha)
+    towards > 0 || return false
+    x = cosd(dec) * sind(ra - alpha) / towards
+    y = (cosd(delta) * sind(dec) - sind(delta) * cosd(dec) * cosd(ra - alpha)) / towards
+    return abs(x) <= tand(box.width / 2) && abs(y) <= tand(box.height / 2)
+end
+
+# A table of MAST as a result, with whether it was cut short.
+function result(found::Result, fields, data; truncated)
+    table = VOTable.Table(fields, AbstractVector[data...]; name = "catalog")
+    return Result(table; truncated, messages = AstroQuery.messages(found),
+                  resources = VOTable.resources(found))
+end
+
+everything(found::Result) = [found[j] for j in eachindex(VOTable.fields(found))]
+
+# The rows of a result that are in an area, nearest first and `limit` at most, with their
+# distances.
+function arrange(found::Result, area, ra, dec; limit, truncated)
+    fields = VOTable.fields(found)
+    names = [lowercase(f.name) for f in fields]
+    function column(name)
+        i = findfirst(==(lowercase(name)), names)
+        i === nothing && throw(InvalidQuery("the answer lacks the column $name"))
+        return found[i]
+    end
+    east, north = column(ra), column(dec)
+    rows = [i for i in eachindex(east) if !ismissing(east[i]) && !ismissing(north[i]) &&
+            inside(area, east[i], north[i])]
+    dist = Float64[separation(area, east[i], north[i]) for i in rows]
+    order = sortperm(dist)[1:min(end, limit)]
+    data = Any[dist[order]]
+    append!(data, [column[rows[order]] for column in everything(found)])
+    distance = VOTable.Field(; name = "dist", datatype = "double", unit = "deg",
+                             description = "distance from the middle of the place")
+    truncated |= length(rows) > limit
+    truncated && @warn "MAST may have more rows than were asked for" maxrec = limit
+    return result(found, [distance; fields], data; truncated)
+end
+
+# The identifiers of the stars of TIC in a circle that holds an area, and whether there may
+# be more than were taken.
+function identifiers(mast::Mast, area)
+    ra, dec = short(rad2deg(area.center.ra)), short(rad2deg(area.center.dec))
+    found = ask(mast, TICCONE, (; ra, dec, radius = short(reach(area))); maxrec = MOSTIDS)
+    isempty(found[1]) && return Int[], false
+    return Int[v isa Integer ? v : parse(Int, v) for v in found.ID if !ismissing(v)],
+           istruncated(found)
+end
+
+# A query of a catalogue, of an area or of the whole table.
+function search(mast::Mast, catalogue::Catalogue, area; columns, filters, maxrec)
+    limit = rowlimit(maxrec)
+    chosen = selection(columns, catalogue)
+    where = VO.conditions(filters)
+    # The rows asked of the service: those wanted, or, when it cannot tell which are in the
+    # area, all that it has near it.
+    asked, more, ra, dec = limit, false, "", ""
+    if area !== nothing
+        checkarea(area)
+        ra, dec = positions(mast, catalogue)
+        chosen = with(chosen, [ra, dec])
+        if catalogue.collection == "tic"
+            ids, more = identifiers(mast, area)
+            pushfirst!(where, "id IN ($(isempty(ids) ? "-1" : join(ids, ", ")))")
+            asked = MOSTROWS
+        else
+            prepend!(where, place(catalogue, area, ra, dec))
+            exact(catalogue, area) || (asked = MOSTROWS)
+        end
+    end
+    # A service says that there is more whenever no number of rows is asked, so it always is.
+    adql = "SELECT TOP $asked $(selected(chosen)) FROM $(catalogue.table)"
+    isempty(where) || (adql *= " WHERE " * join(where, " AND "))
+    found = ask(mast, catalogue.collection, adql)
+    full = length(found[1]) >= asked
+    area === nothing || return arrange(found, area, ra, dec; limit, truncated = more || full)
+    full && @warn "MAST may have more rows than were asked for" maxrec = limit
+    return result(found, VOTable.fields(found), everything(found); truncated = full)
+end
+
+checkwords(::Nothing) = String[]
+checkwords(word::AbstractString) = checkwords([word])
+function checkwords(words)
+    words isa AbstractVector && all(w -> w isa AbstractString && !isempty(strip(w)), words) ||
+        throw(InvalidQuery("words are a word or a list of words that are not empty"))
+    return String[lowercase(strip(w)) for w in words]
+end
+
+"""
+    catalogs(mast::Mast; collection, words) -> AstroQuery.Result
+
+The catalogues of MAST, with the columns `catalog` and `title`. Without a `collection`, those
+are the collections, such as `"tic"` or `"ps1dr2"`. With one, its tables, under the names
+that `catalog` takes, such as `"ps1dr2.dbo.StackObjectView"`.
+
+- `words`: a word, or a list of words, that each have to be in the name or the title of a
+  catalogue, whatever the case.
+
+```julia
+catalogs(Mast())
+catalogs(Mast(); collection = "ps1dr2", words = "stack")
+```
+"""
+function AstroQuery.catalogs(mast::Mast; collection = nothing, words = nothing)
+    wanted = checkwords(words)
+    names, titles = if collection === nothing
+        String[first(c) for c in COLLECTIONS], Union{Missing,String}[last(c) for c in COLLECTIONS]
+    else
+        name = lowercase(strip(String(collection)))
+        any(c -> first(c) == name, COLLECTIONS) || throw(InvalidQuery(
+            "not a collection of catalogues of MAST: $(repr(String(collection)))"))
+        found = ask(mast, name, "SELECT TOP 1000 table_name, description " *
+                    "FROM tap_schema.tables ORDER BY table_name")
+        rows = [i for (i, t) in enumerate(found.table_name)
+                if !startswith(lowercase(t), "tap_schema.")]
+        String["$name.$(found.table_name[i])" for i in rows],
+        Union{Missing,String}[found.description[i] for i in rows]
+    end
+    keep = [all(w -> occursin(w, lowercase("$n $(coalesce(t, ""))")), wanted)
+            for (n, t) in zip(names, titles)]
+    fields = [VOTable.Field(; name = "catalog", datatype = "char", arraysize = "*"),
+              VOTable.Field(; name = "title", datatype = "char", arraysize = "*")]
+    return Result(VOTable.Table(fields, AbstractVector[names[keep], titles[keep]];
+                                name = "catalogs"))
+end
+
+"""
+    columns(mast::Mast, catalog) -> AstroQuery.Result
+
+The columns of a catalogue of MAST, such as `"tic"` or `"ps1dr2.dbo.StackObjectView"`, with
+their `column`, `unit`, `ucd`, `datatype` and `description`.
+"""
+function AstroQuery.columns(mast::Mast, catalog)
+    catalogue = Catalogue(catalog)
+    found = ask(mast, catalogue.collection,
+        "SELECT TOP 2000 column_name, unit, ucd, datatype, description " *
+        "FROM tap_schema.columns WHERE LOWER(table_name) = " *
+        VO.literal(lowercase(catalogue.table)))
+    isempty(found[1]) && throw(InvalidQuery(
+        "MAST has no table $(repr(catalogue.table)) in $(catalogue.collection)"))
+    fields = copy(VOTable.fields(found))
+    fields[1] = VOTable.Field(; name = "column", datatype = "char", arraysize = "*")
+    return result(found, fields, everything(found); truncated = false)
+end
+
 # Observations
 
 """
@@ -199,10 +527,11 @@ Among the columns are `obsid`, by which [`products`](@ref) asks for files, `obs_
 
 A column or value that MAST cannot read throws [`InvalidQuery`](@ref AstroQuery.InvalidQuery).
 """
-function AstroQuery.queryobject(mast::Mast, name::String; kw...)
+function AstroQuery.queryobject(mast::Mast, name::String; catalog = nothing, kw...)
     object = String(strip(name))
     isempty(object) && throw(InvalidQuery("the name of an object cannot be empty"))
-    return AstroQuery.queryregion(mast, region(object; radius = RADIUS); kw...)
+    radius = catalog === nothing ? RADIUS : NEARBY * u"°"
+    return AstroQuery.queryregion(mast, region(object; radius); catalog, kw...)
 end
 
 """
@@ -210,10 +539,16 @@ end
 
 The observations that reach into a circle around `target`, which is an object name or
 coordinates. The other keywords are those of a query by name. A column `distance` says how
-far each observation is from the target, in arcseconds. MAST has no search of a rectangle.
+far each observation is from the target, in arcseconds. MAST has no search of a rectangle of
+observations. With a `catalog`, the rows of a catalogue are asked instead.
 """
-function AstroQuery.queryregion(mast::Mast, cone::Cone; filters = nothing, maxrec = ROWLIMIT)
-    ra = round(rad2deg(cone.center.ra); digits = 8)
+function AstroQuery.queryregion(mast::Mast, cone::Cone; catalog = nothing, columns = :usual,
+                                filters = nothing, maxrec = ROWLIMIT)
+    catalog === nothing ||
+        return search(mast, Catalogue(catalog), cone; columns, filters, maxrec)
+    columns === :usual || throw(InvalidQuery(
+        "columns are chosen of a catalogue; a query of observations gives all of them"))
+    ra =round(rad2deg(cone.center.ra); digits = 8)
     dec = round(rad2deg(cone.center.dec); digits = 8)
     radius = round(cone.radius; digits = 10)
     wanted = conditions(filters)
@@ -225,6 +560,38 @@ function AstroQuery.queryregion(mast::Mast, cone::Cone; filters = nothing, maxre
 end
 
 """
+    query(mast::Mast, target; radius, catalog, columns, filters, maxrec) -> AstroQuery.Result
+    query(mast::Mast, target; width, height, catalog, kw...)
+
+With a `catalog`, the rows of a catalogue in a circle or a rectangle around `target`, which
+is an object name or coordinates, the nearest first. A name alone finds those within
+10 arcseconds. The column `dist` is the distance of each row from the middle of the place, in
+degrees.
+
+```julia
+query(Mast(), "M 101"; catalog = "ps1dr2", radius = 0.01u"°", maxrec = 100)
+```
+
+- `catalog`: a collection, such as `"tic"`, `"gaiadr3"`, `"ps1dr2"`, `"hsc"` or
+  `"skymapperdr4"`, or a table of one, such as `"ps1dr2.dbo.StackObjectView"`, as
+  [`catalogs`](@ref AstroQuery.catalogs) lists them.
+- `columns`: the columns to select, a name or a list of names, `:usual`, the default, or
+  `:all`. The columns of the position are selected besides, as the distance is found from
+  them.
+- `filters`: conditions that a row has to meet, each a column and what it may hold: a value,
+  a list of values, a `(from, to)` pair of numbers, or a comparison such as `<(16)`.
+- `maxrec`: the most rows that are asked for, 50 000 by default. A result with that many is
+  returned with a warning, and `istruncated` is then `true`. The service does not sort by
+  distance, so these are not necessarily the nearest ones.
+"""
+function AstroQuery.queryregion(mast::Mast, box::Box; catalog = nothing, columns = :usual,
+                                filters = nothing, maxrec = ROWLIMIT)
+    catalog === nothing &&
+        throw(InvalidQuery("MAST has no search of a rectangle of observations; give a radius"))
+    return search(mast, Catalogue(catalog), box; columns, filters, maxrec)
+end
+
+"""
     query(mast::Mast; filters, maxrec) -> AstroQuery.Result
 
 The observations that meet the `filters`, wherever they are in the sky.
@@ -232,8 +599,19 @@ The observations that meet the `filters`, wherever they are in the sky.
 ```julia
 query(Mast(); filters = ["obs_collection" => "JWST", "t_min" => (59800, 59801)])
 ```
+
+With a `catalog`, the rows of a catalogue that meet the `filters`, or the first `maxrec` of
+them, with the `columns` asked for.
 """
-function AstroQuery.query(mast::Mast; filters = nothing, maxrec = ROWLIMIT)
+function AstroQuery.query(mast::Mast; catalog = nothing, columns = :usual, filters = nothing,
+                          maxrec = ROWLIMIT)
+    if catalog !== nothing
+        isempty(VO.conditions(filters)) && maxrec == ROWLIMIT && throw(InvalidQuery(
+            "a catalogue is too large to give all of it; add filters or maxrec"))
+        return search(mast, Catalogue(catalog), nothing; columns, filters, maxrec)
+    end
+    columns === :usual || throw(InvalidQuery(
+        "columns are chosen of a catalogue; a query of observations gives all of them"))
     wanted = conditions(filters)
     isempty(wanted) && throw(InvalidQuery(
         "say what to look for, as in filters = \"obs_collection\" => \"JWST\""))

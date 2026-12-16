@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with MAST VOTable encoder version 1.0 -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT TOP 100 column_name, ucd FROM tap_schema.columns WHERE LOWER(table_name) = 'dbo.stackobjectthin' AND ucd LIKE 'pos.eq.%meta.main%'"/>
+<TABLE>
+<FIELD name="column_name" datatype="char" arraysize="*">
+<DESCRIPTION>Column name</DESCRIPTION></FIELD>
+<FIELD name="ucd" datatype="char" arraysize="*">
+<DESCRIPTION>UCD of column if any</DESCRIPTION></FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>gra</TD><TD>pos.eq.ra;meta.main</TD></TR>
+<TR><TD>gdec</TD><TD>pos.eq.dec;meta.main</TD></TR>
+<TR><TD>rra</TD><TD>pos.eq.ra;meta.main</TD></TR>
+<TR><TD>rdec</TD><TD>pos.eq.dec;meta.main</TD></TR>
+<TR><TD>ira</TD><TD>pos.eq.ra;meta.main</TD></TR>
+<TR><TD>idec</TD><TD>pos.eq.dec;meta.main</TD></TR>
+<TR><TD>zra</TD><TD>pos.eq.ra;meta.main</TD></TR>
+<TR><TD>zdec</TD><TD>pos.eq.dec;meta.main</TD></TR>
+<TR><TD>yra</TD><TD>pos.eq.ra;meta.main</TD></TR>
+<TR><TD>ydec</TD><TD>pos.eq.dec;meta.main</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

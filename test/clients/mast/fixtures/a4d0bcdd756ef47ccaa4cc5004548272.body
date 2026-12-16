@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with MAST VOTable encoder version 1.0 -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT TOP 3 source_id, ra, dec, parallax, pmra, pmdec, phot_g_mean_mag, phot_bp_mean_mag, phot_rp_mean_mag, radial_velocity FROM dbo.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 210.80242917, 54.34875, 0.002777777777777778))"/>
+<TABLE>
+<FIELD name="source_id" datatype="long" ucd="meta.id">
+<DESCRIPTION>source id</DESCRIPTION></FIELD>
+<FIELD name="ra" datatype="double" unit="deg" ucd="pos.eq.ra;meta.main">
+<DESCRIPTION>barycentric right ascension of the source in icrs at the reference epoch</DESCRIPTION></FIELD>
+<FIELD name="dec" datatype="double" unit="deg" ucd="pos.eq.dec;meta.main">
+<DESCRIPTION>barycentric declination of the source in icrs at the reference epoch</DESCRIPTION></FIELD>
+<FIELD name="parallax" datatype="double" unit="mas" ucd="pos.parallax.trig">
+<DESCRIPTION>parallax</DESCRIPTION></FIELD>
+<FIELD name="pmra" datatype="double" unit="mas/yr" ucd="pos.pm;pos.eq.ra">
+<DESCRIPTION>proper motion in right ascension direction pmra* = pmra x cosde at the reference epoch</DESCRIPTION></FIELD>
+<FIELD name="pmdec" datatype="double" unit="mas/yr" ucd="pos.pm;pos.eq.dec">
+<DESCRIPTION>proper motion in declination direction at the reference epoch</DESCRIPTION></FIELD>
+<FIELD name="phot_g_mean_mag" datatype="float" unit="mag" ucd="phot.mag;stat.mean;em.opt">
+<DESCRIPTION>g band mean mag</DESCRIPTION></FIELD>
+<FIELD name="phot_bp_mean_mag" datatype="float" unit="mag" ucd="phot.mag;stat.mean;em.opt">
+<DESCRIPTION>bp band mean mag</DESCRIPTION></FIELD>
+<FIELD name="phot_rp_mean_mag" datatype="float" unit="mag" ucd="phot.mag;stat.mean;em.opt">
+<DESCRIPTION>rp band mean mag</DESCRIPTION></FIELD>
+<FIELD name="radial_velocity" datatype="float" unit="km/s" ucd="spect.dopplerveloc.opt">
+<DESCRIPTION>radial velocity</DESCRIPTION></FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>1609275081322912256</TD><TD>210.8022157479205</TD><TD>54.34892220972544</TD><TD>1.8567790809602773</TD><TD>-0.6794222603475734</TD><TD>0.8461227763954057</TD><TD>18.39895248413086</TD><TD>15.78219223022461</TD><TD>14.75683879852295</TD><TD></TD></TR>
+<TR><TD>1609275081322912000</TD><TD>210.8026210587316</TD><TD>54.349090935996685</TD><TD></TD><TD></TD><TD></TD><TD>19.351364135742188</TD><TD></TD><TD></TD><TD></TD></TR>
+<TR><TD>1609275081320939136</TD><TD>210.80208081253085</TD><TD>54.348260480414694</TD><TD>-1.000240479132285</TD><TD>0.44303997917129323</TD><TD>0.17442043752320233</TD><TD>18.508827209472656</TD><TD>16.52192497253418</TD><TD>15.632593154907227</TD><TD></TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

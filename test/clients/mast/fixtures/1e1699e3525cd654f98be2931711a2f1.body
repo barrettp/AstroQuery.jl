@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with MAST VOTable encoder version 1.0 -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT TOP 5 object_id, raj2000, dej2000, u_psf, v_psf, g_psf, r_psf, i_psf, z_psf FROM dr4.master WHERE 1 = CONTAINS(POINT('ICRS', raj2000, dej2000), CIRCLE('ICRS', 83.633, -22.014, 0.01))"/>
+<TABLE>
+<FIELD name="object_id" datatype="long" ucd="meta.id;meta.main">
+<DESCRIPTION>Global unique object ID in the master table.</DESCRIPTION></FIELD>
+<FIELD name="raj2000" datatype="double" unit="deg" ucd="pos.eq.ra;meta.main;stat.mean">
+<DESCRIPTION>Mean ICRS Right Ascension of the object</DESCRIPTION></FIELD>
+<FIELD name="dej2000" datatype="double" unit="deg" ucd="pos.eq.dec;meta.main;stat.mean">
+<DESCRIPTION>Mean ICRS Declination of the object</DESCRIPTION></FIELD>
+<FIELD name="u_psf" datatype="float" unit="mag" ucd="phot.mag;stat.mean">
+<DESCRIPTION>Weighted mean u-band PSF magnitude</DESCRIPTION></FIELD>
+<FIELD name="v_psf" datatype="float" unit="mag" ucd="phot.mag;stat.mean">
+<DESCRIPTION>Weighted mean v-band PSF magnitude</DESCRIPTION></FIELD>
+<FIELD name="g_psf" datatype="float" unit="mag" ucd="phot.mag;stat.mean">
+<DESCRIPTION>Weighted mean g-band PSF magnitude</DESCRIPTION></FIELD>
+<FIELD name="r_psf" datatype="float" unit="mag" ucd="phot.mag;stat.mean">
+<DESCRIPTION>Weighted mean r-band PSF magnitude</DESCRIPTION></FIELD>
+<FIELD name="i_psf" datatype="float" unit="mag" ucd="phot.mag;stat.mean">
+<DESCRIPTION>Weighted mean i-band PSF magnitude</DESCRIPTION></FIELD>
+<FIELD name="z_psf" datatype="float" unit="mag" ucd="phot.mag;stat.mean">
+<DESCRIPTION>Weighted mean z-band PSF magnitude</DESCRIPTION></FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>23468183</TD><TD>83.631564</TD><TD>-22.010431</TD><TD>14.36050033569336</TD><TD>13.981399536132812</TD><TD>13.03909969329834</TD><TD>12.809300422668457</TD><TD>12.721599578857422</TD><TD>12.72659969329834</TD></TR>
+<TR><TD>23468187</TD><TD>83.629093</TD><TD>-22.009136</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>17.472999572753906</TD><TD>17.425899505615234</TD></TR>
+<TR><TD>23468188</TD><TD>83.629284</TD><TD>-22.007481</TD><TD></TD><TD></TD><TD></TD><TD></TD><TD>17.95490074157715</TD><TD>17.430400848388672</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

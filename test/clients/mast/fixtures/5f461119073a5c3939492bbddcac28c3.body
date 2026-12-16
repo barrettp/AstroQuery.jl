@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with MAST VOTable encoder version 1.0 -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT TOP 20 source_id, ra, dec, parallax, pmra, pmdec, phot_g_mean_mag, phot_bp_mean_mag, phot_rp_mean_mag, radial_velocity FROM dbo.gaia_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 83.633, 22.014, 0.005))"/>
+<TABLE>
+<FIELD name="source_id" datatype="long" ucd="meta.id">
+<DESCRIPTION>source id</DESCRIPTION></FIELD>
+<FIELD name="ra" datatype="double" unit="deg" ucd="pos.eq.ra;meta.main">
+<DESCRIPTION>barycentric right ascension of the source in icrs at the reference epoch</DESCRIPTION></FIELD>
+<FIELD name="dec" datatype="double" unit="deg" ucd="pos.eq.dec;meta.main">
+<DESCRIPTION>barycentric declination of the source in icrs at the reference epoch</DESCRIPTION></FIELD>
+<FIELD name="parallax" datatype="double" unit="mas" ucd="pos.parallax.trig">
+<DESCRIPTION>parallax</DESCRIPTION></FIELD>
+<FIELD name="pmra" datatype="double" unit="mas/yr" ucd="pos.pm;pos.eq.ra">
+<DESCRIPTION>proper motion in right ascension direction pmra* = pmra x cosde at the reference epoch</DESCRIPTION></FIELD>
+<FIELD name="pmdec" datatype="double" unit="mas/yr" ucd="pos.pm;pos.eq.dec">
+<DESCRIPTION>proper motion in declination direction at the reference epoch</DESCRIPTION></FIELD>
+<FIELD name="phot_g_mean_mag" datatype="float" unit="mag" ucd="phot.mag;stat.mean;em.opt">
+<DESCRIPTION>g band mean mag</DESCRIPTION></FIELD>
+<FIELD name="phot_bp_mean_mag" datatype="float" unit="mag" ucd="phot.mag;stat.mean;em.opt">
+<DESCRIPTION>bp band mean mag</DESCRIPTION></FIELD>
+<FIELD name="phot_rp_mean_mag" datatype="float" unit="mag" ucd="phot.mag;stat.mean;em.opt">
+<DESCRIPTION>rp band mean mag</DESCRIPTION></FIELD>
+<FIELD name="radial_velocity" datatype="float" unit="km/s" ucd="spect.dopplerveloc.opt">
+<DESCRIPTION>radial velocity</DESCRIPTION></FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>3403818172572314624</TD><TD>83.63305926163925</TD><TD>22.014497367986387</TD><TD>0.5110426215408798</TD><TD>-11.513289248747304</TD><TD>2.3016691973172407</TD><TD>16.53007698059082</TD><TD>16.816368103027344</TD><TD>15.731657981872559</TD><TD></TD></TR>
+<TR><TD>3403818172572314496</TD><TD>83.63296313415506</TD><TD>22.01286257544558</TD><TD>1.1124183764777298</TD><TD>0.8521118257645262</TD><TD>3.5655701468150887</TD><TD>18.52222442626953</TD><TD>19.856061935424805</TD><TD>17.65431785583496</TD><TD></TD></TR>
+<TR><TD>3403818176867563264</TD><TD>83.63410759604245</TD><TD>22.015533909911742</TD><TD>0.03328149762588889</TD><TD>2.291193876155135</TD><TD>-5.381691264826657</TD><TD>15.61591911315918</TD><TD>16.054595947265625</TD><TD>14.867430686950684</TD><TD></TD></TR>
+<TR><TD>3403818172572315136</TD><TD>83.63379720510918</TD><TD>22.011502965868782</TD><TD>0.42808979193953467</TD><TD>-1.301885393001223</TD><TD>-2.2200096427129097</TD><TD>16.946640014648438</TD><TD>17.621685028076172</TD><TD>16.247268676757812</TD><TD></TD></TR>
+<TR><TD>3403818176867564672</TD><TD>83.6334358060297</TD><TD>22.010989636184103</TD><TD>-0.05485900939225903</TD><TD>0.808604716596975</TD><TD>-0.543610917212629</TD><TD>18.00434112548828</TD><TD>18.06344985961914</TD><TD>16.91529655456543</TD><TD></TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>
