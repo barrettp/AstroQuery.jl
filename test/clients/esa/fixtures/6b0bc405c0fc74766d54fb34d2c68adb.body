@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT DISTANCE(POINT(&#039;ICRS&#039;, s_ra, s_dec), POINT(&#039;ICRS&#039;, 83.63308, 22.01447)) AS dist, obs_id, target_name, s_ra, s_dec, instrument_name, t_min, t_exptime, obs_release_date, access_estsize, access_url FROM ivoa.obscore WHERE 1 = INTERSECTS(CIRCLE(&#039;ICRS&#039;, 83.63308, 22.01447, 0.01), s_region) ORDER BY dist"><![CDATA[SELECT DISTANCE(POINT('ICRS', s_ra, s_dec), POINT('ICRS', 83.63308, 22.01447)) AS dist, obs_id, target_name, s_ra, s_dec, instrument_name, t_min, t_exptime, obs_release_date, access_estsize, access_url FROM ivoa.obscore WHERE 1 = INTERSECTS(CIRCLE('ICRS', 83.63308, 22.01447, 0.01), s_region) ORDER BY dist]]></INFO>
+<INFO name="JOBID" value="856d57b5-f963-11f1-ace5-0050568029cf-O"><![CDATA[856d57b5-f963-11f1-ace5-0050568029cf-O]]></INFO>
+
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD arraysize="11" datatype="char" name="obs_id"/>
+<FIELD arraysize="20" datatype="char" name="target_name"/>
+<FIELD datatype="double" name="s_ra"/>
+<FIELD datatype="double" name="s_dec"/>
+<FIELD arraysize="9" datatype="char" name="instrument_name"/>
+<FIELD datatype="double" name="t_min"/>
+<FIELD datatype="double" name="t_exptime"/>
+<FIELD arraysize="*" datatype="char" name="obs_release_date"/>
+<FIELD datatype="long" name="access_estsize"/>
+<FIELD arraysize="*" datatype="char" name="access_url"/>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AAA+/57UsGu38TExMjAwMjkwMDA0Q3JhYgAAAAAAAAAAAAAAAAAAAABAVOiEb9FJ
+M0A2A7ZFocrBSUJJUwAAAAAAQOvKkL26ClJA5fkAAAAAAAAAABMyMDE0LTEwLTE2
+IDAwOjAwOjAwAAAAAAAaphsAAABOaHR0cHM6Ly9pc2xhLmVzYWMuZXNhLmludC90
+YXAvZGF0YT9yZXRyaWV2YWxfdHlwZT1TQ1cmYjJKemFXUTlNVEV5TURBeU9UQXdN
+RFE9AAA+/57UsGu38TExMjAwMjkwMDAzQ3JhYgAAAAAAAAAAAAAAAAAAAABAVOiE
+b9FJM0A2A7ZFocrBSUJJUwAAAAAAQOvJNn1rZapA5fkAAAAAAAAAABMyMDE0LTEw
+LTA0IDAwOjAwOjAwAAAAAAAZy5kAAABOaHR0cHM6Ly9pc2xhLmVzYWMuZXNhLmlu
+dC90YXAvZGF0YT9yZXRyaWV2YWxfdHlwZT1TQ1cmYjJKemFXUTlNVEV5TURBeU9U
+QXdNRE09AAA+/57UsGu38TExMjAwMjkwMDAyQ3JhYgAAAAAAAAAAAAAAAAAAAABA
+VOiEb9FJM0A2A7ZFocrBSUJJUwAAAAAAQOvHWaqjrRlA5fkAAAAAAAAAABMyMDE0
+LTEwLTAxIDAwOjAwOjAwAAAAAAAa108AAABOaHR0cHM6Ly9pc2xhLmVzYWMuZXNh
+LmludC90YXAvZGF0YT9yZXRyaWV2YWxfdHlwZT1TQ1cmYjJKemFXUTlNVEV5TURB
+eU9UQXdNREk9AAA+/57UsGu38TExMjAwMjkwMDAxQ3JhYgAAAAAAAAAAAAAAAAAA
+AABAVOiEb9FJM0A2A7ZFocrBSUJJUwAAAAAAQOvGObjPv8ZA5fkAAAAAAAAAABMy
+MDE0LTA5LTAxIDAwOjAwOjAwAAAAAAAbaD8AAABOaHR0cHM6Ly9pc2xhLmVzYWMu
+ZXNhLmludC90YXAvZGF0YT9yZXRyaWV2YWxfdHlwZT1TQ1cmYjJKemFXUTlNVEV5
+TURBeU9UQXdNREU9AAA+/57UsGu38TExMjAwMjkwMDA1Q3JhYgAAAAAAAAAAAAAA
+AAAAAABAVOiEb9FJM0A2A7ZFocrBSUJJUwAAAAAAQOvOcbEcbR5A5RgAAAAAAAAA
+ABMyMDE0LTExLTA4IDAwOjAwOjAwAAAAAAAcAHUAAABOaHR0cHM6Ly9pc2xhLmVz
+YWMuZXNhLmludC90YXAvZGF0YT9yZXRyaWV2YWxfdHlwZT1TQ1cmYjJKemFXUTlN
+VEV5TURBeU9UQXdNRFU9
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>

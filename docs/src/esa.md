@@ -3,10 +3,10 @@
 The science archives of the [European Space Agency](https://www.cosmos.esa.int/) hold the
 data of its missions. The client, [`Esa`](@ref AstroQuery.Esa), is part of AstroQuery. It
 asks the archive of one mission, chosen by its name: `"hubble"` for the Hubble Space
-Telescope, `"euclid"` for Euclid, or `"xmm"` for XMM-Newton. It finds the observations by
-place, the catalogues of
-the missions by place or by what the rows hold, lists the tables and their columns, and
-downloads the files of the observations that are public.
+Telescope, `"euclid"` for Euclid, `"xmm"` for XMM-Newton, or `"integral"` for INTEGRAL. It
+finds the observations by place, the catalogues of the missions by place or by what the
+rows hold, lists the tables and their columns, and downloads the files of the observations
+that are public.
 
 ```julia
 using AstroQuery, SkyCoords, Unitful
@@ -14,6 +14,7 @@ using AstroQuery, SkyCoords, Unitful
 hubble = Esa("hubble")
 euclid = Esa("euclid")
 xmm = Esa("xmm")
+integral = Esa("integral")
 ```
 
 The archives of the other missions are not here yet.
@@ -21,9 +22,9 @@ The archives of the other missions are not here yet.
 ## Observations
 
 A query asks the table of observations of the mission for the rows whose footprint meets the
-place, nearest first. That of Hubble and Euclid is `ivoa.ObsCore`, and that of XMM-Newton is
-its own, see [XMM-Newton](@ref). The rows have with the column `dist`, the distance in degrees of the position of
-the row from the middle of the place. A name alone finds those that meet a circle of 10
+place, nearest first. That of Hubble and Euclid is `ivoa.ObsCore`; for the others see
+[XMM-Newton](@ref) and [INTEGRAL](@ref). The rows have the column `dist`, the distance in
+degrees of the position of the row from the middle of the place. A name alone finds those that meet a circle of 10
 arcseconds around the object:
 
 ```julia
@@ -73,6 +74,30 @@ each time it was seen.
 ```julia
 query(xmm, "Crab"; radius = 0.1u"°", catalog = "xsa.v_epic_source_cat",
       columns = ["iauname", "ra", "dec"], maxrec = 10)
+```
+
+## INTEGRAL
+
+The observations of INTEGRAL, the gamma-ray observatory, are in `ivoa.obscore`, a row for
+each. Its instruments see a wide part of the sky: a place is searched by a circle of 12
+degrees around where the satellite pointed, so that a query finds every observation that may
+hold the object, many of them aimed far from it, the nearest first:
+
+```julia
+query(integral, "Cyg X-1"; maxrec = 10)
+query(integral; filters = "target_name" => "Crab", columns = ["obs_id", "t_min", "t_exptime"],
+      maxrec = 10)
+```
+
+The usual columns are `obs_id`, `target_name`, `s_ra`, `s_dec`, `instrument_name`, `t_min`
+(a modified Julian date), `t_exptime` (in seconds), `obs_release_date`, `access_estsize` (in
+kilobytes) and `access_url`. The other tables of the archive, such as the catalogue of
+sources `ila.cat_source` or the pointings `ila.science_window`, are searched by their
+columns `ra` and `dec`:
+
+```julia
+query(integral, "Crab"; radius = 1u"°", catalog = "ila.cat_source",
+      columns = ["name", "ra", "dec"])
 ```
 
 ## Filters, and the whole table
@@ -147,6 +172,14 @@ found = query(xmm, "Crab"; maxrec = 1)
 download(xmm, found.access_url[1] * "&level=PPS&instname=OM", "optical.tar")
 ```
 
+The `access_url` of INTEGRAL gets all the data of an observation in a zip archive, which may
+be gigabytes; `access_estsize` says about how many kilobytes:
+
+```julia
+found = query(integral, "Crab"; columns = ["obs_id", "access_estsize", "access_url"], maxrec = 1)
+download(integral, found.access_url[1], "integral.zip")
+```
+
 Mind the size: a mosaic of Euclid is hundreds of megabytes. There is no login, so the data
 that are not yet public cannot be had.
 
@@ -166,15 +199,15 @@ result = fetch(job)
 ## Settings
 
 The addresses of the TAP services are those of `servers("hubble"; kind = "tap")`, and
-likewise for `"euclid"` and `"xmm"`. Choose others with `Esa("hubble"; mirrors = ...)`, or for
-good with the preferences `hubble`, `euclid` and `xmm`. A query can take a while, and the client
+likewise for `"euclid"`, `"xmm"` and `"integral"`. Choose others with `Esa("hubble"; mirrors = ...)`, or for
+good with the preferences `hubble`, `euclid`, `xmm` and `integral`. A query can take a while, and the client
 waits for up to five minutes for the answer. The servers of ESA sometimes answer with
 status 408 when a connection that they had let go of is used, and the request is then made
 again.
 
 ## Not there yet
 
-The other missions, the cutouts of Euclid, the spectra and the other products that have
+The other missions, the light curves, spectra and mosaics of INTEGRAL, the cutouts of Euclid, the spectra and the other products that have
 a service of their own, and the data that need a login.
 
 ## Reference

@@ -1,13 +1,15 @@
 # Queries of the science archives of the European Space Agency: the observations of the Hubble
-# Space Telescope and of XMM-Newton, and the data products and catalogues of Euclid. The
-# client is written with the public names of AstroQuery only, so that it could be a package of
-# its own.
+# Space Telescope, of XMM-Newton and of INTEGRAL, and the data products and catalogues of
+# Euclid. The client is written with the public names of AstroQuery only, so that it could be
+# a package of its own.
 #
 # Each mission has a TAP service of the same kind, but not the same tables. Hubble and Euclid
 # have `ivoa.ObsCore`, one row for each product, with its footprint and the address of its
 # file, and mark the columns of a position. XMM-Newton has a table of its own with a row for
 # each observation and no address, so the client makes one, and names its positions `ra` and
-# `dec` without marking them. There is no login, so what is not public cannot be had.
+# `dec` without marking them. INTEGRAL has an `ivoa.obscore` with a row for each observation,
+# whose position is not marked either; its other tables name theirs `ra` and `dec`. There is
+# no login, so what is not public cannot be had.
 module EsaClient
 
 using ..AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, Mirrors, Request,
@@ -56,7 +58,11 @@ const MISSIONS = (
     xmm = Mission("xsa.v_public_observations", "ra", "dec", "observation_fov_scircle",
         ["observation_id", "target", "ra", "dec", "revolution", "start_utc", "end_utc",
          "duration", "with_science", "access_url"],
-        Dict("access_url" => XMMADDRESS), Names()))
+        Dict("access_url" => XMMADDRESS), Names()),
+    integral = Mission("ivoa.obscore", "s_ra", "s_dec", "s_region",
+        ["obs_id", "target_name", "s_ra", "s_dec", "instrument_name", "t_min", "t_exptime",
+         "obs_release_date", "access_estsize", "access_url"],
+        Dict{String,String}(), Names()))
 
 # The radius around an object, in degrees, for a query that names none: ten arcseconds.
 const RADIUS = 10 / 3600
@@ -68,11 +74,11 @@ const TIMEOUT = 300.0
     Esa(mission = "hubble"; mirrors)
 
 The science archive of a mission of the European Space Agency: `"hubble"` for the Hubble
-Space Telescope, `"euclid"` for Euclid, or `"xmm"` for XMM-Newton. A query answers with rows
-of a table: by default the observations, with the address of their data in the column
-`access_url`. For Hubble and Euclid that is `ivoa.ObsCore`, a row for each product, and for
-XMM-Newton `xsa.v_public_observations`, a row for each observation. `download` gets the
-files:
+Space Telescope, `"euclid"` for Euclid, `"xmm"` for XMM-Newton, or `"integral"` for
+INTEGRAL. A query answers with rows of a table: by default the observations, with the
+address of their data in the column `access_url`. For Hubble and Euclid that is
+`ivoa.ObsCore`, a row for each product, and for XMM-Newton `xsa.v_public_observations` and
+for INTEGRAL `ivoa.obscore`, a row for each observation. `download` gets the files:
 
 ```julia
 using AstroQuery, SkyCoords, Unitful
@@ -87,11 +93,14 @@ query(euclid, field; catalog = "q1.mer_catalogue", radius = 0.005u"°", maxrec =
 
 xmm = Esa("xmm")
 query(xmm, "Crab"; maxrec = 10)
+
+integral = Esa("integral")
+query(integral, "Cyg X-1"; maxrec = 10)
 ```
 
 The `mirrors` are the addresses of the TAP service of the mission, by default the ones that
 `servers(mission; kind = "tap")` lists. Set the preference of AstroQuery that is named after
-the mission, `hubble`, `euclid` or `xmm`, to use others.
+the mission, `hubble`, `euclid`, `xmm` or `integral`, to use others.
 
 Only public data can be had, as there is no login: a row of the observations of Hubble has
 its `obs_release_date`, and one of Euclid its `obs_collection`, the release that holds it.
@@ -251,12 +260,13 @@ coordinates, the nearest first. A name is resolved with
 position of each row from the middle of the place.
 
 - `catalog`: the table, as [`catalogs`](@ref AstroQuery.catalogs) names it. Unless another
-  is chosen it is that of the observations, `"ivoa.ObsCore"` for Hubble and Euclid and
-  `"xsa.v_public_observations"` for XMM-Newton, of which the rows are those whose footprint
-  meets the place. In another table, such as `"q1.mer_catalogue"` of Euclid or
+  is chosen it is that of the observations, `"ivoa.ObsCore"` for Hubble and Euclid,
+  `"xsa.v_public_observations"` for XMM-Newton and `"ivoa.obscore"` for INTEGRAL, of which
+  the rows are those whose footprint meets the place. In another table, such as
+  `"q1.mer_catalogue"` of Euclid or
   `"hsc.hubble_sc"` of Hubble, the rows are those whose position is in the place, where the
   position is that which the archive marks as such in the columns of the table, or for
-  XMM-Newton the columns `ra` and `dec`.
+  XMM-Newton and INTEGRAL the columns `ra` and `dec`.
 - `columns`: the columns to select, a name or a list of names, `:usual`, the default, or
   `:all`. [`columns`](@ref AstroQuery.columns) lists them. The usual ones of the observations
   of Hubble are `obs_id`, `target_name`, `s_ra`, `s_dec`, `instrument_name`,
@@ -265,7 +275,10 @@ position of each row from the middle of the place.
   `obs_collection`, `s_ra`, `s_dec`, `instrument_name`, `filter`, `dataproduct_type`,
   `calib_level` and `access_url`; those of XMM-Newton are `observation_id`, `target`, `ra`,
   `dec`, `revolution`, `start_utc`, `end_utc`, `duration` (in seconds), `with_science` and
-  `access_url`. Of another table the usual ones are all of them.
+  `access_url`; those of INTEGRAL are `obs_id`, `target_name`, `s_ra`, `s_dec`,
+  `instrument_name`, `t_min` (a modified Julian date), `t_exptime` (in seconds),
+  `obs_release_date`, `access_estsize` (in kilobytes) and `access_url`. Of another table the
+  usual ones are all of them.
 - `filters`: conditions that a row has to meet, each a column and what it may hold: a value,
   a list of values, a `(from, to)` pair of numbers for a range, or a comparison such as
   `>(600)`, e.g., `["instrument_name" => "ACS/WFC", "calib_level" => 3]`.
@@ -408,13 +421,14 @@ Download a file of the archive, such as an `access_url` of a query of the observ
 in `.zip` is a good one for them, and those of Euclid are FITS files. The address of an
 observation of XMM-Newton is that of all its data, in a tar archive, which may be large; add
 to it what the data service of XMM-Newton takes to get less, such as
-`"&level=PPS&instname=OM"`.
+`"&level=PPS&instname=OM"`. That of an observation of INTEGRAL is of all its data, in a zip
+archive, whose size in kilobytes is about the `access_estsize`.
 
 The keywords are those of
 [`download`](@ref Base.download(::AstroQuery.Request, ::AbstractString)): a file that is
 there is kept, and a download that stopped is taken up again, so calling this again finishes
 what is missing. Mind the size: a mosaic of Euclid, or an observation of XMM-Newton, is
-hundreds of megabytes.
+hundreds of megabytes, and one of INTEGRAL may be gigabytes.
 """
 Base.download(esa::Esa, url::AbstractString, path::AbstractString; kw...) =
     download(Request("GET", checkaddress(url)), path; kw...)
@@ -425,8 +439,8 @@ Base.download(esa::Esa, url::AbstractString, path::AbstractString; kw...) =
 Download several files of Euclid into `folder`, each under its own name: `data` is a vector
 of addresses, or a result of a query that has the column `access_url`, of which everything is
 got. What is listed twice is got once, and two of one name are refused. The addresses of
-Hubble and XMM-Newton do not name their files, and are downloaded one by one into paths of
-your own.
+Hubble, XMM-Newton and INTEGRAL do not name their files, and are downloaded one by one into
+paths of your own.
 """
 function Base.download(esa::Esa, urls::AbstractVector{<:AbstractString},
                        folder::AbstractString; kw...)

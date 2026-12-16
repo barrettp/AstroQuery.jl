@@ -1,6 +1,6 @@
 # Services
 
-SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, JPL Horizons and SBDB, the filters of the SVO, the archive of NOIRLab, the NASA Exoplanet Archive and the archives of Hubble, Euclid and XMM-Newton have clients. The others are planned, and their order may change.
+SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, JPL Horizons and SBDB, the filters of the SVO, the archive of NOIRLab, the NASA Exoplanet Archive and the archives of Hubble, Euclid, XMM-Newton and INTEGRAL have clients. The others are planned, and their order may change.
 
 ## First release
 
@@ -21,7 +21,7 @@ to write them:
 - [ESO](eso.md): its reduced and raw data, by the footprint, its catalogues, and the files of its datasets.
 - [SDSS](sdss.md): its photometric objects and spectra by position, any table of its database, and the files of spectra.
 - [NASA Exoplanet Archive](exoplanets.md): the confirmed planets and their stars, by name or by position, and its other tables.
-- [ESA](esa.md): the observations and catalogues of the archives of Hubble, Euclid and XMM-Newton, by place, and the files of the observations.
+- [ESA](esa.md): the observations and catalogues of the archives of Hubble, Euclid, XMM-Newton and INTEGRAL, by place, and the files of the observations.
 - [SkyView](skyview.md): the surveys of SkyView, and the addresses and files of images of any place and size cut out of them.
 - [CADC](cadc.md): the observations of its collections, such as those of CFHT, JCMT and Gemini, by the footprint, and their files.
 - [JPL Horizons](horizons.md): where the bodies of the Solar System are: ephemerides, positions and velocities, and orbital elements.
