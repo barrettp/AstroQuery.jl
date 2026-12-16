@@ -9,7 +9,7 @@ module SdssClient
 
 using ..AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, Mirrors,
     RemoteServiceError, Request, Result, VO, VOTable, currenttimeout, perform, preferred,
-    products, query, region, servers, trymirrors, withconfig
+    products, query, readcsv, region, servers, trymirrors, withconfig
 using DataAPI: DataAPI
 using Unitful: @u_str
 using URIs: URIs
@@ -77,80 +77,8 @@ end
 
 Base.show(io::IO, sdss::Sdss) = print(io, "Sdss(", repr(sdss.release), ")")
 
-# Reading the answer, which is CSV
-
-# The rows of a CSV text, of which a field may be quoted, with `""` for a quote, and then
-# hold commas and new lines.
-function csvrows(text::AbstractString)
-    rows = Vector{String}[]
-    row, field = String[], IOBuffer()
-    quoted, started = false, false
-    chars = collect(text)
-    i = 1
-    endrow() = (push!(row, String(take!(field))); push!(rows, row))
-    while i <= length(chars)
-        c = chars[i]
-        if quoted
-            if c != '"'
-                write(field, c)
-            elseif i < length(chars) && chars[i+1] == '"'
-                write(field, '"')
-                i += 1
-            else
-                quoted = false
-            end
-        elseif c == '"'
-            quoted = started = true
-        elseif c == ','
-            push!(row, String(take!(field)))
-            started = true
-        elseif c == '\n' || c == '\r'
-            c == '\r' && i < length(chars) && chars[i+1] == '\n' && (i += 1)
-            if started || !isempty(row)
-                endrow()
-            end
-            row, started = String[], false
-        else
-            write(field, c)
-            started = true
-        end
-        i += 1
-    end
-    (started || !isempty(row)) && endrow()
-    return rows
-end
-
-const REAL = r"^[+-]?([0-9]+\.?[0-9]*|\.[0-9]+)([eE][+-]?[0-9]+)?$"
-
-# A column of text as integers, reals or text, whichever it holds. An empty cell is missing.
-# A whole number that is too large for an integer keeps its digits, as text.
-function typed(cells::Vector{String})
-    present = filter(!isempty, cells)
-    type, datatype = if all(c -> tryparse(Int64, c) !== nothing, present)
-        Int64, "long"
-    elseif all(c -> occursin(REAL, c), present) &&
-           !any(c -> occursin(r"^[+-]?[0-9]{19,}$", c), present)
-        Float64, "double"
-    else
-        String, "char"
-    end
-    values = Union{Missing,type}[isempty(c) ? missing : type === String ? c : parse(type, c)
-                                 for c in cells]
-    return values, datatype
-end
-
-# The table that CSV text holds, below the line that names it.
-function readcsv(text::AbstractString; name = "result")
-    lines = csvrows(replace(text, r"\A\s*#[^\n]*\n" => ""))
-    isempty(lines) && return nothing
-    names, rows = lines[1], lines[2:end]
-    all(r -> length(r) == length(names), rows) || return nothing
-    columns = [typed(String[row[j] for row in rows]) for j in eachindex(names)]
-    fields = [VOTable.Field(; name = names[j], datatype = columns[j][2],
-                            arraysize = columns[j][2] == "char" ? "*" : "")
-              for j in eachindex(names)]
-    return VOTable.Table(fields, AbstractVector[first(c) for c in columns]; name)
-end
+# Reading the answer, which is CSV below a line that names it
+readtable(text::AbstractString) = readcsv(replace(text, r"\A\s*#[^\n]*\n" => ""))
 
 # Sending it and reading the answer
 
@@ -190,7 +118,7 @@ function ask(sdss::Sdss, sql; maxrec = nothing)
                               cache = "sdss", repeatable = true,
                               timeout = max(currenttimeout(), TIMEOUT))
             response = perform(request; check = false, cacheif = iscsv)
-            table = readcsv(judge(request, response))
+            table = readtable(judge(request, response))
             table === nothing && throw(RemoteServiceError(string(request.url), response.status,
                 "SkyServer answered with a table that cannot be read"))
             table

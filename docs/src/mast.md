@@ -4,7 +4,8 @@
 holds the data of HST, JWST, TESS, Kepler and other missions. Its client,
 [`Mast`](@ref AstroQuery.Mast), is part of AstroQuery. It finds observations, lists their
 files and downloads them. It also searches the catalogues that MAST holds, such as the TESS
-Input Catalog, Gaia, Pan-STARRS and the Hubble Source Catalog.
+Input Catalog, Gaia, Pan-STARRS and the Hubble Source Catalog, and the records of single
+missions, such as Hubble and JWST.
 
 !!! note "Public data, and a slow service"
     There is no login yet, so only public data can be had. MAST can take minutes over a
@@ -81,6 +82,47 @@ columns(mast, "tic")
     then asked for by their identifiers. The services do not sort by distance: a result that
     was cut short at `maxrec` rows is not necessarily of the nearest ones.
 
+## Missions
+
+Some missions have records of their own, with many more columns than the observations of
+MAST: the gratings and apertures of Hubble, the exposure types of JWST, the targets of IUE.
+`missions` lists them. Ask one with `mission`, by a name or a place:
+
+```julia
+query(mast, "M 101"; mission = "hst")                        # within 3 arcminutes
+query(mast, "M 101"; mission = "jwst", radius = 0.1u"°",
+      filters = "instrume" => "MIRI", maxrec = 100)
+query(mast; mission = "hst", filters = ["sci_pep_id" => 8591,
+                                        "sci_actual_duration" => >=(500)])
+```
+
+The missions are `"hst"`, `"jwst"`, `"iue"`, `"roman"`, `"ullyses"` and `"classy"`. A
+search of a place reaches 30 arcminutes at most, and there is none of a rectangle. Its rows
+come nearest first, with the column `ang_sep`, the distance in arcminutes. Without a place,
+a query needs `filters` or a `maxrec`.
+
+A filter holds a value, a list of values, a `(from, to)` pair or a comparison such as
+`<(16)`, `<=`, `>` or `>=`. A value may be a date. In text, `*` stands for any characters,
+and a leading `!` leaves out what follows. A value cannot hold a comma, as MAST reads one
+as a list.
+
+`columns` takes `:usual`, the default, `:all` or names. The column that names a data set,
+such as `sci_data_set_name` of Hubble, is always selected. The columns of a mission are
+listed with what they hold:
+
+```julia
+columns(mast; mission = "hst")
+```
+
+The files of data sets are listed by [`products`](@ref), from a result of a query or the
+names of data sets, and `download` takes the table:
+
+```julia
+found = query(mast, "M 101"; mission = "iue", radius = 0.05u"°", maxrec = 2)
+files = products(mast, found; mission = "iue")
+download(mast, files.dataURI[1:1], "data")
+```
+
 ## Data products
 
 [`products`](@ref) lists the files of observations, given as a result of a query, an `obsid`
@@ -114,8 +156,8 @@ Choose another address with `Mast(mirrors = ...)`, or for good with the preferen
 
 ## Not there yet
 
-The searches of single missions, image cutouts, the addresses of data in the cloud and
-logins.
+Image cutouts, the addresses of data in the cloud and logins. The searches of TESS and
+Kepler targets have no API of this kind.
 
 ## Acknowledgement
 
@@ -132,6 +174,8 @@ AstroQuery.query(::AstroQuery.Mast)
 AstroQuery.queryregion(::AstroQuery.Mast, ::AstroQuery.Box)
 AstroQuery.catalogs(::AstroQuery.Mast)
 AstroQuery.columns(::AstroQuery.Mast, ::Any)
+AstroQuery.missions(::AstroQuery.Mast)
+AstroQuery.columns(::AstroQuery.Mast)
 AstroQuery.products(::AstroQuery.Mast, ::Any)
 Base.download(::AstroQuery.Mast, ::AbstractString, ::AbstractString)
 Base.download(::AstroQuery.Mast, ::AbstractVector{<:AbstractString}, ::AbstractString)

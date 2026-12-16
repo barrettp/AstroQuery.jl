@@ -66,7 +66,7 @@ end
     end
 
     @testset "reading a table" begin
-        read = SdssClient.readcsv
+        read = SdssClient.readtable
         table = read("#Table1\na,b,c,d,e\n1,2.5,\"x,y\",,12345678901234567890\n" *
                      "2,3,\"say \"\"hi\"\"\r\nthere\",,7\n")
         @test [f.datatype for f in VOTable.fields(table)] ==

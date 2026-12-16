@@ -1,0 +1,4 @@
+headers = [["content-type", "text/plain"], ["content-disposition", "inline; filename=export.txt"]]
+method = "POST"
+status = 200
+url = "https://mast.stsci.edu/search/jwst/api/v0.1/search"

@@ -23,7 +23,7 @@ function usednames(path)
 end
 
 if isdefined(Base, :ispublic)
-    @testset "$client" for client in ("simbad.jl", "vizier.jl", "mast.jl",
+    @testset "$client" for client in ("simbad.jl", "vizier.jl", "mast.jl", "missions.jl",
                                       "heasarc.jl", "gaia.jl", "ned.jl", "irsa.jl", "nrao.jl",
                                       "casda.jl", "alma.jl", "eso.jl", "sdss.jl", "exoplanets.jl", "esa.jl", "skyview.jl")
         used = usednames(joinpath(@__DIR__, "..", "..", "src", "clients", client))
