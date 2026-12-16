@@ -1,0 +1,10 @@
+[
+{ "ID":"CDS/J/A+A/578/L6/list", "obs_title":"Polarized images of MWC758 (Benisty+, 2015) (list)", "nb_rows":"2", "obs_regime":"Optical", "dataproduct_type":"catalog"},
+{ "ID":"CDS/J/A+A/611/A74/list", "obs_title":"Angular differential imaging of MCW 758 (Reggiani+, 2018) (list)", "nb_rows":"2", "obs_regime":"Infrared", "dataproduct_type":"catalog"},
+{ "ID":"CDS/J/A+A/613/L5/list", "obs_title":"H{alpha} emitting sources around MWC758 (Huelamo+, 2018) (list)", "nb_rows":"3", "obs_regime":"Infrared", "dataproduct_type":"catalog"},
+{ "ID":"CDS/J/A+A/614/A12/list", "obs_title":"VLTI/PIONIER observations of CE Tauri (Montarges+, 2018) (list)", "nb_rows":"4", "dataproduct_type":"catalog"},
+{ "ID":"CDS/J/A+A/618/A163/cb34", "obs_title":"Stokes param. of Bok globules background stars (Jorquera+, 2018) (cb34)", "nb_rows":"37", "dataproduct_type":"catalog"},
+{ "ID":"CDS/J/ApJ/860/124/fits", "obs_title":"ALMA continuum emission obs. of MWC 758 disk (Dong+, 2018) (fits)", "nb_rows":"2", "obs_regime":"Millimeter", "dataproduct_type":"catalog"},
+{ "ID":"CDS/J/MNRAS/299/834/table", "obs_title":"Berkeley 21 BVI photometry (Tosi+, 1998) (table)", "nb_rows":"1567", "obs_regime":[ "Infrared", "Optical"], "dataproduct_type":"catalog"},
+{ "ID":"CDS/J/MNRAS/418/1994/table1", "obs_title":"GM 2-4 H_2_ emission-line objects (Khanzadyan+, 2011) (table1)", "nb_rows":"27", "obs_regime":"Infrared", "dataproduct_type":"catalog"}
+]

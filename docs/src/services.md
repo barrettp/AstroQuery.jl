@@ -1,6 +1,6 @@
 # Services
 
-SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, JPL Horizons and SBDB, the filters of the SVO, the archive of NOIRLab, the NASA Exoplanet Archive and the archives of Hubble, Euclid, XMM-Newton and INTEGRAL have clients. The others are planned, and their order may change.
+SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, JPL Horizons and SBDB, the filters of the SVO, the archive of NOIRLab, the images and sets of data of the CDS, the NASA Exoplanet Archive and the archives of Hubble, Euclid, XMM-Newton and INTEGRAL have clients. The others are planned, and their order may change.
 
 ## First release
 
@@ -28,6 +28,7 @@ to write them:
 - [JPL SBDB](sbdb.md): the orbit and physical properties of an asteroid or a comet.
 - [SVO filters](svo.md): the filters of telescopes and instruments, their zero points and transmission curves.
 - [NOIRLab](noirlab.md): the files of its telescopes, such as the images of DECam, by place and by their fields, and their download.
+- [CDS](cds.md): images cut out of the HiPS surveys of the sky, and which sets of data cover a place.
 
 The package also lists the [addresses of the data servers](servers.md) of many services,
 including those that have no client yet.

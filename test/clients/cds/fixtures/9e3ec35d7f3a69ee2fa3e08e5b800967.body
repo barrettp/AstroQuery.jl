@@ -1,0 +1,17 @@
+[
+{ "ID":"CAMRAS/P/LABHI/CUBE", "obs_title":"CAMRAS – LAB HI Survey – 3D CUBE - 891 layers", "obs_regime":"HI 1.420405751768 GHz", "dataproduct_type":"cube", "client_category":"Deprecated/HiPS-Cube"},
+{ "ID":"CDS/C/GALFAHI/Narrow", "obs_title":"GALFA-HI Narrow", "dataproduct_type":"cube", "client_category":"Deprecated/HiPS-Cube", "obs_regime":"Radio"},
+{ "ID":"CDS/C/GALFAHI/Narrow/DR2", "obs_title":"GALFAHI Narrow DR2", "obs_regime":"Radio", "dataproduct_type":"cube", "client_category":"Deprecated/HiPS-Cube"},
+{ "ID":"CDS/C/GALFAHI/Wide/DR2", "obs_title":"GALFAHI Wide DR2", "obs_regime":"Radio", "dataproduct_type":"cube", "client_category":"Deprecated/HiPS-Cube"},
+{ "ID":"CDS/C/HI4PI/HI", "obs_title":"HI4PI HI survey (individual cubes)", "obs_regime":"Radio", "dataproduct_type":"cube", "client_category":"Deprecated/HiPS-Cube"},
+{ "ID":"CDS/C/HIPASS", "obs_title":"HIPASS", "obs_regime":"Radio", "dataproduct_type":"cube", "client_category":"Deprecated/HiPS-Cube"},
+{ "ID":"CDS/P/ACT/DR4/f150", "obs_title":"ACT DR4 f150", "obs_regime":"Radio", "client_category":"Deprecated/HiPS-Cube", "dataproduct_type":"cube"},
+{ "ID":"CDS/P/ACT/DR5/f150", "obs_title":"ACT DR5 f150", "obs_regime":"Radio", "client_category":"Deprecated/HiPS-Cube", "dataproduct_type":"cube"},
+{ "ID":"CDS/P/ACT/DR5/f220", "obs_title":"ACT DR5 f220", "obs_regime":"Radio", "client_category":"Deprecated/HiPS-Cube", "dataproduct_type":"cube"},
+{ "ID":"CDS/P/ACT/DR5/f90", "obs_title":"ACT DR5 f090", "obs_regime":"Radio", "client_category":"Deprecated/HiPS-Cube", "dataproduct_type":"cube"},
+{ "ID":"CDS/P/ACT_Planck/DR4/f150", "obs_title":"ACT_Planck DR4 f150", "obs_regime":"Radio", "client_category":"Deprecated/HiPS-Cube", "dataproduct_type":"cube"},
+{ "ID":"CDS/P/ACT_Planck/DR5/f150", "obs_title":"ACT_Planck DR5 f150", "obs_regime":"Radio", "client_category":"Deprecated/HiPS-Cube", "dataproduct_type":"cube"},
+{ "ID":"CDS/P/ACT_Planck/DR5/f220", "obs_title":"ACT_Planck DR5 f220", "obs_regime":"Radio", "client_category":"Deprecated/HiPS-Cube", "dataproduct_type":"cube"},
+{ "ID":"CDS/P/ACT_Planck/DR5/f90", "obs_title":"ACT_Planck DR5 f090", "obs_regime":"Radio", "client_category":"Deprecated/HiPS-Cube", "dataproduct_type":"cube"},
+{ "ID":"IPAC/P/SPHEREx/DR1/cube", "obs_title":"SPHEREx DR1 all-sky data cube", "dataproduct_type":"cube", "obs_regime":"Infrared", "client_category":"Deprecated/HiPS-Cube"}
+]
