@@ -70,6 +70,11 @@ function readchunked(sock)
     end
 end
 
+# A text, and what `gzip -n` makes of it.
+const PLAIN = "compressed answers are unpacked"
+const PACKED = hex2bytes("1f8b08000000000000034bcecf2d284a2d2e4e4d5148cc2b2e4f2d2a56482c4a" *
+                         "5528cd2b484cce4e4d0100b4c87efe1f000000")
+
 function respond(sock, status; headers = Pair{String,String}[], body = "ok")
     io = IOBuffer()
     print(io, "HTTP/1.1 $status X\r\n")
@@ -161,6 +166,16 @@ function handle(server::Server, sock)
             flush(sock)
             sleep(0.5)
         end
+    elseif route == "gzip"            # /gzip/<status>, compressed for a client that takes it
+        if occursin("gzip", header(seen, "accept-encoding"))
+            respond(sock, arg; headers = ["Content-Encoding" => "gzip"], body = String(copy(PACKED)))
+        else
+            respond(sock, arg; body = PLAIN)
+        end
+    elseif route == "packed"          # /packed/<status>, compressed whatever was asked for
+        respond(sock, arg; headers = ["Content-Encoding" => "gzip"], body = String(copy(PACKED)))
+    elseif route == "misnamed"        # /misnamed/<status>, in an encoding that there is none of
+        respond(sock, arg; headers = ["Content-Encoding" => "UTF-8"], body = PLAIN)
     elseif route == "setcookie"
         respond(sock, 200; headers = ["Set-Cookie" => "session=abc; Path=/"])
     elseif route == "cookieredirect"
