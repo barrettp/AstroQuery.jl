@@ -92,6 +92,53 @@ isolated() do home
             @test header(x.seen[end], "user-agent") == "AstroQuery.jl/test"
         end
 
+        @testset "default: compression" begin
+            x = request(server, "/gzip/200")
+            @test !has(x.seen[end], "accept-encoding")
+        end
+
+        @testset "compressed answers to queries" begin
+            transport = AstroQuery.DownloadsTransport()
+            ask(path; method = "GET", kw...) = AstroQuery.send(transport,
+                AstroQuery.Request(method, Loopback.url(server, path); kw...))
+            asked() = header(server.log[end], "accept-encoding")
+            plain, packed = Vector{UInt8}(Loopback.PLAIN), Loopback.PACKED
+
+            for r in (ask("/gzip/200"), ask("/gzip/200"; method = "POST", body = "x=1"))
+                @test occursin("gzip", asked())
+                @test r.body == plain
+                @test isempty(AstroQuery.header(r.headers, "content-encoding"))
+                @test isempty(AstroQuery.header(r.headers, "content-length"))
+            end
+
+            # A request that says what it accepts, a part of a file and HEAD are left alone.
+            r = ask("/packed/200"; headers = ["Accept-Encoding" => "identity"])
+            @test r.body == packed && asked() == "identity"
+            @test AstroQuery.header(r.headers, "content-encoding") == "gzip"
+            r = ask("/packed/200"; headers = ["Range" => "bytes=0-99"])
+            @test r.body == packed && isempty(asked())
+            ask("/gzip/200"; method = "HEAD")
+            @test isempty(asked())
+
+            # An encoding that libcurl does not know: the answer is asked for again.
+            empty!(server.log)
+            @test ask("/misnamed/200").body == plain
+            @test length(server.log) == 2 && isempty(asked())
+            @test_throws AstroQuery.RemoteServiceError ask("/misnamed/200"; method = "POST",
+                                                           body = "x=1")
+        end
+
+        @testset "files are saved as the server holds them" begin
+            folder = mktempdir()
+            url = Loopback.url(server, "/packed/200")
+            recording = AstroQuery.RecordTransport(joinpath(folder, "record"))
+            for (name, transport) in ("direct" => AstroQuery.DownloadsTransport(),
+                                      "recorded" => recording)
+                path = download(AstroQuery.Request("GET", url), joinpath(folder, name); transport)
+                @test read(path) == Loopback.PACKED
+            end
+        end
+
         @testset "~/.netrc" begin
             netrc = joinpath(home, ".netrc")
             write(netrc, "machine 127.0.0.1 login testuser password not-a-secret\n")

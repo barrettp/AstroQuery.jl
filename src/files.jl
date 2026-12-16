@@ -14,7 +14,8 @@ is called as the body arrives. A transport need not define this: by default the 
 of `send` is written to `io`.
 """
 function receive(transport::AbstractTransport, request::Request, io::IO; progress = nothing)
-    response = send(transport, request)
+    # A file is saved as the server holds it, so it is not to be compressed on the way.
+    response = send(transport, asis(request))
     write(io, response.body)
     return Response(response.url, response.status, response.headers, UInt8[]), nothing
 end
