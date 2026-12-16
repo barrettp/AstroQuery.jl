@@ -83,6 +83,34 @@ The collections of a service: the sets of data that it holds. A service client d
 function collections end
 
 """
+    ephemeris(service, target; kw...) -> AstroQuery.Result
+
+Where a body is seen, and how, at one time or more. A service client defines it.
+"""
+function ephemeris end
+
+"""
+    vectors(service, target; kw...) -> AstroQuery.Result
+
+The positions and velocities of a body. A service client defines it.
+"""
+function vectors end
+
+"""
+    elements(service, target; kw...) -> AstroQuery.Result
+
+The orbital elements of a body. A service client defines it.
+"""
+function elements end
+
+"""
+    properties(service, target) -> AstroQuery.Result
+
+What is known of a body itself. A service client defines it.
+"""
+function properties end
+
+"""
     catalogs(service; kw...)
 
 The catalogues of a service. A service client defines it.

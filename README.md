@@ -64,6 +64,10 @@ query(Casda(), "NGC 1313"; columns = ["obs_id", "obs_collection"], maxrec = 10)
 query(Alma(), "Crab"; columns = ["member_ous_uid", "target_name"], distinct = true)
 query(Eso(), "Crab"; columns = ["dp_id", "instrument_name"], maxrec = 10)
 
+# Where Mars will be, and the orbit of an asteroid, from JPL
+ephemeris(Horizons(), "499"; start = "2027-01-01", stop = "2027-01-10")
+elements(Sbdb(), "Eros")
+
 # The CFHT observations of CADC that cover a galaxy, and their files
 found = query(Cadc(), "M 101"; filters = "obs_collection" => "CFHT", maxrec = 3)
 products(Cadc(), found)

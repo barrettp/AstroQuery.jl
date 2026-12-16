@@ -12,7 +12,7 @@ module MastClient
 using ..AstroQuery: AstroQuery, AbstractService, Box, Cone, InvalidQuery, Mirrors,
     QueryTimeout, RemoteServiceError, Request, Result, VO, VOTable, catalogs, columns,
     currenttimeout, imagelist, istruncated, missions, perform, preferred, products, query,
-    readcsv,
+    readcsv, readjson,
     region, servers, trymirrors, withconfig
 using DataAPI: DataAPI
 using Dates: Dates

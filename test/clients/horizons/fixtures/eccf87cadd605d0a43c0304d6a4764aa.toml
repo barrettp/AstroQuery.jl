@@ -1,0 +1,4 @@
+headers = [["content-type", "text/plain"]]
+method = "GET"
+status = 200
+url = "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27ELEMENTS%27&COMMAND=%27Ceres%3B%27&CSV_FORMAT=%27YES%27&CENTER=%27500%4010%27&OUT_UNITS=%27AU-D%27&REF_PLANE=%27ECLIPTIC%27&TLIST=%272461406.500000000%27"

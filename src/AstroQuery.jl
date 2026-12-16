@@ -16,8 +16,9 @@ using Unitful: Quantity, unit, ustrip, @u_str
 using URIs: URIs, URI
 
 export VO, VOTable, query, resolve, parsecoords, images, imagelist, catalogs, columns,
-    products, missions, collections, submit, abort, jobs, istruncated, TableList, servers, Simbad, Vizier, Mast,
-    Heasarc, Gaia, Ned, Irsa, Nrao, Casda, Alma, Eso, Sdss, Exoplanets, Esa, SkyView, Cadc
+    products, missions, collections,
+    ephemeris, vectors, elements, properties, submit, abort, jobs, istruncated, TableList, servers, Simbad, Vizier, Mast,
+    Heasarc, Gaia, Ned, Irsa, Nrao, Casda, Alma, Eso, Sdss, Exoplanets, Esa, SkyView, Cadc, Horizons, Sbdb
 export AstroQueryError, QueryTimeout, RemoteServiceError, InvalidQuery, TableParseError,
     ResolveError, EmptyResponse, LoginError, ReplayError, withconfig, clearcache
 
@@ -41,6 +42,7 @@ include("api.jl")
 include("VOTable/VOTable.jl")
 include("results.jl")
 include("delimited.jl")
+include("json.jl")
 include("VO/VO.jl")
 
 # The service clients, each in a module of its own.
@@ -60,6 +62,8 @@ include("clients/exoplanets.jl")
 include("clients/esa.jl")
 include("clients/skyview.jl")
 include("clients/cadc.jl")
+include("clients/horizons.jl")
+include("clients/sbdb.jl")
 using .SimbadClient: Simbad
 using .VizierClient: Vizier
 using .MastClient: Mast
@@ -76,6 +80,8 @@ using .ExoplanetsClient: Exoplanets
 using .EsaClient: Esa
 using .SkyViewClient: SkyView
 using .CadcClient: Cadc
+using .HorizonsClient: Horizons
+using .SbdbClient: Sbdb
 
 # The names that code may use beside the exported ones, such as a service client. Julia
 # 1.10 has no `public`.
@@ -83,6 +89,6 @@ VERSION >= v"1.11.0-DEV.469" && eval(Expr(:public, :AbstractService, :queryobjec
     :region, :Cone, :Box, :Request, :Response, :FilePart, :perform, :header, :trymirrors,
     :fastestmirror, :Mirrors, :preferred, :Result, :messages, :AbstractTransport, :send,
     :DownloadsTransport, :RecordTransport, :ReplayTransport, :downloader, :currenttimeout,
-    :readcsv))
+    :readcsv, :readjson))
 
 end
