@@ -6,14 +6,19 @@ The supertype of the errors that AstroQuery raises.
 abstract type AstroQueryError <: Exception end
 
 """
-    QueryTimeout(url, timeout)
+    QueryTimeout(url, timeout; connected = true)
 
-No complete response came within `timeout` seconds.
+No complete response came within `timeout` seconds. If `connected` is false, not even the
+connection was made, and `timeout` is how long was waited for it: `Downloads` gives up on a
+connection after 30 s, however long the request may take.
 """
 struct QueryTimeout <: AstroQueryError
     url::String
     timeout::Float64
+    connected::Bool
 end
+
+QueryTimeout(url, timeout; connected = true) = QueryTimeout(url, timeout, connected)
 
 """
     RemoteServiceError(url, status, message)
@@ -84,8 +89,9 @@ struct ReplayError <: AstroQueryError
     url::String
 end
 
-Base.showerror(io::IO, e::QueryTimeout) =
-    print(io, "QueryTimeout: no complete response from ", e.url, " in ", e.timeout, " s")
+Base.showerror(io::IO, e::QueryTimeout) = e.connected ?
+    print(io, "QueryTimeout: no complete response from ", e.url, " in ", e.timeout, " s") :
+    print(io, "QueryTimeout: no connection to ", e.url, " after ", e.timeout, " s")
 
 function Base.showerror(io::IO, e::RemoteServiceError)
     print(io, "RemoteServiceError: ")

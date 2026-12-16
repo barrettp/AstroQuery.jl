@@ -3,6 +3,7 @@
 # another look. The server is on 127.0.0.1; nothing here leaves the machine.
 
 using Downloads: Downloads, Curl
+using Sockets: @ip_str, accept, listenany
 using .Loopback: Seen, header, has
 
 "A `Downloader` with libcurl's defaults as Downloads sets them, whatever hooks exist."
@@ -90,6 +91,49 @@ isolated() do home
 
             x = request(server, "/echo"; headers = ["User-Agent" => "AstroQuery.jl/test"])
             @test header(x.seen[end], "user-agent") == "AstroQuery.jl/test"
+        end
+
+        @testset "a connection that does not open" begin
+            # A server that takes a connection and says nothing: no TLS session comes of it.
+            port, silent = listenany(ip"127.0.0.1", 40000)
+            held = []
+            accepting = @async while isopen(silent)
+                push!(held, accept(silent))
+            end
+            # As `AstroQuery.downloader`, giving up on a connection after 1 s, not 30.
+            quick = AstroQuery.downloader()
+            hook = quick.easy_hook
+            quick.easy_hook = function (easy, info)
+                hook(easy, info)
+                Downloads.Curl.setopt(easy, Downloads.Curl.CURLOPT_CONNECTTIMEOUT_MS, 1000)
+            end
+            transport = AstroQuery.DownloadsTransport(quick, Dict(5 => quick), ReentrantLock())
+            ask(scheme, timeout) = AstroQuery.Request("GET", "$scheme://127.0.0.1:$port/"; timeout)
+
+            err = try AstroQuery.send(transport, ask("https", 60)) catch e; e end
+            @test err isa AstroQuery.QueryTimeout && !err.connected
+            @test 0.9 <= err.timeout < 20
+            @test occursin("no connection to https://127.0.0.1:$port/ after", sprint(showerror, err))
+
+            _, failure = AstroQuery.receive(transport, ask("https", 5), IOBuffer())
+            @test failure isa AstroQuery.QueryTimeout && !failure.connected
+
+            # Without TLS there is a connection, and the request waits its own time.
+            err = try AstroQuery.send(transport, ask("http", 1)) catch e; e end
+            @test err isa AstroQuery.QueryTimeout && err.connected && err.timeout == 1
+            @test occursin("no complete response from", sprint(showerror, err))
+
+            close(silent)
+            foreach(close, held)
+
+            # What libcurl says when the name or the address is what takes too long.
+            for said in ("Resolving timed out after 30000 milliseconds",
+                         "Failed to connect to example.org port 443 after 30002 ms: Timeout was reached")
+                response = Downloads.Response("https", "https://example.org/", 0, "", [])
+                raised = Downloads.RequestError("https://example.org/", 28, said, response)
+                e = AstroQuery.failureof(raised, AstroQuery.Request("GET", "https://example.org/"), 30.0)
+                @test e isa AstroQuery.QueryTimeout && !e.connected && e.timeout == 30
+            end
         end
 
         @testset "~/.netrc" begin
