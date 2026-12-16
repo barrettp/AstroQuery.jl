@@ -1,0 +1,4 @@
+headers = [["last-modified", "Wed, 16 Dec 2026 19:23:43 GMT"], ["accept-ranges", "bytes"]]
+method = "GET"
+status = 200
+url = "https://irsa.ipac.caltech.edu:443//workspace/TMP_49cBHl_1363006/DUST/148.888220_69.065300_equ_j2000.v0001/extinction.tbl"

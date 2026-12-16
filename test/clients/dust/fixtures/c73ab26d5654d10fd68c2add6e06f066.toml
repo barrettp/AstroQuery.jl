@@ -1,0 +1,4 @@
+headers = [["content-type", "text/xml"]]
+method = "GET"
+status = 200
+url = "https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust?locstr=148.888220%2069.065300%20equ%20j2000&regSize=3.0000"

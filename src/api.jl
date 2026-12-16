@@ -126,6 +126,14 @@ The transmission curve of a filter. A service client defines it.
 function transmission end
 
 """
+    extinction(service, target; kw...) -> AstroQuery.Result
+
+How much the dust of the Milky Way dims what is seen towards `target`. A service client
+defines it.
+"""
+function extinction end
+
+"""
     catalogs(service; kw...)
 
 The catalogues of a service. A service client defines it.
