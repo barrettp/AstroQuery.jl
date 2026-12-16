@@ -73,6 +73,9 @@ elements(Sbdb(), "Eros")
 passbands(Svo(); facility = "2MASS")
 transmission(Svo(), "2MASS/2MASS.J")
 
+# The DECam images of NOIRLab that cover a galaxy
+query(Noirlab(), "M 83"; filters = ["instrument" => "decam", "prod_type" => "image"], maxrec = 10)
+
 # The CFHT observations of CADC that cover a galaxy, and their files
 found = query(Cadc(), "M 101"; filters = "obs_collection" => "CFHT", maxrec = 3)
 products(Cadc(), found)

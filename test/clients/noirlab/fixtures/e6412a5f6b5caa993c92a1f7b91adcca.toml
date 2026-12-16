@@ -1,0 +1,4 @@
+headers = [["content-type", "application/json"]]
+method = "GET"
+status = 200
+url = "https://astroarchive.noirlab.edu/api/sia/voimg?POS=10.00000000%2C-89.90000000&SIZE=0.00200000&VERB=3&format=json&limit=1001&instrument=newfirm"

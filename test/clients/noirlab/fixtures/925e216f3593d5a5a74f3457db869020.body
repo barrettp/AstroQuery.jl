@@ -1,0 +1,1 @@
+{"errorMessage": "No \"proc_type\" was provided when searching for AUX fields. For performance reasons you must also filter on \"instrument\" and \"proc_type\" that contain the AUX fields you are searching on (nosuch).", "errorCode": "MISPROCT"}

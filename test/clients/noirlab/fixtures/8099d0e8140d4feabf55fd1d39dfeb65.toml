@@ -1,0 +1,4 @@
+headers = [["content-type", "application/json"]]
+method = "GET"
+status = 200
+url = "https://astroarchive.noirlab.edu/api/adv_search/core_file_fields/"
