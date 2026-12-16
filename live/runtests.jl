@@ -6,6 +6,7 @@
 
 using AstroQuery, Test
 using AstroQuery: VO
+using Unitful: @u_str
 
 const SIMBADTAP = [row.url for row in servers("simbad"; kind = "tap")]
 const SESAME = [row.url for row in servers("sesame")]
