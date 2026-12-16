@@ -11,6 +11,14 @@ const SPECTRUM = 355135699
 
 near(mast; kw...) = query(mast, M101; radius = 0.005u"°", kw...)
 
+# Places of the catalogues: the Crab Nebula, the same in the south, and the COSMOS field.
+const CRAB = ICRSCoords(deg2rad(83.633), deg2rad(22.014))
+const SOUTH = ICRSCoords(deg2rad(83.633), deg2rad(-22.014))
+const COSMOS = ICRSCoords(deg2rad(150.12), deg2rad(2.2))
+
+around(mast, catalog, centre = CRAB; radius = 0.005u"°", kw...) =
+    query(mast, centre; catalog, radius, kw...)
+
 const CALLS = (
     name = mast -> query(mast, "M 101"; maxrec = 3),
     cone = mast -> near(mast; maxrec = 5),
@@ -21,4 +29,24 @@ const CALLS = (
     products = mast -> products(mast, SPECTRUM),
     nocolumn = mast -> query(mast; filters = "nosuch" => "x"),
     noobsid = mast -> products(mast, 1234567890123),
+    tic = mast -> around(mast, "tic"),
+    ticfiltered = mast -> around(mast, "tic"; columns = ["id", "tmag"], maxrec = 3,
+                                 filters = "tmag" => <(18)),
+    gaia = mast -> around(mast, "gaiadr3"; maxrec = 20),
+    gaiabox = mast -> query(mast, CRAB; catalog = "gaiadr3", width = 0.02u"°",
+                            height = 0.01u"°", columns = "source_id", maxrec = 20),
+    gaianame = mast -> query(mast, "M 101"; catalog = "gaiadr3", maxrec = 3),
+    ps1 = mast -> around(mast, "ps1dr2"; maxrec = 5),
+    hsc = mast -> around(mast, "hsc"; maxrec = 5),
+    skymapper = mast -> around(mast, "skymapperdr4", SOUTH; radius = 0.01u"°", maxrec = 5),
+    candels = mast -> around(mast, "candels.dbo.candels_master_view", COSMOS;
+                             radius = 0.01u"°", maxrec = 5),
+    byid = mast -> query(mast; catalog = "tic", columns = ["id", "tmag"],
+                         filters = "id" => 261136679),
+    collections = mast -> catalogs(mast),
+    tables = mast -> catalogs(mast; collection = "ps1dr2", words = "stack"),
+    ticcolumns = mast -> columns(mast, "tic"),
+    notindexed = mast -> around(mast, "ps1dr2.dbo.StackObjectThin"; maxrec = 3),
+    nocatcolumn = mast -> around(mast, "gaiadr3"; columns = "nosuch"),
+    nocattable = mast -> columns(mast, "tic.dbo.nosuch"),
 )

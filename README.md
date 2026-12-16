@@ -42,6 +42,9 @@ query(Esa("hubble"), "M 51"; columns = ["obs_id", "instrument_name"], maxrec = 1
 # The addresses of images of the sky in two surveys of SkyView
 imagelist(SkyView(), "M 51"; survey = ["DSS", "2MASS-J"], radius = 0.1u"°")
 
+# The stars of the TESS Input Catalog near a place
+query(Mast(), "TOI-700"; catalog = "tic", radius = 0.01u"°")
+
 # The planets of a star in the NASA Exoplanet Archive
 query(Exoplanets(), "TRAPPIST-1"; columns = ["pl_name", "pl_rade", "pl_eqt"])
 

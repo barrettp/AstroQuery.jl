@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with MAST VOTable encoder version 1.0 -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT TOP 5 objid, ramean, decmean, ndetections, gmeanpsfmag, rmeanpsfmag, imeanpsfmag, zmeanpsfmag, ymeanpsfmag FROM dbo.MeanObjectView WHERE 1 = CONTAINS(POINT('ICRS', ramean, decmean), CIRCLE('ICRS', 83.633, 22.014, 0.005))"/>
+<TABLE>
+<FIELD name="objid" datatype="long" ucd="meta.id;meta.main">
+<DESCRIPTION>unique object identifier.</DESCRIPTION></FIELD>
+<FIELD name="ramean" datatype="double" unit="deg" ucd="pos.eq.ra">
+<DESCRIPTION>right ascension from single epoch detections (weighted mean) in equinox j2000 at the mean epoch given by epochmean.</DESCRIPTION></FIELD>
+<FIELD name="decmean" datatype="double" unit="deg" ucd="pos.eq.dec">
+<DESCRIPTION>declination from single epoch detections (weighted mean) in equinox j2000 at the mean epoch given by epochmean.</DESCRIPTION></FIELD>
+<FIELD name="ndetections" datatype="short" ucd="meta.number">
+<DESCRIPTION>number of single epoch detections in all filters.</DESCRIPTION></FIELD>
+<FIELD name="gmeanpsfmag" datatype="float" unit="mag" ucd="phot.mag;em.opt;meta.main">
+<DESCRIPTION>mean psf magnitude from g filter detections.</DESCRIPTION></FIELD>
+<FIELD name="rmeanpsfmag" datatype="float" unit="mag" ucd="phot.mag;em.opt;meta.main">
+<DESCRIPTION>mean psf magnitude from r filter detections.</DESCRIPTION></FIELD>
+<FIELD name="imeanpsfmag" datatype="float" unit="mag" ucd="phot.mag;em.opt;meta.main">
+<DESCRIPTION>mean psf magnitude from i filter detections.</DESCRIPTION></FIELD>
+<FIELD name="zmeanpsfmag" datatype="float" unit="mag" ucd="phot.mag;em.opt;meta.main">
+<DESCRIPTION>mean psf magnitude from z filter detections.</DESCRIPTION></FIELD>
+<FIELD name="ymeanpsfmag" datatype="float" unit="mag" ucd="phot.mag;em.ir;meta.main">
+<DESCRIPTION>mean psf magnitude from y filter detections.</DESCRIPTION></FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>134410836328787078</TD><TD>83.63289692</TD><TD>22.01377791</TD><TD>0</TD><TD>-999.0</TD><TD>-999.0</TD><TD>-999.0</TD><TD>-999.0</TD><TD>-999.0</TD></TR>
+<TR><TD>134410836327227176</TD><TD>83.63273293</TD><TD>22.01385319</TD><TD>0</TD><TD>-999.0</TD><TD>-999.0</TD><TD>-999.0</TD><TD>-999.0</TD><TD>-999.0</TD></TR>
+<TR><TD>134410836330996990</TD><TD>83.63312018</TD><TD>22.01370018</TD><TD>0</TD><TD>-999.0</TD><TD>-999.0</TD><TD>-999.0</TD><TD>-999.0</TD><TD>-999.0</TD></TR>
+<TR><TD>134410836332586993</TD><TD>83.63325727</TD><TD>22.01370173</TD><TD>0</TD><TD>-999.0</TD><TD>-999.0</TD><TD>-999.0</TD><TD>-999.0</TD><TD>-999.0</TD></TR>
+<TR><TD>134410836327297766</TD><TD>83.63272948</TD><TD>22.01435757</TD><TD>8</TD><TD>-999.0</TD><TD>-999.0</TD><TD>-999.0</TD><TD>-999.0</TD><TD>-999.0</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

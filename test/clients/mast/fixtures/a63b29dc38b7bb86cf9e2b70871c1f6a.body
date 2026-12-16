@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with MAST VOTable encoder version 1.0 -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT TOP 5 matchid, matchra, matchdec, numimages, numvisits, a_f606w, a_f814w, ci, targetname FROM dbo.SumMagAper2CatView WHERE 1 = CONTAINS(POINT('ICRS', matchra, matchdec), CIRCLE('ICRS', 83.633, 22.014, 0.005))"/>
+<TABLE>
+<FIELD name="matchid" datatype="long" ucd="meta.id;meta.main">
+<DESCRIPTION>identifier for the match</DESCRIPTION></FIELD>
+<FIELD name="matchra" datatype="double" unit="deg" ucd="pos.eq.ra;meta.main">
+<DESCRIPTION>right ascension (j2000)</DESCRIPTION></FIELD>
+<FIELD name="matchdec" datatype="double" unit="deg" ucd="pos.eq.dec;meta.main">
+<DESCRIPTION>declination (j2000)</DESCRIPTION></FIELD>
+<FIELD name="numimages" datatype="int" ucd="meta.number">
+<DESCRIPTION>number of images used in the match</DESCRIPTION></FIELD>
+<FIELD name="numvisits" datatype="int" ucd="meta.number">
+<DESCRIPTION>number of visits used in the match</DESCRIPTION></FIELD>
+<FIELD name="a_f606w" datatype="double" unit="mag" ucd="phot.mag;stat.median">
+<DESCRIPTION>median magnitude in acs f606w filter</DESCRIPTION></FIELD>
+<FIELD name="a_f814w" datatype="double" unit="mag" ucd="phot.mag;stat.median">
+<DESCRIPTION>median magnitude in acs f814w filter</DESCRIPTION></FIELD>
+<FIELD name="ci" datatype="double" unit="mag" ucd="phot.mag;arith.diff">
+<DESCRIPTION>normalized (by detector and filter) mean value of concentration index defined as difference between magnitude in small and large apertures</DESCRIPTION></FIELD>
+<FIELD name="targetname" datatype="char" arraysize="*" ucd="meta.id.assoc">
+<DESCRIPTION>target name for one of the observations</DESCRIPTION></FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>54607578</TD><TD>83.63310415511424</TD><TD>22.014040757348422</TD><TD>1</TD><TD>1</TD><TD></TD><TD></TD><TD>2.0743517963974565</TD><TD>CRAB</TD></TR>
+<TR><TD>72655595</TD><TD>83.63312875296096</TD><TD>22.014004016695708</TD><TD>1</TD><TD>1</TD><TD></TD><TD></TD><TD>1.894166734483507</TD><TD>CRAB-POL</TD></TR>
+<TR><TD>78606977</TD><TD>83.6331301198848</TD><TD>22.014030902001732</TD><TD>1</TD><TD>1</TD><TD></TD><TD></TD><TD>2.343888856746532</TD><TD>CRAB</TD></TR>
+<TR><TD>47080966</TD><TD>83.63311445017617</TD><TD>22.01407574249286</TD><TD>2</TD><TD>2</TD><TD></TD><TD></TD><TD>2.143518571500425</TD><TD>CRAB</TD></TR>
+<TR><TD>90314286</TD><TD>83.63311718953292</TD><TD>22.014094027738746</TD><TD>2</TD><TD>2</TD><TD></TD><TD></TD><TD>2.125925929458053</TD><TD>CRAB</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

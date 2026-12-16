@@ -3,7 +3,8 @@
 [MAST](https://archive.stsci.edu/), the Mikulski Archive for Space Telescopes at STScI,
 holds the data of HST, JWST, TESS, Kepler and other missions. Its client,
 [`Mast`](@ref AstroQuery.Mast), is part of AstroQuery. It finds observations, lists their
-files and downloads them.
+files and downloads them. It also searches the catalogues that MAST holds, such as the TESS
+Input Catalog, Gaia, Pan-STARRS and the Hubble Source Catalog.
 
 !!! note "Public data, and a slow service"
     There is no login yet, so only public data can be had. MAST can take minutes over a
@@ -36,6 +37,49 @@ query(mast; filters = ["obs_collection" => "JWST",
 
 A query is given at most 50 000 rows, or `maxrec`. A result with that many is returned with a
 warning, and `istruncated` is then `true`.
+
+## Catalogues
+
+MAST holds catalogues of sources besides its observations. Ask one of them with `catalog`,
+by a name or a place:
+
+```julia
+query(mast, "TOI-700"; catalog = "tic", radius = 0.01u"°")      # the TESS Input Catalog
+query(mast, "M 101"; catalog = "gaiadr3")                      # within 10 arcseconds
+query(mast, ICRSCoords(deg2rad(83.633), deg2rad(22.014)); catalog = "ps1dr2",
+      width = 0.02u"°", height = 0.01u"°", columns = ["objid", "rmeanpsfmag"],
+      filters = "rmeanpsfmag" => <(20), maxrec = 100)
+```
+
+The rows come nearest first, with the column `dist`, the distance in degrees from the middle
+of the place. `filters` and `columns` are as in the other clients: a value, a list of values,
+a `(from, to)` pair of numbers or a comparison, and `:usual`, `:all` or names of columns.
+Without a place, a query needs `filters` or a `maxrec`:
+
+```julia
+query(mast; catalog = "tic", filters = "id" => 261136679)
+```
+
+A `catalog` is a collection, which has a table that is asked unless another is named, or a
+collection and a table of it, such as `"ps1dr2.dbo.StackObjectThin"`. The collections are
+`"tic"`, `"gaiadr3"`, `"ps1dr2"`, `"ps1dr1"`, `"hsc"`, `"hscv2"`, `"skymapperdr4"`,
+`"3dhst"`, `"candels"`, `"deepspace"`, `"goods"`, `"ullyses"`, `"classy"` and
+`"mast_catalogs"`. `catalogs` lists them and their tables, and `columns` the columns:
+
+```julia
+catalogs(mast)
+catalogs(mast; collection = "ps1dr2", words = "stack")
+columns(mast, "tic")
+```
+
+!!! note "What MAST can search by place"
+    The services of the large catalogues can search by place only in the tables that they
+    have indexed, among them the usual tables, and answer others with an error. For the
+    other collections the client asks for ranges of right ascension and declination and
+    leaves out what is outside the place. The TESS Input Catalog is too large for either, so
+    the portal of MAST finds its stars in the place, up to 10 000 of them, and the rows are
+    then asked for by their identifiers. The services do not sort by distance: a result that
+    was cut short at `maxrec` rows is not necessarily of the nearest ones.
 
 ## Data products
 
@@ -70,8 +114,8 @@ Choose another address with `Mast(mirrors = ...)`, or for good with the preferen
 
 ## Not there yet
 
-The catalogues of MAST, the searches of single missions, image cutouts, the addresses of
-data in the cloud and logins.
+The searches of single missions, image cutouts, the addresses of data in the cloud and
+logins.
 
 ## Acknowledgement
 
@@ -85,6 +129,9 @@ AstroQuery.Mast
 AstroQuery.queryobject(::AstroQuery.Mast, ::String)
 AstroQuery.queryregion(::AstroQuery.Mast, ::AstroQuery.Cone)
 AstroQuery.query(::AstroQuery.Mast)
+AstroQuery.queryregion(::AstroQuery.Mast, ::AstroQuery.Box)
+AstroQuery.catalogs(::AstroQuery.Mast)
+AstroQuery.columns(::AstroQuery.Mast, ::Any)
 AstroQuery.products(::AstroQuery.Mast, ::Any)
 Base.download(::AstroQuery.Mast, ::AbstractString, ::AbstractString)
 Base.download(::AstroQuery.Mast, ::AbstractVector{<:AbstractString}, ::AbstractString)

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with MAST VOTable encoder version 1.0 -->
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT TOP 50000 id, tmag FROM dbo.CatalogRecord WHERE id = 261136679"/>
+<TABLE>
+<FIELD name="id" datatype="long" ucd="meta.id;meta.main">
+<DESCRIPTION>tess input catalog identifier</DESCRIPTION></FIELD>
+<FIELD name="tmag" datatype="float" unit="mag" ucd="phot.mag;em.opt">
+<DESCRIPTION>tess magnitude</DESCRIPTION></FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>261136679</TD><TD>5.105400085449219</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>
