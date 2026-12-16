@@ -1,0 +1,4 @@
+headers = [["content-disposition", "attachment;filename=\"872d302b-f963-11f1-ace5-0050568029cf-O-result.vot\""], ["content-type", "application/x-votable+xml"]]
+method = "POST"
+status = 200
+url = "https://isla.esac.esa.int/tap/tap/sync"

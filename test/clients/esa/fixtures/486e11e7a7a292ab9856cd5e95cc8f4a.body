@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT obs_id, target_name FROM ivoa.obscore WHERE target_name = &#039;Crab&#039;"><![CDATA[SELECT obs_id, target_name FROM ivoa.obscore WHERE target_name = 'Crab']]></INFO>
+<INFO name="JOBID" value="8683d0c7-f963-11f1-ace5-0050568029cf-O"><![CDATA[8683d0c7-f963-11f1-ace5-0050568029cf-O]]></INFO>
+
+<TABLE>
+<FIELD arraysize="11" datatype="char" name="obs_id"/>
+<FIELD arraysize="20" datatype="char" name="target_name"/>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+ADA3NzAwMDMwMDAxQ3JhYgAAAAAAAAAAAAAAAAAAAAAAMTEyMDAyOTAwMDFDcmFi
+AAAAAAAAAAAAAAAAAAAAAAAxMTIwMDI5MDAwMkNyYWIAAAAAAAAAAAAAAAAAAAAA
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>

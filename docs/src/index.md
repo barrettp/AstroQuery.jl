@@ -6,7 +6,7 @@ written in Julia, along the lines of Python's
 
 !!! warning "Early development"
     TAP services can be queried, also with jobs, object names resolved, and SIMBAD,
-    VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, JPL Horizons and SBDB, the filters of the SVO, the archive of NOIRLab, the NASA Exoplanet Archive and the archives of Hubble, Euclid and XMM-Newton asked through clients of their own. Names may still change.
+    VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, JPL Horizons and SBDB, the filters of the SVO, the archive of NOIRLab, the NASA Exoplanet Archive and the archives of Hubble, Euclid, XMM-Newton and INTEGRAL asked through clients of their own. Names may still change.
 
 ## Installation
 
@@ -104,7 +104,7 @@ lists the addresses of the data servers of many services.
 - [ESO](eso.md): its client, `Eso`.
 - [SDSS](sdss.md): its client, `Sdss`.
 - [Exoplanet Archive](exoplanets.md): its client, `Exoplanets`.
-- [ESA](esa.md): its client, `Esa`, for Hubble, Euclid and XMM-Newton.
+- [ESA](esa.md): its client, `Esa`, for Hubble, Euclid, XMM-Newton and INTEGRAL.
 - [SkyView](skyview.md): its client, `SkyView`, for images of the sky.
 - [CADC](cadc.md): its client, `Cadc`.
 - [JPL Horizons](horizons.md) and [SBDB](sbdb.md): their clients, `Horizons` and `Sbdb`, for the

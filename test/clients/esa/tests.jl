@@ -115,6 +115,35 @@ adql(call; kw...) = last(asked(call; kw...))
         @test "observation_fov_scircle" in r.column && !("access_url" in r.column)
     end
 
+    @testset "observations of INTEGRAL" begin
+        integral = Esa("INTEGRAL")
+        @test integral.mission == "integral" && sprint(show, integral) == "Esa(\"integral\")"
+        @test VO.TAPService(integral).url == "https://isla.esac.esa.int/tap/tap"
+
+        r = @test_logs (:warn, r"cut the result short") match_mode = :any replaying(CALLS.icone)
+        @test propertynames(r) == (:dist, :obs_id, :target_name, :s_ra, :s_dec,
+                                   :instrument_name, :t_min, :t_exptime, :obs_release_date,
+                                   :access_estsize, :access_url)
+        @test length(r.obs_id) == 5 && r.dist == sort(r.dist) && all(<(12.1), r.dist)
+        @test all(startswith("https://isla.esac.esa.int/tap/data?retrieval_type=SCW&"), r.access_url)
+
+        r = @test_logs (:warn,) match_mode = :any replaying(CALLS.ibox)
+        @test propertynames(r) == (:dist, :obs_id) && length(r.obs_id) == 3
+
+        r = @test_logs (:warn,) match_mode = :any replaying(CALLS.ifilter)
+        @test r.target_name == fill("Crab", 3)
+
+        r = replaying(CALLS.isources)
+        @test propertynames(r) == (:dist, :name, :ra, :dec) && "Crab" in r.name && all(<(1), r.dist)
+
+        err = thrown(CALLS.inoplace)
+        @test err isa InvalidQuery && occursin("ila.instrument", err.message)
+        r = replaying(CALLS.icatalogs)
+        @test "ila.science_window" in r.catalog && all(==("ila"), r.schema)
+        r = replaying(CALLS.icolumns)
+        @test "s_region" in r.column && "access_url" in r.column
+    end
+
     @testset "observations of Hubble" begin
         r = @test_logs (:warn, r"cut the result short") match_mode = :any replaying(CALLS.hcone)
         @test propertynames(r) == (:dist, :obs_id, :target_name) && length(r.obs_id) == 20

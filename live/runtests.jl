@@ -178,6 +178,8 @@ withconfig(cache = false, timeout = 60) do
             @test length(found.obs_id) == 5 && all(<(10 / 3600), found.dist)
             found = twice(() -> query(Esa("xmm"), "Crab"; maxrec = 3))
             @test length(found.observation_id) == 3 && all(startswith("https"), found.access_url)
+            found = twice(() -> query(Esa("integral"), "Crab"; maxrec = 3))
+            @test length(found.obs_id) == 3 && all(startswith("https"), found.access_url)
             euclid = Esa("euclid")
             found = twice(() -> catalogs(euclid; words = "photo z"))
             @test "q1.phz_photo_z" in found.catalog

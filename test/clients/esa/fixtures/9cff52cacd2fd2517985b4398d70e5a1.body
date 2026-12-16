@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT DISTANCE(POINT(&#039;ICRS&#039;, ra, dec), POINT(&#039;ICRS&#039;, 83.63308, 22.01447)) AS dist, name, ra, dec FROM ila.cat_source WHERE 1 = CONTAINS(POINT(&#039;ICRS&#039;, ra, dec), CIRCLE(&#039;ICRS&#039;, 83.63308, 22.01447, 1.0)) ORDER BY dist"><![CDATA[SELECT DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 83.63308, 22.01447)) AS dist, name, ra, dec FROM ila.cat_source WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 83.63308, 22.01447, 1.0)) ORDER BY dist]]></INFO>
+<INFO name="JOBID" value="86de4cd9-f963-11f1-ace5-0050568029cf-O"><![CDATA[86de4cd9-f963-11f1-ace5-0050568029cf-O]]></INFO>
+
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD arraysize="*" datatype="char" name="name">
+<DESCRIPTION>Common name of the source</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ra" unit="deg">
+<DESCRIPTION>Source Right Ascension</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="dec" unit="deg">
+<DESCRIPTION>Source Declination</DESCRIPTION>
+</FIELD>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AD9ojpW9j73OAAAABENyYWJAVOh5QAAAAEA2BHRgAAAA
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>
