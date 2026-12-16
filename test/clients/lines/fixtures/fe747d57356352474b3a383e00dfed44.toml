@@ -1,0 +1,4 @@
+headers = [["content-type", "text/html"]]
+method = "POST"
+status = 200
+url = "https://cdms.astro.uni-koeln.de/cgi-bin/cdmssearch"

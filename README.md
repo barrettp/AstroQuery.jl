@@ -85,6 +85,9 @@ imagelist(Hips(), "M 51"; radius = 0.1u"°")
 query(Dust(), "M 81")
 extinction(Dust(), "M 81")
 
+# The lines of carbon monoxide between two frequencies, from the catalogue of Cologne
+query(Cdms(), "CO"; frequency = (100u"GHz", 400u"GHz"))
+
 # The CFHT observations of CADC that cover a galaxy, and their files
 found = query(Cadc(), "M 101"; filters = "obs_collection" => "CFHT", maxrec = 3)
 products(Cadc(), found)

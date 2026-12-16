@@ -2,7 +2,7 @@
 
 This is how a client of a service is written, and what it promises. The clients for
 [SIMBAD](simbad.md), [VizieR](vizier.md), [MAST](mast.md), [HEASARC](heasarc.md),
-[Gaia](gaia.md), [NED](ned.md), [IRSA](irsa.md), [NRAO](nrao.md), [CASDA](casda.md), [ALMA](alma.md), [ESO](eso.md), [SDSS](sdss.md), the [NASA Exoplanet Archive](exoplanets.md), [ESA](esa.md), [SkyView](skyview.md), [CADC](cadc.md), [Horizons](horizons.md), [SBDB](sbdb.md), [SVO filters](svo.md), [NOIRLab](noirlab.md), those of the [CDS](cds.md) and that of the [dust maps](dust.md) of IRSA are part of AstroQuery, in `src/clients`.
+[Gaia](gaia.md), [NED](ned.md), [IRSA](irsa.md), [NRAO](nrao.md), [CASDA](casda.md), [ALMA](alma.md), [ESO](eso.md), [SDSS](sdss.md), the [NASA Exoplanet Archive](exoplanets.md), [ESA](esa.md), [SkyView](skyview.md), [CADC](cadc.md), [Horizons](horizons.md), [SBDB](sbdb.md), [SVO filters](svo.md), [NOIRLab](noirlab.md), those of the [CDS](cds.md), that of the [dust maps](dust.md) of IRSA and those of the [line catalogues](lines.md) CDMS and JPL are part of AstroQuery, in `src/clients`.
 
 A client is a subtype of [`AstroQuery.AbstractService`](@ref) with methods for what
 [`query`](@ref) calls. The core reads the target and the sizes, so a client does not.
@@ -115,6 +115,7 @@ changes.
 | [`Noirlab`](noirlab.md) | NOIRLab Astro Data Archive | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 | [`Hips`](cds.md), [`MocServer`](cds.md) | CDS hips2fits and MocServer | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 | [`Dust`](dust.md) | IRSA dust maps | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
+| [`Cdms`](lines.md), [`JplSpec`](lines.md) | CDMS and JPL spectral line catalogues | Paul Barrett ([@barrettp](https://github.com/barrettp)) |
 
 ## The names
 

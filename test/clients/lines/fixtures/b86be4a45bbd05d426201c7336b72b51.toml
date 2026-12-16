@@ -1,0 +1,4 @@
+headers = [["last-modified", "Wed, 16 Dec 2026 20:38:19 GMT"], ["etag", "\"602-662c64154014a-gzip\""], ["accept-ranges", "bytes"], ["content-type", "text/html"]]
+method = "GET"
+status = 200
+url = "https://cdms.astro.uni-koeln.de/classic/predictions/cdmscache/cdmstab853499.html"

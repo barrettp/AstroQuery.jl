@@ -100,6 +100,7 @@ withconfig(spacing = 0) do
             include("clients/noirlab/tests.jl")
             include("clients/cds/tests.jl")
             include("clients/dust/tests.jl")
+            include("clients/lines/tests.jl")
             include("clients/names.jl")
         end
 
