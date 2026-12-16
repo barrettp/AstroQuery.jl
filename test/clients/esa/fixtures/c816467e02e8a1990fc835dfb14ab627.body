@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT DISTANCE(POINT(&#039;ICRS&#039;, ra, dec), POINT(&#039;ICRS&#039;, 83.63308, 22.01447)) AS dist, iauname, ra, dec FROM xsa.v_epic_source_cat WHERE 1 = CONTAINS(POINT(&#039;ICRS&#039;, ra, dec), CIRCLE(&#039;ICRS&#039;, 83.63308, 22.01447, 0.1)) ORDER BY dist"><![CDATA[SELECT DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', 83.63308, 22.01447)) AS dist, iauname, ra, dec FROM xsa.v_epic_source_cat WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 83.63308, 22.01447, 0.1)) ORDER BY dist]]></INFO>
+<INFO name="JOBID" value="059ded86-f950-11f1-8b65-e4434ba09a42-O"><![CDATA[059ded86-f950-11f1-8b65-e4434ba09a42-O]]></INFO>
+
+<TABLE>
+<FIELD datatype="double" name="dist"/>
+<FIELD arraysize="*" datatype="char" name="iauname">
+<DESCRIPTION>IAU name of the source</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ra" unit="deg">
+<DESCRIPTION>Right ascension (J2000)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="dec" unit="deg">
+<DESCRIPTION>Declination (J2000)</DESCRIPTION>
+</FIELD>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+AD9wFQOuhp4SAAAAFTVYTU0gSjA1MzQzMS4yKzIyMDEwMUBU6FIPWohfQDYEZXdg
+PHgAP3AVA66GnhIAAAAVNVhNTSBKMDUzNDMxLjIrMjIwMTAxQFToUg9aiF9ANgRl
+d2A8eAA/cBUDroaeEgAAABU1WE1NIEowNTM0MzEuMisyMjAxMDFAVOhSD1qIX0A2
+BGV3YDx4
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>

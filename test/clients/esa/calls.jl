@@ -1,6 +1,6 @@
 # The queries of the tests, shared with `record.jl`, which records the answers of the archives
 # of the European Space Agency to them. Those with a name that starts with `h` ask the archive
-# of Hubble, and with `e` that of Euclid.
+# of Hubble, with `e` that of Euclid, and with `x` that of XMM-Newton.
 
 using AstroQuery, SkyCoords, Unitful
 
@@ -41,4 +41,14 @@ const CALLS = (
     ecatalogs = () -> catalogs(Esa("euclid"); schema = "q1"),
     ewords = () -> catalogs(Esa("euclid"); words = "photo z"),
     ecolumns = () -> columns(Esa("euclid"), "q1.mer_catalogue"),
+    xcone = () -> query(Esa("xmm"), CRAB; radius = 0.01u"°", maxrec = 5),
+    xpicked = () -> query(Esa("xmm"), CRAB; radius = 0.01u"°",
+                          columns = ["observation_id", "Access_URL"], maxrec = 2),
+    xall = () -> query(Esa("xmm"), CRAB; radius = 0.01u"°", columns = :all, maxrec = 1),
+    xfilter = () -> query(Esa("xmm"); filters = "target" => "Crab",
+                          columns = ["observation_id", "target"], maxrec = 3),
+    xsources = () -> query(Esa("xmm"), CRAB; radius = 0.1u"°", catalog = "xsa.v_epic_source_cat",
+                           columns = ["iauname", "ra", "dec"], maxrec = 3),
+    xnoplace = () -> query(Esa("xmm"), CRAB; radius = 0.01u"°", catalog = "xsa.v_proposal"),
+    xcolumns = () -> columns(Esa("xmm")),
 )

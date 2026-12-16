@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT observation_id, target FROM xsa.v_public_observations WHERE target = &#039;Crab&#039;"><![CDATA[SELECT observation_id, target FROM xsa.v_public_observations WHERE target = 'Crab']]></INFO>
+<INFO name="JOBID" value="054434c4-f950-11f1-8b65-e4434ba09a42-O"><![CDATA[054434c4-f950-11f1-8b65-e4434ba09a42-O]]></INFO>
+
+<TABLE>
+<FIELD arraysize="10" datatype="char" name="observation_id">
+<DESCRIPTION>The XMM-Newton observation identification.</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="target">
+<DESCRIPTION>Target name</DESCRIPTION>
+</FIELD>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>
+ADA4MTEwMjcwMDEAAAAEQ3JhYgAwODExMDI2OTAxAAAABENyYWIAMDgxMTAyNjgw
+MQAAAARDcmFi
+</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>
