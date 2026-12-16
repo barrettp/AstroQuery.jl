@@ -68,6 +68,10 @@ query(Eso(), "Crab"; columns = ["dp_id", "instrument_name"], maxrec = 10)
 ephemeris(Horizons(), "499"; start = "2027-01-01", stop = "2027-01-10")
 elements(Sbdb(), "Eros")
 
+# The filters of 2MASS, and the transmission curve of one, from the SVO
+passbands(Svo(); facility = "2MASS")
+transmission(Svo(), "2MASS/2MASS.J")
+
 # The CFHT observations of CADC that cover a galaxy, and their files
 found = query(Cadc(), "M 101"; filters = "obs_collection" => "CFHT", maxrec = 3)
 products(Cadc(), found)

@@ -1,0 +1,4 @@
+headers = [["content-type", "text/xml;charset=UTF-8"]]
+method = "GET"
+status = 200
+url = "https://svo2.cab.inta-csic.es/theory/fps/fps.php?Facility=2MASS&WavelengthEff_min=15000.000000&WavelengthEff_max=17000.000000"

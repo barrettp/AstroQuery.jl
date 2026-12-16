@@ -1,0 +1,4 @@
+headers = [["content-disposition", "attachment; filename=2MASS.2MASS.J.xml"], ["content-type", "text/xml;charset=UTF-8"]]
+method = "GET"
+status = 200
+url = "https://svo2.cab.inta-csic.es/theory/fps/fps.php?ID=2MASS%2F2MASS.J"
