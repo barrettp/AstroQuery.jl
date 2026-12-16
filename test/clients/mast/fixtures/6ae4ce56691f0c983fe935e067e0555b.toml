@@ -1,0 +1,4 @@
+headers = [["content-type", "application/json"]]
+method = "GET"
+status = 200
+url = "https://mast.stsci.edu/tesscut/api/v0.1/sector?ra=83.633&dec=22.014"

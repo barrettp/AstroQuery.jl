@@ -63,4 +63,5 @@ const CALLS = (
     hstcolumns = mast -> columns(mast; mission = "hst"),
     hstproducts = mast -> products(mast, "OBQU01050"; mission = "hst"),
     iueproducts = mast -> products(mast, ["LWP00501"]; mission = "iue"),
+    cutouts = mast -> imagelist(mast, CRAB; survey = "tess", pixels = 5),
 )

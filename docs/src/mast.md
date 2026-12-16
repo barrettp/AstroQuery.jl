@@ -5,7 +5,8 @@ holds the data of HST, JWST, TESS, Kepler and other missions. Its client,
 [`Mast`](@ref AstroQuery.Mast), is part of AstroQuery. It finds observations, lists their
 files and downloads them. It also searches the catalogues that MAST holds, such as the TESS
 Input Catalog, Gaia, Pan-STARRS and the Hubble Source Catalog, and the records of single
-missions, such as Hubble and JWST.
+missions, such as Hubble and JWST. And it cuts images out of those of TESS, Hubble and
+deep fields.
 
 !!! note "Public data, and a slow service"
     There is no login yet, so only public data can be had. MAST can take minutes over a
@@ -123,6 +124,37 @@ files = products(mast, found; mission = "iue")
 download(mast, files.dataURI[1:1], "data")
 ```
 
+## Cutouts
+
+MAST cuts images of any size out of the full-frame images of TESS, the mosaics of Hubble and
+those of deep fields. `imagelist` writes down the addresses of cutouts, and `download` cuts
+and fetches them:
+
+```julia
+tess = imagelist(mast, "TOI-700"; survey = "tess", pixels = 5, sector = 1)
+download(mast, tess, "images")                 # a target pixel file for each sector
+
+hubble = imagelist(mast, "M 101"; survey = "hst", radius = 1u"°" / 3600)
+download(mast, hubble, "images")               # an image for each filter
+```
+
+- `survey`: `"tess"`, `"hst"` or `"deep"`.
+- The size: `radius`, for a square that holds the circle; `width` and `height`; or `pixels`,
+  a number or `(width, height)`. A pixel of TESS is 21 arcseconds wide, so ask for a small
+  cutout of it.
+- `sector`: with `"tess"`, the sector or sectors to cut from. Without it, there is a row for
+  each sector that saw the place, which `sector` of the result says.
+- `field`: with `"deep"`, one field, by the name that MAST gives it, such as
+  `"candels_gn_60mas"`.
+
+Each cutout comes as a zip file, which `download` unpacks: the folder then holds the FITS
+files, and the paths of these are returned. A file that is there is kept. To keep the zip
+file, give one address and a path: `download(mast, tess.access_url[1], "cutout.zip")`.
+
+A place that Hubble or a deep field did not see is found out only when it is downloaded,
+and is a [`RemoteServiceError`](@ref AstroQuery.RemoteServiceError). The service of the deep
+fields can take a minute to answer.
+
 ## Data products
 
 [`products`](@ref) lists the files of observations, given as a result of a query, an `obsid`
@@ -156,8 +188,8 @@ Choose another address with `Mast(mirrors = ...)`, or for good with the preferen
 
 ## Not there yet
 
-Image cutouts, the addresses of data in the cloud and logins. The searches of TESS and
-Kepler targets have no API of this kind.
+The addresses of data in the cloud and logins. The searches of TESS and Kepler targets have
+no API of this kind, and cutouts of moving targets are not here.
 
 ## Acknowledgement
 
@@ -176,6 +208,7 @@ AstroQuery.catalogs(::AstroQuery.Mast)
 AstroQuery.columns(::AstroQuery.Mast, ::Any)
 AstroQuery.missions(::AstroQuery.Mast)
 AstroQuery.columns(::AstroQuery.Mast)
+AstroQuery.imagelist(::AstroQuery.Mast, ::Any)
 AstroQuery.products(::AstroQuery.Mast, ::Any)
 Base.download(::AstroQuery.Mast, ::AbstractString, ::AbstractString)
 Base.download(::AstroQuery.Mast, ::AbstractVector{<:AbstractString}, ::AbstractString)

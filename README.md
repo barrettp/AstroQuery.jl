@@ -48,6 +48,10 @@ query(Mast(), "TOI-700"; catalog = "tic", radius = 0.01u"°")
 # The observations of a place in Hubble's own records, with their instruments
 query(Mast(), "M 101"; mission = "hst")
 
+# A cutout of TESS around a star, unpacked into a folder
+cutouts = imagelist(Mast(), "TOI-700"; survey = "tess", pixels = 5, sector = 1)
+download(Mast(), cutouts, "images")
+
 # The planets of a star in the NASA Exoplanet Archive
 query(Exoplanets(), "TRAPPIST-1"; columns = ["pl_name", "pl_rade", "pl_eqt"])
 
