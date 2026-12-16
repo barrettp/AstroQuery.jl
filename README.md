@@ -77,6 +77,10 @@ transmission(Svo(), "2MASS/2MASS.J")
 # The DECam images of NOIRLab that cover a galaxy
 query(Noirlab(), "M 83"; filters = ["instrument" => "decam", "prod_type" => "image"], maxrec = 10)
 
+# The GALEX data that cover a galaxy, and an image of it from the Digitized Sky Survey
+query(MocServer(), "M 51"; type = "image", words = "galex")
+imagelist(Hips(), "M 51"; radius = 0.1u"°")
+
 # The CFHT observations of CADC that cover a galaxy, and their files
 found = query(Cadc(), "M 101"; filters = "obs_collection" => "CFHT", maxrec = 3)
 products(Cadc(), found)

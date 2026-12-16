@@ -1,0 +1,4 @@
+headers = [["content-type", "application/json;charset=UTF-8"]]
+method = "GET"
+status = 200
+url = "https://alasky.unistra.fr/MocServer/query?RA=83.63308000&DEC=22.01447000&SR=5.00000000&intersect=covers&get=record&fields=ID%2Cobs_title%2Cdataproduct_type%2Cobs_regime%2Cclient_category%2Cnb_rows&fmt=json"

@@ -1,0 +1,6 @@
+[
+{ "ID":"CDS/C/Mopra/C18O", "obs_title":"Mopra C18O", "obs_regime":"Infrared", "client_category":"Deprecated/HiPS-Cube", "dataproduct_type":"cube"},
+{ "ID":"CDS/C/Mopra/C17O", "obs_title":"Mopra C17O", "obs_regime":"Infrared", "client_category":"Deprecated/HiPS-Cube", "dataproduct_type":"cube"},
+{ "ID":"CDS/C/HIPASS", "obs_title":"HIPASS", "obs_regime":"Radio", "dataproduct_type":"cube", "client_category":"Deprecated/HiPS-Cube"},
+{ "ID":"CDS/P/3D-Dust-Bayestar19", "obs_title":"Reddening (E(B-V)) Map (Green et al. 2019)", "dataproduct_type":"cube", "client_category":"Deprecated/HiPS-Cube"}
+]

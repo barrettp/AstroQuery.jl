@@ -240,6 +240,15 @@ withconfig(cache = false, timeout = 60) do
             @test "md5sum" in found.column
         end
 
+        @testset "CDS" begin
+            found = twice(() -> query(MocServer(), "M 31"; type = "image", words = "2mass"))
+            @test "CDS/P/2MASS/J" in found.id
+            found = twice(() -> query(MocServer(); words = "supernova remnant", type = "catalog", maxrec = 3))
+            @test length(found.id) == 3
+            found = twice(() -> catalogs(Hips(); words = "DSS2"))
+            @test "CDS/P/DSS2/red" in found.catalog
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end
