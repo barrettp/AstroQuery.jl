@@ -1,0 +1,4 @@
+headers = [["location", "https://ws-cadc.canfar.net/minoc/files/tmp:argus/result_k4w4g1bzgl8p7a8f.xml"]]
+method = "GET"
+status = 303
+url = "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/async/k4w4g1bzgl8p7a8f/results/result"

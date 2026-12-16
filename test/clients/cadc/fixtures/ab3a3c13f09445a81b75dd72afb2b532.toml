@@ -1,0 +1,4 @@
+headers = [["content-disposition", "inline; filename=\"result_azd3e9m0tbygbd89.xml\""], ["content-type", "application/x-votable+xml; serialization=tabledata"]]
+method = "GET"
+status = 200
+url = "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/sync/azd3e9m0tbygbd89/run"

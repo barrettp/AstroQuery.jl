@@ -1,0 +1,4 @@
+headers = [["content-disposition", "inline; filename=\"error_gxht3gr283bm94qm.xml\""], ["content-type", "application/x-votable+xml; serialization=tabledata"]]
+method = "GET"
+status = 400
+url = "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/sync/gxht3gr283bm94qm/run"

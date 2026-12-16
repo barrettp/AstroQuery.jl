@@ -1,0 +1,4 @@
+headers = [["last-modified", "Wed, 16 Dec 2026 03:25:40 GMT"], ["content-disposition", "inline; filename=\"result_k4w4g1bzgl8p7a8f.xml\""], ["accept-ranges", "bytes"], ["content-type", "application/x-votable+xml; serialization=tabledata"]]
+method = "GET"
+status = 200
+url = "https://ws-cadc.canfar.net/minoc/files/tmp:argus/result_k4w4g1bzgl8p7a8f.xml"

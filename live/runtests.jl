@@ -190,6 +190,19 @@ withconfig(cache = false, timeout = 60) do
             @test length(twice(() -> catalogs(SkyView())).catalog) > 100
         end
 
+        @testset "CADC" begin
+            cadc = Cadc()
+            found = twice(() -> columns(cadc))
+            @test "s_region" in found.column && "obs_publisher_did" in found.column
+            found = twice(() -> collections(cadc))
+            @test "CFHT" in found.collection && "JCMT" in found.collection
+            found = twice(() -> query(cadc, "M 101"; maxrec = 3,
+                                      filters = "obs_collection" => "CFHT"))
+            @test length(found.obs_id) == 3 && all(==("CFHT"), found.obs_collection)
+            files = twice(() -> products(cadc, "ivo://cadc.nrc.ca/CFHT?1303024/1303024p"))
+            @test "#this" in files.semantics
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end

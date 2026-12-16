@@ -76,6 +76,13 @@ The missions of a service whose own records it can search. A service client defi
 function missions end
 
 """
+    collections(service) -> AstroQuery.Result
+
+The collections of a service: the sets of data that it holds. A service client defines it.
+"""
+function collections end
+
+"""
     catalogs(service; kw...)
 
 The catalogues of a service. A service client defines it.
