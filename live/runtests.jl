@@ -259,6 +259,13 @@ withconfig(cache = false, timeout = 60) do
             @test found.map == ["reddening", "emission", "temperature"]
         end
 
+        @testset "Spectral lines" begin
+            for service in (Cdms(), JplSpec())
+                found = twice(() -> query(service, "CO"; frequency = (115u"GHz", 116u"GHz")))
+                @test 115271.2018 in found.frequency
+            end
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end

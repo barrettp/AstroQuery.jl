@@ -1,0 +1,4 @@
+headers = [["last-modified", "Fri, 11 Dec 2026 11:37:39 GMT"], ["etag", "\"3de6f-6625a1e8a2b1a-gzip\""], ["accept-ranges", "bytes"], ["content-type", "text/html"]]
+method = "GET"
+status = 200
+url = "https://cdms.astro.uni-koeln.de/classic/entries/partition_function.html"
