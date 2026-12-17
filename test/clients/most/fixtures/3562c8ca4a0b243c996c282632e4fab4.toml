@@ -1,0 +1,4 @@
+headers = [["content-type", "text/html"]]
+method = "GET"
+status = 400
+url = "https://irsa.ipac.caltech.edu/cgi-bin/MOST/nph-most?catalog=nosuch&input_type=name_input&obj_name=Victoria&output_mode=VOTable"

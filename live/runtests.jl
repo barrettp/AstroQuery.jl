@@ -324,6 +324,17 @@ withconfig(cache = false, timeout = 60) do
             @test length(found.name) == 3 && all(<(1), found.hp_mag)
         end
 
+        @testset "MOST" begin
+            found = twice(() -> query(Most(), "Victoria"; catalog = "wise_merge",
+                                      start = 2456778.5, stop = 2456808.5))
+            @test length(found.ra_obj) > 10 && all(<(1), found.dist_ctr)
+            found = twice(() -> ephemeris(Most(), "Victoria"; catalog = "wise_merge",
+                                          start = 2456778.5, stop = 2456780.5, step = 0.5))
+            @test length(found.JD) == 5 && isapprox(found.RA_obs[1], 321.399; atol = 1e-3)
+            @test_throws ResolveError query(Most(), "Ceres"; catalog = "wise_merge",
+                                            start = 2456778.5, stop = 2456779.5)
+        end
+
         @testset "Data Lab" begin
             found = twice(() -> query(Datalab(), "M 31"; catalog = "gaia_dr3.gaia_source", radius = 0.005u"°",
                                       columns = ["source_id", "ra", "dec"]))

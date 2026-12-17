@@ -1,0 +1,4 @@
+headers = [["content-type", "text/plain"]]
+method = "GET"
+status = 400
+url = "https://irsa.ipac.caltech.edu/cgi-bin/MOST/nph-most?catalog=wise_merge&input_type=name_input&obj_name=Ceres&output_mode=VOTable&obs_begin=2014%2005%2001%2000%3A00%3A00&obs_end=2014%2005%2003%2000%3A00%3A00"

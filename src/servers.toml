@@ -211,6 +211,7 @@ api = ["https://ssp.imcce.fr/webservices/miriade/api/ephemcc.php"]
 api = ["https://alasky.unistra.fr/MocServer/query", "https://alaskybis.unistra.fr/MocServer/query"]
 
 [most]
+api = ["https://irsa.ipac.caltech.edu/cgi-bin/MOST/nph-most"]
 web = ["https://irsa.ipac.caltech.edu/cgi-bin/MOST/nph-most"]
 
 [mpc]
