@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT object_id, right_ascension, declination, flux_detection_total, det_quality_flag, vis_det, flux_y_sersic, flux_j_sersic, flux_h_sersic, segmentation_map_id, segmentation_area, kron_radius FROM catalogues.mv_euclid_mer_catalogue WHERE 1 = CONTAINS(POINT(&#039;ICRS&#039;, right_ascension, declination), CIRCLE(&#039;ICRS&#039;, 53.1, -28.1, 0.01))"><![CDATA[SELECT object_id, right_ascension, declination, flux_detection_total, det_quality_flag, vis_det, flux_y_sersic, flux_j_sersic, flux_h_sersic, segmentation_map_id, segmentation_area, kron_radius FROM catalogues.mv_euclid_mer_catalogue WHERE 1 = CONTAINS(POINT('ICRS', right_ascension, declination), CIRCLE('ICRS', 53.1, -28.1, 0.01))]]></INFO>
+<INFO name="JOBID" value="f9239dec-fa1a-11f1-a9ce-00505680f097-O1T"><![CDATA[f9239dec-fa1a-11f1-a9ce-00505680f097-O1T]]></INFO>
+
+<TABLE>
+<FIELD datatype="long" name="object_id" unit="NA">
+<DESCRIPTION>Euclid unique source identifier</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="right_ascension" ucd="pos.eq.ra;meta.main" unit="deg">
+<DESCRIPTION>Source barycenter RA coordinate (SExtractor ALPHA_J2000) decimal degrees</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="declination" ucd="pos.eq.dec;meta.main" unit="deg">
+<DESCRIPTION>Source barycenter DEC coordinate (SExtractor DELTA_J2000) decimal degrees</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="flux_detection_total" unit="uJy">
+<DESCRIPTION>VIS or NIR stack band source total flux error (Kron aperture)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="det_quality_flag" unit="NA">
+<DESCRIPTION>Detection step flags that could indicate the possible corruption of the MAG_STARGAL_SEP values</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="vis_det" unit="NA">
+<DESCRIPTION>Flag to indicate if the source is detected in the VIS mosaic (1) or is only detected in the NIR mosaic (0)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="flux_y_sersic" unit="uJy">
+<DESCRIPTION>NIR Y band source flux from the Sersic fit</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="flux_j_sersic" unit="uJy">
+<DESCRIPTION>NIR J band source flux from the Sersic fit</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="flux_h_sersic" unit="uJy">
+<DESCRIPTION>NIR H band source flux from the Sersic fit</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="segmentation_map_id" unit="NA">
+<DESCRIPTION>Source ID in the associated segmentation map</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="segmentation_area" unit="pix">
+<DESCRIPTION>Isophotal area of the source above the analysis threshold (SExtractor ISOAREA_IMAGE)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="kron_radius" unit="pix">
+<DESCRIPTION>Major semi-axis (in pixels) of the elliptical aperture used for total (Kron) aperture photometry on the detection image</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+  <TR>
+    <TD>-530955750281006758</TD>
+    <TD>53.0955750830284</TD>
+    <TD>-28.100675842378383</TD>
+    <TD>0.2766821086406708</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+    <TD>0.6223011016845703</TD>
+    <TD>0.679603099822998</TD>
+    <TD>0.8633054494857788</TD>
+    <TD>102044185023888</TD>
+    <TD>33</TD>
+    <TD>9.825031280517578</TD>
+  </TR>
+  <TR>
+    <TD>-531015628280947440</TD>
+    <TD>53.101562881923954</TD>
+    <TD>-28.094744099137976</TD>
+    <TD>0.27895182371139526</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+    <TD>0.2767925262451172</TD>
+    <TD>0.6115204691886902</TD>
+    <TD>0.623090922832489</TD>
+    <TD>102044185024735</TD>
+    <TD>30</TD>
+    <TD>9.194890022277832</TD>
+  </TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>

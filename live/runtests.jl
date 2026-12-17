@@ -314,6 +314,16 @@ withconfig(cache = false, timeout = 60) do
             @test length(found.access_url) == 4 && unique(found.obs_collection) == ["wise_allwise"]
         end
 
+        @testset "ESASky" begin
+            found = twice(() -> missions(Esasky(); kind = "catalogs"))
+            @test "Gaia-DR3" in found.mission && all(==("catalogs"), found.kind)
+            found = twice(() -> query(Esasky(), "M 31"; mission = "Hipparcos-2", radius = 3u"°"))
+            @test length(found.name) > 10 && :plx in propertynames(found)
+            found = twice(() -> query(Esasky(); mission = "Hipparcos-2", columns = ["name", "hp_mag"],
+                                      filters = "hp_mag" => <(1), maxrec = 3))
+            @test length(found.name) == 3 && all(<(1), found.hp_mag)
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end

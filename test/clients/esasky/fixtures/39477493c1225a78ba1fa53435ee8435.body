@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT * FROM catalogues.mv_hipparcos_fdw WHERE 1 = CONTAINS(POINT(&#039;ICRS&#039;, ra, dec), CIRCLE(&#039;ICRS&#039;, 10.68479, 41.269065, 3.0))"><![CDATA[SELECT * FROM catalogues.mv_hipparcos_fdw WHERE 1 = CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', 10.68479, 41.269065, 3.0))]]></INFO>
+<INFO name="JOBID" value="f425d888-fa1a-11f1-a9ce-00505680f097-O1T"><![CDATA[f425d888-fa1a-11f1-a9ce-00505680f097-O1T]]></INFO>
+
+<TABLE>
+<FIELD datatype="double" name="de_rad" unit="radians">
+<DESCRIPTION>Declination in ICRS, Ep=1991.25</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="e_b_v" unit="mag">
+<DESCRIPTION>Formal error on colour index</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="e_de_rad" unit="mas">
+<DESCRIPTION>Formal error on declination</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="e_ra_rad" unit="mas">
+<DESCRIPTION>Formal error on right ascension</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="f1">
+<DESCRIPTION>Percentage rejected data</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="f2">
+<DESCRIPTION>Goodness of fit</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="hip">
+<DESCRIPTION>Hipparcos identifier</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="ic">
+<DESCRIPTION>Entry in one of the suppl.catalogues</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="nc">
+<DESCRIPTION>Number of components</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="ntr">
+<DESCRIPTION>Number of field transits used</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="pos" unit="spoint">
+<DESCRIPTION>Pgsphere point</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ra_rad" unit="radians">
+<DESCRIPTION>Right Ascension in ICRS, Ep=1991.25</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="s_hp" unit="mag">
+<DESCRIPTION>Scatter of Hipparcos magnitude</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="sn">
+<DESCRIPTION>[0,159] Solution type new reduction
+
+The solution type is a number 10xd+s consisting of two parts d and s:
+    - s describes the type of solution adopted:
+      1 = stochastic solution (dispersion is given in the 'var' column)
+      3 = VIM solution (additional parameters in file hipvim.dat)
+      5 = 5-parameter solution (this file)
+      7 = 7-parameter solution (additional parameters in hip7p.dat)
+      9 = 9-parameter solution (additional parameters in hip9p.dat)
+    - d describes peculiarities, as a combination of values:
+      0 = single star
+      1 = double star
+      2 = variable in the system with amplitude &amp;gt; 0.2mag
+      4 = astrometry refers to the photocenter
+      8 = measurements concern the secondary (fainter) in the double system</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="so">
+<DESCRIPTION>[0,5] Solution type old reduction
+
+as follows:
+      0 = standard 5-parameter solution
+      1 = 7- or 9-parameter solution
+      2 = stochastic solution
+      3 = double and multiple stars
+      4 = orbital binary as resolved in the published catalog
+      5 = VIM (variability-induced mover) solution</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="u1">
+<DESCRIPTION>Upper-triangular weight matrix element 1
+
+The upper-triangular weight matrix U is related to the
+     covariance matrix C by
+         C-1 = ∼U U    (∼U represents transposed U)
+     The elements Ui forming the upper triangular matrix are stored as
+         ±                         -+
+         |  (1)  (2)  (4)  (7)  (11) |
+         |   0   (3)  (5)  (8)  (12) |
+         |   0    0   (6)  (9)  (13) |
+         |   0    0    0  (10)  (14) |
+         |   0    0    0    0   (15) |
+         ±                         -+
+     on the astrometric parameters RA, Dec, plx, pmRA, pmDE,
+     and derivatives of proper motions for 7- and 9-parameter
+     solutions.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="u10">
+<DESCRIPTION>Upper-triangular weight matrix element 10
+
+The upper-triangular weight matrix U is related to the
+     covariance matrix C by
+         C-1 = ∼U U    (∼U represents transposed U)
+     The elements Ui forming the upper triangular matrix are stored as
+         ±                         -+
+         |  (1)  (2)  (4)  (7)  (11) |
+         |   0   (3)  (5)  (8)  (12) |
+         |   0    0   (6)  (9)  (13) |
+         |   0    0    0  (10)  (14) |
+         |   0    0    0    0   (15) |
+         ±                         -+
+     on the astrometric parameters RA, Dec, plx, pmRA, pmDE,
+     and derivatives of proper motions for 7- and 9-parameter
+     solutions.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="u11">
+<DESCRIPTION>Upper-triangular weight matrix element 11
+
+The upper-triangular weight matrix U is related to the
+     covariance matrix C by
+         C-1 = ∼U U    (∼U represents transposed U)
+     The elements Ui forming the upper triangular matrix are stored as
+         ±                         -+
+         |  (1)  (2)  (4)  (7)  (11) |
+         |   0   (3)  (5)  (8)  (12) |
+         |   0    0   (6)  (9)  (13) |
+         |   0    0    0  (10)  (14) |
+         |   0    0    0    0   (15) |
+         ±                         -+
+     on the astrometric parameters RA, Dec, plx, pmRA, pmDE,
+     and derivatives of proper motions for 7- and 9-parameter
+     solutions.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="u12">
+<DESCRIPTION>Upper-triangular weight matrix element 12
+
+The upper-triangular weight matrix U is related to the
+     covariance matrix C by
+         C-1 = ∼U U    (∼U represents transposed U)
+     The elements Ui forming the upper triangular matrix are stored as
+         ±                         -+
+         |  (1)  (2)  (4)  (7)  (11) |
+         |   0   (3)  (5)  (8)  (12) |
+         |   0    0   (6)  (9)  (13) |
+         |   0    0    0  (10)  (14) |
+         |   0    0    0    0   (15) |
+         ±                         -+
+     on the astrometric parameters RA, Dec, plx, pmRA, pmDE,
+     and derivatives of proper motions for 7- and 9-parameter
+     solutions.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="u13">
+<DESCRIPTION>Upper-triangular weight matrix element 13
+
+The upper-triangular weight matrix U is related to the
+     covariance matrix C by
+         C-1 = ∼U U    (∼U represents transposed U)
+     The elements Ui forming the upper triangular matrix are stored as
+         ±                         -+
+         |  (1)  (2)  (4)  (7)  (11) |
+         |   0   (3)  (5)  (8)  (12) |
+         |   0    0   (6)  (9)  (13) |
+         |   0    0    0  (10)  (14) |
+         |   0    0    0    0   (15) |
+         ±                         -+
+     on the astrometric parameters RA, Dec, plx, pmRA, pmDE,
+     and derivatives of proper motions for 7- and 9-parameter
+     solutions.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="u14">
+<DESCRIPTION>Upper-triangular weight matrix element 14
+
+The upper-triangular weight matrix U is related to the
+     covariance matrix C by
+         C-1 = ∼U U    (∼U represents transposed U)
+     The elements Ui forming the upper triangular matrix are stored as
+         ±                         -+
+         |  (1)  (2)  (4)  (7)  (11) |
+         |   0   (3)  (5)  (8)  (12) |
+         |   0    0   (6)  (9)  (13) |
+         |   0    0    0  (10)  (14) |
+         |   0    0    0    0   (15) |
+         ±                         -+
+     on the astrometric parameters RA, Dec, plx, pmRA, pmDE,
+     and derivatives of proper motions for 7- and 9-parameter
+     solutions.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="u15">
+<DESCRIPTION>Upper-triangular weight matrix element 15
+
+The upper-triangular weight matrix U is related to the
+     covariance matrix C by
+         C-1 = ∼U U    (∼U represents transposed U)
+     The elements Ui forming the upper triangular matrix are stored as
+         ±                         -+
+         |  (1)  (2)  (4)  (7)  (11) |
+         |   0   (3)  (5)  (8)  (12) |
+         |   0    0   (6)  (9)  (13) |
+         |   0    0    0  (10)  (14) |
+         |   0    0    0    0   (15) |
+         ±                         -+
+     on the astrometric parameters RA, Dec, plx, pmRA, pmDE,
+     and derivatives of proper motions for 7- and 9-parameter
+     solutions.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="u2">
+<DESCRIPTION>Upper-triangular weight matrix element 2
+
+The upper-triangular weight matrix U is related to the
+     covariance matrix C by
+         C-1 = ∼U U    (∼U represents transposed U)
+     The elements Ui forming the upper triangular matrix are stored as
+         ±                         -+
+         |  (1)  (2)  (4)  (7)  (11) |
+         |   0   (3)  (5)  (8)  (12) |
+         |   0    0   (6)  (9)  (13) |
+         |   0    0    0  (10)  (14) |
+         |   0    0    0    0   (15) |
+         ±                         -+
+     on the astrometric parameters RA, Dec, plx, pmRA, pmDE,
+     and derivatives of proper motions for 7- and 9-parameter
+     solutions.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="u3">
+<DESCRIPTION>Upper-triangular weight matrix element 3
+
+The upper-triangular weight matrix U is related to the
+     covariance matrix C by
+         C-1 = ∼U U    (∼U represents transposed U)
+     The elements Ui forming the upper triangular matrix are stored as
+         ±                         -+
+         |  (1)  (2)  (4)  (7)  (11) |
+         |   0   (3)  (5)  (8)  (12) |
+         |   0    0   (6)  (9)  (13) |
+         |   0    0    0  (10)  (14) |
+         |   0    0    0    0   (15) |
+         ±                         -+
+     on the astrometric parameters RA, Dec, plx, pmRA, pmDE,
+     and derivatives of proper motions for 7- and 9-parameter
+     solutions.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="u4">
+<DESCRIPTION>Upper-triangular weight matrix element 4
+
+The upper-triangular weight matrix U is related to the
+     covariance matrix C by
+         C-1 = ∼U U    (∼U represents transposed U)
+     The elements Ui forming the upper triangular matrix are stored as
+         ±                         -+
+         |  (1)  (2)  (4)  (7)  (11) |
+         |   0   (3)  (5)  (8)  (12) |
+         |   0    0   (6)  (9)  (13) |
+         |   0    0    0  (10)  (14) |
+         |   0    0    0    0   (15) |
+         ±                         -+
+     on the astrometric parameters RA, Dec, plx, pmRA, pmDE,
+     and derivatives of proper motions for 7- and 9-parameter
+     solutions.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="u5">
+<DESCRIPTION>Upper-triangular weight matrix element 5
+
+The upper-triangular weight matrix U is related to the
+     covariance matrix C by
+         C-1 = ∼U U    (∼U represents transposed U)
+     The elements Ui forming the upper triangular matrix are stored as
+         ±                         -+
+         |  (1)  (2)  (4)  (7)  (11) |
+         |   0   (3)  (5)  (8)  (12) |
+         |   0    0   (6)  (9)  (13) |
+         |   0    0    0  (10)  (14) |
+         |   0    0    0    0   (15) |
+         ±                         -+
+     on the astrometric parameters RA, Dec, plx, pmRA, pmDE,
+     and derivatives of proper motions for 7- and 9-parameter
+     solutions.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="u6">
+<DESCRIPTION>Upper-triangular weight matrix element 6
+
+The upper-triangular weight matrix U is related to the
+     covariance matrix C by
+         C-1 = ∼U U    (∼U represents transposed U)
+     The elements Ui forming the upper triangular matrix are stored as
+         ±                         -+
+         |  (1)  (2)  (4)  (7)  (11) |
+         |   0   (3)  (5)  (8)  (12) |
+         |   0    0   (6)  (9)  (13) |
+         |   0    0    0  (10)  (14) |
+         |   0    0    0    0   (15) |
+         ±                         -+
+     on the astrometric parameters RA, Dec, plx, pmRA, pmDE,
+     and derivatives of proper motions for 7- and 9-parameter
+     solutions.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="u7">
+<DESCRIPTION>Upper-triangular weight matrix element 7
+
+The upper-triangular weight matrix U is related to the
+     covariance matrix C by
+         C-1 = ∼U U    (∼U represents transposed U)
+     The elements Ui forming the upper triangular matrix are stored as
+         ±                         -+
+         |  (1)  (2)  (4)  (7)  (11) |
+         |   0   (3)  (5)  (8)  (12) |
+         |   0    0   (6)  (9)  (13) |
+         |   0    0    0  (10)  (14) |
+         |   0    0    0    0   (15) |
+         ±                         -+
+     on the astrometric parameters RA, Dec, plx, pmRA, pmDE,
+     and derivatives of proper motions for 7- and 9-parameter
+     solutions.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="u8">
+<DESCRIPTION>Upper-triangular weight matrix element 8
+
+The upper-triangular weight matrix U is related to the
+     covariance matrix C by
+         C-1 = ∼U U    (∼U represents transposed U)
+     The elements Ui forming the upper triangular matrix are stored as
+         ±                         -+
+         |  (1)  (2)  (4)  (7)  (11) |
+         |   0   (3)  (5)  (8)  (12) |
+         |   0    0   (6)  (9)  (13) |
+         |   0    0    0  (10)  (14) |
+         |   0    0    0    0   (15) |
+         ±                         -+
+     on the astrometric parameters RA, Dec, plx, pmRA, pmDE,
+     and derivatives of proper motions for 7- and 9-parameter
+     solutions.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="u9">
+<DESCRIPTION>Upper-triangular weight matrix element 9
+
+The upper-triangular weight matrix U is related to the
+     covariance matrix C by
+         C-1 = ∼U U    (∼U represents transposed U)
+     The elements Ui forming the upper triangular matrix are stored as
+         ±                         -+
+         |  (1)  (2)  (4)  (7)  (11) |
+         |   0   (3)  (5)  (8)  (12) |
+         |   0    0   (6)  (9)  (13) |
+         |   0    0    0  (10)  (14) |
+         |   0    0    0    0   (15) |
+         ±                         -+
+     on the astrometric parameters RA, Dec, plx, pmRA, pmDE,
+     and derivatives of proper motions for 7- and 9-parameter
+     solutions.</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="va">
+<DESCRIPTION>Reference to variability annex</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="var">
+<DESCRIPTION>Cosmic dispersion added (stochastic solution)</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="name" ucd="meta.id;meta.main">
+<DESCRIPTION>Source name, Hipparcos identifier</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ra" ucd="pos.eq.ra;meta.main" unit="deg">
+<DESCRIPTION>Right Ascension in ICRS, Ep=1991.25</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="dec" ucd="pos.eq.dec;meta.main" unit="deg">
+<DESCRIPTION>Declination in ICRS, Ep=1991.25</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="plx" ucd="pos.parallax.trig" unit="mas">
+<DESCRIPTION>Parallax</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="e_plx" unit="mas">
+<DESCRIPTION>Formal error on plx</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="pm_ra" ucd="pos.pm;pos.eq.ra" unit="mas/yr">
+<DESCRIPTION>Proper motion in Right Ascension</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="e_pm_ra" unit="mas/yr">
+<DESCRIPTION>Formal error on pm_ra</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="pm_de" ucd="pos.pm;pos.eq.dec" unit="mas/yr">
+<DESCRIPTION>Proper motion in Declination</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="e_pm_de" unit="mas/yr">
+<DESCRIPTION>Formal error on pm_de</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="hp_mag" unit="mag">
+<DESCRIPTION>Hipparcos magnitude</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="e_hp_mag" unit="mag">
+<DESCRIPTION>Error on mean Hipparcos magnitude</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="b_v" unit="mag">
+<DESCRIPTION>Colour index</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="v_i" unit="mag">
+<DESCRIPTION>V-I colour index</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+  <TR>
+    <TD>0.6864612432</TD>
+    <TD>0.026</TD>
+    <TD>0.62</TD>
+    <TD>0.82</TD>
+    <TD>0</TD>
+    <TD>-0.8</TD>
+    <TD>2485</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+    <TD>72</TD>
+    <TD>(0.1376893469 , 0.6864612432)</TD>
+    <TD>0.1376893469</TD>
+    <TD>0.022</TD>
+    <TD>5</TD>
+    <TD>0</TD>
+    <TD>1.06</TD>
+    <TD>1.0</TD>
+    <TD>0.16</TD>
+    <TD>0.07</TD>
+    <TD>-0.04</TD>
+    <TD>0.0</TD>
+    <TD>1.0</TD>
+    <TD>-0.16</TD>
+    <TD>1.01</TD>
+    <TD>-0.09</TD>
+    <TD>0.0</TD>
+    <TD>1.01</TD>
+    <TD>-0.28</TD>
+    <TD>0.1</TD>
+    <TD>0.14</TD>
+    <TD>0</TD>
+    <TD>0.0</TD>
+    <TD>2485</TD>
+    <TD>7.8890184612827055</TD>
+    <TD>39.33133203466358</TD>
+    <TD>5.08</TD>
+    <TD>0.93</TD>
+    <TD>10.43</TD>
+    <TD>1.02</TD>
+    <TD>-14.26</TD>
+    <TD>0.67</TD>
+    <TD>8.9373</TD>
+    <TD>0.0031</TD>
+    <TD>0.587</TD>
+    <TD>0.66</TD>
+  </TR>
+  <TR>
+    <TD>0.6798676484</TD>
+    <TD>0.026</TD>
+    <TD>0.7</TD>
+    <TD>0.78</TD>
+    <TD>0</TD>
+    <TD>-0.39</TD>
+    <TD>2773</TD>
+    <TD>0</TD>
+    <TD>1</TD>
+    <TD>79</TD>
+    <TD>(0.1543811896 , 0.6798676484)</TD>
+    <TD>0.1543811896</TD>
+    <TD>0.017</TD>
+    <TD>5</TD>
+    <TD>0</TD>
+    <TD>1.07</TD>
+    <TD>1.0</TD>
+    <TD>0.3</TD>
+    <TD>1.16</TD>
+    <TD>-0.05</TD>
+    <TD>-0.1</TD>
+    <TD>1.0</TD>
+    <TD>-0.19</TD>
+    <TD>1.27</TD>
+    <TD>-0.21</TD>
+    <TD>-0.19</TD>
+    <TD>1.02</TD>
+    <TD>-0.2</TD>
+    <TD>0.2</TD>
+    <TD>0.21</TD>
+    <TD>0</TD>
+    <TD>0.0</TD>
+    <TD>2773</TD>
+    <TD>8.845390600288958</TD>
+    <TD>38.953546880804176</TD>
+    <TD>5.43</TD>
+    <TD>0.99</TD>
+    <TD>46.7</TD>
+    <TD>0.83</TD>
+    <TD>-23.42</TD>
+    <TD>0.6</TD>
+    <TD>8.693</TD>
+    <TD>0.0022</TD>
+    <TD>1.067</TD>
+    <TD>1.03</TD>
+  </TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>

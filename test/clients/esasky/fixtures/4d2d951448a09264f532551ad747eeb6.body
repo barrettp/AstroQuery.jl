@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT column_name, ucd FROM TAP_SCHEMA.columns WHERE table_name = &#039;observations.mv_cheops_obs_fdw&#039;"><![CDATA[SELECT column_name, ucd FROM TAP_SCHEMA.columns WHERE table_name = 'observations.mv_cheops_obs_fdw']]></INFO>
+<INFO name="JOBID" value="fc58ff5f-fa1a-11f1-a9ce-00505680f097-O1T"><![CDATA[fc58ff5f-fa1a-11f1-a9ce-00505680f097-O1T]]></INFO>
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="column_name"/>
+<FIELD arraysize="*" datatype="char" name="ucd"/>
+<DATA>
+<TABLEDATA>
+<TR><TD>fov</TD><TD>pos.outline;meta.pgsphere</TD></TR>
+<TR><TD>npix</TD><TD></TD></TR>
+<TR><TD>sci_cor_lc_opt_link</TD><TD>meta.ref.url;meta.product</TD></TR>
+<TR><TD>quality_report_link</TD><TD>meta.ref.url;meta.product</TD></TR>
+<TR><TD>targname</TD><TD></TD></TR>
+<TR><TD>ra_deg</TD><TD>pos.eq.ra;meta.main</TD></TR>
+<TR><TD>dec_deg</TD><TD>pos.eq.dec;meta.main</TD></TR>
+<TR><TD>mag_g</TD><TD></TD></TR>
+<TR><TD>mag_chps</TD><TD></TD></TR>
+<TR><TD>obs_id</TD><TD>meta.id;meta.main</TD></TR>
+<TR><TD>v_start_u</TD><TD>time.start</TD></TR>
+<TR><TD>v_stop_u</TD><TD>time.end</TD></TR>
+<TR><TD>stc_s</TD><TD></TD></TR>
+<TR><TD>cheops_obs_oid</TD><TD></TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

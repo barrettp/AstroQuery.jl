@@ -6,7 +6,7 @@ written in Julia, along the lines of Python's
 
 !!! warning "Early development"
     TAP services can be queried, also with jobs, object names resolved, and SIMBAD,
-    VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, JPL Horizons and SBDB, the filters of the SVO, the archive of NOIRLab, the images and sets of data of the CDS, the dust maps of IRSA, the line catalogues of CDMS and JPL, the archive of Keck, the Minor Planet Center, the archive of Las Cumbres, the molecular data of LAMDA, the atomic spectra of NIST, the images of IRSA, the NASA Exoplanet Archive and the archives of Hubble, Euclid, XMM-Newton and INTEGRAL asked through clients of their own. Names may still change.
+    VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, JPL Horizons and SBDB, the filters of the SVO, the archive of NOIRLab, the images and sets of data of the CDS, the dust maps of IRSA, the line catalogues of CDMS and JPL, the archive of Keck, the Minor Planet Center, the archive of Las Cumbres, the molecular data of LAMDA, the atomic spectra of NIST, the images of IRSA, ESASky, the NASA Exoplanet Archive and the archives of Hubble, Euclid, XMM-Newton and INTEGRAL asked through clients of their own. Names may still change.
 
 ## Installation
 
@@ -120,6 +120,7 @@ lists the addresses of the data servers of many services.
 - [LAMDA](lamda.md): its client, `Lamda`, for the levels, transitions and collision rates of molecules.
 - [NIST](nist.md): its client, `Nist`, for the lines and energy levels of atoms and ions.
 - [IRSA images](images.md): its client, `IrsaImages`, for the images of IRSA that cover a place, and their files.
+- [ESASky](esasky.md): its client, `Esasky`, for the catalogues, observations and spectra of the missions that ESASky shows, around a place or by their columns.
 - [Design](design.md): how the package is meant to behave.
 - [Names, coordinates and queries](queries.md): what you can call.
 - [Virtual Observatory](vo.md): TAP queries and jobs, DataLink, service metadata, ADQL and

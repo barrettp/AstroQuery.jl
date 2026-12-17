@@ -1,0 +1,1092 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT column_name AS &quot;column&quot;, unit AS &quot;unit&quot;, ucd AS &quot;ucd&quot;, datatype AS &quot;datatype&quot;, description AS &quot;description&quot; FROM TAP_SCHEMA.columns WHERE table_name = &#039;catalogues.t_gaia_source_dr3_fdw&#039;"><![CDATA[SELECT column_name AS "column", unit AS "unit", ucd AS "ucd", datatype AS "datatype", description AS "description" FROM TAP_SCHEMA.columns WHERE table_name = 'catalogues.t_gaia_source_dr3_fdw']]></INFO>
+<INFO name="JOBID" value="ff646aa5-fa1a-11f1-a9ce-00505680f097-O1T"><![CDATA[ff646aa5-fa1a-11f1-a9ce-00505680f097-O1T]]></INFO>
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="column"/>
+<FIELD arraysize="*" datatype="char" name="unit"/>
+<FIELD arraysize="*" datatype="char" name="ucd"/>
+<FIELD arraysize="*" datatype="char" name="datatype"/>
+<FIELD arraysize="*" datatype="char" name="description"/>
+<DATA>
+<TABLEDATA>
+  <TR>
+    <TD>ag_gspphot_lower</TD>
+    <TD>mag</TD>
+    <TD>phys.absorption;em.opt</TD>
+    <TD>float</TD>
+    <TD>Lower confidence level (16%) of extinction in G band from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>ag_gspphot_upper</TD>
+    <TD>mag</TD>
+    <TD>phys.absorption;em.opt</TD>
+    <TD>float</TD>
+    <TD>Upper confidence level (84%) of extinction in G band from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>astrometric_chi2_al</TD>
+    <TD></TD>
+    <TD>stat.fit.chi2</TD>
+    <TD>float</TD>
+    <TD>AL chi-square value</TD>
+  </TR>
+  <TR>
+    <TD>astrometric_excess_noise</TD>
+    <TD>mas</TD>
+    <TD>stat.value</TD>
+    <TD>float</TD>
+    <TD>Excess noise of the source</TD>
+  </TR>
+  <TR>
+    <TD>astrometric_excess_noise_sig</TD>
+    <TD></TD>
+    <TD>stat.value</TD>
+    <TD>float</TD>
+    <TD>Significance of excess noise</TD>
+  </TR>
+  <TR>
+    <TD>astrometric_gof_al</TD>
+    <TD></TD>
+    <TD>stat.fit.goodness</TD>
+    <TD>float</TD>
+    <TD>Goodness of fit statistic of model wrt along-scan observations</TD>
+  </TR>
+  <TR>
+    <TD>astrometric_matched_transits</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Matched FOV transits used in the AGIS solution</TD>
+  </TR>
+  <TR>
+    <TD>astrometric_n_bad_obs_al</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Number of bad observations in the along-scan (AL) direction</TD>
+  </TR>
+  <TR>
+    <TD>astrometric_n_good_obs_al</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Number of good observations in the along-scan (AL) direction</TD>
+  </TR>
+  <TR>
+    <TD>astrometric_n_obs_ac</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Total number of observations in the across-scan (AC) direction</TD>
+  </TR>
+  <TR>
+    <TD>astrometric_n_obs_al</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Total number of observations in the along-scan (AL) direction</TD>
+  </TR>
+  <TR>
+    <TD>astrometric_params_solved</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Which parameters have been solved for?</TD>
+  </TR>
+  <TR>
+    <TD>astrometric_primary_flag</TD>
+    <TD></TD>
+    <TD>meta.code</TD>
+    <TD>boolean</TD>
+    <TD>Primary or seconday</TD>
+  </TR>
+  <TR>
+    <TD>astrometric_sigma5d_max</TD>
+    <TD>mas</TD>
+    <TD>stat;pos.errorEllipse</TD>
+    <TD>float</TD>
+    <TD>The longest semi-major axis of the 5-d error ellipsoid</TD>
+  </TR>
+  <TR>
+    <TD>azero_gspphot_lower</TD>
+    <TD>mag</TD>
+    <TD>phys.absorption;em.opt</TD>
+    <TD>float</TD>
+    <TD>Lower confidence level (16%) of monochromatic extinction $A_0$ at 547.7nm from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>azero_gspphot_upper</TD>
+    <TD>mag</TD>
+    <TD>phys.absorption;em.opt</TD>
+    <TD>float</TD>
+    <TD>Upper confidence level (84%) of monochromatic extinction $A_0$ at 547.7nm from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>b</TD>
+    <TD>deg</TD>
+    <TD>pos.galactic.lat</TD>
+    <TD>double</TD>
+    <TD>Galactic latitude</TD>
+  </TR>
+  <TR>
+    <TD>classprob_dsc_combmod_galaxy</TD>
+    <TD></TD>
+    <TD>stat.probability</TD>
+    <TD>float</TD>
+    <TD>Probability from DSC-Combmod of being a galaxy (data used: BP/RP spectrum, photometry, astrometry)</TD>
+  </TR>
+  <TR>
+    <TD>classprob_dsc_combmod_quasar</TD>
+    <TD></TD>
+    <TD>stat.probability</TD>
+    <TD>float</TD>
+    <TD>Probability from DSC-Combmod of being a quasar (data used: BP/RP spectrum, photometry, astrometry)</TD>
+  </TR>
+  <TR>
+    <TD>classprob_dsc_combmod_star</TD>
+    <TD></TD>
+    <TD>stat.probability</TD>
+    <TD>float</TD>
+    <TD>Probability from DSC-Combmod of being a single star (but not a white dwarf) (data used: BP/RP spectrum, photometry, astrometry)</TD>
+  </TR>
+  <TR>
+    <TD>dec_error</TD>
+    <TD>mas</TD>
+    <TD>stat.error;pos.eq.dec</TD>
+    <TD>float</TD>
+    <TD>Standard error of declination</TD>
+  </TR>
+  <TR>
+    <TD>dec_parallax_corr</TD>
+    <TD></TD>
+    <TD>stat.correlation</TD>
+    <TD>float</TD>
+    <TD>Correlation between declination and parallax</TD>
+  </TR>
+  <TR>
+    <TD>dec_pmdec_corr</TD>
+    <TD></TD>
+    <TD>stat.correlation</TD>
+    <TD>float</TD>
+    <TD>Correlation between declination and proper motion in declination</TD>
+  </TR>
+  <TR>
+    <TD>dec_pmra_corr</TD>
+    <TD></TD>
+    <TD>stat.correlation</TD>
+    <TD>float</TD>
+    <TD>Correlation between declination and proper motion in right ascension</TD>
+  </TR>
+  <TR>
+    <TD>dec_pseudocolour_corr</TD>
+    <TD></TD>
+    <TD>stat.correlation;em.wavenumber;pos.eq.dec</TD>
+    <TD>float</TD>
+    <TD>Correlation between declination and pseudocolour</TD>
+  </TR>
+  <TR>
+    <TD>distance_gspphot_lower</TD>
+    <TD>pc</TD>
+    <TD>pos.distance;pos.eq</TD>
+    <TD>float</TD>
+    <TD>Lower confidence level (16%) of distance from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>distance_gspphot_upper</TD>
+    <TD>pc</TD>
+    <TD>pos.distance;pos.eq</TD>
+    <TD>float</TD>
+    <TD>Upper confidence level (84%) of distance from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>duplicated_source</TD>
+    <TD></TD>
+    <TD>meta.code.status</TD>
+    <TD>boolean</TD>
+    <TD>Source with multiple source identifiers</TD>
+  </TR>
+  <TR>
+    <TD>ebpminrp_gspphot_lower</TD>
+    <TD>mag</TD>
+    <TD>phot.color.excess;stat.min</TD>
+    <TD>float</TD>
+    <TD>Lower confidence level (16%) of reddening  $E(G_{\rm BP} - G_{\rm RP})$ from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>ebpminrp_gspphot_upper</TD>
+    <TD>mag</TD>
+    <TD>phot.color.excess;stat.max</TD>
+    <TD>float</TD>
+    <TD>Upper confidence level (84%) of reddening  $E(G_{\rm BP} - G_{\rm RP})$ from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>ecl_lat</TD>
+    <TD>deg</TD>
+    <TD>pos.ecliptic.lat</TD>
+    <TD>double</TD>
+    <TD>Ecliptic latitude</TD>
+  </TR>
+  <TR>
+    <TD>ecl_lon</TD>
+    <TD>deg</TD>
+    <TD>pos.ecliptic.lon</TD>
+    <TD>double</TD>
+    <TD>Ecliptic longitude</TD>
+  </TR>
+  <TR>
+    <TD>grvs_mag</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.opt</TD>
+    <TD>float</TD>
+    <TD>Integrated Grvs magnitude</TD>
+  </TR>
+  <TR>
+    <TD>grvs_mag_error</TD>
+    <TD>mag</TD>
+    <TD>stat.error;phot.mag;em.opt</TD>
+    <TD>float</TD>
+    <TD>Grvs magnitude uncertainty</TD>
+  </TR>
+  <TR>
+    <TD>grvs_mag_nb_transits</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Number of transits used to compute Grvs</TD>
+  </TR>
+  <TR>
+    <TD>has_epoch_rv</TD>
+    <TD></TD>
+    <TD>meta.code.status</TD>
+    <TD>boolean</TD>
+    <TD>Flag indicating the availability of epoch radial velocity for this source</TD>
+  </TR>
+  <TR>
+    <TD>in_andromeda_survey</TD>
+    <TD></TD>
+    <TD>meta.code.status</TD>
+    <TD>boolean</TD>
+    <TD>Flag indicating that the source is present in the Gaia Andromeda Photometric Survey (GAPS)</TD>
+  </TR>
+  <TR>
+    <TD>in_galaxy_candidates</TD>
+    <TD></TD>
+    <TD>meta.code.status</TD>
+    <TD>boolean</TD>
+    <TD>Flag indicating the availability of additional information in the galaxy candidates table</TD>
+  </TR>
+  <TR>
+    <TD>in_qso_candidates</TD>
+    <TD></TD>
+    <TD>meta.code.status</TD>
+    <TD>boolean</TD>
+    <TD>Flag indicating the availability of additional information in the QSO candidates table</TD>
+  </TR>
+  <TR>
+    <TD>ipd_frac_multi_peak</TD>
+    <TD></TD>
+    <TD>stat.value</TD>
+    <TD>short</TD>
+    <TD>Percent of successful-IPD windows with more than one peak</TD>
+  </TR>
+  <TR>
+    <TD>ipd_frac_odd_win</TD>
+    <TD></TD>
+    <TD>stat.value</TD>
+    <TD>short</TD>
+    <TD>Percent of transits with truncated windows or multiple gate</TD>
+  </TR>
+  <TR>
+    <TD>ipd_gof_harmonic_amplitude</TD>
+    <TD></TD>
+    <TD>stat.value</TD>
+    <TD>float</TD>
+    <TD>Amplitude of the IPD GoF versus position angle of scan</TD>
+  </TR>
+  <TR>
+    <TD>ipd_gof_harmonic_phase</TD>
+    <TD>deg</TD>
+    <TD>pos.posAng;stat.value</TD>
+    <TD>float</TD>
+    <TD>Phase of the IPD GoF versus position angle of scan</TD>
+  </TR>
+  <TR>
+    <TD>l</TD>
+    <TD>deg</TD>
+    <TD>pos.galactic.lon</TD>
+    <TD>double</TD>
+    <TD>Galactic longitude</TD>
+  </TR>
+  <TR>
+    <TD>libname_gspphot</TD>
+    <TD></TD>
+    <TD>meta.note</TD>
+    <TD>char</TD>
+    <TD>Name of library that achieves the highest mean log-posterior in MCMC samples and was used to derive GSP-Phot parameters in this table</TD>
+  </TR>
+  <TR>
+    <TD>logg_gspphot_lower</TD>
+    <TD>log(cm.s**-2)</TD>
+    <TD>phys.gravity;stat.min</TD>
+    <TD>float</TD>
+    <TD>Lower confidence level (16%) of surface gravity from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>logg_gspphot_upper</TD>
+    <TD>log(cm.s**-2)</TD>
+    <TD>phys.gravity;stat.max</TD>
+    <TD>float</TD>
+    <TD>Upper confidence level (84%) of surface gravity from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>matched_transits</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>The number of transits matched to this source</TD>
+  </TR>
+  <TR>
+    <TD>matched_transits_removed</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>The number of transits removed from an existing source in the current cycle</TD>
+  </TR>
+  <TR>
+    <TD>mh_gspphot_lower</TD>
+    <TD>'dex'</TD>
+    <TD>phys.abund.Z;stat.min</TD>
+    <TD>float</TD>
+    <TD>Lower confidence level (16%) of iron abundance from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>mh_gspphot_upper</TD>
+    <TD>'dex'</TD>
+    <TD>phys.abund.Z;stat.max</TD>
+    <TD>float</TD>
+    <TD>Upper confidence level (84%) of iron abundance from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>new_matched_transits</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>The number of transits newly incorporated into an existing source in the current cycle</TD>
+  </TR>
+  <TR>
+    <TD>npix</TD>
+    <TD></TD>
+    <TD></TD>
+    <TD>int</TD>
+    <TD></TD>
+  </TR>
+  <TR>
+    <TD>nu_eff_used_in_astrometry</TD>
+    <TD>um**-1</TD>
+    <TD>em.wavenumber</TD>
+    <TD>float</TD>
+    <TD>Effective wavenumber of the source used in the astrometric solution</TD>
+  </TR>
+  <TR>
+    <TD>parallax_over_error</TD>
+    <TD></TD>
+    <TD>stat.snr;pos.parallax.trig</TD>
+    <TD>float</TD>
+    <TD>Parallax divided by its standard error</TD>
+  </TR>
+  <TR>
+    <TD>parallax_pmdec_corr</TD>
+    <TD></TD>
+    <TD>stat.correlation</TD>
+    <TD>float</TD>
+    <TD>Correlation between parallax and proper motion in declination</TD>
+  </TR>
+  <TR>
+    <TD>parallax_pmra_corr</TD>
+    <TD></TD>
+    <TD>stat.correlation</TD>
+    <TD>float</TD>
+    <TD>Correlation between parallax and proper motion in right ascension</TD>
+  </TR>
+  <TR>
+    <TD>parallax_pseudocolour_corr</TD>
+    <TD></TD>
+    <TD>stat.correlation;em.wavenumber;pos.parallax</TD>
+    <TD>float</TD>
+    <TD>Correlation between parallax and pseudocolour</TD>
+  </TR>
+  <TR>
+    <TD>phot_bp_mean_flux</TD>
+    <TD>'electron'.s**-1</TD>
+    <TD>phot.flux;em.opt.B</TD>
+    <TD>double</TD>
+    <TD>Integrated BP mean flux</TD>
+  </TR>
+  <TR>
+    <TD>phot_bp_mean_flux_error</TD>
+    <TD>'electron'.s**-1</TD>
+    <TD>stat.error;phot.flux;em.opt.B</TD>
+    <TD>float</TD>
+    <TD>Error on the integrated BP mean flux</TD>
+  </TR>
+  <TR>
+    <TD>phot_bp_mean_flux_over_error</TD>
+    <TD></TD>
+    <TD>stat.snr;phot.flux;em.opt.B</TD>
+    <TD>float</TD>
+    <TD>Integrated BP mean flux divided by its error</TD>
+  </TR>
+  <TR>
+    <TD>phot_bp_n_blended_transits</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Number of BP blended transits</TD>
+  </TR>
+  <TR>
+    <TD>phot_bp_n_contaminated_transits</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Number of BP contaminated transits</TD>
+  </TR>
+  <TR>
+    <TD>phot_bp_n_obs</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Number of observations contributing to BP photometry</TD>
+  </TR>
+  <TR>
+    <TD>phot_bp_rp_excess_factor</TD>
+    <TD></TD>
+    <TD>arith.factor;phot.flux;em.opt</TD>
+    <TD>float</TD>
+    <TD>BP/RP excess factor</TD>
+  </TR>
+  <TR>
+    <TD>phot_g_mean_flux</TD>
+    <TD>'electron'.s**-1</TD>
+    <TD>phot.flux;em.opt</TD>
+    <TD>double</TD>
+    <TD>G-band mean flux</TD>
+  </TR>
+  <TR>
+    <TD>phot_g_mean_flux_error</TD>
+    <TD>'electron'.s**-1</TD>
+    <TD>stat.error;phot.flux;em.opt</TD>
+    <TD>float</TD>
+    <TD>Error on G-band mean flux</TD>
+  </TR>
+  <TR>
+    <TD>phot_g_mean_flux_over_error</TD>
+    <TD></TD>
+    <TD>stat.snr;phot.flux;em.opt</TD>
+    <TD>float</TD>
+    <TD>G-band mean flux divided by its error</TD>
+  </TR>
+  <TR>
+    <TD>phot_g_n_obs</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Number of observations contributing to G photometry</TD>
+  </TR>
+  <TR>
+    <TD>phot_proc_mode</TD>
+    <TD></TD>
+    <TD>meta.code</TD>
+    <TD>short</TD>
+    <TD>Photometry processing mode</TD>
+  </TR>
+  <TR>
+    <TD>phot_rp_mean_flux</TD>
+    <TD>'electron'.s**-1</TD>
+    <TD>phot.flux;em.opt.R</TD>
+    <TD>double</TD>
+    <TD>Integrated RP mean flux</TD>
+  </TR>
+  <TR>
+    <TD>phot_rp_mean_flux_error</TD>
+    <TD>'electron'.s**-1</TD>
+    <TD>stat.error;phot.flux;em.opt.R</TD>
+    <TD>float</TD>
+    <TD>Error on the integrated RP mean flux</TD>
+  </TR>
+  <TR>
+    <TD>phot_rp_mean_flux_over_error</TD>
+    <TD></TD>
+    <TD>stat.snr;phot.flux;em.opt.R</TD>
+    <TD>float</TD>
+    <TD>Integrated RP mean flux divided by its error</TD>
+  </TR>
+  <TR>
+    <TD>phot_rp_n_blended_transits</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Number of RP blended transits</TD>
+  </TR>
+  <TR>
+    <TD>phot_rp_n_contaminated_transits</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Number of RP contaminated transits</TD>
+  </TR>
+  <TR>
+    <TD>phot_rp_n_obs</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Number of observations contributing to RP photometry</TD>
+  </TR>
+  <TR>
+    <TD>pm</TD>
+    <TD>mas.yr**-1</TD>
+    <TD>pos.pm;pos.eq</TD>
+    <TD>float</TD>
+    <TD>Total proper motion</TD>
+  </TR>
+  <TR>
+    <TD>pmdec_pseudocolour_corr</TD>
+    <TD></TD>
+    <TD>stat.correlation;em.wavenumber;pos.pm;pos.eq.dec</TD>
+    <TD>float</TD>
+    <TD>Correlation between proper motion in declination and pseudocolour</TD>
+  </TR>
+  <TR>
+    <TD>pmra_pmdec_corr</TD>
+    <TD></TD>
+    <TD>stat.correlation</TD>
+    <TD>float</TD>
+    <TD>Correlation between proper motion in right ascension and proper motion in declination</TD>
+  </TR>
+  <TR>
+    <TD>pmra_pseudocolour_corr</TD>
+    <TD></TD>
+    <TD>stat.correlation;em.wavenumber;pos.pm;pos.eq.ra</TD>
+    <TD>float</TD>
+    <TD>Correlation between proper motion in right asension and pseudocolour</TD>
+  </TR>
+  <TR>
+    <TD>pseudocolour</TD>
+    <TD>um**-1</TD>
+    <TD>em.wavenumber</TD>
+    <TD>float</TD>
+    <TD>Astrometrically estimated pseudocolour of the source</TD>
+  </TR>
+  <TR>
+    <TD>pseudocolour_error</TD>
+    <TD>um**-1</TD>
+    <TD>stat.error;em.wavenumber</TD>
+    <TD>float</TD>
+    <TD>Standard error of the pseudocolour of the source</TD>
+  </TR>
+  <TR>
+    <TD>ra_dec_corr</TD>
+    <TD></TD>
+    <TD>stat.correlation</TD>
+    <TD>float</TD>
+    <TD>Correlation between right ascension and declination</TD>
+  </TR>
+  <TR>
+    <TD>ra_error</TD>
+    <TD>mas</TD>
+    <TD>stat.error;pos.eq.ra</TD>
+    <TD>float</TD>
+    <TD>Standard error of right ascension</TD>
+  </TR>
+  <TR>
+    <TD>random_index</TD>
+    <TD></TD>
+    <TD>meta.code</TD>
+    <TD>long</TD>
+    <TD>Random index for use when selecting subsets</TD>
+  </TR>
+  <TR>
+    <TD>ra_parallax_corr</TD>
+    <TD></TD>
+    <TD>stat.correlation</TD>
+    <TD>float</TD>
+    <TD>Correlation between right ascension and parallax		</TD>
+  </TR>
+  <TR>
+    <TD>ra_pmdec_corr</TD>
+    <TD></TD>
+    <TD>stat.correlation</TD>
+    <TD>float</TD>
+    <TD>Correlation between right ascension and proper motion in declination</TD>
+  </TR>
+  <TR>
+    <TD>ra_pmra_corr</TD>
+    <TD></TD>
+    <TD>stat.correlation</TD>
+    <TD>float</TD>
+    <TD>Correlation between right ascension and proper motion in right ascension</TD>
+  </TR>
+  <TR>
+    <TD>ra_pseudocolour_corr</TD>
+    <TD></TD>
+    <TD>stat.correlation;em.wavenumber;pos.eq.ra</TD>
+    <TD>float</TD>
+    <TD>Correlation between right ascension and pseudocolour</TD>
+  </TR>
+  <TR>
+    <TD>ref_epoch</TD>
+    <TD>yr</TD>
+    <TD>meta.ref;time.epoch</TD>
+    <TD>double</TD>
+    <TD>Reference epoch</TD>
+  </TR>
+  <TR>
+    <TD>rv_amplitude_robust</TD>
+    <TD>km.s**-1</TD>
+    <TD>stat.error;spect.dopplerVeloc.opt;em.opt.I</TD>
+    <TD>float</TD>
+    <TD>Total amplitude in the radial velocity time series after outlier removal</TD>
+  </TR>
+  <TR>
+    <TD>rv_atm_param_origin</TD>
+    <TD></TD>
+    <TD>meta.code.class</TD>
+    <TD>short</TD>
+    <TD>Origin of the atmospheric parameters associated to the template</TD>
+  </TR>
+  <TR>
+    <TD>rv_chisq_pvalue</TD>
+    <TD></TD>
+    <TD>stat.fit.param</TD>
+    <TD>float</TD>
+    <TD>P-value for constancy based on a chi-squared criterion</TD>
+  </TR>
+  <TR>
+    <TD>rv_expected_sig_to_noise</TD>
+    <TD></TD>
+    <TD>stat.snr</TD>
+    <TD>float</TD>
+    <TD>Expected signal to noise ratio in the combination of the spectra used to obtain the radial velocity</TD>
+  </TR>
+  <TR>
+    <TD>rv_method_used</TD>
+    <TD></TD>
+    <TD>meta.code.class</TD>
+    <TD>short</TD>
+    <TD>Method used to obtain the radial velocity</TD>
+  </TR>
+  <TR>
+    <TD>rv_nb_deblended_transits</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Number of valid transits that have undergone deblending</TD>
+  </TR>
+  <TR>
+    <TD>rv_nb_transits</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Number of transits used to compute the radial velocity </TD>
+  </TR>
+  <TR>
+    <TD>rv_renormalised_gof</TD>
+    <TD></TD>
+    <TD>stat.fit.goodness</TD>
+    <TD>float</TD>
+    <TD>Radial velocity renormalised goodness of fit</TD>
+  </TR>
+  <TR>
+    <TD>rvs_spec_sig_to_noise</TD>
+    <TD></TD>
+    <TD>stat.snr</TD>
+    <TD>float</TD>
+    <TD>Signal to noise ratio in the mean RVS spectrum</TD>
+  </TR>
+  <TR>
+    <TD>rv_template_fe_h</TD>
+    <TD>'dex'</TD>
+    <TD>stat.fit.param</TD>
+    <TD>float</TD>
+    <TD>[Fe/H] of the template used to compute the radial velocityy</TD>
+  </TR>
+  <TR>
+    <TD>rv_template_logg</TD>
+    <TD>log(cm.s**-2)</TD>
+    <TD>stat.fit.param</TD>
+    <TD>float</TD>
+    <TD>Logg of the template used to compute the radial velocity </TD>
+  </TR>
+  <TR>
+    <TD>rv_template_teff</TD>
+    <TD>K</TD>
+    <TD>stat.fit.param</TD>
+    <TD>float</TD>
+    <TD>Teff of the template used to compute the radial velocity </TD>
+  </TR>
+  <TR>
+    <TD>rv_time_duration</TD>
+    <TD>d</TD>
+    <TD>time.duration</TD>
+    <TD>float</TD>
+    <TD>Time coverage of the radial velocity time series</TD>
+  </TR>
+  <TR>
+    <TD>rv_visibility_periods_used</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Number of visibility periods used to estimate the radial velocity</TD>
+  </TR>
+  <TR>
+    <TD>scan_direction_mean_k1</TD>
+    <TD>deg</TD>
+    <TD>pos.posAng;stat.mean</TD>
+    <TD>float</TD>
+    <TD>Mean position angle of scan directions across the source</TD>
+  </TR>
+  <TR>
+    <TD>scan_direction_mean_k2</TD>
+    <TD>deg</TD>
+    <TD>pos.posAng;stat.mean</TD>
+    <TD>float</TD>
+    <TD>Mean position angle of scan directions across the source</TD>
+  </TR>
+  <TR>
+    <TD>scan_direction_mean_k3</TD>
+    <TD>deg</TD>
+    <TD>pos.posAng;stat.mean</TD>
+    <TD>float</TD>
+    <TD>Mean position angle of scan directions across the source</TD>
+  </TR>
+  <TR>
+    <TD>scan_direction_mean_k4</TD>
+    <TD>deg</TD>
+    <TD>pos.posAng;stat.mean</TD>
+    <TD>float</TD>
+    <TD>Mean position angle of scan directions across the source</TD>
+  </TR>
+  <TR>
+    <TD>scan_direction_strength_k1</TD>
+    <TD></TD>
+    <TD>stat.value</TD>
+    <TD>float</TD>
+    <TD>Degree of concentration of scan directions across the source</TD>
+  </TR>
+  <TR>
+    <TD>scan_direction_strength_k2</TD>
+    <TD></TD>
+    <TD>stat.value</TD>
+    <TD>float</TD>
+    <TD>Degree of concentration of scan directions across the source</TD>
+  </TR>
+  <TR>
+    <TD>scan_direction_strength_k3</TD>
+    <TD></TD>
+    <TD>stat.value</TD>
+    <TD>float</TD>
+    <TD>Degree of concentration of scan directions across the source</TD>
+  </TR>
+  <TR>
+    <TD>scan_direction_strength_k4</TD>
+    <TD></TD>
+    <TD>stat.value</TD>
+    <TD>float</TD>
+    <TD>Degree of concentration of scan directions across the source</TD>
+  </TR>
+  <TR>
+    <TD>solution_id</TD>
+    <TD></TD>
+    <TD>meta.version</TD>
+    <TD>long</TD>
+    <TD>Solution Identifier</TD>
+  </TR>
+  <TR>
+    <TD>source_id</TD>
+    <TD></TD>
+    <TD>meta.id</TD>
+    <TD>char</TD>
+    <TD>Unique source identifier (unique within a particular Data Release)</TD>
+  </TR>
+  <TR>
+    <TD>teff_gspphot_lower</TD>
+    <TD>K</TD>
+    <TD>phys.temperature.effective;stat.min</TD>
+    <TD>float</TD>
+    <TD>Lower confidence level (16%) of effective temperature from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>teff_gspphot_upper</TD>
+    <TD>K</TD>
+    <TD>phys.temperature.effective;stat.max</TD>
+    <TD>float</TD>
+    <TD>Upper confidence level (84%) of effective temperature from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>vbroad</TD>
+    <TD>km.s**-1</TD>
+    <TD>spect.dopplerVeloc.opt;em.opt.I</TD>
+    <TD>float</TD>
+    <TD>Spectral line broadening parameter</TD>
+  </TR>
+  <TR>
+    <TD>vbroad_error</TD>
+    <TD>km.s**-1</TD>
+    <TD>stat.error;spect.dopplerVeloc.opt;em.opt.I</TD>
+    <TD>float</TD>
+    <TD>Uncertainty on the spectral line broadening</TD>
+  </TR>
+  <TR>
+    <TD>vbroad_nb_transits</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Number of transits used to compute vbroad</TD>
+  </TR>
+  <TR>
+    <TD>visibility_periods_used</TD>
+    <TD></TD>
+    <TD>meta.number</TD>
+    <TD>short</TD>
+    <TD>Number of visibility periods used in Astrometric solution</TD>
+  </TR>
+  <TR>
+    <TD>designation</TD>
+    <TD></TD>
+    <TD>meta.id;meta.main</TD>
+    <TD>char</TD>
+    <TD>Unique source designation (unique across all Data Releases)</TD>
+  </TR>
+  <TR>
+    <TD>ra</TD>
+    <TD>deg</TD>
+    <TD>pos.eq.ra;meta.main</TD>
+    <TD>double</TD>
+    <TD>Right ascension</TD>
+  </TR>
+  <TR>
+    <TD>dec</TD>
+    <TD>deg</TD>
+    <TD>pos.eq.dec;meta.main</TD>
+    <TD>double</TD>
+    <TD>Declination</TD>
+  </TR>
+  <TR>
+    <TD>parallax</TD>
+    <TD>mas</TD>
+    <TD>pos.parallax.trig</TD>
+    <TD>double</TD>
+    <TD>Parallax</TD>
+  </TR>
+  <TR>
+    <TD>parallax_error</TD>
+    <TD>mas</TD>
+    <TD>stat.error;pos.parallax.trig</TD>
+    <TD>float</TD>
+    <TD>Standard error of parallax</TD>
+  </TR>
+  <TR>
+    <TD>pmra</TD>
+    <TD>mas.yr**-1</TD>
+    <TD>pos.pm;pos.eq.ra</TD>
+    <TD>double</TD>
+    <TD>Proper motion in right ascension direction</TD>
+  </TR>
+  <TR>
+    <TD>pmra_error</TD>
+    <TD>mas.yr**-1</TD>
+    <TD>stat.error;pos.pm;pos.eq.ra</TD>
+    <TD>float</TD>
+    <TD>Standard error of proper motion in right ascension direction</TD>
+  </TR>
+  <TR>
+    <TD>pmdec</TD>
+    <TD>mas.yr**-1</TD>
+    <TD>pos.pm;pos.eq.dec</TD>
+    <TD>double</TD>
+    <TD>Proper motion in declination direction</TD>
+  </TR>
+  <TR>
+    <TD>pmdec_error</TD>
+    <TD>mas.yr**-1</TD>
+    <TD>stat.error;pos.pm;pos.eq.dec</TD>
+    <TD>float</TD>
+    <TD>Standard error of proper motion in declination direction</TD>
+  </TR>
+  <TR>
+    <TD>phot_g_mean_mag</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.opt</TD>
+    <TD>float</TD>
+    <TD>G-band mean magnitude</TD>
+  </TR>
+  <TR>
+    <TD>phot_bp_mean_mag</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.opt.B</TD>
+    <TD>float</TD>
+    <TD>Integrated BP mean magnitude</TD>
+  </TR>
+  <TR>
+    <TD>phot_rp_mean_mag</TD>
+    <TD>mag</TD>
+    <TD>phot.mag;em.opt.R</TD>
+    <TD>float</TD>
+    <TD>Integrated RP mean magnitude</TD>
+  </TR>
+  <TR>
+    <TD>phot_variable_flag</TD>
+    <TD></TD>
+    <TD>meta.code;src.var</TD>
+    <TD>char</TD>
+    <TD>Photometric variability flag</TD>
+  </TR>
+  <TR>
+    <TD>bp_rp</TD>
+    <TD>mag</TD>
+    <TD>phot.color;em.opt.B;em.opt.R</TD>
+    <TD>float</TD>
+    <TD>BP - RP colour</TD>
+  </TR>
+  <TR>
+    <TD>bp_g</TD>
+    <TD>mag</TD>
+    <TD>phot.color;em.opt.B;em.opt</TD>
+    <TD>float</TD>
+    <TD>BP - G colour</TD>
+  </TR>
+  <TR>
+    <TD>g_rp</TD>
+    <TD>mag</TD>
+    <TD>phot.color;em.opt;em.opt.R</TD>
+    <TD>float</TD>
+    <TD>G - RP colour</TD>
+  </TR>
+  <TR>
+    <TD>radial_velocity</TD>
+    <TD>km.s**-1</TD>
+    <TD>spect.dopplerVeloc.opt;em.opt.I</TD>
+    <TD>float</TD>
+    <TD>Radial velocity </TD>
+  </TR>
+  <TR>
+    <TD>radial_velocity_error</TD>
+    <TD>km.s**-1</TD>
+    <TD>stat.error;spect.dopplerVeloc.opt;em.opt.I</TD>
+    <TD>float</TD>
+    <TD>Radial velocity error </TD>
+  </TR>
+  <TR>
+    <TD>ruwe</TD>
+    <TD></TD>
+    <TD>stat.error</TD>
+    <TD>float</TD>
+    <TD>Renormalised unit weight error</TD>
+  </TR>
+  <TR>
+    <TD>non_single_star</TD>
+    <TD></TD>
+    <TD>meta.code.status</TD>
+    <TD>short</TD>
+    <TD>Flag indicating the availability of additional information in the various Non-Single Star tables</TD>
+  </TR>
+  <TR>
+    <TD>has_xp_continuous</TD>
+    <TD></TD>
+    <TD>meta.code.status</TD>
+    <TD>boolean</TD>
+    <TD>Flag indicating the availability of mean BP/RP spectrum in continuous representation for this source</TD>
+  </TR>
+  <TR>
+    <TD>has_xp_sampled</TD>
+    <TD></TD>
+    <TD>meta.code.status</TD>
+    <TD>boolean</TD>
+    <TD>Flag indicating the availability of mean BP/RP spectrum in sampled form for this source</TD>
+  </TR>
+  <TR>
+    <TD>has_rvs</TD>
+    <TD></TD>
+    <TD>meta.code.status</TD>
+    <TD>boolean</TD>
+    <TD>Flag indicating the availability of mean RVS spectrum for this source</TD>
+  </TR>
+  <TR>
+    <TD>has_epoch_photometry</TD>
+    <TD></TD>
+    <TD>meta.code.status</TD>
+    <TD>boolean</TD>
+    <TD>Flag indicating the availability of epoch photometry for this source</TD>
+  </TR>
+  <TR>
+    <TD>has_mcmc_gspphot</TD>
+    <TD></TD>
+    <TD>meta.code.status</TD>
+    <TD>boolean</TD>
+    <TD>Flag indicating the availability of GSP-Phot MCMC samples for this source</TD>
+  </TR>
+  <TR>
+    <TD>has_mcmc_msc</TD>
+    <TD></TD>
+    <TD>meta.code.status</TD>
+    <TD>boolean</TD>
+    <TD>Flag indicating the availability of MSC MCMC samples for this source</TD>
+  </TR>
+  <TR>
+    <TD>teff_gspphot</TD>
+    <TD>K</TD>
+    <TD>phys.temperature.effective</TD>
+    <TD>float</TD>
+    <TD>Effective temperature from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>logg_gspphot</TD>
+    <TD>log(cm.s**-2)</TD>
+    <TD>phys.gravity</TD>
+    <TD>float</TD>
+    <TD>Surface gravity from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>mh_gspphot</TD>
+    <TD>'dex'</TD>
+    <TD>phys.abund.Z</TD>
+    <TD>float</TD>
+    <TD>Iron abundance from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>distance_gspphot</TD>
+    <TD>pc</TD>
+    <TD>pos.distance;pos.eq</TD>
+    <TD>float</TD>
+    <TD>Distance from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>azero_gspphot</TD>
+    <TD>mag</TD>
+    <TD>phys.absorption;em.opt</TD>
+    <TD>float</TD>
+    <TD>Monochromatic extinction $A_0$ at 547.7nm from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>ag_gspphot</TD>
+    <TD>mag</TD>
+    <TD>phys.absorption;em.opt</TD>
+    <TD>float</TD>
+    <TD>Extinction in G band from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+  <TR>
+    <TD>ebpminrp_gspphot</TD>
+    <TD>mag</TD>
+    <TD>phot.color.excess</TD>
+    <TD>float</TD>
+    <TD>Reddening $E(G_{\rm BP} - G_{\rm RP})$ from GSP-Phot Aeneas best library using BP/RP spectra</TD>
+  </TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

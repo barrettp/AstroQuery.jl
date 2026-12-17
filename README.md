@@ -108,6 +108,9 @@ query(Nist(), "Fe II"; wavelength = (500u"nm", 510u"nm"))
 # The WISE images that cover a galaxy, from the image search of IRSA
 query(IrsaImages(), "M 81"; collection = "wise_allwise", format = "image/fits")
 
+# The Hipparcos stars within three degrees of a galaxy, from ESASky
+query(Esasky(), "M 31"; mission = "Hipparcos-2", radius = 3u"°")
+
 # The CFHT observations of CADC that cover a galaxy, and their files
 found = query(Cadc(), "M 101"; filters = "obs_collection" => "CFHT", maxrec = 3)
 products(Cadc(), found)

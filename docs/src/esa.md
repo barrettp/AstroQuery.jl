@@ -208,7 +208,9 @@ again.
 ## Not there yet
 
 The other missions, the light curves, spectra and mosaics of INTEGRAL, the cutouts of Euclid, the spectra and the other products that have
-a service of their own, and the data that need a login.
+a service of their own, and the data that need a login. The catalogues, observations and
+spectra that the portal ESASky shows, of these missions and many others, are asked by place
+with [`Esasky`](@ref AstroQuery.Esasky), see [ESASky](esasky.md).
 
 ## Reference
 

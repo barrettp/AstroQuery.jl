@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT column_name, ucd FROM TAP_SCHEMA.columns WHERE table_name = &#039;catalogues.t_spitzer_seip_slphotdr4_fdw&#039;"><![CDATA[SELECT column_name, ucd FROM TAP_SCHEMA.columns WHERE table_name = 'catalogues.t_spitzer_seip_slphotdr4_fdw']]></INFO>
+<INFO name="JOBID" value="05850528-fa1b-11f1-a9ce-00505680f097-O1T"><![CDATA[05850528-fa1b-11f1-a9ce-00505680f097-O1T]]></INFO>
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="column_name"/>
+<FIELD arraysize="*" datatype="char" name="ucd"/>
+<DATA>
+<TABLEDATA>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

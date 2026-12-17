@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT * FROM observations.mv_cheops_obs_fdw WHERE 1 = INTERSECTS(CIRCLE(&#039;ICRS&#039;, 152.28, -25.8, 0.5), fov)"><![CDATA[SELECT * FROM observations.mv_cheops_obs_fdw WHERE 1 = INTERSECTS(CIRCLE('ICRS', 152.28, -25.8, 0.5), fov)]]></INFO>
+<INFO name="JOBID" value="fd2bb8b0-fa1a-11f1-a9ce-00505680f097-O1T"><![CDATA[fd2bb8b0-fa1a-11f1-a9ce-00505680f097-O1T]]></INFO>
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="fov" ucd="pos.outline;meta.pgsphere" xtype="polygon">
+<DESCRIPTION>Internal ESASky column for searching and indexing the footprint with pgsphere</DESCRIPTION>
+</FIELD>
+<FIELD datatype="long" name="npix">
+<DESCRIPTION>Healpix pixel of the center for nside 256</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="sci_cor_lc_opt_link" ucd="meta.ref.url;meta.product">
+<DESCRIPTION>The URL to download the Optimal Lightvurve fits file</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="quality_report_link" ucd="meta.ref.url;meta.product">
+<DESCRIPTION>The URL to download the Data Reduction Report</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="targname">
+<DESCRIPTION>Name of target for the observation</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ra_deg" ucd="pos.eq.ra;meta.main" unit="degrees">
+<DESCRIPTION>Right Ascension (J2000)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="dec_deg" ucd="pos.eq.dec;meta.main" unit="degrees">
+<DESCRIPTION>Declination (J2000)</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="mag_g" unit="mag">
+<DESCRIPTION>Brightness of the target in Gaia band</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="mag_chps" unit="mag">
+<DESCRIPTION>Brightness of the target in Cheops band</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="obs_id" ucd="meta.id;meta.main">
+<DESCRIPTION>Observation ID</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="v_start_u" ucd="time.start" xtype="timestamp">
+<DESCRIPTION>Start of observation time in UTC</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="v_stop_u" ucd="time.end" xtype="timestamp">
+<DESCRIPTION>End of observation time in UTC</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="stc_s" utype="obscore:Char.SpatialAxis.Coverage.Support.Area">
+<DESCRIPTION>Footprint of the observation in STC string format</DESCRIPTION>
+</FIELD>
+<FIELD datatype="int" name="cheops_obs_oid"/>
+<DATA>
+<TABLEDATA>
+  <TR>
+    <TD>[D@4f3805e2</TD>
+    <TD>621531</TD>
+    <TD>https://skies.esac.esa.int/CheopsData/Lightcurves/CH_PR300005_TG000101_TU2020-02-22T06-26-36_SCI_COR_Lightcurve-DEFAULT_V0300.fits</TD>
+    <TD>https://skies.esac.esa.int/CheopsData/Reports/CH_PR300005_TG000101_TU2020-02-22T06-23-00_RPT_COR_DataReduction_V0300.pdf</TD>
+    <TD>HD88111</TD>
+    <TD>152.281753540039</TD>
+    <TD>-25.797420501709</TD>
+    <TD>8.973</TD>
+    <TD>8.96688817819056</TD>
+    <TD>1008977</TD>
+    <TD>2020-02-22T06:26:21.316859</TD>
+    <TD>2020-02-24T05:40:18.045932</TD>
+    <TD>CIRCLE ICRS 152.281753540039 -25.797420501709 0.027833</TD>
+    <TD>5112</TD>
+  </TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>
