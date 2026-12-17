@@ -230,7 +230,7 @@ web = ["https://ned.ipac.caltech.edu/cgi-bin/"]
 web = ["https://newton.spacedys.com/~neodys2/epoch/"]
 
 [nist]
-web = ["http://physics.nist.gov/cgi-bin/ASD/lines1.pl"]
+web = ["https://physics.nist.gov/cgi-bin/ASD"]
 
 [noirlab]
 api = ["https://astroarchive.noirlab.edu"]

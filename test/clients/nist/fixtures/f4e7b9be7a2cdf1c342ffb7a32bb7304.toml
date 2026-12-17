@@ -1,0 +1,4 @@
+headers = [["content-type", "text/plain; charset=UTF-8"]]
+method = "GET"
+status = 200
+url = "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?spectrum=H%20I&units=0&format=3&output=0&multiplet_ordered=0&conf_out=on&term_out=on&level_out=on&unc_out=1&j_out=on&lande_out=on&perc_out=on&biblio=on&submit=Retrieve%20Data"

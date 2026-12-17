@@ -1,0 +1,4 @@
+headers = [["content-type", "text/plain; charset=UTF-8"]]
+method = "GET"
+status = 200
+url = "https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=Fe%20I%3B%20Fe%20II&low_w=500.0&upp_w=500.5&unit=1&format=3&line_out=0&en_unit=0&output=0&bibrefs=1&show_obs_wl=1&show_calc_wl=1&order_out=0&show_av=2&A_out=0&intens_out=on&conf_out=on&term_out=on&enrg_out=on&J_out=on&remove_js=on&submit=Retrieve%20Data&allowed_out=1&forbid_out=1"

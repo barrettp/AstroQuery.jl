@@ -1,0 +1,3 @@
+obs_wl_air(nm)	ritz_wl_air(nm)	intens	Aki(s^-1)	Acc	Ei(cm-1)	Ek(cm-1)	conf_i	term_i	J_i	conf_k	term_k	J_k	Type	tp_ref	line_ref	
+""	"500.55220"	""	"9.08e-02"	C+	"2837.9807"	"22810.3459"	"3d7"	"a 4F"	"5/2"	"3d6.(3F2).4s"	"b 4F"	"7/2"	E2	"T9588c100"	""	
+""	"500.663093"	""	"3.3e-02"	D	"862.6118"	"20830.5534"	"3d6.(5D).4s"	"a 6D"	"3/2"	"3d6.(3P2).4s"	"b 4P"	"5/2"	M1	"T9588c100"	""	
