@@ -1,0 +1,15 @@
+
+Object Name Error:
+
+User Input String=Ceres
+
+Multiple matches to the input string in the list from Horizons.
+
+Ceres, Object Type=Asteroid, NAIF ID=2000001, Designation=NO_VALUE 
+1 Ceres, Object Type=Asteroid, NAIF ID=20000001, Designation=A801 AA 
+
+Hints: If the name is ambiguous, search using the NAIF ID.
+       Specify NAIF ID with the :NID suffix, e.g. 617:NID; 
+       or specify using name suffix :SAT or :AST e.g. Europa:SAT (a satellite) or Europa:AST (an asteroid).
+
+Workspace URL: https://irsa.ipac.caltech.edu/workspace/TMP_KW3Uke_233617/MOST/pid233617 

@@ -115,6 +115,9 @@ query(Esasky(), "M 31"; mission = "Hipparcos-2", radius = 3u"°")
 ephemeris(Miriade(), "Ceres"; start = DateTime(2027, 1, 1), stop = DateTime(2027, 1, 10))
 query(Skybot(), "M 31"; radius = 0.5u"°", epoch = DateTime(2027, 1, 1))
 
+# The WISE images that covered an asteroid in a month, from the Moving Object Search Tool of IRSA
+query(Most(), "Victoria"; catalog = "wise_merge", start = Date(2014, 5, 1), stop = Date(2014, 5, 30))
+
 # The Gaia sources around the centre of a galaxy, from Astro Data Lab
 query(Datalab(), "M 31"; catalog = "gaia_dr3.gaia_source", radius = 0.005u"°", columns = ["source_id", "ra", "dec"])
 
