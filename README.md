@@ -115,6 +115,9 @@ query(Esasky(), "M 31"; mission = "Hipparcos-2", radius = 3u"°")
 ephemeris(Miriade(), "Ceres"; start = DateTime(2027, 1, 1), stop = DateTime(2027, 1, 10))
 query(Skybot(), "M 31"; radius = 0.5u"°", epoch = DateTime(2027, 1, 1))
 
+# The Gaia sources around the centre of a galaxy, from Astro Data Lab
+query(Datalab(), "M 31"; catalog = "gaia_dr3.gaia_source", radius = 0.005u"°", columns = ["source_id", "ra", "dec"])
+
 # The CFHT observations of CADC that cover a galaxy, and their files
 found = query(Cadc(), "M 101"; filters = "obs_collection" => "CFHT", maxrec = 3)
 products(Cadc(), found)

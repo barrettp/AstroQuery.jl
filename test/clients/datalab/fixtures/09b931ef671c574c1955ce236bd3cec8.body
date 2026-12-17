@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="xmlns:http://www.ivoa.net/xml/VOTable-1.2.xsd" version="1.2">
+<RESOURCE type="results">
+<DESCRIPTION>DALServer TAP Query</DESCRIPTION>
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT TOP 6 source_id FROM gaia_dr3.gaia_source WHERE 't' = q3c_radial_query(ra, dec, 10.68479, 41.269065, 0.01)"/>
+<INFO name="TableRows" value="6"/>
+<TABLE>
+<FIELD ID="source_id" name="source_id" datatype="long" ucd="meta.id;meta.main">
+<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>381261880356290944</TD></TR>
+<TR><TD>381261880356288384</TD></TR>
+<TR><TD>381261880340135808</TD></TR>
+<TR><TD>381261880348467712</TD></TR>
+<TR><TD>381261880347976832</TD></TR>
+<TR><TD>381261880339798400</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

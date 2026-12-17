@@ -72,6 +72,9 @@ data = ["https://ssb.stsci.edu//vo_databases/"]
 [cosmosim]
 web = ["https://www.cosmosim.org/query/"]
 
+[datalab]
+tap = ["https://datalab.noirlab.edu/tap"]
+
 [dust]
 api = ["https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust"]
 

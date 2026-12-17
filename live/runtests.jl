@@ -324,6 +324,16 @@ withconfig(cache = false, timeout = 60) do
             @test length(found.name) == 3 && all(<(1), found.hp_mag)
         end
 
+        @testset "Data Lab" begin
+            found = twice(() -> query(Datalab(), "M 31"; catalog = "gaia_dr3.gaia_source", radius = 0.005u"°",
+                                      columns = ["source_id", "ra", "dec"]))
+            @test length(found.ra) > 10 && :source_id in propertynames(found)
+            found = twice(() -> query(Datalab(); catalog = "hipparcos2.main", columns = ["hip", "hpmag"],
+                                      filters = "hpmag" => <(0.5), maxrec = 3))
+            @test length(found.hip) == 3 && all(<(0.5), found.hpmag)
+            @test "twomass.psc" in twice(() -> catalogs(Datalab(); schema = "twomass")).catalog
+        end
+
         @testset "IMCCE" begin
             found = twice(() -> ephemeris(Miriade(), "Ceres"; start = 2461000, stop = 2461002))
             @test length(found.RA) == 3 && isapprox(found.RA[1], 6.835413375; atol = 1e-6)

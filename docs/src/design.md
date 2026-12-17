@@ -2,7 +2,7 @@
 
 This page describes what is intended, and it may change. So far the requests, errors,
 settings, cache, downloads, mirror selection, name resolution, query verbs, TAP queries,
-jobs, DataLink and the SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, Exoplanet Archive, ESA, SkyView, CADC, Horizons, SBDB, SVO, NOIRLab, hips2fits, MocServer, dust map, CDMS and JPL line list, Keck, Minor Planet Center, Las Cumbres, LAMDA, NIST, IRSA image, ESASky, Miriade and SkyBoT clients are written; see
+jobs, DataLink and the SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, Exoplanet Archive, ESA, SkyView, CADC, Horizons, SBDB, SVO, NOIRLab, hips2fits, MocServer, dust map, CDMS and JPL line list, Keck, Minor Planet Center, Las Cumbres, LAMDA, NIST, IRSA image, ESASky, Miriade, SkyBoT and Data Lab clients are written; see
 [Names, coordinates and queries](queries.md),
 [Virtual Observatory](vo.md), [Errors and settings](errors.md), [Cache](cache.md) and the
 developer notes.
