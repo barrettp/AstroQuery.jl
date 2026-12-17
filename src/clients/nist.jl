@@ -117,7 +117,7 @@ function rows(text)
     found = Vector{Vector{String}}()
     for line in split(text, '\n')
         isempty(strip(line)) && continue
-        fields = split(chomp(line), '\t')
+        fields = split(rstrip(line, ['\r', '\n']), '\t')
         # Each line ends with a tab.
         !isempty(fields) && isempty(last(fields)) && pop!(fields)
         push!(found, String[strip(f, '"') for f in fields])
