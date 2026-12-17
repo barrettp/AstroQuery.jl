@@ -198,6 +198,9 @@ tap = ["https://mast.stsci.edu/vo-tap/api/v0.1/caom"]
 [mastcatalogs]
 api = ["https://catalogs.mast.stsci.edu"]
 
+[lco]
+api = ["https://archive-api.lco.global"]
+
 [miriade]
 api = ["https://ssp.imcce.fr/webservices/miriade/api/ephemcc.php"]
 

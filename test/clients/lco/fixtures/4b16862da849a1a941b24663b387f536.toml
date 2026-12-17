@@ -1,0 +1,4 @@
+headers = [["content-type", "application/json"]]
+method = "GET"
+status = 200
+url = "https://archive-api.lco.global/frames/?start=2026-12-15&end=2026-12-16&instrument_id=en06&site_id=ogg&reduction_level=91&limit=100&offset=0"

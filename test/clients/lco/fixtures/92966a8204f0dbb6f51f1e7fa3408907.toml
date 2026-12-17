@@ -1,0 +1,4 @@
+headers = [["content-type", "application/json"]]
+method = "GET"
+status = 200
+url = "https://archive-api.lco.global/frames/?site_id=ogg&reduction_level=91&intersects=POLYGON%28%2810.945282%2041.069696%2C%2010.414718%2041.069696%2C%2010.413088%2041.469692%2C%2010.946912%2041.469692%2C%2010.945282%2041.069696%29%29&limit=100&offset=0"
