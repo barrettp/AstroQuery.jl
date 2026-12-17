@@ -78,9 +78,9 @@ Choose other addresses with `Irsa(mirrors = ...)`, or for good with the preferen
 
 ## Not there yet
 
-IRSA's images and cutouts (its simple image access services), its spectra, the Gator and
-other web forms, and the data of Spitzer, WISE and other missions by observation. Only
-the catalogues are asked.
+Cutouts of IRSA's images, its spectra, the Gator and other web forms, and the data of
+Spitzer, WISE and other missions by observation. Only the catalogues are asked; for the
+images, see [IRSA images](images.md).
 
 ## Acknowledgement
 

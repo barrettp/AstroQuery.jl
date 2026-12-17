@@ -307,6 +307,13 @@ withconfig(cache = false, timeout = 60) do
             @test found.configuration[1] == "1s" && found.energy[1] == 0.0
         end
 
+        @testset "IRSA images" begin
+            found = twice(() -> collections(IrsaImages()))
+            @test "wise_allwise" in found.collection
+            found = twice(() -> query(IrsaImages(), "M 81"; collection = "wise_allwise", format = "image/fits"))
+            @test length(found.access_url) == 4 && unique(found.obs_collection) == ["wise_allwise"]
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end

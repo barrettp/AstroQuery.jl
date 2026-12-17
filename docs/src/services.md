@@ -1,6 +1,6 @@
 # Services
 
-SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, JPL Horizons and SBDB, the filters of the SVO, the archive of NOIRLab, the images and sets of data of the CDS, the dust maps of IRSA, the line catalogues of CDMS and JPL, the archive of Keck, the Minor Planet Center, the archive of Las Cumbres, the molecular data of LAMDA, the atomic spectra of NIST, the NASA Exoplanet Archive and the archives of Hubble, Euclid, XMM-Newton and INTEGRAL have clients. The others are planned, and their order may change.
+SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, JPL Horizons and SBDB, the filters of the SVO, the archive of NOIRLab, the images and sets of data of the CDS, the dust maps of IRSA, the line catalogues of CDMS and JPL, the archive of Keck, the Minor Planet Center, the archive of Las Cumbres, the molecular data of LAMDA, the atomic spectra of NIST, the images of IRSA, the NASA Exoplanet Archive and the archives of Hubble, Euclid, XMM-Newton and INTEGRAL have clients. The others are planned, and their order may change.
 
 ## First release
 
@@ -36,6 +36,7 @@ to write them:
 - [Las Cumbres](lco.md): the frames that a network of robotic telescopes took, searched by place, time and instrument, and their files.
 - [LAMDA](lamda.md): the energy levels, radiative transitions and collision rates of atoms, ions and molecules, for radiative transfer.
 - [NIST](nist.md): the wavelengths, probabilities and energy levels of the spectral lines of atoms and ions.
+- [IRSA images](images.md): the files of the images of 2MASS, WISE, Spitzer, SPHEREx and the other collections of IRSA that cover a place, and their download.
 
 The package also lists the [addresses of the data servers](servers.md) of many services,
 including those that have no client yet.

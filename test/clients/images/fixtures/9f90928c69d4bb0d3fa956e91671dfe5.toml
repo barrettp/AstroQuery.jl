@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-votable+xml"]]
+method = "GET"
+status = 200
+url = "https://irsa.ipac.caltech.edu/SIA?POS=circle%2010.0%2080.0%200.001&COLLECTION=spitzer_sha&CALIB=1"

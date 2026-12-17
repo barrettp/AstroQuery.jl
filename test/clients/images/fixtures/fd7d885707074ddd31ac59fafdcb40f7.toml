@@ -1,0 +1,4 @@
+headers = [["content-type", "text/tab-separated-values"], ["last-modified", "Wed, 18 Nov 2026 18:58:15 GMT"], ["accept-ranges", "bytes"]]
+method = "GET"
+status = 200
+url = "https://irsa.ipac.caltech.edu/include/SIA2_collection_info.tsv?"
