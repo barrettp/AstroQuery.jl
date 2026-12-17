@@ -300,6 +300,13 @@ withconfig(cache = false, timeout = 60) do
             @test !isempty(found.rate)
         end
 
+        @testset "NIST" begin
+            found = twice(() -> query(Nist(), "Fe II"; wavelength = (500u"nm", 502u"nm")))
+            @test length(found.ritz) == 22 && unique(found.spectrum) == ["Fe II"]
+            found = twice(() -> levels(Nist(), "H I"))
+            @test found.configuration[1] == "1s" && found.energy[1] == 0.0
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end

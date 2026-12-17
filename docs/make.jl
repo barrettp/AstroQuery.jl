@@ -16,7 +16,7 @@ makedocs(;
                        "SIMBAD" => "simbad.md", "VizieR" => "vizier.md",
                        "MAST" => "mast.md", "HEASARC" => "heasarc.md", "Gaia" => "gaia.md",
                        "NED" => "ned.md", "IRSA" => "irsa.md", "NRAO" => "nrao.md",
-                       "CASDA" => "casda.md", "ALMA" => "alma.md", "ESO" => "eso.md", "SDSS" => "sdss.md", "Exoplanet Archive" => "exoplanets.md", "ESA" => "esa.md", "SkyView" => "skyview.md", "CADC" => "cadc.md", "JPL Horizons" => "horizons.md", "JPL SBDB" => "sbdb.md", "SVO filters" => "svo.md", "NOIRLab" => "noirlab.md", "CDS" => "cds.md", "Dust maps" => "dust.md", "Spectral lines" => "lines.md", "Keck" => "keck.md", "Minor Planet Center" => "mpc.md", "Las Cumbres" => "lco.md", "LAMDA" => "lamda.md"],
+                       "CASDA" => "casda.md", "ALMA" => "alma.md", "ESO" => "eso.md", "SDSS" => "sdss.md", "Exoplanet Archive" => "exoplanets.md", "ESA" => "esa.md", "SkyView" => "skyview.md", "CADC" => "cadc.md", "JPL Horizons" => "horizons.md", "JPL SBDB" => "sbdb.md", "SVO filters" => "svo.md", "NOIRLab" => "noirlab.md", "CDS" => "cds.md", "Dust maps" => "dust.md", "Spectral lines" => "lines.md", "Keck" => "keck.md", "Minor Planet Center" => "mpc.md", "Las Cumbres" => "lco.md", "LAMDA" => "lamda.md", "NIST" => "nist.md"],
         "Design" => "design.md",
         "Names, coordinates and queries" => "queries.md",
         "Virtual Observatory" => "vo.md",
