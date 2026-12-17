@@ -1,0 +1,21 @@
+{
+  "2023 FW14": {
+    "citation": null,
+    "disambiguation_list": null,
+    "dual_status_info": null,
+    "found": 1,
+    "iau_designation": "2023 FW14",
+    "name": null,
+    "object_type": [
+      "Minor Planet",
+      0
+    ],
+    "orbfit_name": "2023FW14",
+    "packed_permid": null,
+    "packed_primary_provisional_designation": "K23F14W",
+    "packed_secondary_provisional_designations": [],
+    "permid": null,
+    "unpacked_primary_provisional_designation": "2023 FW14",
+    "unpacked_secondary_provisional_designations": []
+  }
+}

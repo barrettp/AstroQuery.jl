@@ -274,6 +274,15 @@ withconfig(cache = false, timeout = 60) do
             @test "filehand" in found.column
         end
 
+        @testset "Minor Planet Center" begin
+            found = twice(() -> query(Mpc(), ["Sedna", 433]))
+            @test found.permid == ["90377", "433"]
+            found = twice(() -> elements(Mpc(), 433))
+            @test "a" in found.name
+            found = twice(() -> observatories(Mpc(); words = "F51"))
+            @test found.code == ["F51"]
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end

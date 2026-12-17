@@ -211,6 +211,9 @@ web = ["https://irsa.ipac.caltech.edu/cgi-bin/MOST/nph-most"]
 api = ["https://minorplanetcenter.net/web_service"]
 web = ["https://minorplanetcenter.net/search_db"]
 
+[mpcdata]
+api = ["https://data.minorplanetcenter.net/api"]
+
 [mpes]
 web = ["https://cgi.minorplanetcenter.net/cgi-bin/mpeph2.cgi"]
 

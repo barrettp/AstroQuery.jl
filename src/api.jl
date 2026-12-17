@@ -134,6 +134,21 @@ defines it.
 function extinction end
 
 """
+    observations(service, target; kw...) -> AstroQuery.Result
+
+The measurements that were made of a body, such as the positions of an asteroid. A service
+client defines it.
+"""
+function observations end
+
+"""
+    observatories(service; kw...) -> AstroQuery.Result
+
+The observatories that a service knows, with where each is. A service client defines it.
+"""
+function observatories end
+
+"""
     catalogs(service; kw...)
 
 The catalogues of a service. A service client defines it.
