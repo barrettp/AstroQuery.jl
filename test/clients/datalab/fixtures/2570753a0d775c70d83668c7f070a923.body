@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="xmlns:http://www.ivoa.net/xml/VOTable-1.2.xsd" version="1.2">
+<RESOURCE type="results">
+<DESCRIPTION>DALServer TAP Query</DESCRIPTION>
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT TOP 4 hip, hpmag FROM hipparcos2.main WHERE hpmag &lt; 0.5"/>
+<INFO name="TableRows" value="4"/>
+<TABLE>
+<FIELD ID="hip" name="hip" datatype="int" utype="meta.id">
+<DESCRIPTION>Hipparcos identifier</DESCRIPTION>
+</FIELD>
+<FIELD ID="hpmag" name="hpmag" datatype="float" unit="mag">
+<DESCRIPTION>Hipparcos magnitude</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>32349</TD><TD>-1.0876</TD></TR>
+<TR><TD>30438</TD><TD>-0.5536</TD></TR>
+<TR><TD>91262</TD><TD>0.0868</TD></TR>
+<TR><TD>69673</TD><TD>0.1114</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

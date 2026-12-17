@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-votable+xml"], ["content-disposition", "attachment; filename=\"result_oedhte0d89r724oe.xml\""]]
+method = "POST"
+status = 200
+url = "https://datalab.noirlab.edu/tap/sync"

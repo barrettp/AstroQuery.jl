@@ -1,0 +1,487 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="xmlns:http://www.ivoa.net/xml/VOTable-1.2.xsd" version="1.2">
+<RESOURCE type="results">
+<DESCRIPTION>DALServer TAP Query</DESCRIPTION>
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT TOP 3 * FROM gaia_dr3.gaia_source WHERE 't' = q3c_radial_query(ra, dec, 10.68479, 41.269065, 0.005)"/>
+<INFO name="TableRows" value="3"/>
+<TABLE>
+<FIELD ID="ag_gspphot" name="ag_gspphot" datatype="float" unit="mag">
+<DESCRIPTION>Extinction in G band from GSP-Phot Aeneas best library using BP/RP spectra (Magnitude[mag]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="ag_gspphot_lower" name="ag_gspphot_lower" datatype="float" unit="mag">
+<DESCRIPTION>Lower confidence level (16%) of extinction in G band from GSP-Phot Aeneas best library using BP/RP spectra (Magnitude[mag]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="ag_gspphot_upper" name="ag_gspphot_upper" datatype="float" unit="mag">
+<DESCRIPTION>Upper confidence level (84%) of extinction in G band from GSP-Phot Aeneas best library using BP/RP spectra (Magnitude[mag]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="astrometric_chi2_al" name="astrometric_chi2_al" datatype="float">
+<DESCRIPTION>AL chi-square value Astrometric goodness-of-fit (chi^2)</DESCRIPTION>
+</FIELD>
+<FIELD ID="astrometric_excess_noise" name="astrometric_excess_noise" datatype="float" unit="mas">
+<DESCRIPTION>Excess noise of the source Angle[mas]</DESCRIPTION>
+</FIELD>
+<FIELD ID="astrometric_excess_noise_sig" name="astrometric_excess_noise_sig" datatype="float">
+<DESCRIPTION>Significance of excess noise</DESCRIPTION>
+</FIELD>
+<FIELD ID="astrometric_gof_al" name="astrometric_gof_al" datatype="float">
+<DESCRIPTION>Goodness of fit statistic of model wrt along-scan observations</DESCRIPTION>
+</FIELD>
+<FIELD ID="astrometric_sigma5d_max" name="astrometric_sigma5d_max" datatype="float">
+<DESCRIPTION>Matched FOV transits used in the AGIS solution</DESCRIPTION>
+</FIELD>
+<FIELD ID="azero_gspphot" name="azero_gspphot" datatype="float" unit="mag">
+<DESCRIPTION>Monochromatic extinction A0 at 547.7nm from GSP-Phot Aeneas best library using BP/RP spectra (Magnitude[mag]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="azero_gspphot_lower" name="azero_gspphot_lower" datatype="float" unit="mag">
+<DESCRIPTION>Lower confidence level (16%) of monochromatic extinction A0 at 547.7nm from GSP-Phot Aeneas best library using BP/RP spectra (Magnitude[mag]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="azero_gspphot_upper" name="azero_gspphot_upper" datatype="float" unit="mag">
+<DESCRIPTION>Upper confidence level (84%) of monochromatic extinction A0 at 547.7nm from GSP-Phot Aeneas best library using BP/RP spectra (Magnitude[mag]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="b" name="b" datatype="double" unit="deg">
+<DESCRIPTION>Galactic latitude Angle[deg]</DESCRIPTION>
+</FIELD>
+<FIELD ID="bp_g" name="bp_g" datatype="float" unit="mag">
+<DESCRIPTION>BP - G colour Magnitude[mag]</DESCRIPTION>
+</FIELD>
+<FIELD ID="bp_rp" name="bp_rp" datatype="float" unit="mag">
+<DESCRIPTION>BP - RP colour Magnitude[mag]</DESCRIPTION>
+</FIELD>
+<FIELD ID="dec" name="dec" datatype="double" ucd="pos.eq.dec;meta.main" unit="deg">
+<DESCRIPTION>Declination Angle[deg]</DESCRIPTION>
+</FIELD>
+<FIELD ID="dec_error" name="dec_error" datatype="float" unit="mas">
+<DESCRIPTION>Standard error of declination Angle[mas]</DESCRIPTION>
+</FIELD>
+<FIELD ID="dec_parallax_corr" name="dec_parallax_corr" datatype="float">
+<DESCRIPTION>Correlation between declination and parallax [-1,+1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="dec_pmdec_corr" name="dec_pmdec_corr" datatype="float">
+<DESCRIPTION>Correlation between declination and proper motion in declination [-1,+1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="dec_pmra_corr" name="dec_pmra_corr" datatype="float">
+<DESCRIPTION>Correlation between declination and proper motion in right ascension [-1,+1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="dec_pseudocolour_corr" name="dec_pseudocolour_corr" datatype="float">
+<DESCRIPTION>Correlation between declination and pseudocolour [-1,+1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="distance_gspphot" name="distance_gspphot" datatype="float" unit="pc">
+<DESCRIPTION>Distance from GSP-Phot Aeneas best library using BP/RP spectra (Length &amp; Distance[pc]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="distance_gspphot_lower" name="distance_gspphot_lower" datatype="float" unit="pc">
+<DESCRIPTION>Lower confidence level (16%) of distance from GSP-Phot Aeneas best library using BP/RP spectra (Length &amp; Distance[pc]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="distance_gspphot_upper" name="distance_gspphot_upper" datatype="float" unit="pc">
+<DESCRIPTION>Upper confidence level (84%) of distance from GSP-Phot Aeneas best library using BP/RP spectra (Length &amp; Distance[pc]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="ebpminrp_gspphot" name="ebpminrp_gspphot" datatype="float" unit="mag">
+<DESCRIPTION>Reddening E(G_BP - G_RP) from GSP-Phot Aeneas best library using BP/RP spectra (Magnitude[mag]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="ebpminrp_gspphot_lower" name="ebpminrp_gspphot_lower" datatype="float" unit="mag">
+<DESCRIPTION>Lower confidence level (16%) of reddening E(G_BP - G_RP) from GSP-Phot Aeneas best library using BP/RP spectra (Magnitude[mag]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="ebpminrp_gspphot_upper" name="ebpminrp_gspphot_upper" datatype="float" unit="mag">
+<DESCRIPTION>Upper confidence level (84%) of reddening E(G_BP - G_RP) from GSP-Phot Aeneas best library using BP/RP spectra (Magnitude[mag]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="ecl_lat" name="ecl_lat" datatype="double" unit="deg">
+<DESCRIPTION>Ecliptic latitude Angle[deg]</DESCRIPTION>
+</FIELD>
+<FIELD ID="ecl_lon" name="ecl_lon" datatype="double" unit="deg">
+<DESCRIPTION>Ecliptic longitude Angle[deg]</DESCRIPTION>
+</FIELD>
+<FIELD ID="g_rp" name="g_rp" datatype="float" unit="mag">
+<DESCRIPTION>G - RP colour Magnitude[mag]</DESCRIPTION>
+</FIELD>
+<FIELD ID="grvs_mag" name="grvs_mag" datatype="float" unit="mag">
+<DESCRIPTION>Integrated Grvs magnitude (Magnitude[mag]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="grvs_mag_error" name="grvs_mag_error" datatype="float" unit="mag">
+<DESCRIPTION>Grvs magnitude uncertainty (Magnitude[mag])</DESCRIPTION>
+</FIELD>
+<FIELD ID="ipd_gof_harmonic_amplitude" name="ipd_gof_harmonic_amplitude" datatype="float">
+<DESCRIPTION>Amplitude of the IPD GoF versus position angle of scan</DESCRIPTION>
+</FIELD>
+<FIELD ID="ipd_gof_harmonic_phase" name="ipd_gof_harmonic_phase" datatype="float" unit="deg">
+<DESCRIPTION>Phase of the IPD GoF versus position angle of scan Angle[deg]</DESCRIPTION>
+</FIELD>
+<FIELD ID="l" name="l" datatype="double" unit="deg">
+<DESCRIPTION>Galactic longitude Angle[deg]</DESCRIPTION>
+</FIELD>
+<FIELD ID="logg_gspphot" name="logg_gspphot" datatype="float">
+<DESCRIPTION>Surface gravity from GSP-Phot Aeneas best library using BP/RP spectra</DESCRIPTION>
+</FIELD>
+<FIELD ID="logg_gspphot_lower" name="logg_gspphot_lower" datatype="float">
+<DESCRIPTION>Lower confidence level (16%) of surface gravity from GSP-Phot Aeneas best library using BP/RP spectra (GravitySurface[log cgs]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="logg_gspphot_upper" name="logg_gspphot_upper" datatype="float">
+<DESCRIPTION>Upper confidence level (84%) of surface gravity from GSP-Phot Aeneas best library using BP/RP spectra (GravitySurface[log cgs]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="mh_gspphot" name="mh_gspphot" datatype="float" unit="dex">
+<DESCRIPTION>Iron abundance from GSP-Phot Aeneas best library using BP/RP spectra (Abundances[dex]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="mh_gspphot_lower" name="mh_gspphot_lower" datatype="float" unit="dex">
+<DESCRIPTION>Lower confidence level (16%) of iron abundance from GSP-Phot Aeneas best library using BP/RP spectra (Abundances[dex]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="mh_gspphot_upper" name="mh_gspphot_upper" datatype="float" unit="dex">
+<DESCRIPTION>Upper confidence level (84%) of iron abundance from GSP-Phot Aeneas best library using BP/RP spectra (Abundances[dex]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="nu_eff_used_in_astrometry" name="nu_eff_used_in_astrometry" datatype="float" unit="um^-1">
+<DESCRIPTION>Effective wavenumber of the source used in the astrometric solution Misc[um^-1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="parallax" name="parallax" datatype="double" unit="mas">
+<DESCRIPTION>Parallax Angle[mas]</DESCRIPTION>
+</FIELD>
+<FIELD ID="parallax_error" name="parallax_error" datatype="float" unit="mas">
+<DESCRIPTION>Standard error of Parallax Angle[mas]</DESCRIPTION>
+</FIELD>
+<FIELD ID="parallax_over_error" name="parallax_over_error" datatype="float" unit="mas">
+<DESCRIPTION>Standard error of parallax Angle[mas]</DESCRIPTION>
+</FIELD>
+<FIELD ID="parallax_pmdec_corr" name="parallax_pmdec_corr" datatype="float">
+<DESCRIPTION>Correlation between parallax and proper motion in declination [-1,+1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="parallax_pmra_corr" name="parallax_pmra_corr" datatype="float">
+<DESCRIPTION>Correlation between parallax and proper motion in right ascension [-1,+1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="parallax_pseudocolour_corr" name="parallax_pseudocolour_corr" datatype="float">
+<DESCRIPTION>Correlation between parallax and pseudocolour [-1,+1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_bp_mean_flux" name="phot_bp_mean_flux" datatype="double" unit="e-/s">
+<DESCRIPTION>Integrated BP mean flux Flux[e-/s]</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_bp_mean_flux_error" name="phot_bp_mean_flux_error" datatype="float" unit="e-/s">
+<DESCRIPTION>Error on the integrated BP mean flux Flux[e-/s]</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_bp_mean_flux_over_error" name="phot_bp_mean_flux_over_error" datatype="float">
+<DESCRIPTION>Integrated BP mean flux divided by its error</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_bp_mean_mag" name="phot_bp_mean_mag" datatype="float" unit="mag">
+<DESCRIPTION>Integrated BP mean magnitude Magnitude[mag]</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_bp_rp_excess_factor" name="phot_bp_rp_excess_factor" datatype="float">
+<DESCRIPTION>BP/RP excess factor</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_g_mean_flux" name="phot_g_mean_flux" datatype="double" unit="e-/s">
+<DESCRIPTION>G-band mean flux Flux[e-/s]</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_g_mean_flux_error" name="phot_g_mean_flux_error" datatype="float" unit="e-/s">
+<DESCRIPTION>Error on G-band mean flux Flux[e-/s]</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_g_mean_flux_over_error" name="phot_g_mean_flux_over_error" datatype="float">
+<DESCRIPTION>G-band mean flux divided by its error</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_g_mean_mag" name="phot_g_mean_mag" datatype="float" unit="mag">
+<DESCRIPTION>G-band mean magnitude Magnitude[mag]</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_rp_mean_flux" name="phot_rp_mean_flux" datatype="double" unit="e-/s">
+<DESCRIPTION>Integrated RP mean flux Flux[e-/s]</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_rp_mean_flux_error" name="phot_rp_mean_flux_error" datatype="float" unit="e-/s">
+<DESCRIPTION>Error on the integrated RP mean flux Flux[e-/s]</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_rp_mean_flux_over_error" name="phot_rp_mean_flux_over_error" datatype="float">
+<DESCRIPTION>Integrated RP mean flux divided by its error</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_rp_mean_mag" name="phot_rp_mean_mag" datatype="float" unit="mag">
+<DESCRIPTION>Integrated RP mean magnitude Magnitude[mag]</DESCRIPTION>
+</FIELD>
+<FIELD ID="pm" name="pm" datatype="float" unit="mas/year">
+<DESCRIPTION>Total proper motion Angular Velocity[mas/year]</DESCRIPTION>
+</FIELD>
+<FIELD ID="pmdec" name="pmdec" datatype="double" unit="mas/year">
+<DESCRIPTION>Proper motion in declination direction Angular Velocity[mas/year]</DESCRIPTION>
+</FIELD>
+<FIELD ID="pmdec_error" name="pmdec_error" datatype="float" unit="mas/year">
+<DESCRIPTION>Standard error of proper motion in declination direction Angular Velocity[mas/year]</DESCRIPTION>
+</FIELD>
+<FIELD ID="pmdec_pseudocolour_corr" name="pmdec_pseudocolour_corr" datatype="float">
+<DESCRIPTION>Correlation between proper motion in declination and pseudocolour [-1,+1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="pmra" name="pmra" datatype="double" unit="mas/year">
+<DESCRIPTION>Proper motion in right ascension direction Angular Velocity[mas/year]</DESCRIPTION>
+</FIELD>
+<FIELD ID="pmra_error" name="pmra_error" datatype="float" unit="mas/year">
+<DESCRIPTION>Standard error of proper motion in right ascension direction Angular Velocity[mas/year]</DESCRIPTION>
+</FIELD>
+<FIELD ID="pmra_pmdec_corr" name="pmra_pmdec_corr" datatype="float">
+<DESCRIPTION>Correlation between proper motion in right ascension and proper motion in declination [-1,+1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="pmra_pseudocolour_corr" name="pmra_pseudocolour_corr" datatype="float">
+<DESCRIPTION>Correlation between proper motion in right asension and pseudocolour [-1,+1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="pseudocolour" name="pseudocolour" datatype="float" unit="um^-1">
+<DESCRIPTION>Astrometrically estimated pseudocolour of the source Misc[um^-1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="pseudocolour_error" name="pseudocolour_error" datatype="float" unit="um^-1">
+<DESCRIPTION>Standard error of the pseudocolour of the source Misc[um^-1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="ra" name="ra" datatype="double" ucd="pos.eq.ra;meta.main" unit="deg">
+<DESCRIPTION>Barycentric right ascension alpha of the source in ICRS at the reference epoch ref_epoch</DESCRIPTION>
+</FIELD>
+<FIELD ID="ra_dec_corr" name="ra_dec_corr" datatype="float">
+<DESCRIPTION>Correlation between right ascension and declination [-1,+1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="ra_error" name="ra_error" datatype="float" unit="mas">
+<DESCRIPTION>Standard error of the right ascension of the source in ICRS at the reference epoch ref_epoch.</DESCRIPTION>
+</FIELD>
+<FIELD ID="ra_parallax_corr" name="ra_parallax_corr" datatype="float">
+<DESCRIPTION>Correlation between right ascension and parallax [-1,+1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="ra_pmdec_corr" name="ra_pmdec_corr" datatype="float">
+<DESCRIPTION>Correlation between right ascension and proper motion in declination [-1,+1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="ra_pmra_corr" name="ra_pmra_corr" datatype="float">
+<DESCRIPTION>Correlation between right ascension and proper motion in right ascension [-1,+1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="ra_pseudocolour_corr" name="ra_pseudocolour_corr" datatype="float">
+<DESCRIPTION>Correlation between right ascension and pseudocolour [-1,+1]</DESCRIPTION>
+</FIELD>
+<FIELD ID="radial_velocity" name="radial_velocity" datatype="float" unit="km/s">
+<DESCRIPTION>Radial velocity [km/s]</DESCRIPTION>
+</FIELD>
+<FIELD ID="radial_velocity_error" name="radial_velocity_error" datatype="float" unit="km/s">
+<DESCRIPTION>Radial velocity error [km/s]</DESCRIPTION>
+</FIELD>
+<FIELD ID="ruwe" name="ruwe" datatype="float">
+<DESCRIPTION>Renormalised unit weight error</DESCRIPTION>
+</FIELD>
+<FIELD ID="rv_chisq_pvalue" name="rv_chisq_pvalue" datatype="float">
+<DESCRIPTION>P-value for constancy based on a chi-squared criterion </DESCRIPTION>
+</FIELD>
+<FIELD ID="rv_expected_sig_to_noise" name="rv_expected_sig_to_noise" datatype="float">
+<DESCRIPTION>Expected signal to noise ratio in the combination of the spectra used to obtain the radial velocity </DESCRIPTION>
+</FIELD>
+<FIELD ID="rv_renormalised_gof" name="rv_renormalised_gof" datatype="float">
+<DESCRIPTION>Radial velocity renormalised goodness of fit </DESCRIPTION>
+</FIELD>
+<FIELD ID="rvs_spec_sig_to_noise" name="rvs_spec_sig_to_noise" datatype="float">
+<DESCRIPTION>Signal to noise ratio in the mean RVS spectrum</DESCRIPTION>
+</FIELD>
+<FIELD ID="scan_direction_mean_k1" name="scan_direction_mean_k1" datatype="float">
+<DESCRIPTION>Mean position angle of scan directions across the source</DESCRIPTION>
+</FIELD>
+<FIELD ID="scan_direction_mean_k2" name="scan_direction_mean_k2" datatype="float">
+<DESCRIPTION>Mean position angle of scan directions across the source</DESCRIPTION>
+</FIELD>
+<FIELD ID="scan_direction_mean_k3" name="scan_direction_mean_k3" datatype="float">
+<DESCRIPTION>Mean position angle of scan directions across the source</DESCRIPTION>
+</FIELD>
+<FIELD ID="scan_direction_mean_k4" name="scan_direction_mean_k4" datatype="float">
+<DESCRIPTION>Mean position angle of scan directions across the source</DESCRIPTION>
+</FIELD>
+<FIELD ID="scan_direction_strength_k1" name="scan_direction_strength_k1" datatype="float">
+<DESCRIPTION>Degree of concentration of scan directions across the source</DESCRIPTION>
+</FIELD>
+<FIELD ID="scan_direction_strength_k2" name="scan_direction_strength_k2" datatype="float">
+<DESCRIPTION>Degree of concentration of scan directions across the source</DESCRIPTION>
+</FIELD>
+<FIELD ID="scan_direction_strength_k3" name="scan_direction_strength_k3" datatype="float">
+<DESCRIPTION>Degree of concentration of scan directions across the source</DESCRIPTION>
+</FIELD>
+<FIELD ID="scan_direction_strength_k4" name="scan_direction_strength_k4" datatype="float">
+<DESCRIPTION>Degree of concentration of scan directions across the source</DESCRIPTION>
+</FIELD>
+<FIELD ID="teff_gspphot" name="teff_gspphot" datatype="float" unit="K">
+<DESCRIPTION>Effective temperature from GSP-Phot Aeneas best library using BP/RP spectra (Temperature[K]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="teff_gspphot_lower" name="teff_gspphot_lower" datatype="float" unit="K">
+<DESCRIPTION>Lower confidence level (16%) of effective temperature from GSP- Phot Aeneas best library using BP/RP spectra (Temperature[K]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="teff_gspphot_upper" name="teff_gspphot_upper" datatype="float" unit="K">
+<DESCRIPTION>Upper confidence level (84%) of effective temperature from GSP-Phot Aeneas best library using BP/RP spectra (Temperature[K]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="solution_id" name="solution_id" datatype="long">
+<DESCRIPTION>Solution Identifier. To decode a given solution ID visit https://gaia.esac.esa.int/decoder/solnDecoder.jsp</DESCRIPTION>
+</FIELD>
+<FIELD ID="source_id" name="source_id" datatype="long" ucd="meta.id;meta.main">
+<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+</FIELD>
+<FIELD ID="classprob_dsc_combmod_galaxy" name="classprob_dsc_combmod_galaxy" datatype="float">
+<DESCRIPTION>Probability from DSC-Combmod of being a galaxy (data used: BP/RP spectrum, photometry, astrometry)</DESCRIPTION>
+</FIELD>
+<FIELD ID="classprob_dsc_combmod_quasar" name="classprob_dsc_combmod_quasar" datatype="float">
+<DESCRIPTION>Probability from DSC-Combmod of being a quasar (data used: BP/RP spectrum, photometry, astrometry) </DESCRIPTION>
+</FIELD>
+<FIELD ID="classprob_dsc_combmod_star" name="classprob_dsc_combmod_star" datatype="float">
+<DESCRIPTION>Probability from DSC-Combmod of being a single star (but not a white dwarf) (data used: BP/RP spectrum, photometry, astrometry) </DESCRIPTION>
+</FIELD>
+<FIELD ID="random_id" name="random_id" datatype="float">
+<DESCRIPTION>Random ID in the range 0.0 =&gt; 100.0 (not unique)</DESCRIPTION>
+</FIELD>
+<FIELD ID="ref_epoch" name="ref_epoch" datatype="double" unit="Julian years">
+<DESCRIPTION>Reference epoch Time[Julian Years]</DESCRIPTION>
+</FIELD>
+<FIELD ID="rv_amplitude_robust" name="rv_amplitude_robust" datatype="float" unit="km/s">
+<DESCRIPTION>Total amplitude in the radial velocity time series after outlier removal (Velocity[km/s]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="rv_template_fe_h" name="rv_template_fe_h" datatype="float" unit="dex">
+<DESCRIPTION>Fe/H of the template used to compute radial velocity [dex]</DESCRIPTION>
+</FIELD>
+<FIELD ID="rv_template_logg" name="rv_template_logg" datatype="float">
+<DESCRIPTION>logg of the template used to compute radial velocity (GravitySurface[log cgs])</DESCRIPTION>
+</FIELD>
+<FIELD ID="rv_template_teff" name="rv_template_teff" datatype="float" unit="K">
+<DESCRIPTION>Teff of the template used to compute the radial velocity (Temperature[K]) </DESCRIPTION>
+</FIELD>
+<FIELD ID="rv_time_duration" name="rv_time_duration" datatype="float" unit="day">
+<DESCRIPTION>Time coverage of the radial velocity time series (Time[day])</DESCRIPTION>
+</FIELD>
+<FIELD ID="vbroad" name="vbroad" datatype="float" unit="km/s">
+<DESCRIPTION>Spectral line broadening parameter (Velocity[km/s] ) </DESCRIPTION>
+</FIELD>
+<FIELD ID="vbroad_error" name="vbroad_error" datatype="float" unit="km/s">
+<DESCRIPTION>Uncertainty on the spectral line broadening (Velocity[km/s] ) </DESCRIPTION>
+</FIELD>
+<FIELD ID="htm9" name="htm9" datatype="int">
+<DESCRIPTION>HTM index (order 9 =&gt; ~10 arcmin size)</DESCRIPTION>
+</FIELD>
+<FIELD ID="nest4096" name="nest4096" datatype="int">
+<DESCRIPTION>HEALPIX index (Nsides 4096, Nest scheme =&gt; ~52 arcsec size)</DESCRIPTION>
+</FIELD>
+<FIELD ID="random_index" name="random_index" datatype="long">
+<DESCRIPTION>Random index used to select subsets</DESCRIPTION>
+</FIELD>
+<FIELD ID="ring256" name="ring256" datatype="int">
+<DESCRIPTION>HEALPIX index (Nsides 256, Ring scheme =&gt; ~14 arcmin size)</DESCRIPTION>
+</FIELD>
+<FIELD ID="astrometric_matched_transits" name="astrometric_matched_transits" datatype="short">
+<DESCRIPTION>Matched FOV transits used in the AGIS solution</DESCRIPTION>
+</FIELD>
+<FIELD ID="astrometric_n_bad_obs_al" name="astrometric_n_bad_obs_al" datatype="short">
+<DESCRIPTION>Number of bad observations AL</DESCRIPTION>
+</FIELD>
+<FIELD ID="astrometric_n_good_obs_al" name="astrometric_n_good_obs_al" datatype="short">
+<DESCRIPTION>Number of good observations AL</DESCRIPTION>
+</FIELD>
+<FIELD ID="astrometric_n_obs_ac" name="astrometric_n_obs_ac" datatype="short">
+<DESCRIPTION>Total number of observations AC</DESCRIPTION>
+</FIELD>
+<FIELD ID="astrometric_n_obs_al" name="astrometric_n_obs_al" datatype="short">
+<DESCRIPTION>Total number of observations AL</DESCRIPTION>
+</FIELD>
+<FIELD ID="astrometric_params_solved" name="astrometric_params_solved" datatype="int" unit="byte">
+<DESCRIPTION>Which parameters have been solved for [byte]</DESCRIPTION>
+</FIELD>
+<FIELD ID="duplicated_source" name="duplicated_source" datatype="short">
+<DESCRIPTION>Source with multiple source identifiers</DESCRIPTION>
+</FIELD>
+<FIELD ID="grvs_mag_nb_transits" name="grvs_mag_nb_transits" datatype="short">
+<DESCRIPTION>Number of transits used to compute Grvs </DESCRIPTION>
+</FIELD>
+<FIELD ID="ipd_frac_multi_peak" name="ipd_frac_multi_peak" datatype="int">
+<DESCRIPTION>Percent of successful-IPD windows with more than one peak</DESCRIPTION>
+</FIELD>
+<FIELD ID="ipd_frac_odd_win" name="ipd_frac_odd_win" datatype="int">
+<DESCRIPTION>Percent of transits with truncated windows or multiple gate</DESCRIPTION>
+</FIELD>
+<FIELD ID="matched_transits" name="matched_transits" datatype="short">
+<DESCRIPTION>The number of transits matched to this source</DESCRIPTION>
+</FIELD>
+<FIELD ID="matched_transits_removed" name="matched_transits_removed" datatype="short">
+<DESCRIPTION>The number of transits removed from an existing source in the current cycle</DESCRIPTION>
+</FIELD>
+<FIELD ID="new_matched_transits" name="new_matched_transits" datatype="short">
+<DESCRIPTION>The number of transits newly incorporated into an existing source in the current cycle</DESCRIPTION>
+</FIELD>
+<FIELD ID="non_single_star" name="non_single_star" datatype="short">
+<DESCRIPTION>Flag indicating the availability of additional information in the various Non-Single Star tables </DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_bp_n_blended_transits" name="phot_bp_n_blended_transits" datatype="short">
+<DESCRIPTION>Number of BP blended transits</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_bp_n_contaminated_transits" name="phot_bp_n_contaminated_transits" datatype="short">
+<DESCRIPTION>Number of BP contaminated transits</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_bp_n_obs" name="phot_bp_n_obs" datatype="short">
+<DESCRIPTION>Number of observations contributing to BP photometry</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_g_n_obs" name="phot_g_n_obs" datatype="short">
+<DESCRIPTION>Number of observations contributing to G photometry</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_proc_mode" name="phot_proc_mode" datatype="int">
+<DESCRIPTION>Photometry processing mode</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_rp_n_blended_transits" name="phot_rp_n_blended_transits" datatype="short">
+<DESCRIPTION>Number of RP blended transits</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_rp_n_contaminated_transits" name="phot_rp_n_contaminated_transits" datatype="short">
+<DESCRIPTION>Number of RP contaminated transits</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_rp_n_obs" name="phot_rp_n_obs" datatype="short">
+<DESCRIPTION>Number of observations contributing to RP photometry</DESCRIPTION>
+</FIELD>
+<FIELD ID="rv_atm_param_origin" name="rv_atm_param_origin" datatype="short">
+<DESCRIPTION>Origin of the atmospheric parameters associated to the template </DESCRIPTION>
+</FIELD>
+<FIELD ID="rv_method_used" name="rv_method_used" datatype="int">
+<DESCRIPTION>Method used to obtain the radial velocity</DESCRIPTION>
+</FIELD>
+<FIELD ID="rv_nb_deblended_transits" name="rv_nb_deblended_transits" datatype="short">
+<DESCRIPTION>Number of valid transits that have undergone deblending </DESCRIPTION>
+</FIELD>
+<FIELD ID="rv_nb_transits" name="rv_nb_transits" datatype="short">
+<DESCRIPTION>Number of transits used to compute radial velocity</DESCRIPTION>
+</FIELD>
+<FIELD ID="rv_visibility_periods_used" name="rv_visibility_periods_used" datatype="short">
+<DESCRIPTION>Number of visibility periods used to estimate the radial velocity </DESCRIPTION>
+</FIELD>
+<FIELD ID="vbroad_nb_transits" name="vbroad_nb_transits" datatype="short">
+<DESCRIPTION>Number of transits used to compute vbroad</DESCRIPTION>
+</FIELD>
+<FIELD ID="visibility_periods_used" name="visibility_periods_used" datatype="short">
+<DESCRIPTION>Number of visibility periods used in Astrometric solution</DESCRIPTION>
+</FIELD>
+<FIELD ID="astrometric_primary_flag" name="astrometric_primary_flag" datatype="short">
+<DESCRIPTION>Flag indicating if this source was used as a primary source (true) or secondary source (false)</DESCRIPTION>
+</FIELD>
+<FIELD ID="has_epoch_photometry" name="has_epoch_photometry" datatype="short">
+<DESCRIPTION>Flag indicating the availability of epoch photometry for this source </DESCRIPTION>
+</FIELD>
+<FIELD ID="has_epoch_rv" name="has_epoch_rv" datatype="short">
+<DESCRIPTION>Flag indicating the availability of epoch radial velocity for this source </DESCRIPTION>
+</FIELD>
+<FIELD ID="has_mcmc_gspphot" name="has_mcmc_gspphot" datatype="short">
+<DESCRIPTION>Flag indicating the availability of GSP-Phot MCMC samples for this source</DESCRIPTION>
+</FIELD>
+<FIELD ID="has_mcmc_msc" name="has_mcmc_msc" datatype="short">
+<DESCRIPTION>Flag indicating the availability of MSC MCMC samples for this source </DESCRIPTION>
+</FIELD>
+<FIELD ID="has_rvs" name="has_rvs" datatype="short">
+<DESCRIPTION>Flag indicating the availability of mean RVS spectrum for this source </DESCRIPTION>
+</FIELD>
+<FIELD ID="has_xp_continuous" name="has_xp_continuous" datatype="short">
+<DESCRIPTION>Flag indicating the availability of mean BP/RP spectrum in continuous representation for this source </DESCRIPTION>
+</FIELD>
+<FIELD ID="has_xp_sampled" name="has_xp_sampled" datatype="short">
+<DESCRIPTION>Flag indicating the availability of mean BP/RP spectrum in sampled form for this source </DESCRIPTION>
+</FIELD>
+<FIELD ID="in_andromeda_survey" name="in_andromeda_survey" datatype="short">
+<DESCRIPTION>Flag indicating that the source is present in the Gaia Andromeda Photometric Survey (GAPS) </DESCRIPTION>
+</FIELD>
+<FIELD ID="in_galaxy_candidates" name="in_galaxy_candidates" datatype="short">
+<DESCRIPTION>Flag indicating the availability of additional information in the galaxy_candidates table </DESCRIPTION>
+</FIELD>
+<FIELD ID="in_qso_candidates" name="in_qso_candidates" datatype="short">
+<DESCRIPTION>Flag indicating the availability of additional information in the qso_candidates table </DESCRIPTION>
+</FIELD>
+<FIELD ID="designation" name="designation" datatype="char" arraysize="1">
+<DESCRIPTION>Unique source designation (unique across all Data Releases)</DESCRIPTION>
+</FIELD>
+<FIELD ID="libname_gspphot" name="libname_gspphot" datatype="char" arraysize="1">
+<DESCRIPTION>Name of library that achieves the highest mean log-posterior in MCMC samples and was used to derive GSP-Phot parameters in this table </DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_variable_flag" name="phot_variable_flag" datatype="char" arraysize="1">
+<DESCRIPTION>Photometric variability flag</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>126.79164</TD><TD>17.056688</TD><TD>5.360724</TD><TD>6.194104</TD><TD>28.170988</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>-21.576198118345555</TD><TD>NaN</TD><TD>NaN</TD><TD>41.26573633402094</TD><TD>5.897225</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>33.347548108346274</TD><TD>27.843834184443573</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>0.152196</TD><TD>171.89853</TD><TD>121.17051797727696</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>151.85370007020964</TD><TD>7.881957</TD><TD>19.26599</TD><TD>20.233803</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>10.680144607445841</TD><TD>-0.465874</TD><TD>13.748146</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>-148.8549</TD><TD>22.421782</TD><TD>-58.244453</TD><TD>20.167377</TD><TD>0.464883</TD><TD>0.574224</TD><TD>0.346343</TD><TD>0.659413</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>1636148068921376768</TD><TD>381267755864216192</TD><TD>0.000848</TD><TD>0.000245</TD><TD>0.998665</TD><TD>53.06034</TD><TD>2016</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>4130451</TD><TD>11096352</TD><TD>1530523944</TD><TD>132638</TD><TD>6</TD><TD>2</TD><TD>47</TD><TD>0</TD><TD>49</TD><TD>3</TD><TD>0</TD><TD>-32768</TD><TD>0</TD><TD>0</TD><TD>7</TD><TD>1</TD><TD>4</TD><TD>0</TD><TD>-32768</TD><TD>-32768</TD><TD>0</TD><TD>45</TD><TD>0</TD><TD>-32768</TD><TD>-32768</TD><TD>0</TD><TD>-32768</TD><TD>0</TD><TD>-32768</TD><TD>-32768</TD><TD>-32768</TD><TD>-32768</TD><TD>5</TD><TD>0</TD><TD>1</TD><TD>0</TD><TD>0</TD><TD>0</TD><TD>0</TD><TD>0</TD><TD>0</TD><TD>1</TD><TD>0</TD><TD>0</TD><TD>Gaia DR3 381267755864216192</TD><TD>null</TD><TD>NOT_AVAILABLE</TD></TR>
+<TR><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>819.7487</TD><TD>69.126335</TD><TD>88.438576</TD><TD>23.388216</TD><TD>565.4055</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>-21.577791310104644</TD><TD>NaN</TD><TD>NaN</TD><TD>41.26422888290543</TD><TD>12.799765</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>33.345099867699986</TD><TD>27.845513020998485</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>0.243441</TD><TD>179.90987</TD><TD>121.17302207016874</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>123.75899891107008</TD><TD>6.433448</TD><TD>19.236807</TD><TD>20.455925</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>10.683317576233279</TD><TD>0.310548</TD><TD>65.45381</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>9.544244</TD><TD>2.682941</TD><TD>-11.835505</TD><TD>2.829128</TD><TD>0.141744</TD><TD>0.758477</TD><TD>0.38862</TD><TD>0.774695</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>1636148068921376768</TD><TD>381266999940718976</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>43.8916</TD><TD>2016</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>4130451</TD><TD>11096330</TD><TD>1608924670</TD><TD>132638</TD><TD>6</TD><TD>0</TD><TD>44</TD><TD>0</TD><TD>44</TD><TD>3</TD><TD>0</TD><TD>-32768</TD><TD>0</TD><TD>33</TD><TD>6</TD><TD>3</TD><TD>3</TD><TD>0</TD><TD>-32768</TD><TD>-32768</TD><TD>0</TD><TD>41</TD><TD>0</TD><TD>-32768</TD><TD>-32768</TD><TD>0</TD><TD>-32768</TD><TD>0</TD><TD>-32768</TD><TD>-32768</TD><TD>-32768</TD><TD>-32768</TD><TD>5</TD><TD>0</TD><TD>1</TD><TD>0</TD><TD>0</TD><TD>0</TD><TD>0</TD><TD>0</TD><TD>0</TD><TD>1</TD><TD>0</TD><TD>0</TD><TD>Gaia DR3 381266999940718976</TD><TD>null</TD><TD>NOT_AVAILABLE</TD></TR>
+<TR><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>1516.1558</TD><TD>124.79216</TD><TD>158.80832</TD><TD>31.775543</TD><TD>51.064034</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>-21.576462139705633</TD><TD>NaN</TD><TD>NaN</TD><TD>41.26553767294542</TD><TD>28.425276</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>33.346530036283326</TD><TD>27.845627751874495</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>0.271484</TD><TD>78.08294</TD><TD>121.17244509905746</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>111.49452442457032</TD><TD>6.627113</TD><TD>16.823996</TD><TD>20.569233</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>10.682539976977083</TD><TD>-0.081177</TD><TD>25.602406</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>-74.7283</TD><TD>72.412</TD><TD>33.10652</TD><TD>8.260274</TD><TD>0.505188</TD><TD>0.123318</TD><TD>0.486786</TD><TD>0.705478</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>1636148068921376768</TD><TD>381266999949967232</TD><TD>0.000125</TD><TD>1.2e-05</TD><TD>0.999317</TD><TD>3.71874</TD><TD>2016</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>NaN</TD><TD>4130451</TD><TD>11096330</TD><TD>973233199</TD><TD>132638</TD><TD>7</TD><TD>0</TD><TD>48</TD><TD>0</TD><TD>48</TD><TD>3</TD><TD>0</TD><TD>-32768</TD><TD>0</TD><TD>25</TD><TD>10</TD><TD>1</TD><TD>9</TD><TD>0</TD><TD>-32768</TD><TD>-32768</TD><TD>0</TD><TD>48</TD><TD>0</TD><TD>-32768</TD><TD>-32768</TD><TD>0</TD><TD>-32768</TD><TD>0</TD><TD>-32768</TD><TD>-32768</TD><TD>-32768</TD><TD>-32768</TD><TD>7</TD><TD>0</TD><TD>1</TD><TD>0</TD><TD>0</TD><TD>0</TD><TD>0</TD><TD>0</TD><TD>0</TD><TD>1</TD><TD>0</TD><TD>0</TD><TD>Gaia DR3 381266999949967232</TD><TD>null</TD><TD>NOT_AVAILABLE</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

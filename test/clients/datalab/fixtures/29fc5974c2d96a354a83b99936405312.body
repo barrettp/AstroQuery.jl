@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="xmlns:http://www.ivoa.net/xml/VOTable-1.2.xsd" version="1.2">
+<RESOURCE type="results">
+<DESCRIPTION>DALServer TAP Query</DESCRIPTION>
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT table_name AS &quot;catalog&quot;, schema_name AS &quot;schema&quot;, description AS &quot;title&quot; FROM tap_schema.tables WHERE schema_name = 'hipparcos2' ORDER BY schema_name, table_name"/>
+<INFO name="TableRows" value="1"/>
+<TABLE>
+<FIELD ID="catalog" name="catalog" datatype="char" arraysize="64">
+<DESCRIPTION>Table name</DESCRIPTION>
+</FIELD>
+<FIELD ID="schema" name="schema" datatype="char" arraysize="64">
+<DESCRIPTION>Schema name</DESCRIPTION>
+</FIELD>
+<FIELD ID="title" name="title" datatype="char" arraysize="64">
+<DESCRIPTION>Table description</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>hipparcos2.main</TD><TD>hipparcos2</TD><TD>Main table (117,955 rows)</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

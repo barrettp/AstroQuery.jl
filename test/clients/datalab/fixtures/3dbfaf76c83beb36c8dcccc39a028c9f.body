@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="xmlns:http://www.ivoa.net/xml/VOTable-1.2.xsd" version="1.2">
+<RESOURCE type="results">
+<DESCRIPTION>DALServer TAP Query</DESCRIPTION>
+<INFO name="QUERY_STATUS" value="OK"/>
+<INFO name="QUERY" value="SELECT source_id, phot_g_mean_mag FROM gaia_dr3.gaia_source WHERE 't' = q3c_radial_query(ra, dec, 10.68479, 41.269065, 0.05) AND phot_g_mean_mag &lt; 15"/>
+<INFO name="TableRows" value="4"/>
+<TABLE>
+<FIELD ID="source_id" name="source_id" datatype="long" ucd="meta.id;meta.main">
+<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+</FIELD>
+<FIELD ID="phot_g_mean_mag" name="phot_g_mean_mag" datatype="float" unit="mag">
+<DESCRIPTION>G-band mean magnitude Magnitude[mag]</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>381261021356740992</TD><TD>13.670008</TD></TR>
+<TR><TD>381261910408440576</TD><TD>12.189773</TD></TR>
+<TR><TD>381266926930344576</TD><TD>14.267107</TD></TR>
+<TR><TD>381267171749724416</TD><TD>14.970478</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>
