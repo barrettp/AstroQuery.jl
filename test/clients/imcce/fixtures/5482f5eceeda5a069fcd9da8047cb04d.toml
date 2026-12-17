@@ -1,0 +1,4 @@
+headers = [["content-type", "text/xml;content=x-votable;charset=UTF-8"]]
+method = "GET"
+status = 200
+url = "https://ssp.imcce.fr/webservices/skybot/api/conesearch.php?-ep=2025-11-20T12%3A00%3A00&-ra=10.684790000&-dec=41.269065000&-rd=0.500000000&-mime=votable&-output=obs&-observer=568&-objFilter=111&-from=AstroQuery.jl"

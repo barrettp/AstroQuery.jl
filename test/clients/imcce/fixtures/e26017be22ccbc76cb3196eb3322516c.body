@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<vot:VOTABLE version="1.3" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/VOTable-1.3.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:vot="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC">
+<vot:COOSYS ID="J2000" equinox="J2000" epoch="J2000" system="eq_FK5"/>
+<vot:INFO ID="status" name="QUERY_STATUS" value="OK"/>
+<vot:INFO ID="ticket" name="Ticket" value="188483357774216310"/>
+<vot:INFO ID="reqTarget" name="-c" value="10.68479+41.269065,rs=3600x3600"/>
+<vot:INFO ID="reqEpoch" name="Epoch" value="2025-11-20T12:00:00"/>
+<vot:INFO ID="supplier" name="Supplier" value="Provided by LTE/OBSPM/CNRS"/>
+<vot:GROUP utype="stc:AstroCoordSystem" ID="IMCCE-INPOP-GEO"><vot:GROUP utype="stc:AstroCoordSystem.TimeFrame"><vot:PARAM name="TimeScale" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.TimeFrame.TimeScale" value="UTC"/>
+<vot:PARAM name="RefPosition" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.TimeFrame.ReferencePosition" value="GEOCENTER"/>
+</vot:GROUP>
+<vot:GROUP utype="stc:AstroCoordSystem.SpaceFrame"><vot:PARAM name="CooFrame" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.SpaceFrame.CoordRefFrame" value="ICRS"/>
+<vot:PARAM name="CooFrameOrigin" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.SpaceFrame.ReferencePosition" value="GEOCENTER"/>
+<vot:PARAM name="Ephemeris" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.SpaceFrame.ReferencePosition.PlanetaryEphem" value="IMCCE-INPOP"><vot:DESCRIPTION>Planetary theory used to compute the ephemeris</vot:DESCRIPTION>
+</vot:PARAM>
+<vot:PARAM name="CooType" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.SpaceFrame.CoordFlavor" value="SPHERICAL"/>
+<vot:PARAM name="Naxes" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.SpaceFrame.coord_naxes" value="3"/>
+</vot:GROUP>
+</vot:GROUP>
+<vot:GROUP utype="stc:AstroCoordSystem" ID="IMCCE-INPOP-HELIO"><vot:GROUP utype="stc:AstroCoordSystem.TimeFrame"><vot:PARAM name="TimeScale" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.TimeFrame.TimeScale" value="TT"/>
+<vot:PARAM name="RefPosition" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.TimeFrame.ReferencePosition" value="HELIOCENTER"/>
+</vot:GROUP>
+<vot:GROUP utype="stc:AstroCoordSystem.SpaceFrame"><vot:PARAM name="CooFrame" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.SpaceFrame.CoordRefFrame" value="ICRS"/>
+<vot:PARAM name="CooFrameOrigin" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.SpaceFrame.ReferencePosition" value="HELIOCENTER"/>
+<vot:PARAM name="Ephemeris" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.SpaceFrame.ReferencePosition.PlanetaryEphem" value="IMCCE-INPOP"><vot:DESCRIPTION>Planetary theory used to compute the ephemeris</vot:DESCRIPTION>
+</vot:PARAM>
+<vot:PARAM name="CooType" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.SpaceFrame.CoordFlavor" value="CARTESIAN"/>
+<vot:PARAM name="Naxes" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.SpaceFrame.coord_naxes" value="3"/>
+</vot:GROUP>
+</vot:GROUP>
+<vot:RESOURCE name="Skybot.ConeSearch"><vot:DESCRIPTION>SkyBoT - List of the targets located in the FOV</vot:DESCRIPTION>
+<vot:INFO name="QUERY_STATUS" value="OK"/>
+<vot:PARAM ID="epoch" name="Epoch" datatype="char" arraysize="*" ucd="time.epoch" unit="d" value="2025-11-20 12:00:00.00"><vot:DESCRIPTION>Requested epoch</vot:DESCRIPTION>
+</vot:PARAM>
+<vot:PARAM ID="fovRA" name="RA" datatype="double" ucd="pos.eq.ra" unit="deg" value="10.68479"><vot:DESCRIPTION>Right ascension of the FOV center</vot:DESCRIPTION>
+</vot:PARAM>
+<vot:PARAM ID="fovDEC" name="DEC" datatype="double" ucd="pos.eq.dec" unit="deg" value="41.269065"><vot:DESCRIPTION>Declination of the FOV center</vot:DESCRIPTION>
+</vot:PARAM>
+<vot:PARAM ID="fovSR" name="FOV" datatype="char" ucd="instr.fov" unit="arcsec" value="3600x3600"><vot:DESCRIPTION>Size of the FOV</vot:DESCRIPTION>
+</vot:PARAM>
+<vot:PARAM ID="filter" name="Filter" datatype="double" ucd="pos.angDistance;stat.max" unit="arcsec" value="120"/>
+<vot:PARAM ID="observer" name="Observer" datatype="char" arraysize="*" ucd="meta.code;obs.observer" value="500"><vot:DESCRIPTION>Observer location code</vot:DESCRIPTION>
+</vot:PARAM>
+<vot:PARAM ID="refsys" name="RefSys" datatype="char" ucd="meta.code;obs.observer" value="EQJ2000"><vot:DESCRIPTION>Reference system (EQJ2000|ECJ2000)</vot:DESCRIPTION>
+</vot:PARAM>
+<vot:TABLE ID="SkybotConeSearch_results" name="SkybotConeSearch" nrows="3"><vot:GROUP ID="Ephemeris" utype="stc:AstroCoords" ref="IMCCE-INPOP-GEO"><vot:PARAM name="GeoCoordinates" datatype="char" arraysize="*" utype="stc:AstroCoords.coord_sys_id" value="UTC-ICRS-GEO"/>
+</vot:GROUP>
+<vot:GROUP ID="StateVector" utype="stc:AstroCoords" ref="IMCCE-INPOP-HELIO"><vot:PARAM name="HelioCoordinates" datatype="char" arraysize="*" utype="stc:AstroCoords.coord_sys_id" value="TT-ICRS-HELIO"/>
+</vot:GROUP>
+<vot:FIELD ID="num" name="Num" ucd="meta.id;meta.number" datatype="char" arraysize="6"><vot:DESCRIPTION>Solar system object number</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="name" name="Name" ucd="meta.id;meta.main" datatype="char" arraysize="32"><vot:DESCRIPTION>Solar system object name</vot:DESCRIPTION>
+<vot:LINK href="https://ssp.imcce.fr/webservices/ssodnet/api/ssocard/${Name}"/>
+</vot:FIELD>
+<vot:FIELD ID="ra" name="RA" ucd="pos.eq.ra;meta.main" ref="Ephemeris" utype="stc:AstroCoords.Position3D.Value3.C1" datatype="char" arraysize="13" unit="h:m:s"><vot:DESCRIPTION>Astrometric J2000 right ascension</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="de" name="DEC" ucd="pos.eq.dec;meta.main" ref="Ephemeris" utype="stc:AstroCoords.Position3D.Value3.C2" datatype="char" arraysize="13" unit="d:m:s"><vot:DESCRIPTION>Astrometric J2000 declination</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="class" name="Class" ucd="meta.code.class;src.class" datatype="char" arraysize="24"><vot:DESCRIPTION>Object classification</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="magV" name="Mv" ucd="phot.mag;em.opt.V" datatype="float" width="13" precision="2"><vot:DESCRIPTION>Visual magnitude</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="errpos" name="ErrPos" ucd="stat.error.sys" datatype="float" width="10" precision="3" unit="arcsec"><vot:DESCRIPTION>Uncertainty on the (RA,DEC) coordinates</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="angdist" name="d" ucd="pos.ang" datatype="float" width="8" precision="3" unit="arcsec"><vot:DESCRIPTION>Body-to-center angular distance</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="dracosdec" name="dRAcosDec" ucd="pos.pm;pos.eq.ra" datatype="double" width="12" unit="arcsec/h"><vot:DESCRIPTION>Motion in right ascension d(RA)cos(DEC)</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="ddec" name="dDEC" ucd="pos.pm;pos.eq.dec" datatype="double" width="12" unit="arcsec/h"><vot:DESCRIPTION>Motion in declination d(DEC)</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="dgeo" name="Dgeo" ucd="phys.distance" ref="Ephemeris" utype="stc:AstroCoords.Position3D.Value3.C3" datatype="double" width="15" unit="AU"><vot:DESCRIPTION>Distance from observer</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="dhelio" name="Dhelio" ucd="phys.distance" datatype="double" width="15" unit="AU"><vot:DESCRIPTION>Distance from the Sun</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="phase" name="Phase" ucd="pos.phaseAng" datatype="double" width="6" precision="2" unit="deg"><vot:DESCRIPTION>Phase angle, e.g. elongation of earth from sun as seen from object</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="solelong" name="SolElong" ucd="pos.angDistance" datatype="double" width="6" precision="2" unit="deg"><vot:DESCRIPTION>Solar elongation, e.g. elongation of object from sun as seen from Earth</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="px" name="Px" ucd="src.orbital.pos;meta.id.x" ref="StateVector" utype="stc:AstroCoords.Position3D.Value3.C1" datatype="double" width="15" unit="AU"><vot:DESCRIPTION>Mean J2000 heliocentric position vector, x component</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="py" name="Py" ucd="src.orbital.pos;meta.id.y" ref="StateVector" utype="stc:AstroCoords.Position3D.Value3.C2" datatype="double" width="15" unit="AU"><vot:DESCRIPTION>Mean J2000 heliocentric position vector, y component</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="pz" name="Pz" ucd="src.orbital.pos;meta.id.z" ref="StateVector" utype="stc:AstroCoords.Position3D.Value3.C3" datatype="double" width="15" unit="AU"><vot:DESCRIPTION>Mean J2000 heliocentric position vector, z component</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="vx" name="Vx" ucd="src.veloc.orbital;meta.id.x" ref="StateVector" utype="stc:AstroCoords.Velocity3D.Value3.C1" datatype="double" width="15" unit="AU/d"><vot:DESCRIPTION>Mean J2000 heliocentric velocity vector, x component</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="vy" name="Vy" ucd="src.veloc.orbital;meta.id.y" ref="StateVector" utype="stc:AstroCoords.Velocity3D.Value3.C2" datatype="double" width="15" unit="AU/d"><vot:DESCRIPTION>Mean J2000 heliocentric velocity vector, y component</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="vz" name="Vz" ucd="src.veloc.orbital;meta.id.z" ref="StateVector" utype="stc:AstroCoords.Velocity3D.Value3.C3" datatype="double" width="15" unit="AU/d"><vot:DESCRIPTION>Mean J2000 heliocentric velocity vector, z component</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="jdref" name="JDRef" ucd="time.epoch" ref="StateVector" utype="stc:AstroCoords.Time.TimeInstant.JDTime" datatype="double" width="15" unit="d"><vot:DESCRIPTION>Reference epoch of the position/velocity vector</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="_raj2000" name="_RAJ2000" ucd="pos.eq.ra" ref="Ephemeris" utype="stc:AstroCoords.Position3D.Value3.C1" datatype="double" precision="9" width="13" unit="deg" type="hidden"><vot:DESCRIPTION>Astrometric J2000 right ascension</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="_decj2000" name="_DECJ2000" ucd="pos.eq.dec" ref="Ephemeris" utype="stc:AstroCoords.Position3D.Value3.C2" datatype="double" precision="9" width="13" unit="deg" type="hidden"><vot:DESCRIPTION>Astrometric J2000 declination</vot:DESCRIPTION>
+</vot:FIELD>
+<vot:FIELD ID="externallink" name="ExternalLink" ucd="meta.ref.url" datatype="char" arraysize="*" type="hidden"><vot:DESCRIPTION>External link to hint the target</vot:DESCRIPTION>
+<vot:LINK href="${ExternalLink}"/>
+</vot:FIELD>
+<vot:DATA><vot:TABLEDATA><vot:TR><vot:TD>-</vot:TD>
+<vot:TD>2017 QZ109</vot:TD>
+<vot:TD>00 41 33.3368</vot:TD>
+<vot:TD>+41 00 21.577</vot:TD>
+<vot:TD>Hungaria</vot:TD>
+<vot:TD>21.60</vot:TD>
+<vot:TD>0.131</vot:TD>
+<vot:TD>1241.179</vot:TD>
+<vot:TD>-17.2188</vot:TD>
+<vot:TD>-16.391</vot:TD>
+<vot:TD>0.959490113</vot:TD>
+<vot:TD>1.806201792</vot:TD>
+<vot:TD>22.31</vot:TD>
+<vot:TD>43.94</vot:TD>
+<vot:TD>1.234882583</vot:TD>
+<vot:TD>0.899952321</vot:TD>
+<vot:TD>0.96308549</vot:TD>
+<vot:TD>-0.008784489</vot:TD>
+<vot:TD>0.007458083</vot:TD>
+<vot:TD>0.006257188</vot:TD>
+<vot:TD>2461000</vot:TD>
+<vot:TD>10.38890326698</vot:TD>
+<vot:TD>41.005993605631</vot:TD>
+<vot:TD>https://ssp.imcce.fr/webservices/ssodnet/api/ssocard/2017_QZ109</vot:TD>
+</vot:TR>
+<vot:TR><vot:TD>-</vot:TD>
+<vot:TD>2003 SW341</vot:TD>
+<vot:TD>00 42 44.7630</vot:TD>
+<vot:TD>+41 44 12.765</vot:TD>
+<vot:TD>MB>Outer</vot:TD>
+<vot:TD>22.14</vot:TD>
+<vot:TD>0.032</vot:TD>
+<vot:TD>1684.175</vot:TD>
+<vot:TD>-10.6822</vot:TD>
+<vot:TD>-22.144</vot:TD>
+<vot:TD>2.263887531</vot:TD>
+<vot:TD>3.053565551</vot:TD>
+<vot:TD>12.97</vot:TD>
+<vot:TD>43.92</vot:TD>
+<vot:TD>2.182705012</vot:TD>
+<vot:TD>1.08269945</vot:TD>
+<vot:TD>1.840650682</vot:TD>
+<vot:TD>-0.004475536</vot:TD>
+<vot:TD>0.007394926</vot:TD>
+<vot:TD>0.004755661</vot:TD>
+<vot:TD>2461000</vot:TD>
+<vot:TD>10.686512596799</vot:TD>
+<vot:TD>41.736879234542</vot:TD>
+<vot:TD>https://ssp.imcce.fr/webservices/ssodnet/api/ssocard/2003_SW341</vot:TD>
+</vot:TR>
+<vot:TR><vot:TD>-</vot:TD>
+<vot:TD>2016 VQ66</vot:TD>
+<vot:TD>00 40 23.2492</vot:TD>
+<vot:TD>+41 31 40.751</vot:TD>
+<vot:TD>Trojan</vot:TD>
+<vot:TD>21.54</vot:TD>
+<vot:TD>0.036</vot:TD>
+<vot:TD>1841.095</vot:TD>
+<vot:TD>-6.9054</vot:TD>
+<vot:TD>-18.020</vot:TD>
+<vot:TD>4.241031466</vot:TD>
+<vot:TD>4.996242772</vot:TD>
+<vot:TD>7.94</vot:TD>
+<vot:TD>44.29</vot:TD>
+<vot:TD>3.648446075</vot:TD>
+<vot:TD>1.326123483</vot:TD>
+<vot:TD>3.145279776</vot:TD>
+<vot:TD>-0.003288246</vot:TD>
+<vot:TD>0.006897994</vot:TD>
+<vot:TD>0.001612328</vot:TD>
+<vot:TD>2461000</vot:TD>
+<vot:TD>10.096871837141</vot:TD>
+<vot:TD>41.527986514968</vot:TD>
+<vot:TD>https://ssp.imcce.fr/webservices/ssodnet/api/ssocard/2016_VQ66</vot:TD>
+</vot:TR>
+</vot:TABLEDATA>
+</vot:DATA>
+</vot:TABLE>
+</vot:RESOURCE>
+</vot:VOTABLE>

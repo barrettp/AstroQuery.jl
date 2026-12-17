@@ -20,7 +20,7 @@ export VO, VOTable, query, resolve, parsecoords, images, imagelist, catalogs, co
     ephemeris, vectors, elements, properties, passbands, transmission, extinction, observations, observatories, levels, collisions, submit, abort, jobs, istruncated, TableList, servers, Simbad, Vizier, Mast,
     Heasarc, Gaia, Ned, Irsa, Nrao, Casda, Alma, Eso, Sdss, Exoplanets, Esa, SkyView, Cadc, Horizons, Sbdb,
     Svo, Noirlab, Hips, MocServer, Dust,
-    Cdms, JplSpec, Keck, Mpc, Lco, Lamda, Nist, IrsaImages, Esasky
+    Cdms, JplSpec, Keck, Mpc, Lco, Lamda, Nist, IrsaImages, Esasky, Miriade, Skybot
 export AstroQueryError, QueryTimeout, RemoteServiceError, InvalidQuery, TableParseError,
     ResolveError, EmptyResponse, LoginError, ReplayError, withconfig, clearcache
 
@@ -78,6 +78,7 @@ include("clients/lamda.jl")
 include("clients/nist.jl")
 include("clients/images.jl")
 include("clients/esasky.jl")
+include("clients/imcce.jl")
 using .SimbadClient: Simbad
 using .VizierClient: Vizier
 using .MastClient: Mast
@@ -108,6 +109,7 @@ using .LamdaClient: Lamda
 using .NistClient: Nist
 using .ImagesClient: IrsaImages
 using .EsaskyClient: Esasky
+using .ImcceClient: Miriade, Skybot
 
 # The names that code may use beside the exported ones, such as a service client. Julia
 # 1.10 has no `public`.
