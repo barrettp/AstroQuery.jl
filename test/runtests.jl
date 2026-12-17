@@ -108,6 +108,7 @@ withconfig(spacing = 0) do
             include("clients/nist/tests.jl")
             include("clients/images/tests.jl")
             include("clients/esasky/tests.jl")
+            include("clients/imcce/tests.jl")
             include("clients/names.jl")
         end
 

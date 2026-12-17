@@ -324,6 +324,13 @@ withconfig(cache = false, timeout = 60) do
             @test length(found.name) == 3 && all(<(1), found.hp_mag)
         end
 
+        @testset "IMCCE" begin
+            found = twice(() -> ephemeris(Miriade(), "Ceres"; start = 2461000, stop = 2461002))
+            @test length(found.RA) == 3 && isapprox(found.RA[1], 6.835413375; atol = 1e-6)
+            found = twice(() -> query(Skybot(), "M 31"; radius = 1u"°", epoch = 2461000))
+            @test "2003 SW341" in found.Name
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vot:VOTABLE version="1.4" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:vot="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:stc="http://www.ivoa.net/xml/STC">
+  <vot:COOSYS ID="ICRS" system="ICRS" equinox="J2000"/>
+  <vot:INFO ID="status" name="QUERY_STATUS" value="OK"/>
+  <vot:INFO ID="supplier" name="Supplier" value="Provided by LTE/OBSPM/CNRS"/>
+  <vot:GROUP ID="ICRS-INPOP" utype="stc:AstroCoordSystem">
+    <vot:GROUP utype="stc:AstroCoordSystem.TimeFrame">
+      <vot:PARAM name="TimeScale" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.TimeFrame.TimeScale" value="UTC"/>
+      <vot:PARAM name="RefPosition" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.TimeFrame.ReferencePosition" value="GEOCENTER"/>
+    </vot:GROUP>
+    <vot:GROUP utype="stc:AstroCoordSystem.SpaceFrame">
+      <vot:PARAM name="CooFrame" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.SpaceFrame.CoordRefFrame" value="ICRS"/>
+      <vot:PARAM name="CooFrameOrigin" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.SpaceFrame.ReferencePosition" value="GEOCENTER"/>
+      <vot:PARAM name="Ephemeris" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.SpaceFrame.ReferencePosition.PlanetaryEphem" value="INPOP">
+        <vot:DESCRIPTION>Planetary theory used to compute the ephemeris</vot:DESCRIPTION>
+      </vot:PARAM>
+      <vot:PARAM name="CooType" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.SpaceFrame.CoordFlavor" value="SPHERICAL"/>
+      <vot:PARAM name="Naxes" datatype="char" arraysize="*" utype="stc:AstroCoordSystem.SpaceFrame.coord_naxes" value="3"/>
+    </vot:GROUP>
+  </vot:GROUP>
+  <vot:GROUP ID="Curation" utype="Curation">
+    <vot:PARAM name="Collection" datatype="char" arraysize="*" utype="DataID.Collection" value="Miriade.ephemcc"/>
+    <vot:PARAM name="Contact" datatype="char" arraysize="*" ucd="meta.human;meta.curation" utype="Curation.Contact.Name" value="J. Berthier"/>
+    <vot:PARAM name="CreationType" datatype="char" arraysize="*" utype="sed:Segment.DataID.CreationType" value="Calculation"/>
+    <vot:PARAM name="Creator" datatype="char" arraysize="*" utype="DataID.Creator" value="J. Berthier, F. Vachier, B. Carry"/>
+    <vot:PARAM name="Email" datatype="char" arraysize="*" utype="Curation.ContactEmail" value="vossp.lte@obspm.fr"/>
+    <vot:PARAM name="PubID" datatype="char" arraysize="*" ucd="meta.curation.pubid" utype="Curation.PubID" value="ivo://vopdc.obspm/imcce"/>
+    <vot:PARAM name="Publisher" datatype="char" arraysize="*" ucd="meta.organization;meta.curation" utype="Curation.Publisher" value="Service des ephemerides, LTE/OBSPM/CNRS"/>
+    <vot:PARAM name="Reference" datatype="char" arraysize="*" ucd="meta.bib.bibcode" utype="spec:Curation.Reference" value="2009epsc.conf..676B">
+      <vot:DESCRIPTION>Berthier et al., 2009, EPSC, 676</vot:DESCRIPTION>
+    </vot:PARAM>
+  </vot:GROUP>
+  <vot:RESOURCE name="Miriade.ephemcc">
+    <vot:DESCRIPTION>Positional ephemerides of solar system objects</vot:DESCRIPTION>
+    <vot:TABLE ID="Miriade.ephemcc.ephemeris" name="Miriade.ephemcc.ephemeris" nrows="1">
+      <vot:GROUP ID="Ephemeris" utype="stc:AstroCoords" ref="Ephemeris">
+        <vot:PARAM name="Ephemerides" datatype="char" arraysize="*" utype="stc:AstroCoords.coord_system_id" value="UTC-ICRS-GEO"/>
+        <vot:FIELDref ref="ra"/>
+        <vot:FIELDref ref="dec"/>
+        <vot:FIELDref ref="dobs"/>
+      </vot:GROUP>
+      <vot:PARAM ID="planetary_theory" name="Planetary theory" datatype="char" arraysize="*" ucd="meta.note" value="INPOP21a+LTE-NOE">
+        <vot:DESCRIPTION>Planetary theory</vot:DESCRIPTION>
+      </vot:PARAM>
+      <vot:PARAM ID="frame_type" name="Frame type" datatype="char" arraysize="*" ucd="pos.frame" value="J2000 astrometric">
+        <vot:DESCRIPTION>Frame type</vot:DESCRIPTION>
+      </vot:PARAM>
+      <vot:PARAM ID="coord_type" name="Coordinate type" datatype="char" arraysize="*" ucd="meta.note" value="Equatorial">
+        <vot:DESCRIPTION>Coordinate type</vot:DESCRIPTION>
+      </vot:PARAM>
+      <vot:PARAM ID="frame_center" name="Frame center" datatype="char" arraysize="*" ucd="meta.note" value="Geocenter">
+        <vot:DESCRIPTION>Frame center</vot:DESCRIPTION>
+      </vot:PARAM>
+      <vot:PARAM ID="precnut_model" name="Precession-Nutation model" datatype="char" arraysize="*" ucd="meta.note" value="IAU2000">
+        <vot:DESCRIPTION>Precession/nutation model</vot:DESCRIPTION>
+      </vot:PARAM>
+      <vot:PARAM ID="relativistic_correction" name="Relativistic correction" datatype="char" arraysize="*" ucd="meta.note" value="yes">
+        <vot:DESCRIPTION>Relativistic perturbations</vot:DESCRIPTION>
+      </vot:PARAM>
+      <vot:PARAM ID="relativistic_parameters" name="Relativistic parameters" datatype="char" arraysize="*" ucd="meta.note" value="beta=gamma=1,alpha=0">
+        <vot:DESCRIPTION>PPN coordinate system</vot:DESCRIPTION>
+      </vot:PARAM>
+      <vot:PARAM ID="target_type" name="Target type" datatype="char" arraysize="*" ucd="src.class" value="Satellite"/>
+      <vot:PARAM ID="target_name" name="Target name" datatype="char" arraysize="*" ucd="meta.id" value="Io"/>
+      <vot:PARAM ID="target_num" name="Target number" datatype="int" ucd="meta.id.part" value="501"/>
+      <vot:PARAM ID="diameter" name="Diameter" unit="km" datatype="double" ucd="phys.size.diameter" value="3643.1999999999998"/>
+      <vot:PARAM ID="absolute_magnitude" name="Absolute magnitude" unit="mag" datatype="double" ucd="meta.note" value="-1.6799999999999999"/>
+      <vot:FIELD ID="date" name="Date" datatype="char" arraysize="*" ucd="time.epoch" ref="Ephemeris" utype="stc:AstroCoords.Time.TimeInstant.ISOTime">
+        <vot:DESCRIPTION>Date</vot:DESCRIPTION>
+      </vot:FIELD>
+      <vot:FIELD ID="RA" name="RA" datatype="char" arraysize="*" ucd="pos.eq.ra;meta.main" unit="h min s" ref="Ephemeris" utype="stc:AstroCoords.Position3D.Value3.C1">
+        <vot:DESCRIPTION>Right ascension</vot:DESCRIPTION>
+      </vot:FIELD>
+      <vot:FIELD ID="DEC" name="DEC" datatype="char" arraysize="*" ucd="pos.eq.dec;meta.main" unit="deg arcmin arcsec" ref="Ephemeris" utype="stc:AstroCoords.Position3D.Value3.C2">
+        <vot:DESCRIPTION>Declination</vot:DESCRIPTION>
+      </vot:FIELD>
+      <vot:FIELD ID="dobs" name="Dobs" datatype="double" width="14" precision="9" ucd="phys.distance" unit="au" ref="Ephemeris" utype="stc:AstroCoords.Position3D.Value3.C3">
+        <vot:DESCRIPTION>Range of target center to observer</vot:DESCRIPTION>
+      </vot:FIELD>
+      <vot:FIELD ID="vmag" name="VMag" datatype="double" width="7" precision="2" ucd="phot.mag" unit="mag">
+        <vot:DESCRIPTION>Apparent magnitude</vot:DESCRIPTION>
+      </vot:FIELD>
+      <vot:FIELD ID="phase" name="Phase" datatype="double" width="7" precision="2" ucd="pos.phaseAng" unit="deg">
+        <vot:DESCRIPTION>Phase angle</vot:DESCRIPTION>
+      </vot:FIELD>
+      <vot:FIELD ID="elong" name="Elong." datatype="double" width="8" precision="2" ucd="pos.angDistance" unit="deg">
+        <vot:DESCRIPTION>Sun elongation</vot:DESCRIPTION>
+      </vot:FIELD>
+      <vot:FIELD ID="dRAcosDEC" name="dRAcosDEC" datatype="double" width="12" precision="4" ucd="pos.eq.ra;arith.rate" unit="arcsec/min" ref="Ephemeris" utype="stc:AstroCoords.Velocity3D.C1">
+        <vot:DESCRIPTION>Component of proper motion in right ascension corrected for the declination</vot:DESCRIPTION>
+      </vot:FIELD>
+      <vot:FIELD ID="dDEC" name="dDEC" datatype="double" width="12" precision="4" ucd="pos.eq.dec;arith.rate" unit="arcsec/min" ref="Ephemeris" utype="stc:AstroCoords.Velocity3D.C2">
+        <vot:DESCRIPTION>Component of proper motion in declination</vot:DESCRIPTION>
+      </vot:FIELD>
+      <vot:FIELD ID="rv" name="RV" datatype="double" width="10" precision="3" ucd="phys.distance;arith.rate" unit="km/s">
+        <vot:DESCRIPTION>Radial velocity of target wrt observer</vot:DESCRIPTION>
+      </vot:FIELD>
+      <vot:DATA>
+        <vot:TABLEDATA>
+          <vot:TR>
+            <vot:TD>2025-11-20T12:00:00.000</vot:TD>
+            <vot:TD>+07 46 31.55617</vot:TD>
+            <vot:TD>+21 18 56.4752</vot:TD>
+            <vot:TD>4.588867357</vot:TD>
+            <vot:TD>5.54</vot:TD>
+            <vot:TD>9.13</vot:TD>
+            <vot:TD>123.38</vot:TD>
+            <vot:TD>0.1394E+00</vot:TD>
+            <vot:TD>-0.3057E-01</vot:TD>
+            <vot:TD>-34.770</vot:TD>
+          </vot:TR>
+        </vot:TABLEDATA>
+      </vot:DATA>
+    </vot:TABLE>
+  </vot:RESOURCE>
+</vot:VOTABLE>

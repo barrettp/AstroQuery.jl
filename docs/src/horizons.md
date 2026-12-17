@@ -4,7 +4,7 @@
 asteroids, comets and many spacecraft of the Solar System are, have been and will be. Its
 client, [`Horizons`](@ref AstroQuery.Horizons), is part of AstroQuery. It answers with tables
 of what an observer sees, of positions and velocities, and of orbital elements. What is known
-of an asteroid or a comet itself is in the [Small-Body Database](sbdb.md).
+of an asteroid or a comet itself is in the [Small-Body Database](sbdb.md). The ephemerides of [Miriade](imcce.md) are those of the Paris Observatory.
 
 ## Bodies
 

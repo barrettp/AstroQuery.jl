@@ -13,7 +13,7 @@ Pkg.add(url = "https://github.com/barrettp/AstroQuery.jl")   # until a release i
 ```
 
 ```julia
-using AstroQuery, Unitful
+using AstroQuery, Dates, Unitful
 
 simbad = Simbad()
 query(simbad, "M 31")                       # an object, by name
@@ -110,6 +110,10 @@ query(IrsaImages(), "M 81"; collection = "wise_allwise", format = "image/fits")
 
 # The Hipparcos stars within three degrees of a galaxy, from ESASky
 query(Esasky(), "M 31"; mission = "Hipparcos-2", radius = 3u"°")
+
+# Where Ceres is for ten days, and the known asteroids around a galaxy, from IMCCE
+ephemeris(Miriade(), "Ceres"; start = DateTime(2027, 1, 1), stop = DateTime(2027, 1, 10))
+query(Skybot(), "M 31"; radius = 0.5u"°", epoch = DateTime(2027, 1, 1))
 
 # The CFHT observations of CADC that cover a galaxy, and their files
 found = query(Cadc(), "M 101"; filters = "obs_collection" => "CFHT", maxrec = 3)

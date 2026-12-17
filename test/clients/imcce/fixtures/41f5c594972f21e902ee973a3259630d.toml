@@ -1,0 +1,4 @@
+headers = [["content-type", "text/xml;content=x-votable;charset=UTF-8"]]
+method = "GET"
+status = 422
+url = "https://ssp.imcce.fr/webservices/miriade/api/ephemcc.php?-name=nosuchthing&-ep=2025-11-20T12%3A00%3A00&-nbd=1&-observer=500&-mime=votable&-from=AstroQuery.jl"
