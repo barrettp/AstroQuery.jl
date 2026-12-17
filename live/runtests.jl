@@ -283,6 +283,14 @@ withconfig(cache = false, timeout = 60) do
             @test found.code == ["F51"]
         end
 
+        @testset "Las Cumbres" begin
+            found = twice(() -> query(Lco(), AstroQuery.parsecoords("83.82 -5.39"); radius = 0.2u"°",
+                                     level = 91, calibrations = false, maxrec = 3))
+            @test length(found.id) == 3
+            found = twice(() -> query(Lco(); site = "ogg", instrument = "en06", start = "2026-01-01", maxrec = 2))
+            @test all(==("en06"), found.instrument)
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end
