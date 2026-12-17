@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-votable+xml"]]
+method = "GET"
+status = 200
+url = "https://irsa.ipac.caltech.edu/SIA?COLLECTION=wise_allwise&MAXREC=3"

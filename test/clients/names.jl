@@ -27,7 +27,7 @@ if isdefined(Base, :ispublic)
                                       "heasarc.jl", "gaia.jl", "ned.jl", "irsa.jl", "nrao.jl",
                                       "casda.jl", "alma.jl", "eso.jl", "sdss.jl", "exoplanets.jl", "esa.jl", "skyview.jl", "cadc.jl", "horizons.jl",
                                       "sbdb.jl", "svo.jl", "noirlab.jl", "cds.jl", "dust.jl",
-                                      "lines.jl", "keck.jl", "mpc.jl", "lco.jl", "lamda.jl", "nist.jl")
+                                      "lines.jl", "keck.jl", "mpc.jl", "lco.jl", "lamda.jl", "nist.jl", "images.jl")
         # A client may be in several files.
         files = client == "mast.jl" ? [client, "missions.jl", "cutouts.jl"] : [client]
         used = mapreduce(vcat, files) do file

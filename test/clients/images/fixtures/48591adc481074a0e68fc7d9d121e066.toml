@@ -1,0 +1,4 @@
+headers = [["content-type", "application/x-votable+xml"]]
+method = "GET"
+status = 200
+url = "https://irsa.ipac.caltech.edu/SIA?POS=polygon%20164.71005163453006%20-5.80999991120408%20164.68994836546992%20-5.80999991120408%20164.68994872186255%20-5.78999991151184%20164.71005127813743%20-5.78999991151184&COLLECTION=wise_allwise&COLLECTION=twomass_allsky&BAND=2.0e-6%205.0e-6&FORMAT=image%2Ffits"

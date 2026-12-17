@@ -105,6 +105,9 @@ collisions(Lamda(), "hcl"; partner = "para-H2")
 # The lines of singly ionized iron between 500 and 510 nm, from the NIST Atomic Spectra Database
 query(Nist(), "Fe II"; wavelength = (500u"nm", 510u"nm"))
 
+# The WISE images that cover a galaxy, from the image search of IRSA
+query(IrsaImages(), "M 81"; collection = "wise_allwise", format = "image/fits")
+
 # The CFHT observations of CADC that cover a galaxy, and their files
 found = query(Cadc(), "M 101"; filters = "obs_collection" => "CFHT", maxrec = 3)
 products(Cadc(), found)

@@ -1,0 +1,122 @@
+SIA2 Collection	Description	Documentation
+akari_allskymaps	The AKARI Far-Infrared All-Sky Survey Maps	https://irsa.ipac.caltech.edu/data/AKARI/overview.html
+blast	Balloon-borne Large Aperture Submillimeter Telescope	https://irsa.ipac.caltech.edu/data/BLAST/overview.html
+bolocam_gps	Bolocam Galactic Plane Survey	https://irsa.ipac.caltech.edu/data/BOLOCAM_GPS/overview.html
+bolocam_lh	Bolocam Lockman Hole Map	https://irsa.ipac.caltech.edu/data/BOLOCAM/overview.html
+bolocam_planck_sz	Bolocam Planck SZ Cluster	https://irsa.ipac.caltech.edu/data/Planck/release_2/ancillary-data/bolocam/bolocam.html
+champ	The Galactic Census of High and Medium-mass Protostars	https://irsa.ipac.caltech.edu/data/CHaMP/overview.html
+euclid_DpdMerBksMosaic	Euclid Q1 MER Images	https://irsa.ipac.caltech.edu/data/Euclid/docs/overview_q1.html
+euclid_DpdNirCalibratedFrame	Euclid Q1 NIR Calibrated Frames	https://irsa.ipac.caltech.edu/data/Euclid/docs/overview_q1.html
+euclid_DpdVisCalibratedQuadFrame	Euclid Q1 VIS Calibrated Frames	https://irsa.ipac.caltech.edu/data/Euclid/docs/overview_q1.html
+euclid_dr1_DpdNirStackedFrame	Euclid DR1 NIR Stacked Frames	https://irsa.ipac.caltech.edu/data/Euclid/docs/overview_dr1.html
+euclid_dr1_DpdVisStackedFrame	Euclid DR1 VIS Stacked Frames	https://irsa.ipac.caltech.edu/data/Euclid/docs/overview_dr1.html
+euclid_dr1_deep_DpdMerBksMosaic	Euclid DR1 MER Images - Deep Survey	https://irsa.ipac.caltech.edu/data/Euclid/docs/overview_dr1.html
+euclid_dr1_wide_DpdMerBksMosaic	Euclid DR1 MER Images - Wide Survey	https://irsa.ipac.caltech.edu/data/Euclid/docs/overview_dr1.html
+euclid_ero	Euclid ERO	https://irsa.ipac.caltech.edu/data/Euclid/ERO/overview.html
+euclid_q2	Euclid Quick Release 2	https://irsa.ipac.caltech.edu/data/Euclid/docs/overview_q2.html
+goals	Great Observatories All-sky LIRG Survey	https://irsa.ipac.caltech.edu/data/GOALS/overview.html
+gpips	Galactic Plane Infrared Polarization Survey	https://irsa.ipac.caltech.edu/data/GPIPS/overview.html
+heron	Haloes and Environments of Nearby Galaxies	https://irsa.ipac.caltech.edu/data/HERON/overview.html
+herschel_acmc	Auriga-California Molecular Cloud	https://irsa.ipac.caltech.edu/data/Herschel/ACMC/overview.html
+herschel_coldcores	Herschel Galactic Cold Cores	https://irsa.ipac.caltech.edu/data/Herschel/ColdCores/overview.html
+herschel_cooltnos	Herschel: TNOs are Cool! - A Survey of the trans-Neptunian Region	https://irsa.ipac.caltech.edu/data/Herschel/COOLTNOs/overview.html
+herschel_dunes	Dust Around Nearby Stars	https://irsa.ipac.caltech.edu/data/Herschel/DUNES/overview.html
+herschel_dustpedia	DustPedia: A Definitive Study of Cosmic Dust in the Local Universe	https://irsa.ipac.caltech.edu/data/Herschel/DustPedia/overview.html
+herschel_goods	Herschel Great Observatories Origins Deep Survey	https://irsa.ipac.caltech.edu/data/Herschel/GOODS/overview.html
+herschel_hatlas	Herschel Astrophysical Terahertz Large Area Survey	https://irsa.ipac.caltech.edu/data/Herschel/H-ATLAS/overview.html
+herschel_helga	Herschel Exploitation of the Local Galaxy Andromeda	https://irsa.ipac.caltech.edu/data/Herschel/HELGA/overview.html
+herschel_heritage	Herschel Inventory of the Agents of Galaxy Evolution	https://irsa.ipac.caltech.edu/data/Herschel/HERITAGE/overview.html
+herschel_herm33es	Herschel M33 Extended Survey	https://irsa.ipac.caltech.edu/data/Herschel/HerM33es/overview.html
+herschel_hermes	Herschel Multi-tiered Extragalactic Survey	https://irsa.ipac.caltech.edu/data/Herschel/HerMES/overview.html
+herschel_hevics	Herschel Virgo Cluster Survey	https://irsa.ipac.caltech.edu/data/Herschel/HeVICS/overview.html
+herschel_hgbs	Herschel Gould Belt Survey	https://irsa.ipac.caltech.edu/data/Herschel/HGBS/overview.html
+herschel_hhli	Herschel High Level Images	https://irsa.ipac.caltech.edu/data/Herschel/HHLI/overview.html
+herschel_hops	Herschel Orion Protostar Survey	https://irsa.ipac.caltech.edu/data/Herschel/HOPS/overview.html
+herschel_localgroup	Herschel Local Group	https://irsa.ipac.caltech.edu/data/Herschel/LocalGroup/overview.html
+herschel_mess	Mass-loss of Evolved StarS	https://irsa.ipac.caltech.edu/data/Herschel/MESS/overview.html
+herschel_pep	PACS Evolutionary Probe	https://irsa.ipac.caltech.edu/data/Herschel/PEP/overview.html
+herschel_phpdp	PACS Highly Processed Data Products	https://irsa.ipac.caltech.edu/data/Herschel/PHPDP/overview.html
+herschel_sag4	Evolution of Interstellar Dust	https://irsa.ipac.caltech.edu/data/Herschel/SAG-4/overview.html
+herschel_shpdp	Herschel SPIRE Highly Processed Data Products	https://irsa.ipac.caltech.edu/data/Herschel/SHPDP/overview.html
+herschel_v838mon	Properties of the Dust and Gas in the Environs of V838 Monocerotis	https://irsa.ipac.caltech.edu/data/Herschel/V838MON/overview.html
+herschel_vngs	Very Nearby Galaxy Survey	https://irsa.ipac.caltech.edu/data/Herschel/VNGS/overview.html
+herschel_z0mgs_dust	z0MGS_Dust Images	https://irsa.ipac.caltech.edu/data/Herschel/z0MGS_Dust/overview.html
+iras_eiga	The Extended IRAS Galaxy Atlas	https://irsa.ipac.caltech.edu/data/EIGA/overview.html
+iras_iga	The IRAS Galaxy Atlas	https://irsa.ipac.caltech.edu/data/IGA/overview.html
+iras_iris	Improved Reprocessing of the IRAS Survey	https://irsa.ipac.caltech.edu/data/IRIS/overview.html
+iras_issa	The IRAS Sky Survey Atlas	https://irsa.ipac.caltech.edu/data/ISSA/overview.html
+iras_miga	The Mid-Infrared Galaxy Atlas	https://irsa.ipac.caltech.edu/data/MIGA/overview.html
+irts	The Infrared Telescope in Space Data Atlas	https://irsa.ipac.caltech.edu/data/IRTS/overview.html
+isogal	ISOGAL Images	https://irsa.ipac.caltech.edu/data/ISO/ISOGAL/overview.html
+msx	The Midcourse Space Experiment Data Atlas	https://irsa.ipac.caltech.edu/data/MSX/overview.html
+musyc	Multiwavelength Survey by Yale-Chile	https://irsa.ipac.caltech.edu/data/MUSYC/overview.html
+neowiser	NEOWISE-R L1b Images	http://wise2.ipac.caltech.edu/docs/release/neowise/expsup/
+p60grb	P60 GRBCam	https://irsa.ipac.caltech.edu/data/P60/GRB/overview.html
+simulated_lsstdesc2021	LSST Dark Energy Science Collaboration DC2 Simulated Sky Survey	http://irsa.ipac.caltech.edu/data/theory/Rubin/LSSTDESC2021/overview.html
+simulated_roman_dc2	Roman DC2 Simulated Images	http://irsa.ipac.caltech.edu/data/theory/Roman/Troxel2023/overview.html
+simulated_roman_openuniverse2024	OpenUniverse 2024 Simulated Roman Images	http://irsa.ipac.caltech.edu/data/theory/openuniverse2024/overview.html
+simulated_rubin_openuniverse2024	OpenUniverse 2024 Simulated Rubin Images	http://irsa.ipac.caltech.edu/data/theory/openuniverse2024/overview.html
+sofia_fireplace	Far-Infrared Polarimetric Large Area CMZ Exploration	https://irsa.ipac.caltech.edu/data/SOFIA/Legacy/FIREPLACE/overview.html
+sofia_flitecam	SOFIA FLITECAM	https://irsa.ipac.caltech.edu/data/SOFIA/docs/instruments/flitecam/index.html
+sofia_forcast	SOFIA FORCAST	https://irsa.ipac.caltech.edu/data/SOFIA/docs/instruments/forcast/index.html
+sofia_fpi	SOFIA FPI+	https://irsa.ipac.caltech.edu/data/SOFIA/docs/instruments/fpi/index.html
+sofia_hawc	SOFIA HAWC+	https://irsa.ipac.caltech.edu/data/SOFIA/docs/instruments/hawc/index.html
+spherex_qr2	SPHEREx Quick Release	https://irsa.ipac.caltech.edu/data/SPHEREx/docs/overview_qr.html
+spherex_qr2_deep	SPHEREx Quick Release - Deep	https://irsa.ipac.caltech.edu/data/SPHEREx/docs/overview_qr.html
+spitzer_abell1763	Spitzer Observations of Abell 1763	https://irsa.ipac.caltech.edu/data/SPITZER/Abell1763/overview.html
+spitzer_c2d	From Molecular Cores to Planet-Forming Disks	https://irsa.ipac.caltech.edu/data/SPITZER/C2D/overview.html
+spitzer_clash	Cluster Lensing And Supernova survey with Hubble	https://irsa.ipac.caltech.edu/data/SPITZER/CLASH/overview.html
+spitzer_cosmic_dawn	Cosmic Dawn	https://irsa.ipac.caltech.edu/data/SPITZER/Cosmic_Dawn/overview.html
+spitzer_cygx	Cygnus-X: A Spitzer Legacy Survey of the Cygnus-X Complex	https://irsa.ipac.caltech.edu/data/SPITZER/Cygnus-X/overview.html
+spitzer_deepdrill	Spitzer Survey of Deep Drilling Fields	https://irsa.ipac.caltech.edu/data/SPITZER/DeepDrill/overview.html
+spitzer_dustings	Dust in Nearby Galaxies with Spitzer (DUSTiNGS)	https://irsa.ipac.caltech.edu/data/SPITZER/DUSTiNGS/overview.html
+spitzer_elflock	Eureka LBNL Far-IR Lockman Hole (ELFLock) Maps	https://irsa.ipac.caltech.edu/data/ELFLock/overview.html
+spitzer_feps	Formation and Evolution of Planetary Systems	https://irsa.ipac.caltech.edu/data/SPITZER/FEPS/overview.html
+spitzer_fidel	Far-Infrared Deep Extragalactic Legacy Survey	https://irsa.ipac.caltech.edu/data/SPITZER/FIDEL/overview.html
+spitzer_frontier	Frontier Fields	https://irsa.ipac.caltech.edu/data/SPITZER/Frontier/overview.html
+spitzer_glimpse	Galactic Legacy Infrared Midplane Survey Extraordinaire	https://irsa.ipac.caltech.edu/data/SPITZER/GLIMPSE/overview.html
+spitzer_goods	Great Observatories Origins Deep Survey	https://irsa.ipac.caltech.edu/data/SPITZER/GOODS/overview.html
+spitzer_iudf	IRAC Ultra-Deep Field	https://irsa.ipac.caltech.edu/data/SPITZER/IUDF/overview.html
+spitzer_lvl	Spitzer Local Volume Legacy Survey	https://irsa.ipac.caltech.edu/data/SPITZER/LVL/overview.html
+spitzer_m31irac	IRAC Observations of the Extended Disk and Halo of M31	https://irsa.ipac.caltech.edu/data/SPITZER/M31IRAC/overview.html
+spitzer_mips_lg	MIPS Local Galaxies	https://irsa.ipac.caltech.edu/data/SPITZER/MIPS_LG/overview.html
+spitzer_mipsgal	A 24 and 70 Micron Survey of the Inner Galactic Disk with MIPS 	https://irsa.ipac.caltech.edu/data/SPITZER/MIPSGAL/overview.html
+spitzer_s4g	Spitzer Survey of Stellar Structure in Galaxies	https://irsa.ipac.caltech.edu/data/SPITZER/S4G/overview.html
+spitzer_safires	Spitzer Archival Far-Infrared Extragalactic Survey	https://irsa.ipac.caltech.edu/data/SPITZER/SAFIRES/overview.html
+spitzer_sage	Surveying the Agents of a Galaxy's Evolution	https://irsa.ipac.caltech.edu/data/SPITZER/SAGE/overview.html
+spitzer_sagesmc	Surveying the Agents of Galaxy Evolution in the Tidally-Disrupted, Low-Metallicity Small Magellanic Cloud	https://irsa.ipac.caltech.edu/data/SPITZER/SAGE-SMC/overview.html
+spitzer_scandels	Spitzer-Cosmic Assembly Near-Infrared Deep Extragalactic Legacy Survey	https://irsa.ipac.caltech.edu/data/SPITZER/S-CANDELS/overview.html
+spitzer_sdwfs	Spitzer Deep Wide-Field Survey	https://irsa.ipac.caltech.edu/data/SPITZER/SDWFS/overview.html
+spitzer_seip	Spitzer Enhanced Imaging Products	https://irsa.ipac.caltech.edu/data/SPITZER/Enhanced/SEIP/overview.html
+spitzer_sep	Spitzer MIPS 24 and 70 micron Imaging of the South Ecliptic Pole 	https://irsa.ipac.caltech.edu/data/SPITZER/SEP/overview.html
+spitzer_servs	Spitzer Extragalactic Representative Volume Survey	https://irsa.ipac.caltech.edu/data/SPITZER/SERVS/overview.html
+spitzer_sha	Spitzer Heritage Archive	http://sha.ipac.caltech.edu
+spitzer_shela	Spitzer/HETDEX Exploratory Large-Area Survey	https://irsa.ipac.caltech.edu/data/SPITZER/SHELA/overview.html
+spitzer_simple	Spitzer IRAC/MUSYC Public Legacy Survey in the Extended Chandra Deep Field South	https://irsa.ipac.caltech.edu/data/SPITZER/SIMPLE/overview.html
+spitzer_sings	Spitzer Infrared Nearby Galaxy Survey	https://irsa.ipac.caltech.edu/data/SPITZER/SINGS/overview.html
+spitzer_smclast	Spitzer's Last Look at the Small Magellanic Cloud	https://irsa.ipac.caltech.edu/data/SPITZER/SMC-Last/overview.html
+spitzer_smuvs	Spitzer Matching Survey of the Ultra-VISTA Deep Stripes	https://irsa.ipac.caltech.edu/data/SPITZER/SMUVS/overview.html
+spitzer_spies	Spitzer IRAC Equatorial Survey	https://irsa.ipac.caltech.edu/data/SPITZER/SpIES/overview.html
+spitzer_spuds	Spitzer Public Legacy Survey of the UKIDSS Ultra Deep Survey	https://irsa.ipac.caltech.edu/data/SPITZER/SpUDS/overview.html
+spitzer_srelics	Spitzer Reionization Lensing Cluster Survey	https://irsa.ipac.caltech.edu/data/SPITZER/SRELICS/overview.html
+spitzer_ssdf	Spitzer-South Pole Telescope Deep Field	https://irsa.ipac.caltech.edu/data/SPITZER/SSDF/overview.html
+spitzer_swire	The Spitzer Wide-area InfraRed Extragalactic Survey	https://irsa.ipac.caltech.edu/data/SPITZER/SWIRE/overview.html
+spitzer_taurus	Taurus 2: Finishing the Spitzer Map of the Taurus Molecular Clouds	https://irsa.ipac.caltech.edu/data/SPITZER/Taurus/overview.html
+thrumms	Three-mm Ultimate Mopra Milky Way Survey (ThrUMMS) DR6	https://irsa.ipac.caltech.edu/data/ThrUMMS/overview.html
+twomass_allsky	2MASS All-Sky Image Atlas	http://irsa.ipac.caltech.edu/data/2MASS/docs/releases/allsky/doc/explsup.html
+twomass_calibration	2MASS Calibration Image Atlas	http://irsa.ipac.caltech.edu/data/2MASS/docs/releases/allsky/doc/seca4_1.html
+twomass_full	2MASS Full Survey Image Atlas	http://irsa.ipac.caltech.edu/data/2MASS/docs/releases/allsky/doc/seca2_1.html
+twomass_lga	2MASS Large Galaxy Atlas	https://irsa.ipac.caltech.edu/data/LGA/overview.html
+twomass_lh	2MASS 6X Lockman Hole Ancillary Data Atlas	https://irsa.ipac.caltech.edu/data/LH/overview.html
+twomass_sixdeg	2MASS Six Degree Mosaics	http://irsa.ipac.caltech.edu/data/2MASS/docs/sixdeg/
+twomass_sixxcat	2MASS Long Exposure (6x) Image Atlas	http://irsa.ipac.caltech.edu/data/2MASS/docs/releases/allsky/doc/seca3_1.html
+twomass_sixxfull	2MASS Long Exposure (6x) Full Survey Image Atlas	http://irsa.ipac.caltech.edu/data/2MASS/docs/releases/allsky/doc/seca3_1.html
+wise_2bandcryo	NEOWISE Post-Cryo Image Atlas	https://wise2.ipac.caltech.edu/docs/release/allsky/expsup/sec8_1.html
+wise_3bandcryo	WISE 3-Band Cryo Image Atlas	https://wise2.ipac.caltech.edu/docs/release/allsky/expsup/sec7_1.html
+wise_allsky	WISE All-Sky Image Atlas	https://wise2.ipac.caltech.edu/docs/release/allsky/expsup/
+wise_allwise	WISE AllWISE Image Atlas	https://wise2.ipac.caltech.edu/docs/release/allwise/expsup/
+wise_fdepa	AllWISE Full-Depth Ecliptic Polar Atlas	https://irsa.ipac.caltech.edu/data/WISE/FDEPA/overview.html
+wise_prelim	WISE Preliminary Image Atlas	https://wise2.ipac.caltech.edu/docs/release/prelim/
+wise_prelim_2bandcryo	NEOWISE Post-Cryo Preliminary Image Atlas	https://wise2.ipac.caltech.edu/docs/release/postcryo_prelim/
+wise_unwise	unWISE Images	https://irsa.ipac.caltech.edu/data/WISE/unWISE/overview.html
+wise_z0mgs	The z=0 Multiwavelength Galaxy Synthesis	https://irsa.ipac.caltech.edu/data/WISE/z0MGS/overview.html
