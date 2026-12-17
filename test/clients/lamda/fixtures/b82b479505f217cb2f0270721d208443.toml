@@ -1,0 +1,4 @@
+headers = [["last-modified", "Mon, 02 Aug 2021 11:52:17 GMT"], ["etag", "\"14a4-5c8923374088f\""], ["accept-ranges", "bytes"], ["content-type", "text/html; charset=UTF-8"]]
+method = "GET"
+status = 200
+url = "https://home.strw.leidenuniv.nl/~moldata/H2O.html"

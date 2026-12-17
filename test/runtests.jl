@@ -104,6 +104,7 @@ withconfig(spacing = 0) do
             include("clients/keck/tests.jl")
             include("clients/mpc/tests.jl")
             include("clients/lco/tests.jl")
+            include("clients/lamda/tests.jl")
             include("clients/names.jl")
         end
 
