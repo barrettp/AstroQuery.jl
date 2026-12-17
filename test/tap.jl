@@ -47,6 +47,19 @@ end
     @test_throws InvalidQuery query(tap, "SELECT 1"; maxrec = -1)
     @test_throws InvalidQuery query(tap, "SELECT 1"; maxrec = 1.5)
 
+    # Some services say OVERFLOW of an answer with no rows, which nothing was cut from unless
+    # no rows were asked for.
+    none = answerxml(; after = OVERFLOW)
+    serving((200, [], none), (200, [], none)) do
+        for maxrec in (nothing, 5)
+            r = query(tap, "SELECT ra FROM basic"; maxrec)
+            @test !istruncated(r) && isempty(r.ra)
+        end
+    end
+    t = @test_logs (:warn, r"cut the result short") serving((200, [], none)) do
+        @test istruncated(query(tap, "SELECT ra FROM basic"; maxrec = 0))
+    end
+
     # A bad query raises an error with the message of the service.
     for code in (400, 200)
         serving((code, [], BADQUERY)) do

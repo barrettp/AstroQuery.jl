@@ -180,6 +180,10 @@ web = ["https://spec.jpl.nasa.gov/cgi-bin/catform"]
 data = ["https://jwst.esac.esa.int/server/data"]
 tap = ["https://jwst.esac.esa.int/server/tap"]
 
+[keck]
+data = ["https://koa.ipac.caltech.edu/cgi-bin/getKOA/nph-getKOA"]
+tap = ["https://koa.ipac.caltech.edu/TAP"]
+
 [lamda]
 data = ["http://home.strw.leidenuniv.nl/~moldata/"]
 

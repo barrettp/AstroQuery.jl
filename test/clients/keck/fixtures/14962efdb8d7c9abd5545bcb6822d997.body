@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OVERFLOW"/>
+  <TABLE>
+    <FIELD ID="dist" datatype="int" name="dist"/>
+    <FIELD ID="koaid" arraysize="*" datatype="char" name="koaid">
+  <DESCRIPTION><![CDATA[ Unique identifier for each file ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="instrume" arraysize="*" datatype="char" name="instrume">
+  <DESCRIPTION><![CDATA[ intrument ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="targname" arraysize="*" datatype="char" name="targname">
+  <DESCRIPTION><![CDATA[ target name ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="koaimtyp" arraysize="*" datatype="char" name="koaimtyp">
+  <DESCRIPTION><![CDATA[ Type of observation: 'object' for science files, other values are calibration files ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="ra" datatype="double" name="ra">
+  <DESCRIPTION><![CDATA[ RA in decimal degrees, J2000 equinox ]]></DESCRIPTION>
+    </FIELD>
+    <FIELD ID="dec" datatype="double" name="dec">
+  <DESCRIPTION><![CDATA[ Declination in decimal degrees, J2000 equinox ]]></DESCRIPTION>
+    </FIELD>
+    <FIELD ID="utdatetime" arraysize="*" datatype="char" name="utdatetime">
+  <DESCRIPTION><![CDATA[ Combined DATE_OBS and UT as a timestamp ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="elaptime" datatype="int" name="elaptime" unit="seconds">
+  <DESCRIPTION><![CDATA[ elapsed time ]]></DESCRIPTION>
+    </FIELD>
+    <FIELD ID="progpi" arraysize="*" datatype="char" name="progpi">
+  <DESCRIPTION><![CDATA[ Program principal investigator ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="progtitl" arraysize="*" datatype="char" name="progtitl">
+  <DESCRIPTION><![CDATA[ Program title ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="semid" arraysize="*" datatype="char" name="semid">
+  <DESCRIPTION><![CDATA[ SEMESTER and PROGID ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="propint" datatype="int" name="propint">
+  <DESCRIPTION><![CDATA[ Proprietary period ]]></DESCRIPTION>
+    </FIELD>
+    <FIELD ID="filehand" arraysize="*" datatype="char" name="filehand">
+  <DESCRIPTION><![CDATA[ Path to the file in the archive ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="filesize_mb" datatype="double" name="filesize_mb" unit="MB">
+  <DESCRIPTION><![CDATA[ FITS file size in megabytes ]]></DESCRIPTION>
+    </FIELD>
+  </TABLE>
+  </RESOURCE>
+</VOTABLE>

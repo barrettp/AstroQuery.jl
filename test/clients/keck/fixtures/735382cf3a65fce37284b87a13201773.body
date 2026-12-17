@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.3">
+  <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK"/>
+  <TABLE>
+    <FIELD ID="column" arraysize="*" datatype="char" name="column"/>
+    <FIELD ID="unit" arraysize="*" datatype="char" name="unit">
+  <DESCRIPTION><![CDATA[ Column unit ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="ucd" arraysize="*" datatype="char" name="ucd">
+  <DESCRIPTION><![CDATA[ Column UCD ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="datatype" arraysize="*" datatype="char" name="datatype">
+  <DESCRIPTION><![CDATA[ Column datatype ]]></DESCRIPTION>
+</FIELD>
+    <FIELD ID="description" arraysize="*" datatype="char" name="description">
+  <DESCRIPTION><![CDATA[ Column description ]]></DESCRIPTION>
+</FIELD>
+    <DATA>
+      <TABLEDATA>
+        <TR>
+        <TD><![CDATA[koaid]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[Unique identifier for each file]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[ofname]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[Original filename at the telescope, copied from DATAFILE keyword]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[propint]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Proprietary Period Interval]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[date_obs]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[universal date of observation]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[elaptime]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[elapsed-time]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[equinox]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[telescope-equinox]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[frameno]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[frame-number]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[instrume]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[instrument name]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[koaimtyp]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[KOA image type]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[progid]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[WMKO program ID]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[proginst]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[Program institution]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[progpi]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[Program principal investigator]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[progtitl]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[Title of observing program]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[semester]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[observing semester]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[targname]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[target-name]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[ut]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[coordinated universal time]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[utc]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[coordinated universal time]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[cra]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[right ascension]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[cdec]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[declination]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[ra]]></TD>
+        <TD></TD>
+        <TD><![CDATA[pos.eq.ra;meta.main]]></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[RA in decimal degrees, J2000 equinox]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[dec]]></TD>
+        <TD></TD>
+        <TD><![CDATA[pos.eq.dec;meta.main]]></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Declination in decimal degrees, J2000 equinox]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[utdatetime]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[Combined DATE_OBS and UT as a timestamp]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[filehand]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[Path to the file in the archive]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[semid]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[char]]></TD>
+        <TD><![CDATA[SEMESTER and PROGID]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[x]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Spatial Coordinate X]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[y]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Spatial Coordinate Y]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[z]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[double]]></TD>
+        <TD><![CDATA[Spatial Coordinate Z]]></TD>
+        </TR>
+        <TR>
+        <TD><![CDATA[spt_ind]]></TD>
+        <TD></TD>
+        <TD></TD>
+        <TD><![CDATA[int]]></TD>
+        <TD><![CDATA[Spatial Index]]></TD>
+        </TR>
+      </TABLEDATA>
+    </DATA>
+  </TABLE>
+  </RESOURCE>
+</VOTABLE>

@@ -1,0 +1,4 @@
+headers = [["content-type", "text/xml"]]
+method = "POST"
+status = 200
+url = "https://koa.ipac.caltech.edu/TAP/sync"
