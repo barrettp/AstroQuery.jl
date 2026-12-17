@@ -6,7 +6,7 @@ written in Julia, along the lines of Python's
 
 !!! warning "Early development"
     TAP services can be queried, also with jobs, object names resolved, and SIMBAD,
-    VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, JPL Horizons and SBDB, the filters of the SVO, the archive of NOIRLab, the images and sets of data of the CDS, the dust maps of IRSA, the line catalogues of CDMS and JPL, the NASA Exoplanet Archive and the archives of Hubble, Euclid, XMM-Newton and INTEGRAL asked through clients of their own. Names may still change.
+    VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, JPL Horizons and SBDB, the filters of the SVO, the archive of NOIRLab, the images and sets of data of the CDS, the dust maps of IRSA, the line catalogues of CDMS and JPL, the archive of Keck, the NASA Exoplanet Archive and the archives of Hubble, Euclid, XMM-Newton and INTEGRAL asked through clients of their own. Names may still change.
 
 ## Installation
 
@@ -114,6 +114,7 @@ lists the addresses of the data servers of many services.
 - [CDS](cds.md): its clients, `Hips` for images and `MocServer` for what covers a place.
 - [Dust maps](dust.md): its client, `Dust`, for reddening and extinction.
 - [Spectral lines](lines.md): their clients, `Cdms` and `JplSpec`, for the lines of molecules.
+- [Keck](keck.md): its client, `Keck`, for the data of the Keck telescopes.
 - [Design](design.md): how the package is meant to behave.
 - [Names, coordinates and queries](queries.md): what you can call.
 - [Virtual Observatory](vo.md): TAP queries and jobs, DataLink, service metadata, ADQL and

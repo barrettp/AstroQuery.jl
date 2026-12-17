@@ -88,6 +88,9 @@ extinction(Dust(), "M 81")
 # The lines of carbon monoxide between two frequencies, from the catalogue of Cologne
 query(Cdms(), "CO"; frequency = (100u"GHz", 400u"GHz"))
 
+# The HIRES spectra that the Keck telescope took of a galaxy
+query(Keck(), "M 31"; instrument = "hires", filters = "koaimtyp" => "object", radius = 0.2u"°")
+
 # The CFHT observations of CADC that cover a galaxy, and their files
 found = query(Cadc(), "M 101"; filters = "obs_collection" => "CFHT", maxrec = 3)
 products(Cadc(), found)

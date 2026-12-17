@@ -266,6 +266,14 @@ withconfig(cache = false, timeout = 60) do
             end
         end
 
+        @testset "Keck" begin
+            found = twice(() -> query(Keck(), AstroQuery.parsecoords("83.82 -5.39"); instrument = "nirc2",
+                                     radius = 0.1u"°", maxrec = 3))
+            @test length(found.filehand) == 3
+            found = twice(() -> columns(Keck(), "hires"))
+            @test "filehand" in found.column
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end

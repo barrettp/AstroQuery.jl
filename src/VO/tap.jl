@@ -102,7 +102,9 @@ end
 function resultof(request::Request, response::Response; maxrec = nothing)
     said = checkresponse(request, response)
     table, resources = readresult(request, response)
-    truncated = said.state === :overflow
+    # Some services say OVERFLOW of an answer with no rows, which nothing was cut from unless
+    # no rows were asked for.
+    truncated = said.state === :overflow && (maxrec == 0 || AstroQuery.DataAPI.nrow(table) > 0)
     asked = maxrec === nothing ? (;) : (; maxrec)   # a job's limit is not known here
     truncated && @warn "the service cut the result short" rows = AstroQuery.DataAPI.nrow(table) asked...
     return Result(table, truncated, said.infos, resources)

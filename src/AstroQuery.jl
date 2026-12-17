@@ -20,7 +20,7 @@ export VO, VOTable, query, resolve, parsecoords, images, imagelist, catalogs, co
     ephemeris, vectors, elements, properties, passbands, transmission, extinction, submit, abort, jobs, istruncated, TableList, servers, Simbad, Vizier, Mast,
     Heasarc, Gaia, Ned, Irsa, Nrao, Casda, Alma, Eso, Sdss, Exoplanets, Esa, SkyView, Cadc, Horizons, Sbdb,
     Svo, Noirlab, Hips, MocServer, Dust,
-    Cdms, JplSpec
+    Cdms, JplSpec, Keck
 export AstroQueryError, QueryTimeout, RemoteServiceError, InvalidQuery, TableParseError,
     ResolveError, EmptyResponse, LoginError, ReplayError, withconfig, clearcache
 
@@ -71,6 +71,7 @@ include("clients/noirlab.jl")
 include("clients/cds.jl")
 include("clients/dust.jl")
 include("clients/lines.jl")
+include("clients/keck.jl")
 using .SimbadClient: Simbad
 using .VizierClient: Vizier
 using .MastClient: Mast
@@ -94,6 +95,7 @@ using .NoirlabClient: Noirlab
 using .CdsClient: Hips, MocServer
 using .DustClient: Dust
 using .LinesClient: Cdms, JplSpec
+using .KeckClient: Keck
 
 # The names that code may use beside the exported ones, such as a service client. Julia
 # 1.10 has no `public`.
