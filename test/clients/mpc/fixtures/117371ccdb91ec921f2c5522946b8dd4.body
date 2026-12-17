@@ -1,0 +1,21 @@
+{
+  "C/1995 O1": {
+    "citation": null,
+    "disambiguation_list": null,
+    "dual_status_info": null,
+    "found": 1,
+    "iau_designation": "C/1995 O1",
+    "name": "Hale-Bopp",
+    "object_type": [
+      "Comet",
+      10
+    ],
+    "orbfit_name": "C/1995O1",
+    "packed_permid": null,
+    "packed_primary_provisional_designation": "CJ95O010",
+    "packed_secondary_provisional_designations": [],
+    "permid": null,
+    "unpacked_primary_provisional_designation": "C/1995 O1",
+    "unpacked_secondary_provisional_designations": []
+  }
+}

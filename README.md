@@ -91,6 +91,10 @@ query(Cdms(), "CO"; frequency = (100u"GHz", 400u"GHz"))
 # The HIRES spectra that the Keck telescope took of a galaxy
 query(Keck(), "M 31"; instrument = "hires", filters = "koaimtyp" => "object", radius = 0.2u"°")
 
+# The orbit of an asteroid that the Minor Planet Center fitted, and what it was fitted to
+elements(Mpc(), "Eros")
+observations(Mpc(), "2023 FW14")
+
 # The CFHT observations of CADC that cover a galaxy, and their files
 found = query(Cadc(), "M 101"; filters = "obs_collection" => "CFHT", maxrec = 3)
 products(Cadc(), found)

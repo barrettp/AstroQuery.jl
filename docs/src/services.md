@@ -1,6 +1,6 @@
 # Services
 
-SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, JPL Horizons and SBDB, the filters of the SVO, the archive of NOIRLab, the images and sets of data of the CDS, the dust maps of IRSA, the line catalogues of CDMS and JPL, the archive of Keck, the NASA Exoplanet Archive and the archives of Hubble, Euclid, XMM-Newton and INTEGRAL have clients. The others are planned, and their order may change.
+SIMBAD, VizieR, MAST, HEASARC, Gaia, NED, IRSA, NRAO, CASDA, ALMA, ESO, SDSS, CADC, JPL Horizons and SBDB, the filters of the SVO, the archive of NOIRLab, the images and sets of data of the CDS, the dust maps of IRSA, the line catalogues of CDMS and JPL, the archive of Keck, the Minor Planet Center, the NASA Exoplanet Archive and the archives of Hubble, Euclid, XMM-Newton and INTEGRAL have clients. The others are planned, and their order may change.
 
 ## First release
 
@@ -32,6 +32,7 @@ to write them:
 - [Dust maps](dust.md): the reddening, extinction and emission of the dust of the Milky Way at a place, and cutouts of the maps.
 - [Spectral lines](lines.md): the lines of molecules and atoms by frequency, from CDMS and JPL.
 - [Keck](keck.md): the public raw data of the instruments of the Keck telescopes, searched by place and day, and their files.
+- [Minor Planet Center](mpc.md): the names, orbits and observations of asteroids and comets, and the codes of observatories.
 
 The package also lists the [addresses of the data servers](servers.md) of many services,
 including those that have no client yet.
