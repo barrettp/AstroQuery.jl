@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT postcard_url, product_url, observation_id, ra_deg, dec_deg, target_name, instrument, observing_mode_name, band, start_time, duration FROM observations.mv_v_v_hsa_esasky_spectra_fdw_fdw WHERE 1 = INTERSECTS(CIRCLE(&#039;ICRS&#039;, 10.68479, 41.269065, 0.5), fov)"><![CDATA[SELECT postcard_url, product_url, observation_id, ra_deg, dec_deg, target_name, instrument, observing_mode_name, band, start_time, duration FROM observations.mv_v_v_hsa_esasky_spectra_fdw_fdw WHERE 1 = INTERSECTS(CIRCLE('ICRS', 10.68479, 41.269065, 0.5), fov)]]></INFO>
+<INFO name="JOBID" value="fdf7e252-fa1a-11f1-a9ce-00505680f097-O1T"><![CDATA[fdf7e252-fa1a-11f1-a9ce-00505680f097-O1T]]></INFO>
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="postcard_url" ucd="meta.ref.url;meta.preview">
+<DESCRIPTION>The URL to download the postcard preview</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="product_url" utype="obscore:Access.Reference">
+<DESCRIPTION>The URL to download the product</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="observation_id" ucd="meta.id;meta.main">
+<DESCRIPTION>The identifier of a Herschel observation</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="ra_deg" ucd="pos.eq.ra;meta.main" unit="deg">
+<DESCRIPTION>Actual right ascension of pointing</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="dec_deg" ucd="pos.eq.dec;meta.main" unit="deg">
+<DESCRIPTION>Actual declination of pointing</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="target_name">
+<DESCRIPTION>The name of the target</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="instrument">
+<DESCRIPTION>The Herschel instrument</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="observing_mode_name">
+<DESCRIPTION>Name of the Herschel observing mode</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="band">
+<DESCRIPTION>Frequency or wavelength band in which the data were taken</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="char" name="start_time" ucd="time.start" xtype="timestamp">
+<DESCRIPTION>The start date and time of the observation</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="duration" unit="seconds">
+<DESCRIPTION>Duration of the observation in seconds</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+  <TR>
+    <TD>http://archives.esac.esa.int/hsa/whsa-tap-server/data?RETRIEVAL_TYPE=POSTCARD&amp;observation_oid=8578319&amp;DATA_RETRIEVAL_ORIGIN=UI</TD>
+    <TD>http://archives.esac.esa.int/hsa/whsa-tap-server/data?RETRIEVAL_TYPE=STANDALONE&amp;observation_oid=8578319&amp;DATA_RETRIEVAL_ORIGIN=UI</TD>
+    <TD>1342237597</TD>
+    <TD>11.11952244824539</TD>
+    <TD>41.61649758829616</TD>
+    <TD>m31_field5</TD>
+    <TD>PACS</TD>
+    <TD>PacsLineSpec</TD>
+    <TD>52.06-190.54 micron</TD>
+    <TD>2012-01-18T01:09:19.0</TD>
+    <TD>28359.0</TD>
+  </TR>
+  <TR>
+    <TD>http://archives.esac.esa.int/hsa/whsa-tap-server/data?RETRIEVAL_TYPE=POSTCARD&amp;observation_oid=8620450&amp;DATA_RETRIEVAL_ORIGIN=UI</TD>
+    <TD>http://archives.esac.esa.int/hsa/whsa-tap-server/data?RETRIEVAL_TYPE=STANDALONE&amp;observation_oid=8620450&amp;DATA_RETRIEVAL_ORIGIN=UI</TD>
+    <TD>1342247148</TD>
+    <TD>10.69053098684181</TD>
+    <TD>41.275318414660276</TD>
+    <TD>M31-2</TD>
+    <TD>PACS</TD>
+    <TD>PacsLineSpec</TD>
+    <TD>62.80-190.38 micron</TD>
+    <TD>2012-06-19T21:40:48.0</TD>
+    <TD>17485.0</TD>
+  </TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>

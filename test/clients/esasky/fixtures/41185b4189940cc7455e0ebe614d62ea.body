@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT column_name, ucd FROM TAP_SCHEMA.columns WHERE table_name = &#039;catalogues.mv_hipparcos_fdw&#039;"><![CDATA[SELECT column_name, ucd FROM TAP_SCHEMA.columns WHERE table_name = 'catalogues.mv_hipparcos_fdw']]></INFO>
+<INFO name="JOBID" value="0399afe6-fa1b-11f1-a9ce-00505680f097-O1T"><![CDATA[0399afe6-fa1b-11f1-a9ce-00505680f097-O1T]]></INFO>
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="column_name"/>
+<FIELD arraysize="*" datatype="char" name="ucd"/>
+<DATA>
+<TABLEDATA>
+<TR><TD>de_rad</TD><TD></TD></TR>
+<TR><TD>e_b_v</TD><TD></TD></TR>
+<TR><TD>e_de_rad</TD><TD></TD></TR>
+<TR><TD>e_ra_rad</TD><TD></TD></TR>
+<TR><TD>f1</TD><TD></TD></TR>
+<TR><TD>f2</TD><TD></TD></TR>
+<TR><TD>hip</TD><TD></TD></TR>
+<TR><TD>ic</TD><TD></TD></TR>
+<TR><TD>nc</TD><TD></TD></TR>
+<TR><TD>ntr</TD><TD></TD></TR>
+<TR><TD>pos</TD><TD></TD></TR>
+<TR><TD>ra_rad</TD><TD></TD></TR>
+<TR><TD>s_hp</TD><TD></TD></TR>
+<TR><TD>sn</TD><TD></TD></TR>
+<TR><TD>so</TD><TD></TD></TR>
+<TR><TD>u1</TD><TD></TD></TR>
+<TR><TD>u10</TD><TD></TD></TR>
+<TR><TD>u11</TD><TD></TD></TR>
+<TR><TD>u12</TD><TD></TD></TR>
+<TR><TD>u13</TD><TD></TD></TR>
+<TR><TD>u14</TD><TD></TD></TR>
+<TR><TD>u15</TD><TD></TD></TR>
+<TR><TD>u2</TD><TD></TD></TR>
+<TR><TD>u3</TD><TD></TD></TR>
+<TR><TD>u4</TD><TD></TD></TR>
+<TR><TD>u5</TD><TD></TD></TR>
+<TR><TD>u6</TD><TD></TD></TR>
+<TR><TD>u7</TD><TD></TD></TR>
+<TR><TD>u8</TD><TD></TD></TR>
+<TR><TD>u9</TD><TD></TD></TR>
+<TR><TD>va</TD><TD></TD></TR>
+<TR><TD>var</TD><TD></TD></TR>
+<TR><TD>name</TD><TD>meta.id;meta.main</TD></TR>
+<TR><TD>ra</TD><TD>pos.eq.ra;meta.main</TD></TR>
+<TR><TD>dec</TD><TD>pos.eq.dec;meta.main</TD></TR>
+<TR><TD>plx</TD><TD>pos.parallax.trig</TD></TR>
+<TR><TD>e_plx</TD><TD></TD></TR>
+<TR><TD>pm_ra</TD><TD>pos.pm;pos.eq.ra</TD></TR>
+<TR><TD>e_pm_ra</TD><TD></TD></TR>
+<TR><TD>pm_de</TD><TD>pos.pm;pos.eq.dec</TD></TR>
+<TR><TD>e_pm_de</TD><TD></TD></TR>
+<TR><TD>hp_mag</TD><TD></TD></TR>
+<TR><TD>e_hp_mag</TD><TD></TD></TR>
+<TR><TD>b_v</TD><TD></TD></TR>
+<TR><TD>v_i</TD><TD></TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

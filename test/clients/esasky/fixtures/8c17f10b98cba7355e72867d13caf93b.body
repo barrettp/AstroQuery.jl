@@ -1,0 +1,10 @@
+<VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="ERROR">
+Cannot parse query 'SELECT nosuch FROM catalogues.mv_hipparcos_fdw' for job '04549b77-fa1b-11f1-a9ce-00505680f097-O1T': 1 unresolved identifiers: nosuch [l.1 c.8 - l.1 c.14] !
+ - Unknown column "nosuch" !
+</INFO>
+<INFO name="HttpErrorCode" value="400"/>
+<INFO name="Action" value="Handling request"/>
+</RESOURCE>
+</VOTABLE>

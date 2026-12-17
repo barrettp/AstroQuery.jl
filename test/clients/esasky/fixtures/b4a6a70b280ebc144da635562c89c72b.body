@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT name, hp_mag FROM catalogues.mv_hipparcos_fdw WHERE hp_mag &lt; 1"><![CDATA[SELECT name, hp_mag FROM catalogues.mv_hipparcos_fdw WHERE hp_mag < 1]]></INFO>
+<INFO name="JOBID" value="fec01454-fa1a-11f1-a9ce-00505680f097-O1T"><![CDATA[fec01454-fa1a-11f1-a9ce-00505680f097-O1T]]></INFO>
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="name" ucd="meta.id;meta.main">
+<DESCRIPTION>Source name, Hipparcos identifier</DESCRIPTION>
+</FIELD>
+<FIELD datatype="double" name="hp_mag" unit="mag">
+<DESCRIPTION>Hipparcos magnitude</DESCRIPTION>
+</FIELD>
+<DATA>
+<TABLEDATA>
+<TR><TD>24608</TD><TD>0.2385</TD></TR>
+<TR><TD>24436</TD><TD>0.193</TD></TR>
+<TR><TD>32349</TD><TD>-1.0876</TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+<INFO name="QUERY_STATUS" value="OVERFLOW"/>
+
+</RESOURCE>
+</VOTABLE>

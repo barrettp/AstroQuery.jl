@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/votable-1.4.xsd">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="OK"/>
+
+<INFO name="QUERY" value="SELECT column_name, ucd FROM TAP_SCHEMA.columns WHERE table_name = &#039;catalogues.mv_euclid_mer_catalogue&#039;"><![CDATA[SELECT column_name, ucd FROM TAP_SCHEMA.columns WHERE table_name = 'catalogues.mv_euclid_mer_catalogue']]></INFO>
+<INFO name="JOBID" value="f7f8163b-fa1a-11f1-a9ce-00505680f097-O1T"><![CDATA[f7f8163b-fa1a-11f1-a9ce-00505680f097-O1T]]></INFO>
+
+<TABLE>
+<FIELD arraysize="*" datatype="char" name="column_name"/>
+<FIELD arraysize="*" datatype="char" name="ucd"/>
+<DATA>
+<TABLEDATA>
+<TR><TD>npix</TD><TD></TD></TR>
+<TR><TD>object_id</TD><TD></TD></TR>
+<TR><TD>right_ascension</TD><TD>pos.eq.ra;meta.main</TD></TR>
+<TR><TD>declination</TD><TD>pos.eq.dec;meta.main</TD></TR>
+<TR><TD>flux_detection_total</TD><TD></TD></TR>
+<TR><TD>det_quality_flag</TD><TD></TD></TR>
+<TR><TD>vis_det</TD><TD></TD></TR>
+<TR><TD>flux_vis_sersic</TD><TD></TD></TR>
+<TR><TD>flux_y_sersic</TD><TD></TD></TR>
+<TR><TD>flux_j_sersic</TD><TD></TD></TR>
+<TR><TD>flux_h_sersic</TD><TD></TD></TR>
+<TR><TD>segmentation_area</TD><TD></TD></TR>
+<TR><TD>segmentation_map_id</TD><TD></TD></TR>
+<TR><TD>kron_radius</TD><TD></TD></TR>
+</TABLEDATA>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

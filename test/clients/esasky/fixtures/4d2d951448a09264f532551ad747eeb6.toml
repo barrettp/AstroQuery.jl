@@ -1,0 +1,4 @@
+headers = [["content-disposition", "attachment;filename=\"fc58ff5f-fa1a-11f1-a9ce-00505680f097-O1T-result.vot\""], ["content-type", "application/x-votable+xml"]]
+method = "POST"
+status = 200
+url = "https://sky.esa.int/esasky-tap/tap/sync"
