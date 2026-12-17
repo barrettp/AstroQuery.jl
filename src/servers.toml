@@ -185,7 +185,7 @@ data = ["https://koa.ipac.caltech.edu/cgi-bin/getKOA/nph-getKOA"]
 tap = ["https://koa.ipac.caltech.edu/TAP"]
 
 [lamda]
-data = ["http://home.strw.leidenuniv.nl/~moldata/"]
+data = ["https://home.strw.leidenuniv.nl/~moldata"]
 
 [magpis]
 web = ["https://third.ucllnl.org/cgi-bin/gpscutout"]

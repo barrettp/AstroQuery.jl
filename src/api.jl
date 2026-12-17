@@ -149,6 +149,21 @@ The observatories that a service knows, with where each is. A service client def
 function observatories end
 
 """
+    levels(service, species; kw...) -> AstroQuery.Result
+
+The energy levels of an atom, ion or molecule. A service client defines it.
+"""
+function levels end
+
+"""
+    collisions(service, species; kw...) -> AstroQuery.Result
+
+The rate coefficients of the collisions of an atom, ion or molecule with other particles. A
+service client defines it.
+"""
+function collisions end
+
+"""
     catalogs(service; kw...)
 
 The catalogues of a service. A service client defines it.

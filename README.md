@@ -98,6 +98,10 @@ observations(Mpc(), "2023 FW14")
 # The calibrated frames of a galaxy in the archive of Las Cumbres Observatory
 query(Lco(), "M 31"; level = 91, calibrations = false, maxrec = 20)
 
+# The levels, transitions and collision rates of HCl, for radiative transfer
+query(Lamda(), "hcl")
+collisions(Lamda(), "hcl"; partner = "para-H2")
+
 # The CFHT observations of CADC that cover a galaxy, and their files
 found = query(Cadc(), "M 101"; filters = "obs_collection" => "CFHT", maxrec = 3)
 products(Cadc(), found)

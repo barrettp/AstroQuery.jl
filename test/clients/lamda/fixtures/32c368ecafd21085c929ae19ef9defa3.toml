@@ -1,0 +1,4 @@
+headers = [["last-modified", "Fri, 04 Sep 2026 10:02:16 GMT"], ["etag", "\"32cc-65aa55cfffabb\""], ["accept-ranges", "bytes"], ["content-type", "text/html; charset=UTF-8"]]
+method = "GET"
+status = 200
+url = "https://home.strw.leidenuniv.nl/~moldata/"

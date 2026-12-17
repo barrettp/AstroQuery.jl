@@ -291,6 +291,15 @@ withconfig(cache = false, timeout = 60) do
             @test all(==("en06"), found.instrument)
         end
 
+        @testset "LAMDA" begin
+            found = twice(() -> products(Lamda(), "CO"))
+            @test "co" in found.file
+            found = twice(() -> query(Lamda(), "hcl"))
+            @test length(found.up) == 83
+            found = twice(() -> collisions(Lamda(), "hcl"; partner = "para-H2"))
+            @test !isempty(found.rate)
+        end
+
         @testset "jobs of SIMBAD" begin
             bothways(SIMBADTAP[2], "SELECT main_id, ra, dec FROM basic WHERE oid = 1")
         end
